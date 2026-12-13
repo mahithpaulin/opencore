@@ -191,7 +191,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 27,
+  "revision": 28,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -228,5 +228,5 @@
     }
   },
   "tasks": {},
-  "updated_at": "2026-12-13T11:24:01Z"
+  "updated_at": "2026-12-13T11:24:02Z"
 }
