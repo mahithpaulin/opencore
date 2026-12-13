@@ -109,7 +109,17 @@
       "version": 1
     }
   ],
-  "notifications": [],
+  "notifications": [
+    {
+      "body": "mahithpaulin/opencore: GitHubError: gh: Resource not accessible by integration (HTTP 403)",
+      "created_at": "2026-12-13T11:20:05Z",
+      "delivered_to": [],
+      "id": "notification_c8f0f085558a41e3",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 1 had errors"
+    }
+  ],
   "reports": [
     {
       "actual_shift": 2,
@@ -137,7 +147,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 12,
+  "revision": 13,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -159,5 +169,5 @@
     }
   },
   "tasks": {},
-  "updated_at": "2026-12-13T11:20:04Z"
+  "updated_at": "2026-12-13T11:20:06Z"
 }
