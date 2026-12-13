@@ -43,6 +43,17 @@
         "report": "reports/shift-2026-12-13-2.md"
       },
       "timestamp": "2026-12-13T11:22:17Z"
+    },
+    {
+      "action": "started",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_b8f9e0c411ab4420",
+      "metadata": {
+        "delayed": true,
+        "shift": 3
+      },
+      "timestamp": "2026-12-13T11:24:10Z"
     }
   ],
   "goals": {
@@ -191,7 +202,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 31,
+  "revision": 32,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -241,5 +252,5 @@
     }
   },
   "tasks": {},
-  "updated_at": "2026-12-13T11:24:09Z"
+  "updated_at": "2026-12-13T11:24:11Z"
 }
