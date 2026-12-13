@@ -191,7 +191,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 30,
+  "revision": 31,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -225,8 +225,21 @@
       "report_path": null,
       "started_at": "2026-12-13T11:21:47Z",
       "status": "COMPLETED"
+    },
+    "shift-2026-12-13-3": {
+      "actual_shift": 2,
+      "completed_tasks": [],
+      "ended_at": null,
+      "errors": [],
+      "expected_shift": 3,
+      "id": "shift-2026-12-13-3",
+      "next_shift_plan": [],
+      "planned_tasks": [],
+      "report_path": null,
+      "started_at": "2026-12-13T11:23:55Z",
+      "status": "RUNNING"
     }
   },
   "tasks": {},
-  "updated_at": "2026-12-13T11:24:07Z"
+  "updated_at": "2026-12-13T11:24:09Z"
 }
