@@ -100,24 +100,54 @@
     }
   ],
   "notifications": [],
-  "reports": [],
-  "revision": 10,
+  "reports": [
+    {
+      "actual_shift": 2,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-13T11:19:59Z",
+      "errors": [
+        "mahithpaulin/opencore: GitHubError: gh: Resource not accessible by integration (HTTP 403)"
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [
+        "Dry run completed without model or repository changes."
+      ],
+      "path": "reports/shift-2026-12-13-1.md",
+      "remaining_tasks": [],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-13-1",
+      "started_at": "2026-12-13T11:19:38Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
+    }
+  ],
+  "revision": 11,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
       "actual_shift": 2,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-13T11:19:59Z",
+      "errors": [
+        "mahithpaulin/opencore: GitHubError: gh: Resource not accessible by integration (HTTP 403)"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-13-1",
-      "next_shift_plan": [],
+      "next_shift_plan": [
+        "Dry run completed without model or repository changes."
+      ],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-13T11:19:38Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {},
-  "updated_at": "2026-12-13T11:19:57Z"
+  "updated_at": "2026-12-13T11:20:00Z"
 }
