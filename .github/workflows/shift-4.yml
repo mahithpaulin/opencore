@@ -1,0 +1,21 @@
+name: OpenCore shift 4
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+jobs:
+  shift:
+    uses: ./.github/workflows/shift.yml
+    with:
+      shift: 4
+    secrets: inherit
+    concurrency:
+      group: opencore-global-shift
+      cancel-in-progress: false

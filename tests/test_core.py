@@ -1,0 +1,178 @@
+from __future__ import annotations
+
+import json
+import subprocess
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from agent.config import load_config
+from agent.domain import Notification
+from agent.engine import ShiftEngine
+from agent.github.service import GitHubService
+from agent.memory.service import MemoryService
+from agent.notifications.service import NotificationService
+from agent.runtime.base import RuntimeResult
+from agent.runtime.opencode import OpenCodeRuntime
+from agent.scheduler.service import SchedulerService
+from agent.security import contains_secret, redact
+from agent.state import LocalStateStore
+from agent.tasks.service import TaskService
+
+
+ROOT = Path(__file__).resolve().parents[1]
+NOW = datetime.now(timezone.utc)
+
+
+class FakeRuntime:
+    def __init__(self, responses=None):
+        self.responses = list(responses or [])
+
+    def check(self):
+        return True, "fake"
+
+    def run(self, request):
+        if self.responses:
+            value = self.responses.pop(0)
+        else:
+            value = {"status": "COMPLETED", "summary": "done"}
+        if isinstance(value, RuntimeResult):
+            return value
+        return RuntimeResult(success=True, text=json.dumps(value), structured=value)
+
+
+class FakeGitHub:
+    def repository_snapshot(self, slug):
+        return {"metadata": {"nameWithOwner": slug}, "open_issues": []}
+
+    def prepare_pull_request(self, *args, **kwargs):
+        raise AssertionError("pull requests are disabled in tests")
+
+
+def local_store(tmp_path):
+    return LocalStateStore(tmp_path / "state.json", "opencore")
+
+
+def test_identity_loads(tmp_path):
+    service = MemoryService(local_store(tmp_path))
+    record = service.remember_once("identity", "identity", "I am OpenCore", "verified")
+    assert service.identity()[0].id == record.id
+
+
+def test_memory_survives_fresh_runner(tmp_path):
+    path = tmp_path / "state.json"
+    first = LocalStateStore(path, "opencore")
+    MemoryService(first).remember("long_term", "durable fact", "verified", "test")
+    second = LocalStateStore(path, "opencore")
+    assert MemoryService(second).search("durable fact")[0].confidence == "verified"
+
+
+def test_task_resumes_after_interruption(tmp_path):
+    service = TaskService(local_store(tmp_path))
+    task = service.create("resume", "work", 80)
+    service.claim_next("dead-worker", lease_seconds=60)
+    recovered = service.recover_expired(NOW + timedelta(minutes=2))
+    assert recovered == [task.id]
+    assert service.get(task.id).status == "PENDING"
+
+
+def test_duplicate_shift_does_not_claim_same_task(tmp_path):
+    store = local_store(tmp_path)
+    service = TaskService(store)
+    task = service.create("one", "work", 90)
+    first = service.claim_next("worker-a")
+    second = service.claim_next("worker-b")
+    assert first.id == task.id
+    assert second is None
+
+
+def test_checkpoint_is_recoverable(tmp_path):
+    store = local_store(tmp_path)
+    service = TaskService(store)
+    task = service.create("checkpoint", "work")
+    service.checkpoint(task.id, "analysis", {"finding": "kept"})
+    assert store.load().checkpoints[task.id].data["finding"] == "kept"
+
+
+def test_model_failure_is_handled(tmp_path):
+    class FailingRuntime:
+        def check(self):
+            return True, "fake"
+
+        def run(self, request):
+            return RuntimeResult(success=False, error="provider unavailable")
+
+    config = load_config(ROOT)
+    engine = ShiftEngine(config, local_store(tmp_path), FailingRuntime(), github=FakeGitHub())
+    report = engine.run(1)
+    assert report["errors"]
+    assert "provider unavailable" in " ".join(report["errors"])
+
+
+def test_shift_terminates_and_reports(tmp_path):
+    config = load_config(ROOT)
+    engine = ShiftEngine(config, local_store(tmp_path), FakeRuntime(), github=FakeGitHub())
+    report = engine.run(1)
+    assert report["ended_at"]
+    assert (ROOT / "reports" / f"{report['shift_run_id']}.json").exists()
+
+
+def test_next_shift_resumes_unfinished_task(tmp_path):
+    store = local_store(tmp_path)
+    tasks = TaskService(store)
+    task = tasks.create("resume next", "finish", 95)
+    tasks.claim_next("interrupted", lease_seconds=60)
+    tasks.recover_expired(datetime.now(timezone.utc) + timedelta(minutes=2))
+    store.mutate(lambda state: setattr(state.tasks[task.id], "retry_at", None))
+    config = load_config(ROOT)
+    runtime = FakeRuntime([
+        {"tasks": [], "next_shift_plan": ["resume"]},
+        {"status": "COMPLETED", "summary": "resumed and completed"},
+    ])
+    engine = ShiftEngine(config, store, runtime, github=FakeGitHub())
+    report = engine.run(2)
+    assert tasks.get(task.id).status == "COMPLETED"
+    assert task.id in report["tasks_completed"]
+
+
+def test_notifications_are_generated(tmp_path):
+    service = NotificationService(file_path=tmp_path / "notifications.jsonl")
+    results = service.notify(
+        kind="task_completed",
+        severity="important",
+        title="done",
+        body="verified",
+    )
+    assert any(result.delivered for result in results)
+    assert (tmp_path / "notifications.jsonl").exists()
+
+
+def test_secrets_do_not_leak():
+    secret = "sensitive-test-value-123456"
+    text = f"token={secret}"
+    assert secret not in json.dumps(redact({"token": secret, "body": text}))
+    assert contains_secret(text)
+
+
+def test_opencode_cli_check_uses_supported_interface():
+    calls = []
+
+    def runner(command, **kwargs):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0, stdout="2.5.1\n", stderr="")
+
+    runtime = OpenCodeRuntime(model="opencode/test", runner=runner)
+    ready, version = runtime.check()
+    assert ready and version == "2.5.1"
+    assert calls[1][1:3] == ["run", "--help"]
+
+
+def test_scheduler_detects_and_bounds_shifts():
+    config = load_config(ROOT)
+    scheduler = SchedulerService(config)
+    context = scheduler.resolve_shift(
+        datetime(2026, 1, 1, 2, 0, tzinfo=timezone.utc),
+        expected_shift=1,
+    )
+    assert context.expected_shift == 1
+    assert context.actual_shift == 1
+    assert context.deadline <= datetime(2026, 1, 1, 5, 45, tzinfo=timezone.utc)

@@ -1,0 +1,23 @@
+timezone: UTC
+recovery_grace_minutes: 60
+shifts:
+  - id: 1
+    start: "00:00"
+    end: "06:00"
+    max_runtime_minutes: 360
+    safety_margin_minutes: 15
+  - id: 2
+    start: "06:00"
+    end: "12:00"
+    max_runtime_minutes: 360
+    safety_margin_minutes: 15
+  - id: 3
+    start: "12:00"
+    end: "18:00"
+    max_runtime_minutes: 360
+    safety_margin_minutes: 15
+  - id: 4
+    start: "18:00"
+    end: "24:00"
+    max_runtime_minutes: 360
+    safety_margin_minutes: 15

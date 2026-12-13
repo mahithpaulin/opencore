@@ -1,0 +1,63 @@
+name: OpenCore shift
+
+on:
+  workflow_call:
+    inputs:
+      shift:
+        required: true
+        type: number
+
+jobs:
+  run:
+    name: Run shift ${{ inputs.shift }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      OPENCORE_SHIFT: ${{ inputs.shift }}
+      OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL || 'opencode/deepseek-v4.1-flash-free' }}
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out OpenCore
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Install OpenCode
+        run: ./scripts/install-opencode.sh
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "OpenCore Agent"
+          git config user.email "opencore@users.noreply.github.com"
+          gh auth setup-git
+
+      - name: Run autonomous shift
+        run: ./scripts/run-shift.sh
+
+      - name: Upload shift reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencore-shift-${{ inputs.shift }}-${{ github.run_id }}
+          path: |
+            reports/
+          if-no-files-found: ignore
+          retention-days: 30

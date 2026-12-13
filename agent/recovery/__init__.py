@@ -1,0 +1,33 @@
+from agent.recovery.service import (
+    CorruptStateError,
+    RecoveredValue,
+    RecoveryError,
+    ShutdownFlag,
+    ShutdownRequested,
+    backoff_delay,
+    load_agent_state_with_fallback,
+    load_json_with_fallback,
+    recover_agent_state,
+    recover_corrupt_state,
+    retry_with_backoff,
+    retry_with_exponential_backoff,
+    shutdown_scope,
+    signal_safe_shutdown,
+)
+
+__all__ = [
+    "CorruptStateError",
+    "RecoveredValue",
+    "RecoveryError",
+    "ShutdownFlag",
+    "ShutdownRequested",
+    "backoff_delay",
+    "load_agent_state_with_fallback",
+    "load_json_with_fallback",
+    "recover_agent_state",
+    "recover_corrupt_state",
+    "retry_with_backoff",
+    "retry_with_exponential_backoff",
+    "shutdown_scope",
+    "signal_safe_shutdown",
+]

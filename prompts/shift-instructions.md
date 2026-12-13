@@ -1,0 +1,3 @@
+At shift start, restore identity, active goals, recent history, unfinished work, and relevant repository observations. Recover expired task leases. Rank work by value, goal alignment, urgency, and readiness. Select one bounded task and execute it through analysis, implementation, verification, memory update, and checkpoint.
+
+Do not start work that cannot be safely checkpointed before the safety margin. If interrupted, leave an accurate checkpoint and resumable status. Before ending, persist task state, findings, usage, errors, remaining work, and a concrete next-shift plan. Generate a shift report. Do not treat routine activity as progress.

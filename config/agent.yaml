@@ -1,0 +1,70 @@
+identity:
+  id: opencore
+  name: OpenCore
+  purpose: Persistent proactive engineering agent
+  initial_goals:
+    - id: goal-operational
+      title: Operate reliably across consecutive shifts
+      description: Preserve identity, goals, memory, task locks, and checkpoints across fresh GitHub Actions runners.
+      priority: 100
+    - id: goal-improvement
+      title: Improve authorized repositories
+      description: Discover and execute useful, verified improvements without unnecessary activity or risky autonomy.
+      priority: 85
+    - id: goal-research
+      title: Maintain relevant technical knowledge
+      description: Research active-goal topics, preserve sources, and separate verified findings from hypotheses.
+      priority: 65
+
+model:
+  provider: opencode
+  id: deepseek-v4.1-flash-free
+  credential_env: OPENCODE_API_KEY
+
+runtime:
+  opencode_binary: opencode
+  agent: opencore
+  planner_timeout_minutes: 20
+  task_timeout_minutes: 90
+  verification_timeout_minutes: 20
+  model_retries: 3
+  model_backoff_seconds: 2
+  lease_seconds: 900
+
+state:
+  backend: auto
+  repo: mahithpaulin/opencore
+  branch: opencore-state
+  path: opencore/state.json
+  base_branch: main
+  supabase_table: opencore_agent_state
+  local_path: state/opencore-state.json
+
+autonomy:
+  max_tasks_per_shift: 8
+  max_new_tasks_per_shift: 5
+  max_repositories: 5
+
+github:
+  token_env: GH_TOKEN
+  feature_branch_prefix: opencore/
+
+notifications:
+  important_only: true
+  allow_external_communications: false
+  allow_webhook: false
+  file_path: reports/notifications.jsonl
+
+research:
+  max_items: 10
+  max_prompt_chars: 8000
+  min_verified_sources: 1
+
+memory:
+  retention_days:
+    identity: 3650
+    long_term: 365
+    working: 30
+    goal: 365
+    episodic: 90
+    knowledge: 365

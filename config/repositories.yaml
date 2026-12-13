@@ -1,0 +1,12 @@
+repositories:
+  - slug: mahithpaulin/opencore
+    enabled: true
+    base_branch: main
+    interests:
+      - autonomous agent infrastructure
+      - durable memory
+      - GitHub Actions reliability
+      - secure tool execution
+    verification_commands:
+      - python -m pytest -q
+    auto_pull_requests: false

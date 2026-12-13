@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+venv/
+.env
+.env.*
+state/
+reports/*.json
+reports/*.md
+reports/*.jsonl
+.opencode/node_modules/
+.opencode/package.json
+.opencode/package-lock.json
+*.log
