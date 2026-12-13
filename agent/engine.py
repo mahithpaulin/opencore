@@ -174,7 +174,6 @@ class ShiftEngine:
             except Exception as exc:
                 message = f"{repository.slug}: {type(exc).__name__}: {exc}"
                 observations[repository.slug] = {"error": message[:1000]}
-                self.errors.append(message)
         return observations
 
     def _planner_prompt(self, observations: dict[str, Any]) -> str:

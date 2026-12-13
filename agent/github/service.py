@@ -95,17 +95,17 @@ class GitHubService:
         if "/" not in repo_slug:
             raise ValueError("repository slug must be owner/name")
         try:
-            metadata = self._run(
-                [
-                    self.executable,
-                    "repo",
-                    "view",
-                    repo_slug,
-                    "--json",
-                    "nameWithOwner,description,defaultBranchRef,updatedAt,isPrivate,url",
-                ]
-            )
-            repo = json.loads(metadata.stdout)
+            repo_data = self._api(f"repos/{repo_slug}")
+            repo = {
+                "nameWithOwner": repo_data.get("full_name"),
+                "description": repo_data.get("description"),
+                "defaultBranchRef": {
+                    "name": repo_data.get("default_branch")
+                },
+                "updatedAt": repo_data.get("updated_at"),
+                "isPrivate": repo_data.get("private"),
+                "url": repo_data.get("html_url"),
+            }
             branches = self._api(
                 f"repos/{repo_slug}/branches?per_page=20"
             )
