@@ -54,6 +54,16 @@
         "shift": 3
       },
       "timestamp": "2026-12-13T11:24:10Z"
+    },
+    {
+      "action": "planning_failed",
+      "actor": "opencore",
+      "category": "model",
+      "id": "event_9860fe55a639481c",
+      "metadata": {
+        "error": "planning failed: opencode exited with status 1: ERROR Unrecognized flag: --pure in command opencode run"
+      },
+      "timestamp": "2026-12-13T11:24:24Z"
     }
   ],
   "goals": {
@@ -202,7 +212,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 32,
+  "revision": 33,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -252,5 +262,5 @@
     }
   },
   "tasks": {},
-  "updated_at": "2026-12-13T11:24:11Z"
+  "updated_at": "2026-12-13T11:24:24Z"
 }
