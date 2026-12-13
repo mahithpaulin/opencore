@@ -80,7 +80,7 @@ class GitHubContentsAPI:
         status, payload, error = self._request(
             f"repos/{repo_slug}/contents/{path}?ref={ref}"
         )
-        if status == 404:
+        if status == 404 or "HTTP 404" in error:
             return None
         if status != 0 or payload is None:
             raise StateStoreUnavailable(f"cannot read GitHub state: {error or status}")
@@ -123,9 +123,11 @@ class GitHubContentsAPI:
         return sha or ""
 
     def ensure_branch(self, repo_slug: str, branch: str, base_branch: str) -> None:
-        status, _, _ = self._request(f"repos/{repo_slug}/branches/{branch}")
+        status, _, error = self._request(f"repos/{repo_slug}/branches/{branch}")
         if status == 0:
             return
+        if status != 0 and "HTTP 404" not in error:
+            raise StateStoreUnavailable(f"cannot inspect GitHub state branch: {error or status}")
         status, payload, error = self._request(f"repos/{repo_slug}/git/ref/heads/{base_branch}")
         if status != 0 or payload is None:
             raise StateStoreUnavailable(f"cannot resolve GitHub base branch: {error or status}")
