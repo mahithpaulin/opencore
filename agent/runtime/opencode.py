@@ -351,6 +351,7 @@ class OpenCodeRuntime:
         self.final_json_sentinel = final_json_sentinel
         self.check_timeout_seconds = check_timeout_seconds
         self.sleep = sleep
+        self._supports_pure: bool | None = None
 
     def _environment(self) -> dict[str, str]:
         environment: dict[str, str] = {}
@@ -388,6 +389,7 @@ class OpenCodeRuntime:
             help_result = self._invoke([self.binary, "run", "--help"], self.check_timeout_seconds)
             if int(help_result.returncode) != 0:
                 return False, ""
+            self._supports_pure = "--pure" in _as_text(help_result.stdout)
         except (OSError, subprocess.SubprocessError, TypeError, ValueError):
             return False, ""
         version = _as_text(version_result.stdout).strip().splitlines()
@@ -418,18 +420,23 @@ class OpenCodeRuntime:
         attempts = max(1, self.retries)
         last_error = ""
         for attempt in range(attempts):
+            if self._supports_pure is None:
+                self.check()
             command = [
                 self.binary,
                 "run",
                 "--format",
                 "json",
-                "--pure",
+            ]
+            if self._supports_pure:
+                command.append("--pure")
+            command.extend([
                 "--model",
                 self.model,
                 "--agent",
                 self.agent,
                 request.prompt,
-            ]
+            ])
             retryable = False
             try:
                 result = self._invoke(
