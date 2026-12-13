@@ -6,6 +6,10 @@ on:
       shift:
         required: true
         type: number
+      dry_run:
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   run:
@@ -14,6 +18,7 @@ jobs:
     timeout-minutes: 360
     env:
       OPENCORE_SHIFT: ${{ inputs.shift }}
+      OPENCORE_DRY_RUN: ${{ inputs.dry_run }}
       OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL || 'opencode/deepseek-v4.1-flash-free' }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}

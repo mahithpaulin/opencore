@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate orchestration without invoking a model
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   actions: read
@@ -15,6 +21,7 @@ jobs:
     uses: ./.github/workflows/shift.yml
     with:
       shift: 2
+      dry_run: ${{ inputs.dry_run }}
     secrets: inherit
     concurrency:
       group: opencore-global-shift

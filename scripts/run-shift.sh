@@ -12,4 +12,7 @@ case "$OPENCORE_SHIFT" in
         exit 2
         ;;
 esac
+if [ "${OPENCORE_DRY_RUN:-false}" = "true" ]; then
+    exec python -m agent.cli run --shift "$OPENCORE_SHIFT" --dry-run
+fi
 exec python -m agent.cli run --shift "$OPENCORE_SHIFT"

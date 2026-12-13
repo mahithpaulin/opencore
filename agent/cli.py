@@ -43,7 +43,7 @@ def _shift(value: str | None) -> int | None:
 def _run(args: argparse.Namespace) -> int:
     config = load_config(Path(args.root))
     store = build_state_store(config)
-    if args.dry_run:
+    if args.dry_run or os.environ.get("OPENCORE_DRY_RUN", "").lower() == "true":
         runtime = DryRunRuntime(
             structured={
                 "tasks": [],
