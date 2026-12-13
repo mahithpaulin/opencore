@@ -44,6 +44,7 @@ autonomy:
   max_tasks_per_shift: 8
   max_new_tasks_per_shift: 5
   max_repositories: 5
+  seed_bootstrap_task: true
 
 github:
   token_env: GH_TOKEN

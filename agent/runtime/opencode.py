@@ -161,8 +161,9 @@ def _extract_event_texts(event: Any) -> list[str]:
 def _extract_structured(text: str, sentinel: str) -> tuple[dict[str, Any] | None, int]:
     marker = text.rfind(sentinel)
     if marker < 0:
-        return None, -1
-    tail = text[marker + len(sentinel) :].lstrip()
+        tail = text
+    else:
+        tail = text[marker + len(sentinel) :].lstrip()
     decoder = json.JSONDecoder()
     objects: list[dict[str, Any]] = []
     position = 0

@@ -12,7 +12,7 @@ from agent.github.service import GitHubService
 from agent.memory.service import MemoryService
 from agent.notifications.service import NotificationService
 from agent.runtime.base import RuntimeResult
-from agent.runtime.opencode import OpenCodeRuntime
+from agent.runtime.opencode import OpenCodeRuntime, _parse_output
 from agent.scheduler.service import SchedulerService
 from agent.security import contains_secret, redact
 from agent.state import LocalStateStore
@@ -50,6 +50,12 @@ class FakeGitHub:
 
 def local_store(tmp_path):
     return LocalStateStore(tmp_path / "state.json", "opencore")
+
+
+def engine_config():
+    config = load_config(ROOT)
+    config.raw.setdefault("autonomy", {})["seed_bootstrap_task"] = False
+    return config
 
 
 def test_identity_loads(tmp_path):
@@ -101,7 +107,7 @@ def test_model_failure_is_handled(tmp_path):
         def run(self, request):
             return RuntimeResult(success=False, error="provider unavailable")
 
-    config = load_config(ROOT)
+    config = engine_config()
     engine = ShiftEngine(config, local_store(tmp_path), FailingRuntime(), github=FakeGitHub())
     report = engine.run(1)
     assert report["errors"]
@@ -109,7 +115,7 @@ def test_model_failure_is_handled(tmp_path):
 
 
 def test_shift_terminates_and_reports(tmp_path):
-    config = load_config(ROOT)
+    config = engine_config()
     engine = ShiftEngine(config, local_store(tmp_path), FakeRuntime(), github=FakeGitHub())
     report = engine.run(1)
     assert report["ended_at"]
@@ -123,7 +129,7 @@ def test_next_shift_resumes_unfinished_task(tmp_path):
     tasks.claim_next("interrupted", lease_seconds=60)
     tasks.recover_expired(datetime.now(timezone.utc) + timedelta(minutes=2))
     store.mutate(lambda state: setattr(state.tasks[task.id], "retry_at", None))
-    config = load_config(ROOT)
+    config = engine_config()
     runtime = FakeRuntime([
         {"tasks": [], "next_shift_plan": ["resume"]},
         {"status": "COMPLETED", "summary": "resumed and completed"},
@@ -164,6 +170,15 @@ def test_opencode_cli_check_uses_supported_interface():
     ready, version = runtime.check()
     assert ready and version == "2.5.1"
     assert calls[1][1:3] == ["run", "--help"]
+
+
+def test_json_event_parser_accepts_trailing_json_without_sentinel():
+    event = json.dumps({
+        "type": "text",
+        "part": {"type": "text", "text": json.dumps({"tasks": [], "next_shift_plan": []})},
+    })
+    parsed = _parse_output(event, "FINAL_JSON")
+    assert parsed.structured == {"tasks": [], "next_shift_plan": []}
 
 
 def test_scheduler_detects_and_bounds_shifts():

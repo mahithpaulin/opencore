@@ -128,6 +128,20 @@ class ShiftEngine:
         goals = self.config.raw.get("identity", {}).get("initial_goals", [])
         if goals:
             self.goals.seed(goals)
+        if self.config.autonomy.get("seed_bootstrap_task", True) and not self.store.load().tasks:
+            repository = next(
+                (item for item in self.config.repositories if item.enabled),
+                None,
+            )
+            self.tasks.create(
+                "Audit OpenCore against its active goals",
+                "Review the current implementation and durable state, identify the highest-value concrete gap, implement and verify the smallest useful improvement, and record the evidence.",
+                priority=90,
+                goal_id="goal-improvement",
+                expected_result="A verified, focused improvement or a documented no-change decision with evidence.",
+                tags=[f"repo:{repository.slug}"] if repository else [],
+                idempotency_key="bootstrap-goal-audit",
+            )
         self.memory.prune()
 
     def _shift_run_id(self, context: ShiftContext, moment: datetime) -> str:
@@ -593,7 +607,11 @@ End with:
                 message = f"planning failed: {planner.error}"
                 self.errors.append(message)
                 self._event("model", "planning_failed", {"error": message})
-            max_tasks = int(self.config.autonomy.get("max_tasks_per_shift", 8))
+            max_tasks = (
+                0
+                if self.config.runtime.get("dry_run")
+                else int(self.config.autonomy.get("max_tasks_per_shift", 8))
+            )
             task_timeout = int(self.config.runtime.get("task_timeout_minutes", 90)) * 60
             for _ in range(max_tasks):
                 remaining = int((context.deadline - datetime.now(timezone.utc)).total_seconds())
