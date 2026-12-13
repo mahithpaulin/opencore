@@ -64,6 +64,16 @@
         "error": "planning failed: opencode exited with status 1: ERROR Unrecognized flag: --pure in command opencode run"
       },
       "timestamp": "2026-12-13T11:24:24Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_99d3c82f43074955",
+      "metadata": {
+        "report": "reports/shift-2026-12-13-3.md"
+      },
+      "timestamp": "2026-12-13T11:24:32Z"
     }
   ],
   "goals": {
@@ -235,7 +245,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 35,
+  "revision": 36,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -287,5 +297,5 @@
     }
   },
   "tasks": {},
-  "updated_at": "2026-12-13T11:24:29Z"
+  "updated_at": "2026-12-13T11:24:33Z"
 }
