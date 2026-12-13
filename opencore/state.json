@@ -156,9 +156,32 @@
       "started_at": "2026-12-13T11:19:38Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 2,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-13T11:22:12Z",
+      "errors": [],
+      "expected_shift": 2,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [
+        "Dry run completed without model or repository changes."
+      ],
+      "path": "reports/shift-2026-12-13-2.md",
+      "remaining_tasks": [],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-13-2",
+      "started_at": "2026-12-13T11:21:47Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 22,
+  "revision": 23,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -181,17 +204,19 @@
     "shift-2026-12-13-2": {
       "actual_shift": 2,
       "completed_tasks": [],
-      "ended_at": null,
+      "ended_at": "2026-12-13T11:22:12Z",
       "errors": [],
       "expected_shift": 2,
       "id": "shift-2026-12-13-2",
-      "next_shift_plan": [],
+      "next_shift_plan": [
+        "Dry run completed without model or repository changes."
+      ],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-13T11:21:47Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {},
-  "updated_at": "2026-12-13T11:22:11Z"
+  "updated_at": "2026-12-13T11:22:14Z"
 }
