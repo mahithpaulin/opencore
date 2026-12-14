@@ -1,0 +1,35 @@
+name: OpenCore continuous supervisor
+
+on:
+  workflow_run:
+    workflows: ["OpenCore continuous"]
+    types: [completed]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: opencore-continuous-supervisor
+  cancel-in-progress: false
+
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wait for runner handoff gap
+        run: sleep 120
+      - name: Dispatch next continuous runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/continuous.yml/runs?per_page=50" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested")] | length')"
+          if [ "$active" -gt 0 ]; then
+            printf '%s\n' "Continuous runner already active; skipping dispatch."
+            exit 0
+          fi
+          gh workflow run continuous.yml --repo "$GITHUB_REPOSITORY" --ref main

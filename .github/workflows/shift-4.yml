@@ -1,8 +1,6 @@
 name: OpenCore shift 4
 
 on:
-  schedule:
-    - cron: "0 18 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

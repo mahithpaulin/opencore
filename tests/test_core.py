@@ -91,6 +91,30 @@ def test_duplicate_shift_does_not_claim_same_task(tmp_path):
     assert second is None
 
 
+def test_runner_handoff_recovers_in_progress_task(tmp_path):
+    service = TaskService(local_store(tmp_path))
+    task = service.create("handoff", "work")
+    service.claim_next("previous-runner")
+    recovered = service.recover_owners(["previous-runner"])
+    assert recovered == [task.id]
+    assert service.get(task.id).status == "PENDING"
+
+
+def test_continuous_run_ids_are_unique_per_runner_attempt(tmp_path):
+    config = engine_config()
+    config.raw.setdefault("runtime", {}).update(
+        continuous=True,
+        run_attempt="runner-a",
+    )
+    engine = ShiftEngine(config, local_store(tmp_path), FakeRuntime(), github=FakeGitHub())
+    context = engine.scheduler.resolve_shift(datetime.now(timezone.utc))
+    first = engine._shift_run_id(context, datetime.now(timezone.utc))
+    config.raw["runtime"]["run_attempt"] = "runner-b"
+    second = engine._shift_run_id(context, datetime.now(timezone.utc))
+    assert first != second
+    assert first.endswith("-continuous-runner-a")
+
+
 def test_checkpoint_is_recoverable(tmp_path):
     store = local_store(tmp_path)
     service = TaskService(store)

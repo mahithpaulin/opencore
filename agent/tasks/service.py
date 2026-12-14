@@ -227,6 +227,47 @@ class TaskService:
 
         return self.store.mutate(mutate)
 
+    def recover_owners(
+        self,
+        owners: Iterable[str],
+        reason: str = "previous runner ended before task completion",
+    ) -> list[str]:
+        owner_set = {str(owner) for owner in owners if str(owner)}
+        if not owner_set:
+            return []
+        timestamp = _iso(_now())
+        recovered: list[str] = []
+
+        def mutate(state):
+            for task in state.tasks.values():
+                if task.status != "IN_PROGRESS" or task.lock_owner not in owner_set:
+                    continue
+                previous_owner = task.lock_owner
+                task.status = "PENDING" if task.attempts < task.max_attempts else "FAILED"
+                task.lock_owner = None
+                task.lock_expires_at = None
+                task.retry_at = timestamp
+                task.last_updated = timestamp
+                task.last_error = reason
+                task.execution_history.append(
+                    {
+                        "timestamp": timestamp,
+                        "status": task.status,
+                        "reason": reason,
+                        "previous_owner": previous_owner,
+                    }
+                )
+                state.checkpoints[task.id] = Checkpoint(
+                    task_id=task.id,
+                    stage="recovered",
+                    data={"reason": reason, "attempts": task.attempts},
+                )
+                task.checkpoint = state.checkpoints[task.id].to_dict()
+                recovered.append(task.id)
+            return recovered
+
+        return self.store.mutate(mutate)
+
     def complete(self, task_id: str, result_summary: str) -> Task:
         return self.update_status(
             task_id,

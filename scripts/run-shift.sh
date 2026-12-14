@@ -15,4 +15,7 @@ esac
 if [ "${OPENCORE_DRY_RUN:-false}" = "true" ]; then
     exec python -m agent.cli run --shift "$OPENCORE_SHIFT" --dry-run
 fi
+if [ "${OPENCORE_CONTINUOUS:-false}" = "true" ]; then
+    exec python -m agent.cli run --shift "$OPENCORE_SHIFT" --continuous
+fi
 exec python -m agent.cli run --shift "$OPENCORE_SHIFT"

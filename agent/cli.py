@@ -22,6 +22,7 @@ def _parser() -> argparse.ArgumentParser:
     run = subparsers.add_parser("run", help="run one autonomous shift")
     run.add_argument("--shift", type=int, choices=(1, 2, 3, 4))
     run.add_argument("--dry-run", action="store_true")
+    run.add_argument("--continuous", action="store_true")
     run.add_argument("--root", default=".")
     status = subparsers.add_parser("status", help="show persisted agent status")
     status.add_argument("--root", default=".")
@@ -42,6 +43,10 @@ def _shift(value: str | None) -> int | None:
 
 def _run(args: argparse.Namespace) -> int:
     config = load_config(Path(args.root))
+    continuous = args.continuous or os.environ.get("OPENCORE_CONTINUOUS", "").lower() == "true"
+    if continuous:
+        config.raw.setdefault("runtime", {})["continuous"] = True
+        config.raw["runtime"]["run_attempt"] = os.environ.get("OPENCORE_RUN_ATTEMPT", "")
     store = build_state_store(config)
     if args.dry_run or os.environ.get("OPENCORE_DRY_RUN", "").lower() == "true":
         config.raw.setdefault("runtime", {})["dry_run"] = True
@@ -89,7 +94,9 @@ def _run(args: argparse.Namespace) -> int:
         github,
         notifications,
     )
-    expected = args.shift if args.shift is not None else _shift(os.environ.get("OPENCORE_SHIFT"))
+    expected = None if continuous else (
+        args.shift if args.shift is not None else _shift(os.environ.get("OPENCORE_SHIFT"))
+    )
     report = engine.run(expected)
     print(json.dumps({
         "status": report.get("status", "COMPLETED"),

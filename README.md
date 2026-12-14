@@ -1,6 +1,6 @@
 # OpenCore
 
-OpenCore is one persistent autonomous OpenCode agent. Its process restarts between six-hour GitHub Actions shifts while identity, goals, memory, task locks, checkpoints, and reports remain in durable storage.
+OpenCore is one persistent autonomous OpenCode agent. It runs continuously on GitHub-hosted runners; each runner attempt works for up to 345 minutes, then a supervisor waits two minutes and starts the next attempt while identity, goals, memory, task locks, checkpoints, and reports remain in durable storage.
 
 ## Architecture
 
@@ -12,16 +12,11 @@ GitHub Actions -> bootstrap -> restore identity/goals/tasks -> observe repositor
 
 The controller is deterministic Python; OpenCode is the actual model runtime and can use workspace tools for multi-step implementation. A model response is accepted only as a proposal until configured verification succeeds.
 
-## Four shifts
+## Continuous runner
 
-| Shift | UTC schedule | Workflow |
-|---|---|---|
-| 1 | 00:00-06:00 | `.github/workflows/shift-1.yml` |
-| 2 | 06:00-12:00 | `.github/workflows/shift-2.yml` |
-| 3 | 12:00-18:00 | `.github/workflows/shift-3.yml` |
-| 4 | 18:00-24:00 | `.github/workflows/shift-4.yml` |
+`.github/workflows/continuous.yml` starts the reusable `.github/workflows/shift.yml` runner in continuous mode. Each attempt has a unique runner ID, a 345-minute work budget, a 360-minute GitHub job cap, and durable checkpoints. The controller detects the current UTC shift for reporting but does not stop the agent at the six-hour boundary.
 
-All wrappers call `.github/workflows/shift.yml`, use the same repository-wide concurrency group, and set a 360-minute maximum job timeout. GitHub cron delivery can be delayed. The controller therefore detects the actual UTC shift, treats late runs as recovery, caps deadlines at the configured window, recovers expired leases, and persists the next plan. A completed shift ID is skipped idempotently.
+`.github/workflows/continuous-supervisor.yml` starts two minutes after each runner completes and dispatches the next attempt. A 15-minute watchdog also checks for an active or queued runner, so the chain recovers from failed dispatches or transient GitHub interruptions. All continuous and manual shift workflows share the `opencore-global-shift` concurrency group, preventing overlapping agent executions. The four `shift-1.yml` through `shift-4.yml` wrappers remain available for manual six-hour runs.
 
 ## Persistence
 
@@ -44,17 +39,17 @@ The service-role key is required because the table deliberately denies anonymous
 
 ### Git-backed setup
 
-No extra setup is required for the default private OpenCore repository. The workflow token receives `contents: write` only. State is stored at `opencore/state.json` on `opencore-state`; reports are stored under `opencore/reports/` on that branch.
+No extra setup is required for the public OpenCore repository. The workflow token receives `contents: write` only. State is stored at `opencore/state.json` on `opencore-state`; reports are stored under `opencore/reports/` on that branch. Do not add private repository observations or credentials to public state.
 
 ## OpenCode setup
 
 The workflow installs pinned `@opencode/cli@2.5.1` and verifies `opencode run --help`. The runtime uses the documented non-interactive interface:
 
 ```bash
-opencode run --format json --pure --model provider/model --agent opencore "prompt"
+opencode run --format json --model provider/model --agent opencore "prompt"
 ```
 
-It never uses `--auto`. The child environment omits GitHub, Supabase, and unrelated credentials; only the configured model credential is retained.
+The runtime adds `--pure` only when the installed CLI advertises support for it. It never uses `--auto`. The child environment omits GitHub, Supabase, and unrelated credentials; only the configured model credential is retained.
 
 Configure:
 
@@ -119,22 +114,22 @@ A dry run does not invoke a model or make repository changes. The local state fi
 
 ## Deployment
 
-1. Create or use a private repository and push this project.
+1. Create or use a public repository and push this project after auditing all tracked history and the state branch.
 2. Add `OPENCODE_API_KEY`; optionally add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AGENT_GITHUB_TOKEN`, and the `OPENCODE_MODEL` repository variable.
 3. If using Supabase, apply the migration and verify the service-role health check.
 4. Review `config/agent.yaml`, `config/schedule.yaml`, and `config/repositories.yaml`.
 5. Run `.github/workflows/ci.yml` manually and require it to pass.
-6. Run shift 1 manually with `workflow_dispatch` and inspect its report and artifact.
-7. Enable or retain the four schedules. GitHub may take time to activate newly added scheduled workflows.
-8. Confirm actual successful workflow runs before claiming deployment succeeded.
+6. Run `.github/workflows/continuous.yml` with `workflow_dispatch` and inspect its report and artifact.
+7. Confirm that `continuous-supervisor.yml` starts the next runner after the two-minute handoff.
+8. Confirm that the supervisor watchdog keeps the chain alive after a failed or cancelled attempt.
 
-Deployment is **not** considered verified until scheduled and manual workflow runs have completed successfully.
+Deployment is **not** considered verified until the continuous runner and its supervisor handoff have completed successfully.
 
 ## Recovery behavior
 
 - Model and transient network failures use bounded exponential retries.
-- Task leases expire and are recovered by the next shift.
-- Completed shift IDs prevent duplicate execution.
+- Task leases expire and are recovered by the next shift; interrupted continuous-runner tasks are released immediately during handoff.
+- Manual shift IDs prevent duplicate execution, while continuous attempts use unique runner IDs.
 - State updates are optimistic and idempotent.
 - Local snapshots use atomic replacement and a backup.
 - Corrupt state raises a clear failure instead of silently discarding progress.
@@ -150,5 +145,5 @@ prompts/               durable identity and operating instructions
 migrations/            Supabase/Postgres schema
 scripts/               install, verify, and run helpers
 tests/                 component and recovery tests
-.github/workflows/     four shifts, reusable runner, CI
+.github/workflows/     continuous runner, supervisor, manual shifts, CI
 ```

@@ -30,6 +30,7 @@ runtime:
   model_retries: 3
   model_backoff_seconds: 2
   lease_seconds: 900
+  continuous_runtime_minutes: 345
 
 state:
   backend: auto

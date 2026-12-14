@@ -7,7 +7,7 @@ import shlex
 import subprocess
 import time
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -145,7 +145,13 @@ class ShiftEngine:
         self.memory.prune()
 
     def _shift_run_id(self, context: ShiftContext, moment: datetime) -> str:
-        return f"shift-{moment.date().isoformat()}-{context.expected_shift}"
+        base = f"shift-{moment.date().isoformat()}-{context.expected_shift}"
+        if not self.config.runtime.get("continuous", False):
+            return base
+        attempt = str(self.config.runtime.get("run_attempt", "")).strip()
+        if not attempt:
+            attempt = str(int(moment.timestamp()))
+        return f"{base}-continuous-{attempt}"
 
     def _start_shift(self, context: ShiftContext, moment: datetime) -> tuple[ShiftRun, bool]:
         run_id = self._shift_run_id(context, moment)
@@ -573,9 +579,32 @@ End with:
         moment = self.now or datetime.now(timezone.utc)
         if moment.tzinfo is None:
             moment = moment.replace(tzinfo=timezone.utc)
+        continuous = bool(self.config.runtime.get("continuous", False))
         context = self.scheduler.resolve_shift(moment, expected_shift=expected_shift)
+        if continuous:
+            current_shift = self.scheduler.current_shift(moment)
+            runtime_minutes = max(
+                1,
+                min(360, int(self.config.runtime.get("continuous_runtime_minutes", 345))),
+            )
+            context = ShiftContext(
+                expected_shift=current_shift or context.expected_shift,
+                actual_shift=context.actual_shift,
+                delayed=context.delayed,
+                deadline=moment + timedelta(minutes=runtime_minutes),
+                window=context.window,
+            )
         self._seed_context()
-        recovered = self.tasks.recover_expired(moment)
+        if continuous:
+            previous_owners = [
+                run_id
+                for run_id, run in self.store.load().shift_runs.items()
+                if run.status == "RUNNING" and "-continuous-" in run_id
+            ]
+            recovered = self.tasks.recover_owners(previous_owners)
+        else:
+            recovered = []
+        recovered.extend(self.tasks.recover_expired(moment))
         if recovered:
             self._event("recovery", "tasks_recovered", {"task_ids": recovered})
         run, duplicate = self._start_shift(context, moment)
@@ -617,6 +646,7 @@ End with:
                 remaining = int((context.deadline - datetime.now(timezone.utc)).total_seconds())
                 if remaining <= 120:
                     break
+                current_task_timeout = min(task_timeout, max(60, remaining - 120))
                 task = self.tasks.claim_next(
                     run.id,
                     lease_seconds=int(self.config.runtime.get("lease_seconds", 900)),
@@ -632,7 +662,7 @@ End with:
                     RuntimeRequest(
                         prompt=self._task_prompt(task.id),
                         workspace=str(self.config.root),
-                        timeout_seconds=min(task_timeout, remaining - 120),
+                        timeout_seconds=current_task_timeout,
                         purpose="task",
                     )
                 )

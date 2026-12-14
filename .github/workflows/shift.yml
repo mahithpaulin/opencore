@@ -10,6 +10,14 @@ on:
         required: false
         default: false
         type: boolean
+      continuous:
+        required: false
+        default: false
+        type: boolean
+      run_attempt:
+        required: false
+        default: ""
+        type: string
 
 jobs:
   run:
@@ -19,6 +27,8 @@ jobs:
     env:
       OPENCORE_SHIFT: ${{ inputs.shift }}
       OPENCORE_DRY_RUN: ${{ inputs.dry_run }}
+      OPENCORE_CONTINUOUS: ${{ inputs.continuous }}
+      OPENCORE_RUN_ATTEMPT: ${{ inputs.run_attempt }}
       OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL || 'opencode/deepseek-v4.1-flash-free' }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}
