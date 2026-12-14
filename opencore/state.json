@@ -2,14 +2,14 @@
   "agent_id": "opencore",
   "checkpoints": {
     "task_5078056602694397": {
-      "created_at": "2026-12-14T12:53:59Z",
+      "created_at": "2026-12-14T12:54:00Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-14-3-continuous-49290165213"
+        "shift_run_id": "shift-2026-12-14-3-continuous-49290165213"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_5078056602694397",
-      "version": 1
+      "version": 12
     }
   },
   "events": [
@@ -336,7 +336,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 59,
+  "revision": 60,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -418,14 +418,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-14T12:53:59Z",
+        "created_at": "2026-12-14T12:54:00Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-14-3-continuous-49290165213"
+          "shift_run_id": "shift-2026-12-14-3-continuous-49290165213"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_5078056602694397",
-        "version": 1
+        "version": 12
       },
       "created_at": "2026-12-14T12:50:43Z",
       "description": "Review the current implementation and durable state, identify the highest-value concrete gap, implement and verify the smallest useful improvement, and record the evidence.",
@@ -442,7 +442,7 @@
       "id": "task_5078056602694397",
       "idempotency_key": "bootstrap-goal-audit",
       "last_error": null,
-      "last_updated": "2026-12-14T12:53:58Z",
+      "last_updated": "2026-12-14T12:54:00Z",
       "lock_expires_at": "2026-12-14T13:08:58Z",
       "lock_owner": "shift-2026-12-14-3-continuous-49290165213",
       "max_attempts": 3,
@@ -458,5 +458,5 @@
       "title": "Audit OpenCore against its active goals"
     }
   },
-  "updated_at": "2026-12-14T12:53:59Z"
+  "updated_at": "2026-12-14T12:54:00Z"
 }
