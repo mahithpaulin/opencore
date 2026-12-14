@@ -334,9 +334,44 @@
       "started_at": "2026-12-13T11:26:44Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 3,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-14T12:58:38Z",
+      "errors": [
+        "planning failed: opencode model failure: Permission denied: shell",
+        "Audit OpenCore against its active goals: opencode model failure: Permission denied: external_directory"
+      ],
+      "expected_shift": 3,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_usage": {
+        "planning": {},
+        "task:task_5078056602694397": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-14-3-continuous-49290165213.md",
+      "remaining_tasks": [
+        {
+          "id": "task_5078056602694397",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 90,
+          "status": "PENDING",
+          "title": "Audit OpenCore against its active goals"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-14-3-continuous-49290165213",
+      "started_at": "2026-12-14T12:50:34Z",
+      "tasks_attempted": [
+        "task_5078056602694397"
+      ],
+      "tasks_completed": []
     }
   ],
-  "revision": 62,
+  "revision": 63,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -402,15 +437,20 @@
     "shift-2026-12-14-3-continuous-49290165213": {
       "actual_shift": 3,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-14T12:58:38Z",
+      "errors": [
+        "planning failed: opencode model failure: Permission denied: shell",
+        "Audit OpenCore against its active goals: opencode model failure: Permission denied: external_directory"
+      ],
       "expected_shift": 3,
       "id": "shift-2026-12-14-3-continuous-49290165213",
       "next_shift_plan": [],
-      "planned_tasks": [],
+      "planned_tasks": [
+        "task_5078056602694397"
+      ],
       "report_path": null,
       "started_at": "2026-12-14T12:50:34Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -463,5 +503,5 @@
       "title": "Audit OpenCore against its active goals"
     }
   },
-  "updated_at": "2026-12-14T12:58:37Z"
+  "updated_at": "2026-12-14T12:58:39Z"
 }
