@@ -411,7 +411,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 77,
+  "revision": 78,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -567,5 +567,5 @@
       "title": "Audit OpenCore against its active goals"
     }
   },
-  "updated_at": "2026-12-14T13:07:35Z"
+  "updated_at": "2026-12-14T13:07:37Z"
 }
