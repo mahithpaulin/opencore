@@ -117,6 +117,16 @@
         "shift": 3
       },
       "timestamp": "2026-12-14T12:50:50Z"
+    },
+    {
+      "action": "planning_failed",
+      "actor": "opencore",
+      "category": "model",
+      "id": "event_52ecccfd20c94d50",
+      "metadata": {
+        "error": "planning failed: opencode model failure: Permission denied: shell"
+      },
+      "timestamp": "2026-12-14T12:53:56Z"
     }
   ],
   "goals": {
@@ -326,7 +336,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 57,
+  "revision": 58,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -432,5 +442,5 @@
       "title": "Audit OpenCore against its active goals"
     }
   },
-  "updated_at": "2026-12-14T12:50:51Z"
+  "updated_at": "2026-12-14T12:53:57Z"
 }
