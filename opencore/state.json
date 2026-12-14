@@ -336,7 +336,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 60,
+  "revision": 61,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -435,28 +435,33 @@
           "owner": "shift-2026-12-14-3-continuous-49290165213",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-14T12:53:58Z"
+        },
+        {
+          "error": "opencode model failure: Permission denied: external_directory",
+          "status": "FAILED",
+          "timestamp": "2026-12-14T12:58:35Z"
         }
       ],
       "expected_result": "A verified, focused improvement or a documented no-change decision with evidence.",
       "goal_id": "goal-improvement",
       "id": "task_5078056602694397",
       "idempotency_key": "bootstrap-goal-audit",
-      "last_error": null,
-      "last_updated": "2026-12-14T12:54:00Z",
-      "lock_expires_at": "2026-12-14T13:08:58Z",
-      "lock_owner": "shift-2026-12-14-3-continuous-49290165213",
+      "last_error": "opencode model failure: Permission denied: external_directory",
+      "last_updated": "2026-12-14T12:58:35Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-14T12:59:35Z",
+      "status": "PENDING",
       "tags": [
         "repo:mahithpaulin/opencore"
       ],
       "title": "Audit OpenCore against its active goals"
     }
   },
-  "updated_at": "2026-12-14T12:54:00Z"
+  "updated_at": "2026-12-14T12:58:35Z"
 }
