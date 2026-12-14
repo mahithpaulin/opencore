@@ -148,6 +148,16 @@
         "shift": 3
       },
       "timestamp": "2026-12-14T13:01:31Z"
+    },
+    {
+      "action": "planning_failed",
+      "actor": "opencore",
+      "category": "model",
+      "id": "event_ba7c42f47c644e44",
+      "metadata": {
+        "error": "planning failed: opencode model failure: StatusCode: non 2xx status code (403 GET https://api.github.com/repos/mahithpaulin/opencore/actions/jobs/151655244335/logs)"
+      },
+      "timestamp": "2026-12-14T13:03:32Z"
     }
   ],
   "goals": {
@@ -401,7 +411,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 73,
+  "revision": 74,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -546,5 +556,5 @@
       "title": "Audit OpenCore against its active goals"
     }
   },
-  "updated_at": "2026-12-14T13:01:32Z"
+  "updated_at": "2026-12-14T13:03:33Z"
 }
