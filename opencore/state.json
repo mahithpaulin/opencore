@@ -26,12 +26,12 @@
       "version": 17
     },
     "task_633d52d6b38e4680": {
-      "created_at": "2026-12-15T10:28:26Z",
+      "created_at": "2026-12-15T10:43:48Z",
       "data": {
-        "description": "With `auto_pull_requests: false`, the controller can verify workspace edits and mark a task COMPLETED even though no durable code artifact is produced. Capture a bounded workspace diff for completed tasks that changed files and persist it as a reviewable patch or explicit no-change marker in durable state or the shift report. Do not push, open pull requests, or communicate externally. Add tests for both changed and unchanged tasks.",
-        "expected_result": "Completed code-changing tasks leave a durable reviewable patch referenced by the task or report; unchanged tasks are explicitly recorded as no-change; `python -m pytest -q` passes."
+        "attempt": 1,
+        "owner": "shift-2026-12-15-2-continuous-49518374902"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_633d52d6b38e4680",
       "version": 1
     }
@@ -518,7 +518,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 105,
+  "revision": 106,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -800,27 +800,43 @@
       "title": "Audit OpenCore against its active goals"
     },
     "task_633d52d6b38e4680": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-15T10:43:48Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-15-2-continuous-49518374902"
+        },
+        "stage": "claimed",
+        "task_id": "task_633d52d6b38e4680",
+        "version": 1
+      },
       "created_at": "2026-12-15T10:28:26Z",
       "description": "With `auto_pull_requests: false`, the controller can verify workspace edits and mark a task COMPLETED even though no durable code artifact is produced. Capture a bounded workspace diff for completed tasks that changed files and persist it as a reviewable patch or explicit no-change marker in durable state or the shift report. Do not push, open pull requests, or communicate externally. Add tests for both changed and unchanged tasks.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-15-2-continuous-49518374902",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-15T10:43:47Z"
+        }
+      ],
       "expected_result": "Completed code-changing tasks leave a durable reviewable patch referenced by the task or report; unchanged tasks are explicitly recorded as no-change; `python -m pytest -q` passes.",
       "goal_id": "goal-improvement",
       "id": "task_633d52d6b38e4680",
       "idempotency_key": "plan:d0386e9330d2e06c434b9027",
       "last_error": null,
-      "last_updated": "2026-12-15T10:28:26Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-15T10:43:47Z",
+      "lock_expires_at": "2026-12-15T10:58:47Z",
+      "lock_owner": "shift-2026-12-15-2-continuous-49518374902",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "durability",
@@ -829,5 +845,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:43:45Z"
+  "updated_at": "2026-12-15T10:43:48Z"
 }
