@@ -518,7 +518,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 107,
+  "revision": 108,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -820,23 +820,28 @@
           "owner": "shift-2026-12-15-2-continuous-49518374902",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-15T10:43:47Z"
+        },
+        {
+          "error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331444021,\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"part\":{\"id\":\"prt_2794d6135001rNaExECLbKKTTv\",\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"messageID\":\"msg_2794d608f001gBimbG14GheRas\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
+          "status": "FAILED",
+          "timestamp": "2026-12-15T10:44:04Z"
         }
       ],
       "expected_result": "Completed code-changing tasks leave a durable reviewable patch referenced by the task or report; unchanged tasks are explicitly recorded as no-change; `python -m pytest -q` passes.",
       "goal_id": "goal-improvement",
       "id": "task_633d52d6b38e4680",
       "idempotency_key": "plan:d0386e9330d2e06c434b9027",
-      "last_error": null,
-      "last_updated": "2026-12-15T10:43:50Z",
-      "lock_expires_at": "2026-12-15T10:58:47Z",
-      "lock_owner": "shift-2026-12-15-2-continuous-49518374902",
+      "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331444021,\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"part\":{\"id\":\"prt_2794d6135001rNaExECLbKKTTv\",\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"messageID\":\"msg_2794d608f001gBimbG14GheRas\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
+      "last_updated": "2026-12-15T10:44:04Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-15T10:45:04Z",
+      "status": "PENDING",
       "tags": [
         "reliability",
         "durability",
@@ -845,5 +850,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:43:50Z"
+  "updated_at": "2026-12-15T10:44:04Z"
 }
