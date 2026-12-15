@@ -1,6 +1,16 @@
 {
   "agent_id": "opencore",
   "checkpoints": {
+    "task_330034ce7087487e": {
+      "created_at": "2026-12-15T10:28:23Z",
+      "data": {
+        "description": "When OpenCode returns a permanent permission error, the controller stores only a generic `opencode model failure` and the task retries without recording the denied tool or resource. Update runtime and engine handling to extract and redact the denied action, persist it in the task checkpoint and report, and stop repeated identical denials from silently consuming all attempts. Keep transient provider retries unchanged and do not modify permission rules.",
+        "expected_result": "Permission-denied tasks carry a concrete redacted checkpoint and report entry identifying the denied capability; repeated identical denials are surfaced as blocked or failed after one clear attempt; unit tests cover permanent versus transient errors."
+      },
+      "stage": "created",
+      "task_id": "task_330034ce7087487e",
+      "version": 1
+    },
     "task_3dfd7565ddca4d51": {
       "created_at": "2026-12-15T10:28:20Z",
       "data": {
@@ -486,7 +496,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 90,
+  "revision": 91,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -600,6 +610,35 @@
     }
   },
   "tasks": {
+    "task_330034ce7087487e": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-15T10:28:23Z",
+      "description": "When OpenCode returns a permanent permission error, the controller stores only a generic `opencode model failure` and the task retries without recording the denied tool or resource. Update runtime and engine handling to extract and redact the denied action, persist it in the task checkpoint and report, and stop repeated identical denials from silently consuming all attempts. Keep transient provider retries unchanged and do not modify permission rules.",
+      "execution_history": [],
+      "expected_result": "Permission-denied tasks carry a concrete redacted checkpoint and report entry identifying the denied capability; repeated identical denials are surfaced as blocked or failed after one clear attempt; unit tests cover permanent versus transient errors.",
+      "goal_id": "goal-operational",
+      "id": "task_330034ce7087487e",
+      "idempotency_key": "plan:33f907119103d3501541216d",
+      "last_error": null,
+      "last_updated": "2026-12-15T10:28:23Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 85,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "observability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Checkpoint exact permission-denial evidence"
+    },
     "task_3dfd7565ddca4d51": {
       "attempts": 0,
       "branch": null,
@@ -690,5 +729,5 @@
       "title": "Audit OpenCore against its active goals"
     }
   },
-  "updated_at": "2026-12-15T10:28:20Z"
+  "updated_at": "2026-12-15T10:28:23Z"
 }
