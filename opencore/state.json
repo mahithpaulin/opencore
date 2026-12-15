@@ -12,14 +12,14 @@
       "version": 1
     },
     "task_3dfd7565ddca4d51": {
-      "created_at": "2026-12-15T10:28:28Z",
+      "created_at": "2026-12-15T10:28:31Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-15-2-continuous-49518374902"
+        "shift_run_id": "shift-2026-12-15-2-continuous-49518374902"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_3dfd7565ddca4d51",
-      "version": 1
+      "version": 17
     },
     "task_5078056602694397": {
       "created_at": "2026-12-14T13:03:37Z",
@@ -506,7 +506,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 93,
+  "revision": 94,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -653,14 +653,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-15T10:28:28Z",
+        "created_at": "2026-12-15T10:28:31Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-15-2-continuous-49518374902"
+          "shift_run_id": "shift-2026-12-15-2-continuous-49518374902"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_3dfd7565ddca4d51",
-        "version": 1
+        "version": 17
       },
       "created_at": "2026-12-15T10:28:20Z",
       "description": "Two task attempts and one planning attempt failed before producing work with permission denials (`external_directory` and `shell`). Reproduce with a minimal headless OpenCode run, inspect the effective policy and the exact denied resource, and determine whether the model is requesting paths outside the checkout or a rule is overbroad. Fix only non-permission causes, such as prompt guidance, path handling, diagnostics, or tests. Do not widen or otherwise change permission rules; if a policy change is genuinely required, record the minimal proposed rule and mark the task WAITING_FOR_APPROVAL with the risk.",
@@ -677,7 +677,7 @@
       "id": "task_3dfd7565ddca4d51",
       "idempotency_key": "plan:fc518dd54714b9f8db64e9c7",
       "last_error": null,
-      "last_updated": "2026-12-15T10:28:27Z",
+      "last_updated": "2026-12-15T10:28:31Z",
       "lock_expires_at": "2026-12-15T10:43:27Z",
       "lock_owner": "shift-2026-12-15-2-continuous-49518374902",
       "max_attempts": 3,
@@ -784,5 +784,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:28:28Z"
+  "updated_at": "2026-12-15T10:28:31Z"
 }
