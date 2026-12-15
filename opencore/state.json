@@ -30,6 +30,16 @@
       "stage": "executing",
       "task_id": "task_5078056602694397",
       "version": 15
+    },
+    "task_633d52d6b38e4680": {
+      "created_at": "2026-12-15T10:28:26Z",
+      "data": {
+        "description": "With `auto_pull_requests: false`, the controller can verify workspace edits and mark a task COMPLETED even though no durable code artifact is produced. Capture a bounded workspace diff for completed tasks that changed files and persist it as a reviewable patch or explicit no-change marker in durable state or the shift report. Do not push, open pull requests, or communicate externally. Add tests for both changed and unchanged tasks.",
+        "expected_result": "Completed code-changing tasks leave a durable reviewable patch referenced by the task or report; unchanged tasks are explicitly recorded as no-change; `python -m pytest -q` passes."
+      },
+      "stage": "created",
+      "task_id": "task_633d52d6b38e4680",
+      "version": 1
     }
   },
   "events": [
@@ -496,7 +506,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 91,
+  "revision": 92,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -727,7 +737,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Audit OpenCore against its active goals"
+    },
+    "task_633d52d6b38e4680": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-15T10:28:26Z",
+      "description": "With `auto_pull_requests: false`, the controller can verify workspace edits and mark a task COMPLETED even though no durable code artifact is produced. Capture a bounded workspace diff for completed tasks that changed files and persist it as a reviewable patch or explicit no-change marker in durable state or the shift report. Do not push, open pull requests, or communicate externally. Add tests for both changed and unchanged tasks.",
+      "execution_history": [],
+      "expected_result": "Completed code-changing tasks leave a durable reviewable patch referenced by the task or report; unchanged tasks are explicitly recorded as no-change; `python -m pytest -q` passes.",
+      "goal_id": "goal-improvement",
+      "id": "task_633d52d6b38e4680",
+      "idempotency_key": "plan:d0386e9330d2e06c434b9027",
+      "last_error": null,
+      "last_updated": "2026-12-15T10:28:26Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 80,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "durability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:28:23Z"
+  "updated_at": "2026-12-15T10:28:26Z"
 }
