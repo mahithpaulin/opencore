@@ -19,12 +19,9 @@
       "version": 17
     },
     "task_5078056602694397": {
-      "created_at": "2026-12-15T10:33:38Z",
-      "data": {
-        "attempt": 3,
-        "shift_run_id": "shift-2026-12-15-2-continuous-49518374902"
-      },
-      "stage": "executing",
+      "created_at": "2026-12-15T10:37:52Z",
+      "data": {},
+      "stage": "model-result",
       "task_id": "task_5078056602694397",
       "version": 17
     },
@@ -512,7 +509,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 99,
+  "revision": 100,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -708,12 +705,9 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-15T10:33:38Z",
-        "data": {
-          "attempt": 3,
-          "shift_run_id": "shift-2026-12-15-2-continuous-49518374902"
-        },
-        "stage": "executing",
+        "created_at": "2026-12-15T10:37:52Z",
+        "data": {},
+        "stage": "model-result",
         "task_id": "task_5078056602694397",
         "version": 17
       },
@@ -754,7 +748,7 @@
       "id": "task_5078056602694397",
       "idempotency_key": "bootstrap-goal-audit",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-15T10:33:38Z",
+      "last_updated": "2026-12-15T10:37:52Z",
       "lock_expires_at": "2026-12-15T10:48:35Z",
       "lock_owner": "shift-2026-12-15-2-continuous-49518374902",
       "max_attempts": 3,
@@ -799,5 +793,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:33:38Z"
+  "updated_at": "2026-12-15T10:37:52Z"
 }
