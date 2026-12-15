@@ -518,7 +518,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 104,
+  "revision": 105,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -653,23 +653,28 @@
           "owner": "shift-2026-12-15-2-continuous-49518374902",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-15T10:38:01Z"
+        },
+        {
+          "error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331424919,\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"part\":{\"id\":\"prt_2794d1697001yDMpHLBK7Uvsyf\",\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"messageID\":\"msg_2794d15f40016EyhnBO3LWDS92\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
+          "status": "FAILED",
+          "timestamp": "2026-12-15T10:43:45Z"
         }
       ],
       "expected_result": "Permission-denied tasks carry a concrete redacted checkpoint and report entry identifying the denied capability; repeated identical denials are surfaced as blocked or failed after one clear attempt; unit tests cover permanent versus transient errors.",
       "goal_id": "goal-operational",
       "id": "task_330034ce7087487e",
       "idempotency_key": "plan:33f907119103d3501541216d",
-      "last_error": null,
-      "last_updated": "2026-12-15T10:38:05Z",
-      "lock_expires_at": "2026-12-15T10:53:01Z",
-      "lock_owner": "shift-2026-12-15-2-continuous-49518374902",
+      "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331424919,\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"part\":{\"id\":\"prt_2794d1697001yDMpHLBK7Uvsyf\",\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"messageID\":\"msg_2794d15f40016EyhnBO3LWDS92\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
+      "last_updated": "2026-12-15T10:43:45Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 85,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-15T10:44:45Z",
+      "status": "PENDING",
       "tags": [
         "reliability",
         "observability",
@@ -824,5 +829,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:38:05Z"
+  "updated_at": "2026-12-15T10:43:45Z"
 }
