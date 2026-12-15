@@ -203,6 +203,16 @@
         "shift": 2
       },
       "timestamp": "2026-12-15T10:26:19Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_0416d99363474387",
+      "metadata": {
+        "report": "reports/shift-2026-12-15-2-continuous-49518374902.md"
+      },
+      "timestamp": "2026-12-15T10:44:14Z"
     }
   ],
   "goals": {
@@ -599,7 +609,7 @@
       ]
     }
   ],
-  "revision": 110,
+  "revision": 111,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -948,5 +958,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:44:10Z"
+  "updated_at": "2026-12-15T10:44:15Z"
 }
