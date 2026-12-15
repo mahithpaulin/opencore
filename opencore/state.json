@@ -335,6 +335,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Diagnose and mitigate external_directory task failures"
+    },
+    {
+      "body": "",
+      "created_at": "2026-12-15T10:37:59Z",
+      "delivered_to": [],
+      "id": "notification_e6a68b1be14a4cf3",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Audit OpenCore against its active goals"
     }
   ],
   "reports": [
@@ -509,7 +518,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 101,
+  "revision": 102,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -799,5 +808,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:37:55Z"
+  "updated_at": "2026-12-15T10:38:00Z"
 }
