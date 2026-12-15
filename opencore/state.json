@@ -1,6 +1,16 @@
 {
   "agent_id": "opencore",
   "checkpoints": {
+    "task_3dfd7565ddca4d51": {
+      "created_at": "2026-12-15T10:28:20Z",
+      "data": {
+        "description": "Two task attempts and one planning attempt failed before producing work with permission denials (`external_directory` and `shell`). Reproduce with a minimal headless OpenCode run, inspect the effective policy and the exact denied resource, and determine whether the model is requesting paths outside the checkout or a rule is overbroad. Fix only non-permission causes, such as prompt guidance, path handling, diagnostics, or tests. Do not widen or otherwise change permission rules; if a policy change is genuinely required, record the minimal proposed rule and mark the task WAITING_FOR_APPROVAL with the risk.",
+        "expected_result": "A verified root cause and a safe mitigation that lets normal work inside the checkout proceed, or an explicit approval request naming the exact minimal policy change and its risk. No permission rules are changed without approval, and `python -m pytest -q` passes."
+      },
+      "stage": "created",
+      "task_id": "task_3dfd7565ddca4d51",
+      "version": 1
+    },
     "task_5078056602694397": {
       "created_at": "2026-12-14T13:03:37Z",
       "data": {
@@ -476,7 +486,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 89,
+  "revision": 90,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -590,6 +600,36 @@
     }
   },
   "tasks": {
+    "task_3dfd7565ddca4d51": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-15T10:28:20Z",
+      "description": "Two task attempts and one planning attempt failed before producing work with permission denials (`external_directory` and `shell`). Reproduce with a minimal headless OpenCode run, inspect the effective policy and the exact denied resource, and determine whether the model is requesting paths outside the checkout or a rule is overbroad. Fix only non-permission causes, such as prompt guidance, path handling, diagnostics, or tests. Do not widen or otherwise change permission rules; if a policy change is genuinely required, record the minimal proposed rule and mark the task WAITING_FOR_APPROVAL with the risk.",
+      "execution_history": [],
+      "expected_result": "A verified root cause and a safe mitigation that lets normal work inside the checkout proceed, or an explicit approval request naming the exact minimal policy change and its risk. No permission rules are changed without approval, and `python -m pytest -q` passes.",
+      "goal_id": "goal-operational",
+      "id": "task_3dfd7565ddca4d51",
+      "idempotency_key": "plan:fc518dd54714b9f8db64e9c7",
+      "last_error": null,
+      "last_updated": "2026-12-15T10:28:20Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 100,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "permissions",
+        "diagnostics",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Diagnose and mitigate external_directory task failures"
+    },
     "task_5078056602694397": {
       "attempts": 2,
       "branch": null,
@@ -650,5 +690,5 @@
       "title": "Audit OpenCore against its active goals"
     }
   },
-  "updated_at": "2026-12-15T10:26:20Z"
+  "updated_at": "2026-12-15T10:28:20Z"
 }
