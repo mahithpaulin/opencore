@@ -516,9 +516,90 @@
         "task_5078056602694397"
       ],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 2,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-15T10:44:08Z",
+      "errors": [
+        "Checkpoint exact permission-denial evidence: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331424919,\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"part\":{\"id\":\"prt_2794d1697001yDMpHLBK7Uvsyf\",\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"messageID\":\"msg_2794d15f40016EyhnBO3LWDS92\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
+        "Preserve completed task changes when PR automation is off: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331444021,\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"part\":{\"id\":\"prt_2794d6135001rNaExECLbKKTTv\",\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"messageID\":\"msg_2794d608f001gBimbG14GheRas\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb..."
+      ],
+      "expected_shift": 2,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 6971,
+          "output": 95,
+          "reasoning": 68
+        },
+        "task:task_330034ce7087487e": {},
+        "task:task_3dfd7565ddca4d51": {
+          "cache": {
+            "read": 4224,
+            "write": 0
+          },
+          "input": 1053,
+          "output": 102,
+          "reasoning": 12
+        },
+        "task:task_5078056602694397": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 394,
+          "output": 106,
+          "reasoning": 19
+        },
+        "task:task_633d52d6b38e4680": {}
+      },
+      "next_shift_plan": [
+        "Claim the priority-100 permission-denial task before the existing audit task; reproduce the failure with a minimal headless OpenCode invocation and keep a redacted evidence checkpoint.",
+        "Apply only prompt, path-handling, diagnostic, or test fixes that do not change permission rules; if a rule change is truly required, stop at WAITING_FOR_APPROVAL with the exact minimal rule and risk.",
+        "Verify with `python -m pytest -q` and a harmless headless smoke run that exercises repository read, edit, and shell access; confirm forbidden external access remains denied.",
+        "Then complete existing task_5078056602694397 (goal audit) against the current code and state, producing either a concrete verified improvement or a documented no-change decision.",
+        "Ensure any completed work is captured as a durable patch or explicit no-change record before the shift report is finalized."
+      ],
+      "path": "reports/shift-2026-12-15-2-continuous-49518374902.md",
+      "remaining_tasks": [
+        {
+          "id": "task_330034ce7087487e",
+          "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331424919,\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"part\":{\"id\":\"prt_2794d1697001yDMpHLBK7Uvsyf\",\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"messageID\":\"msg_2794d15f40016EyhnBO3LWDS92\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
+          "priority": 85,
+          "status": "PENDING",
+          "title": "Checkpoint exact permission-denial evidence"
+        },
+        {
+          "id": "task_633d52d6b38e4680",
+          "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331444021,\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"part\":{\"id\":\"prt_2794d6135001rNaExECLbKKTTv\",\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"messageID\":\"msg_2794d608f001gBimbG14GheRas\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
+          "priority": 80,
+          "status": "PENDING",
+          "title": "Preserve completed task changes when PR automation is off"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-15-2-continuous-49518374902",
+      "started_at": "2026-12-15T10:26:02Z",
+      "tasks_attempted": [
+        "task_330034ce7087487e",
+        "task_3dfd7565ddca4d51",
+        "task_5078056602694397",
+        "task_633d52d6b38e4680"
+      ],
+      "tasks_completed": [
+        "task_3dfd7565ddca4d51",
+        "task_5078056602694397"
+      ]
     }
   ],
-  "revision": 109,
+  "revision": 110,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -619,16 +700,33 @@
     },
     "shift-2026-12-15-2-continuous-49518374902": {
       "actual_shift": 2,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_3dfd7565ddca4d51",
+        "task_5078056602694397"
+      ],
+      "ended_at": "2026-12-15T10:44:08Z",
+      "errors": [
+        "Checkpoint exact permission-denial evidence: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331424919,\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"part\":{\"id\":\"prt_2794d1697001yDMpHLBK7Uvsyf\",\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"messageID\":\"msg_2794d15f40016EyhnBO3LWDS92\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
+        "Preserve completed task changes when PR automation is off: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331444021,\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"part\":{\"id\":\"prt_2794d6135001rNaExECLbKKTTv\",\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"messageID\":\"msg_2794d608f001gBimbG14GheRas\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb..."
+      ],
       "expected_shift": 2,
       "id": "shift-2026-12-15-2-continuous-49518374902",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Claim the priority-100 permission-denial task before the existing audit task; reproduce the failure with a minimal headless OpenCode invocation and keep a redacted evidence checkpoint.",
+        "Apply only prompt, path-handling, diagnostic, or test fixes that do not change permission rules; if a rule change is truly required, stop at WAITING_FOR_APPROVAL with the exact minimal rule and risk.",
+        "Verify with `python -m pytest -q` and a harmless headless smoke run that exercises repository read, edit, and shell access; confirm forbidden external access remains denied.",
+        "Then complete existing task_5078056602694397 (goal audit) against the current code and state, producing either a concrete verified improvement or a documented no-change decision.",
+        "Ensure any completed work is captured as a durable patch or explicit no-change record before the shift report is finalized."
+      ],
+      "planned_tasks": [
+        "task_330034ce7087487e",
+        "task_3dfd7565ddca4d51",
+        "task_5078056602694397",
+        "task_633d52d6b38e4680"
+      ],
       "report_path": null,
       "started_at": "2026-12-15T10:26:02Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -850,5 +948,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:44:07Z"
+  "updated_at": "2026-12-15T10:44:10Z"
 }
