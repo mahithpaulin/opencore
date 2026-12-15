@@ -509,7 +509,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 100,
+  "revision": 101,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -741,23 +741,29 @@
           "owner": "shift-2026-12-15-2-continuous-49518374902",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-15T10:33:35Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Task completed",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-15T10:37:55Z"
         }
       ],
       "expected_result": "A verified, focused improvement or a documented no-change decision with evidence.",
       "goal_id": "goal-improvement",
       "id": "task_5078056602694397",
       "idempotency_key": "bootstrap-goal-audit",
-      "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-15T10:37:52Z",
-      "lock_expires_at": "2026-12-15T10:48:35Z",
-      "lock_owner": "shift-2026-12-15-2-continuous-49518374902",
+      "last_error": null,
+      "last_updated": "2026-12-15T10:37:55Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Task completed",
       "retry_at": "2026-12-14T13:09:35Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore"
       ],
@@ -793,5 +799,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:37:52Z"
+  "updated_at": "2026-12-15T10:37:55Z"
 }
