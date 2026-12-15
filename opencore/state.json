@@ -2,14 +2,14 @@
   "agent_id": "opencore",
   "checkpoints": {
     "task_330034ce7087487e": {
-      "created_at": "2026-12-15T10:38:02Z",
+      "created_at": "2026-12-15T10:38:05Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-15-2-continuous-49518374902"
+        "shift_run_id": "shift-2026-12-15-2-continuous-49518374902"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_330034ce7087487e",
-      "version": 1
+      "version": 17
     },
     "task_3dfd7565ddca4d51": {
       "created_at": "2026-12-15T10:33:25Z",
@@ -518,7 +518,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 103,
+  "revision": 104,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -636,14 +636,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-15T10:38:02Z",
+        "created_at": "2026-12-15T10:38:05Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-15-2-continuous-49518374902"
+          "shift_run_id": "shift-2026-12-15-2-continuous-49518374902"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_330034ce7087487e",
-        "version": 1
+        "version": 17
       },
       "created_at": "2026-12-15T10:28:23Z",
       "description": "When OpenCode returns a permanent permission error, the controller stores only a generic `opencode model failure` and the task retries without recording the denied tool or resource. Update runtime and engine handling to extract and redact the denied action, persist it in the task checkpoint and report, and stop repeated identical denials from silently consuming all attempts. Keep transient provider retries unchanged and do not modify permission rules.",
@@ -660,7 +660,7 @@
       "id": "task_330034ce7087487e",
       "idempotency_key": "plan:33f907119103d3501541216d",
       "last_error": null,
-      "last_updated": "2026-12-15T10:38:01Z",
+      "last_updated": "2026-12-15T10:38:05Z",
       "lock_expires_at": "2026-12-15T10:53:01Z",
       "lock_owner": "shift-2026-12-15-2-continuous-49518374902",
       "max_attempts": 3,
@@ -824,5 +824,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:38:02Z"
+  "updated_at": "2026-12-15T10:38:05Z"
 }
