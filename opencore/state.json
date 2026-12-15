@@ -329,6 +329,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 3 had errors"
+    },
+    {
+      "body": "FINAL_JSON\n{\"status\":\"COMPLETED\",\"summary\":\"Diagnosed the permission-denial task failures to a runtime parser bug, not a permission-policy defect. OpenCode emits tool-level denials as tool events (state.error = 'Permission denied: external_directory' or 'Permission denied: shell') while the run can still succeed and return FINAL_JSON. agent/runtime/opencode.py::_extract_error treated those recoverable tool errors as fatal run errors, producing the observed 'opencode model failure: Permission denied: ...' failures. The parser now ignores tool events while preserving genuine run-level error events as fatal. Prompt guidance was also added so planning does not attempt shell/filesystem/environment access and task work uses repository-relative paths and does not retry denied tools. No permission rules were changed.\",\"findings\":[\"Root cause: _extract_error traversed tool event state and surfaced state.error as a run-level failure, so a recoverable permission denial became 'opencode model failure: Permission denied: external_directory' or '...: shell', matching the prior planning and task failures in durable state.\",\"Verified with a real headless run (installed opencode v2.5.1): read of /tmp/opencode/outside-probe.txt produced a tool_use event with state.error 'Permission denied: external_directory', yet the model recovered and returned a valid FINAL_JSON COMPLETED response.\",\"Verified a real denied shell command (curl --version) produced state.error 'Permission denied: shell' and the run similarly recovered with FINAL_JSON.\",\"Verified the policy is not overbroad in the tested cases: inside-checkout relative and absolute read/shell operations succeed, while only outside-checkout paths and commands matching deny rules are blocked.\",\"Verified a genuine run-level failure (nonexistent model) still emits a top-level error event and is still reported as a fatal model failure after the fix.\",\"No changes were made to opencode.json, .opencode/agents/opencore.md, or agent/security.py; the deny policy remains intact.\"],\"sources\":[\"agent/runtime/opencode.py\",\"agent/engine.py\",\"tests/test_core.py\",\"opencode.json (inspected only)\",\"/tmp/opencode/run_external.json\",\"/tmp/opencode/run_denied_shell.json\",\"/tmp/opencode/run_inside.json\",\"/tmp/opencode/run_inside_abs.json\",\"/tmp/opencode/run_bad_model.json\",\"opencode v2.5.1 (installed, used for reproduction)\"],\"hypotheses\":[\"Repeated shift failures likely stemmed from the model attempting scratch paths under /tmp during task execution; this is now non-fatal and the prompt directs it to repository-relative paths. If failures persist, a future minimal change could provide an in-checkout scratch directory, but no policy change was made or required now.\"],\"changes\":[\"agent/runtime/opencode.py: added _TOOL_EVENT_TYPES and _is_tool_event; _extract_error now ignores tool/tool_use/tool_result events so recoverable tool errors are not fatal, while run-level error events remain fatal.\",\"agent/engine.py: planner prompt now instructs returning the plan directly from supplied context without shell/filesystem/environment tools; task prompt now instructs using repository-relative paths and not retrying or bypassing denied tools.\",\"tests/test_core.py: added regression tests for tool-permission denial parsing with recovery, runtime success after a denial, and top-level error events remaining fatal.\"],\"verification\":[\"python -m pytest -q -> 18 passed.\",\"python -m compileall -q agent tests -> compile-ok.\",\"Captured headless runs for external_directory and shell denials now parse with error=None and structured status COMPLETED; the bad-model run still parses with error='Model unavailable: opencode/definitely-not-a-model'.\",\"End-to-end OpenCodeRuntime run against installed opencode v2.5.1 with a real external-directory denial returned success=True, error=None, structured status COMPLETED.\",\"git diff for opencode.json, .opencode, and agent/security.py is empty; no permission rules were modified.\"],\"checkpoint\":{\"stage\":\"exec",
+      "created_at": "2026-12-15T10:33:33Z",
+      "delivered_to": [],
+      "id": "notification_cfadeef2589c4b6b",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Diagnose and mitigate external_directory task failures"
     }
   ],
   "reports": [
@@ -503,7 +512,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 96,
+  "revision": 97,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -784,5 +793,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-15T10:33:29Z"
+  "updated_at": "2026-12-15T10:33:34Z"
 }
