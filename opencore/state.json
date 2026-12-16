@@ -942,6 +942,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Make verified task changes survive fresh-runner handoffs"
+    },
+    {
+      "body": "Separated model-supplied verification claims from controller-observed verification. `_save_result` now records model claims as evidence-only metadata, runs configured verification commands through `_run_verification`, persists per-command results in a `verification` checkpoint and execution-history event, and only assigns `verified` confidence when controller commands actually execute and pass. Repositories without verification commands still complete but remain unverified. Added tests for claim-only verification, failed controller verification, and successful controller verification.",
+      "created_at": "2026-12-16T22:57:35Z",
+      "delivered_to": [],
+      "id": "notification_cc63be20735f4c40",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Require controller-run verification before marking findings verified"
     }
   ],
   "reports": [
@@ -1323,7 +1332,7 @@
       ]
     }
   ],
-  "revision": 214,
+  "revision": 215,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2133,5 +2142,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:57:31Z"
+  "updated_at": "2026-12-16T22:57:36Z"
 }
