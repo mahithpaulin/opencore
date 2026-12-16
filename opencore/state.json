@@ -1341,7 +1341,7 @@
       ]
     }
   ],
-  "revision": 218,
+  "revision": 219,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1940,6 +1940,12 @@
           "owner": "shift-2026-12-16-4-continuous-49924671128",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-16T22:57:38Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened `_create_planned_tasks` to independently validate and normalize malformed planner proposals, preserve valid tasks and valid `next_shift_plan` values, and added regression tests covering invalid priorities, malformed tags/plans, missing fields, and mixed batches.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-16T23:00:17Z"
         }
       ],
       "expected_result": "Malformed planner entries are skipped safely while valid proposals still create tasks with normalized fields.",
@@ -1947,16 +1953,16 @@
       "id": "task_9cbed8e2e7574e6b",
       "idempotency_key": "plan:362fd5c1d55089b79a7f7edf",
       "last_error": null,
-      "last_updated": "2026-12-16T23:00:12Z",
-      "lock_expires_at": "2026-12-16T23:12:38Z",
-      "lock_owner": "shift-2026-12-16-4-continuous-49924671128",
+      "last_updated": "2026-12-16T23:00:17Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened `_create_planned_tasks` to independently validate and normalize malformed planner proposals, preserve valid tasks and valid `next_shift_plan` values, and added regression tests covering invalid priorities, malformed tags/plans, missing fields, and mixed batches.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "planning",
         "robustness",
@@ -2176,5 +2182,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:00:12Z"
+  "updated_at": "2026-12-16T23:00:17Z"
 }
