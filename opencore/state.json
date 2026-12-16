@@ -243,6 +243,16 @@
         "error": "planning failed: opencode model failure: Permission denied: external_directory"
       },
       "timestamp": "2026-12-16T04:53:54Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_a596b56a07a347b7",
+      "metadata": {
+        "report": "reports/shift-2026-12-16-1-continuous-49721468539.md"
+      },
+      "timestamp": "2026-12-16T05:06:19Z"
     }
   ],
   "goals": {
@@ -743,7 +753,7 @@
       ]
     }
   ],
-  "revision": 134,
+  "revision": 135,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1145,5 +1155,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:06:15Z"
+  "updated_at": "2026-12-16T05:06:20Z"
 }
