@@ -749,6 +749,19 @@
       "source": "task:task_b77efde3d49941d3",
       "updated_at": "2026-12-16T22:57:19Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Controller verification returns structured evidence with repository, executed, passed, and per-command command/exit_code/passed/output fields.",
+      "content_hash": "3363f514ab103bcbdc217e36614107c62fe45194cc9bfc95e81b0b1df454fd24",
+      "created_at": "2026-12-16T22:57:21Z",
+      "expires_at": "2027-12-16T22:57:21Z",
+      "id": "memory_0b592716a5f04fad",
+      "metadata": {},
+      "source": "task:task_b77efde3d49941d3",
+      "updated_at": "2026-12-16T22:57:21Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1258,7 +1271,7 @@
       ]
     }
   ],
-  "revision": 209,
+  "revision": 210,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2068,5 +2081,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:57:20Z"
+  "updated_at": "2026-12-16T22:57:22Z"
 }
