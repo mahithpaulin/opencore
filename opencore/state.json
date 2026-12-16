@@ -596,6 +596,19 @@
       "source": "task:task_acfba4371d274a0f",
       "updated_at": "2026-12-16T15:54:12Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Newly created planned tasks are added to the active-title set so duplicates within the same proposal batch are also skipped.",
+      "content_hash": "5bf76f7634888f37b3222dddb1314f9c2f24ce390471d9f80588d985c39f3265",
+      "created_at": "2026-12-16T15:54:14Z",
+      "expires_at": "2027-12-16T15:54:14Z",
+      "id": "memory_9f35882848bf40d6",
+      "metadata": {},
+      "source": "task:task_acfba4371d274a0f",
+      "updated_at": "2026-12-16T15:54:14Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1008,7 +1021,7 @@
       ]
     }
   ],
-  "revision": 178,
+  "revision": 179,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1613,5 +1626,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:54:12Z"
+  "updated_at": "2026-12-16T15:54:15Z"
 }
