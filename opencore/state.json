@@ -451,6 +451,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Checkpoint exact permission-denial evidence"
+    },
+    {
+      "body": "planning failed: opencode model failure: Permission denied: external_directory\nPreserve completed task changes when PR automation is off: opencode model failure: Permission denied: external_directory",
+      "created_at": "2026-12-16T05:06:21Z",
+      "delivered_to": [],
+      "id": "notification_33cb4736a87a4ebc",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 1 had errors"
     }
   ],
   "reports": [
@@ -753,7 +762,7 @@
       ]
     }
   ],
-  "revision": 135,
+  "revision": 136,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1155,5 +1164,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:06:20Z"
+  "updated_at": "2026-12-16T05:06:21Z"
 }
