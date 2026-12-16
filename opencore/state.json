@@ -65,12 +65,12 @@
       "version": 22
     },
     "task_acfba4371d274a0f": {
-      "created_at": "2026-12-16T15:45:30Z",
+      "created_at": "2026-12-16T15:53:08Z",
       "data": {
-        "description": "_create_planned_tasks keys idempotency on shift_run_id plus title, so a persistent PENDING or IN_PROGRESS task can be re-proposed and duplicated on later shifts. Update planner proposal creation to skip tasks whose normalized title matches an existing active task (PENDING, IN_PROGRESS, or WAITING_FOR_APPROVAL) in the durable state, while still allowing previously completed or blocked work to be revisited when appropriate. Add a regression test covering duplicate proposals across different shift keys.",
-        "expected_result": "Planner creation avoids duplicating active tasks across shifts, with a passing regression test and no changes to normal task creation semantics."
+        "attempt": 1,
+        "owner": "shift-2026-12-16-3-continuous-49836397590"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_acfba4371d274a0f",
       "version": 1
     },
@@ -977,7 +977,7 @@
       ]
     }
   ],
-  "revision": 172,
+  "revision": 173,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1466,27 +1466,43 @@
       "title": "Restore missing permission-denial handling on main"
     },
     "task_acfba4371d274a0f": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-16T15:53:08Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-16-3-continuous-49836397590"
+        },
+        "stage": "claimed",
+        "task_id": "task_acfba4371d274a0f",
+        "version": 1
+      },
       "created_at": "2026-12-16T15:45:30Z",
       "description": "_create_planned_tasks keys idempotency on shift_run_id plus title, so a persistent PENDING or IN_PROGRESS task can be re-proposed and duplicated on later shifts. Update planner proposal creation to skip tasks whose normalized title matches an existing active task (PENDING, IN_PROGRESS, or WAITING_FOR_APPROVAL) in the durable state, while still allowing previously completed or blocked work to be revisited when appropriate. Add a regression test covering duplicate proposals across different shift keys.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-16-3-continuous-49836397590",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-16T15:53:07Z"
+        }
+      ],
       "expected_result": "Planner creation avoids duplicating active tasks across shifts, with a passing regression test and no changes to normal task creation semantics.",
       "goal_id": "goal-operational",
       "id": "task_acfba4371d274a0f",
       "idempotency_key": "plan:5a126c8f82a86f237461dce5",
       "last_error": null,
-      "last_updated": "2026-12-16T15:45:30Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-16T15:53:07Z",
+      "lock_expires_at": "2026-12-16T16:08:07Z",
+      "lock_owner": "shift-2026-12-16-3-continuous-49836397590",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 65,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "planning",
@@ -1555,5 +1571,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:53:06Z"
+  "updated_at": "2026-12-16T15:53:08Z"
 }
