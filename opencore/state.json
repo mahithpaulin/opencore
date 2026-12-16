@@ -77,14 +77,14 @@
       "version": 22
     },
     "task_9cbed8e2e7574e6b": {
-      "created_at": "2026-12-16T22:57:39Z",
+      "created_at": "2026-12-16T22:57:41Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-16-4-continuous-49924671128"
+        "shift_run_id": "shift-2026-12-16-4-continuous-49924671128"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_9cbed8e2e7574e6b",
-      "version": 1
+      "version": 24
     },
     "task_acfba4371d274a0f": {
       "created_at": "2026-12-16T15:54:04Z",
@@ -1332,7 +1332,7 @@
       ]
     }
   ],
-  "revision": 216,
+  "revision": 217,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1905,14 +1905,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-16T22:57:39Z",
+        "created_at": "2026-12-16T22:57:41Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-16-4-continuous-49924671128"
+          "shift_run_id": "shift-2026-12-16-4-continuous-49924671128"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_9cbed8e2e7574e6b",
-        "version": 1
+        "version": 24
       },
       "created_at": "2026-12-16T22:51:00Z",
       "description": "_create_planned_tasks casts priority with int(), iterates tags and next_shift_plan without validating types, and can abort all task creation or the shift when one proposal is malformed. Validate each proposal independently, coerce or skip invalid fields, bound lengths, and preserve valid proposals plus a valid next_shift_plan. Add tests for non-numeric priorities, string tags or plans, missing fields, and mixed valid and invalid batches.",
@@ -1929,7 +1929,7 @@
       "id": "task_9cbed8e2e7574e6b",
       "idempotency_key": "plan:362fd5c1d55089b79a7f7edf",
       "last_error": null,
-      "last_updated": "2026-12-16T22:57:38Z",
+      "last_updated": "2026-12-16T22:57:41Z",
       "lock_expires_at": "2026-12-16T23:12:38Z",
       "lock_owner": "shift-2026-12-16-4-continuous-49924671128",
       "max_attempts": 3,
@@ -2158,5 +2158,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:57:39Z"
+  "updated_at": "2026-12-16T22:57:41Z"
 }
