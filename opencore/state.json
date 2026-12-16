@@ -341,6 +341,19 @@
       "source": "task:task_330034ce7087487e",
       "updated_at": "2026-12-16T05:02:27Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Engine previously retried every failed task result, so permanent permission denials could consume all max_attempts.",
+      "content_hash": "43bd851fcba5e0c6502216f4509bef6c7e2bd4ca35dc67245ecb9324ddff06dd",
+      "created_at": "2026-12-16T05:02:29Z",
+      "expires_at": "2027-12-16T05:02:29Z",
+      "id": "memory_7cc2fb8f9ef6401c",
+      "metadata": {},
+      "source": "task:task_330034ce7087487e",
+      "updated_at": "2026-12-16T05:02:29Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -661,7 +674,7 @@
       ]
     }
   ],
-  "revision": 126,
+  "revision": 127,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1044,5 +1057,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:02:27Z"
+  "updated_at": "2026-12-16T05:02:29Z"
 }
