@@ -1041,9 +1041,88 @@
       "tasks_completed": [
         "task_330034ce7087487e"
       ]
+    },
+    {
+      "actual_shift": 3,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-16T15:54:26Z",
+      "errors": [],
+      "expected_shift": 3,
+      "github_changes": [],
+      "memory_updates": 14,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 7597,
+          "output": 100,
+          "reasoning": 116
+        },
+        "task:task_633d52d6b38e4680": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5363,
+          "output": 101,
+          "reasoning": 0
+        },
+        "task:task_73e1b3963d284892": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5525,
+          "output": 98,
+          "reasoning": 7
+        },
+        "task:task_acfba4371d274a0f": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5803,
+          "output": 82,
+          "reasoning": 10
+        },
+        "task:task_cae4e61f9af94600": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5655,
+          "output": 105,
+          "reasoning": 6
+        }
+      },
+      "next_shift_plan": [
+        "Retry existing PENDING task_633d52d6b38e4680 first and ensure all preservation work remains inside the repository workspace, avoiding external_directory paths such as /tmp.",
+        "Confirm completed changes are actually present in a fresh repository checkout rather than relying only on task status or long-term memory.",
+        "After preservation is reliable, verify permission-denial handling exists on main and that python -m pytest -q passes."
+      ],
+      "path": "reports/shift-2026-12-16-3-continuous-49836397590.md",
+      "remaining_tasks": [],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-16-3-continuous-49836397590",
+      "started_at": "2026-12-16T15:43:53Z",
+      "tasks_attempted": [
+        "task_633d52d6b38e4680",
+        "task_73e1b3963d284892",
+        "task_acfba4371d274a0f",
+        "task_cae4e61f9af94600"
+      ],
+      "tasks_completed": [
+        "task_633d52d6b38e4680",
+        "task_73e1b3963d284892",
+        "task_acfba4371d274a0f",
+        "task_cae4e61f9af94600"
+      ]
     }
   ],
-  "revision": 182,
+  "revision": 183,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1195,16 +1274,30 @@
     },
     "shift-2026-12-16-3-continuous-49836397590": {
       "actual_shift": 3,
-      "completed_tasks": [],
-      "ended_at": null,
+      "completed_tasks": [
+        "task_633d52d6b38e4680",
+        "task_73e1b3963d284892",
+        "task_acfba4371d274a0f",
+        "task_cae4e61f9af94600"
+      ],
+      "ended_at": "2026-12-16T15:54:26Z",
       "errors": [],
       "expected_shift": 3,
       "id": "shift-2026-12-16-3-continuous-49836397590",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Retry existing PENDING task_633d52d6b38e4680 first and ensure all preservation work remains inside the repository workspace, avoiding external_directory paths such as /tmp.",
+        "Confirm completed changes are actually present in a fresh repository checkout rather than relying only on task status or long-term memory.",
+        "After preservation is reliable, verify permission-denial handling exists on main and that python -m pytest -q passes."
+      ],
+      "planned_tasks": [
+        "task_633d52d6b38e4680",
+        "task_73e1b3963d284892",
+        "task_acfba4371d274a0f",
+        "task_cae4e61f9af94600"
+      ],
       "report_path": null,
       "started_at": "2026-12-16T15:43:53Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -1648,5 +1741,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:54:25Z"
+  "updated_at": "2026-12-16T15:54:28Z"
 }
