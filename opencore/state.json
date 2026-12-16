@@ -224,6 +224,16 @@
         "shift": 1
       },
       "timestamp": "2026-12-16T04:51:13Z"
+    },
+    {
+      "action": "planning_failed",
+      "actor": "opencore",
+      "category": "model",
+      "id": "event_83b3cbaa6fcf4b65",
+      "metadata": {
+        "error": "planning failed: opencode model failure: Permission denied: external_directory"
+      },
+      "timestamp": "2026-12-16T04:53:54Z"
     }
   ],
   "goals": {
@@ -629,7 +639,7 @@
       ]
     }
   ],
-  "revision": 120,
+  "revision": 121,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -991,5 +1001,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T04:51:13Z"
+  "updated_at": "2026-12-16T04:53:54Z"
 }
