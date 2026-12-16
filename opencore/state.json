@@ -648,7 +648,7 @@
       ]
     }
   ],
-  "revision": 124,
+  "revision": 125,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -833,23 +833,29 @@
           "owner": "shift-2026-12-16-1-continuous-49721468539",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-16T04:53:55Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Implemented permanent permission-denial handling in the OpenCode runtime and shift engine: denied action/resource are extracted and redacted, persisted in task checkpoints and reports, and no longer consume all task attempts; transient provider retries remain unchanged. Added unit tests for permanent versus transient errors, engine checkpoint/report persistence, redaction, and repeated identical denials.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-16T05:02:26Z"
         }
       ],
       "expected_result": "Permission-denied tasks carry a concrete redacted checkpoint and report entry identifying the denied capability; repeated identical denials are surfaced as blocked or failed after one clear attempt; unit tests cover permanent versus transient errors.",
       "goal_id": "goal-operational",
       "id": "task_330034ce7087487e",
       "idempotency_key": "plan:33f907119103d3501541216d",
-      "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331424919,\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"part\":{\"id\":\"prt_2794d1697001yDMpHLBK7Uvsyf\",\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"messageID\":\"msg_2794d15f40016EyhnBO3LWDS92\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
-      "last_updated": "2026-12-16T05:02:23Z",
-      "lock_expires_at": "2026-12-16T05:08:55Z",
-      "lock_owner": "shift-2026-12-16-1-continuous-49721468539",
+      "last_error": null,
+      "last_updated": "2026-12-16T05:02:26Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 85,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Implemented permanent permission-denial handling in the OpenCode runtime and shift engine: denied action/resource are extracted and redacted, persisted in task checkpoints and reports, and no longer consume all task attempts; transient provider retries remain unchanged. Added unit tests for permanent versus transient errors, engine checkpoint/report persistence, redaction, and repeated identical denials.",
       "retry_at": "2026-12-15T10:44:45Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "observability",
@@ -1025,5 +1031,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:02:23Z"
+  "updated_at": "2026-12-16T05:02:26Z"
 }
