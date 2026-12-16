@@ -1119,6 +1119,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Harden planner output parsing against malformed proposals"
+    },
+    {
+      "body": "Research note writes now upsert a single durable knowledge record keyed by normalized topic (with content-hash and note-id fallbacks), preserving and merging sources and hypotheses across reruns. Added a rerun regression test; the full suite passes.",
+      "created_at": "2026-12-16T23:03:36Z",
+      "delivered_to": [],
+      "id": "notification_8487467aca954704",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Deduplicate research notes in durable memory"
     }
   ],
   "reports": [
@@ -1500,7 +1509,7 @@
       ]
     }
   ],
-  "revision": 233,
+  "revision": 234,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2379,5 +2388,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:03:31Z"
+  "updated_at": "2026-12-16T23:03:37Z"
 }
