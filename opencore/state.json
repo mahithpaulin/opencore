@@ -53,6 +53,16 @@
       "stage": "created",
       "task_id": "task_73e1b3963d284892",
       "version": 1
+    },
+    "task_cae4e61f9af94600": {
+      "created_at": "2026-12-16T15:45:26Z",
+      "data": {
+        "description": "Task_633d52d6b38e4680 failed with 'Permission denied: external_directory', likely because the task attempted file access outside the repository workspace. Update the task prompt guidance so it explicitly requires keeping all reads, writes, temporary files, and worktrees inside the current repository workspace, and forbids paths such as /tmp or parent directories. Add a lightweight prompt test if practical. Keep the change minimal.",
+        "expected_result": "Task prompts clearly constrain execution to repository-local paths, with verification that the constraint is present and existing tests still pass."
+      },
+      "stage": "created",
+      "task_id": "task_cae4e61f9af94600",
+      "version": 1
     }
   },
   "events": [
@@ -783,7 +793,7 @@
       ]
     }
   ],
-  "revision": 145,
+  "revision": 146,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1226,7 +1236,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Restore missing permission-denial handling on main"
+    },
+    "task_cae4e61f9af94600": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-16T15:45:26Z",
+      "description": "Task_633d52d6b38e4680 failed with 'Permission denied: external_directory', likely because the task attempted file access outside the repository workspace. Update the task prompt guidance so it explicitly requires keeping all reads, writes, temporary files, and worktrees inside the current repository workspace, and forbids paths such as /tmp or parent directories. Add a lightweight prompt test if practical. Keep the change minimal.",
+      "execution_history": [],
+      "expected_result": "Task prompts clearly constrain execution to repository-local paths, with verification that the constraint is present and existing tests still pass.",
+      "goal_id": "goal-operational",
+      "id": "task_cae4e61f9af94600",
+      "idempotency_key": "plan:bd4104ae23138b4f08851e52",
+      "last_error": null,
+      "last_updated": "2026-12-16T15:45:26Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 70,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "runtime",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:45:23Z"
+  "updated_at": "2026-12-16T15:45:26Z"
 }
