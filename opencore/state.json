@@ -552,6 +552,19 @@
       "source": "task:task_cae4e61f9af94600",
       "updated_at": "2026-12-16T15:52:58Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The working tree already contained unrelated modifications in .gitignore, agent/engine.py, agent/runtime/base.py, agent/runtime/opencode.py, tests/test_core.py, agent/workspace.py, and tests/test_workspace.py; these were preserved.",
+      "content_hash": "a0603582409699686b5e6b56313877a6dea409542dc706631e37405a09afbd25",
+      "created_at": "2026-12-16T15:53:01Z",
+      "expires_at": "2027-12-16T15:53:01Z",
+      "id": "memory_d48a1fcd6f054103",
+      "metadata": {},
+      "source": "task:task_cae4e61f9af94600",
+      "updated_at": "2026-12-16T15:53:01Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -955,7 +968,7 @@
       ]
     }
   ],
-  "revision": 170,
+  "revision": 171,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1533,5 +1546,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:52:59Z"
+  "updated_at": "2026-12-16T15:53:01Z"
 }
