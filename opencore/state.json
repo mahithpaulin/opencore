@@ -666,6 +666,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Restore missing permission-denial handling on main"
+    },
+    {
+      "body": "Updated the task prompt to explicitly require all reads, writes, temporary files, and worktrees to stay inside the current repository workspace and prohibit access to /tmp or parent directories. Added a focused prompt test and verified the full suite passes.",
+      "created_at": "2026-12-16T15:53:05Z",
+      "delivered_to": [],
+      "id": "notification_ca0e2314fd5947c8",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Make task prompts explicitly prohibit external-directory access"
     }
   ],
   "reports": [
@@ -968,7 +977,7 @@
       ]
     }
   ],
-  "revision": 171,
+  "revision": 172,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1546,5 +1555,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:53:01Z"
+  "updated_at": "2026-12-16T15:53:06Z"
 }
