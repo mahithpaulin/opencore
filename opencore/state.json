@@ -943,6 +943,36 @@
       "source": "task:task_c3a576d285384440",
       "updated_at": "2026-12-16T23:03:27Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "assumption",
+      "content": "Research note writes now upsert a single durable knowledge record keyed by normalized topic (with content-hash and note-id fallbacks), preserving and merging sources and hypotheses across reruns. Added a rerun regression test; the full suite passes.",
+      "content_hash": "e99dca65abb81bbd601c8d550b6499434c4780eed2c93dbc859003dd289d0f49",
+      "created_at": "2026-12-16T23:03:30Z",
+      "expires_at": null,
+      "id": "research_2b0e4de296564b23",
+      "metadata": {
+        "hypotheses": [
+          "Topic-only keying intentionally merges distinct tasks that share a title; per-task provenance would require including task_id in the dedup key.",
+          "A rerun with lower confidence can downgrade an existing record's confidence because the latest note is treated as authoritative; this behavior is not separately tested.",
+          "Recursive metadata merging may retain stale nested keys from prior notes; this preserves evidence but should be reviewed if strict snapshot semantics are desired."
+        ],
+        "note_metadata": {
+          "hypotheses": [
+            "Topic-only keying intentionally merges distinct tasks that share a title; per-task provenance would require including task_id in the dedup key.",
+            "A rerun with lower confidence can downgrade an existing record's confidence because the latest note is treated as authoritative; this behavior is not separately tested.",
+            "Recursive metadata merging may retain stale nested keys from prior notes; this preserves evidence but should be reviewed if strict snapshot semantics are desired."
+          ],
+          "sources": [],
+          "task_id": "task_c3a576d285384440"
+        },
+        "sources": [],
+        "topic": "Deduplicate research notes in durable memory"
+      },
+      "source": "research",
+      "updated_at": "2026-12-16T23:03:30Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1470,7 +1500,7 @@
       ]
     }
   ],
-  "revision": 232,
+  "revision": 233,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2349,5 +2379,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:03:28Z"
+  "updated_at": "2026-12-16T23:03:31Z"
 }
