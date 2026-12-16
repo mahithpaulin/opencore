@@ -416,6 +416,16 @@
         "shift": 4
       },
       "timestamp": "2026-12-16T22:48:46Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_9cf9481117b24266",
+      "metadata": {
+        "report": "reports/shift-2026-12-16-4-continuous-49924671128.md"
+      },
+      "timestamp": "2026-12-16T23:03:47Z"
     }
   ],
   "goals": {
@@ -1590,7 +1600,7 @@
       ]
     }
   ],
-  "revision": 236,
+  "revision": 237,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2485,5 +2495,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:03:43Z"
+  "updated_at": "2026-12-16T23:03:48Z"
 }
