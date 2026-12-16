@@ -806,7 +806,7 @@
       ]
     }
   ],
-  "revision": 150,
+  "revision": 151,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1205,23 +1205,29 @@
           "owner": "shift-2026-12-16-3-continuous-49836397590",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-16T15:45:31Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added bounded workspace-diff capture for completed tasks so code-changing tasks persist a reviewable patch and task/report artifact, while unchanged tasks are explicitly recorded as no-change even when PR automation is disabled.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-16T15:48:56Z"
         }
       ],
       "expected_result": "Completed code-changing tasks leave a durable reviewable patch referenced by the task or report; unchanged tasks are explicitly recorded as no-change; `python -m pytest -q` passes.",
       "goal_id": "goal-improvement",
       "id": "task_633d52d6b38e4680",
       "idempotency_key": "plan:d0386e9330d2e06c434b9027",
-      "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-16T15:48:52Z",
-      "lock_expires_at": "2026-12-16T16:00:31Z",
-      "lock_owner": "shift-2026-12-16-3-continuous-49836397590",
+      "last_error": null,
+      "last_updated": "2026-12-16T15:48:56Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added bounded workspace-diff capture for completed tasks so code-changing tasks persist a reviewable patch and task/report artifact, while unchanged tasks are explicitly recorded as no-change even when PR automation is disabled.",
       "retry_at": "2026-12-16T05:08:11Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "durability",
@@ -1320,5 +1326,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:48:52Z"
+  "updated_at": "2026-12-16T15:48:56Z"
 }
