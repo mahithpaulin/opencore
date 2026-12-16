@@ -35,14 +35,14 @@
       "version": 17
     },
     "task_633d52d6b38e4680": {
-      "created_at": "2026-12-16T05:02:39Z",
+      "created_at": "2026-12-16T15:45:32Z",
       "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-16-1-continuous-49721468539"
+        "attempt": 3,
+        "owner": "shift-2026-12-16-3-continuous-49836397590"
       },
-      "stage": "executing",
+      "stage": "claimed",
       "task_id": "task_633d52d6b38e4680",
-      "version": 20
+      "version": 1
     },
     "task_73e1b3963d284892": {
       "created_at": "2026-12-16T15:45:23Z",
@@ -803,7 +803,7 @@
       ]
     }
   ],
-  "revision": 147,
+  "revision": 148,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1157,17 +1157,17 @@
       "title": "Audit OpenCore against its active goals"
     },
     "task_633d52d6b38e4680": {
-      "attempts": 2,
+      "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-16T05:02:39Z",
+        "created_at": "2026-12-16T15:45:32Z",
         "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-16-1-continuous-49721468539"
+          "attempt": 3,
+          "owner": "shift-2026-12-16-3-continuous-49836397590"
         },
-        "stage": "executing",
+        "stage": "claimed",
         "task_id": "task_633d52d6b38e4680",
-        "version": 20
+        "version": 1
       },
       "created_at": "2026-12-15T10:28:26Z",
       "description": "With `auto_pull_requests: false`, the controller can verify workspace edits and mark a task COMPLETED even though no durable code artifact is produced. Capture a bounded workspace diff for completed tasks that changed files and persist it as a reviewable patch or explicit no-change marker in durable state or the shift report. Do not push, open pull requests, or communicate externally. Add tests for both changed and unchanged tasks.",
@@ -1193,6 +1193,12 @@
           "error": "opencode model failure: Permission denied: external_directory",
           "status": "FAILED",
           "timestamp": "2026-12-16T05:06:11Z"
+        },
+        {
+          "attempt": 3,
+          "owner": "shift-2026-12-16-3-continuous-49836397590",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-16T15:45:31Z"
         }
       ],
       "expected_result": "Completed code-changing tasks leave a durable reviewable patch referenced by the task or report; unchanged tasks are explicitly recorded as no-change; `python -m pytest -q` passes.",
@@ -1200,16 +1206,16 @@
       "id": "task_633d52d6b38e4680",
       "idempotency_key": "plan:d0386e9330d2e06c434b9027",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-16T05:06:11Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-16T15:45:31Z",
+      "lock_expires_at": "2026-12-16T16:00:31Z",
+      "lock_owner": "shift-2026-12-16-3-continuous-49836397590",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-16T05:08:11Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "durability",
@@ -1308,5 +1314,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:45:30Z"
+  "updated_at": "2026-12-16T15:45:32Z"
 }
