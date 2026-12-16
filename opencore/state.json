@@ -43,6 +43,16 @@
       "stage": "executing",
       "task_id": "task_633d52d6b38e4680",
       "version": 20
+    },
+    "task_73e1b3963d284892": {
+      "created_at": "2026-12-16T15:45:23Z",
+      "data": {
+        "description": "The current main branch does not contain the permission-denial classification and retry-suppression changes recorded as completed by task_330034ce7087487e: repository inspection shows no permission-denial handling in agent/engine.py, agent/runtime/base.py, agent/runtime/opencode.py, or tests/test_core.py. Reimplement the smallest equivalent behavior so OpenCode permission denials are classified as permanent, redacted in checkpoint/report errors, and not retried. Add focused regression tests and verify with python -m pytest -q.",
+        "expected_result": "Permission-denial classification, redaction, retry suppression, and regression tests are present in the repository and verified with python -m pytest -q."
+      },
+      "stage": "created",
+      "task_id": "task_73e1b3963d284892",
+      "version": 1
     }
   },
   "events": [
@@ -773,7 +783,7 @@
       ]
     }
   ],
-  "revision": 144,
+  "revision": 145,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1186,7 +1196,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Preserve completed task changes when PR automation is off"
+    },
+    "task_73e1b3963d284892": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-16T15:45:23Z",
+      "description": "The current main branch does not contain the permission-denial classification and retry-suppression changes recorded as completed by task_330034ce7087487e: repository inspection shows no permission-denial handling in agent/engine.py, agent/runtime/base.py, agent/runtime/opencode.py, or tests/test_core.py. Reimplement the smallest equivalent behavior so OpenCode permission denials are classified as permanent, redacted in checkpoint/report errors, and not retried. Add focused regression tests and verify with python -m pytest -q.",
+      "execution_history": [],
+      "expected_result": "Permission-denial classification, redaction, retry suppression, and regression tests are present in the repository and verified with python -m pytest -q.",
+      "goal_id": "goal-operational",
+      "id": "task_73e1b3963d284892",
+      "idempotency_key": "plan:422ac0c5d224f70c512f63d3",
+      "last_error": null,
+      "last_updated": "2026-12-16T15:45:23Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 75,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "runtime",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Restore missing permission-denial handling on main"
     }
   },
-  "updated_at": "2026-12-16T15:44:12Z"
+  "updated_at": "2026-12-16T15:45:23Z"
 }
