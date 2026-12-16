@@ -762,7 +762,7 @@
       ]
     }
   ],
-  "revision": 136,
+  "revision": 137,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1164,5 +1164,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:06:21Z"
+  "updated_at": "2026-12-16T15:43:54Z"
 }
