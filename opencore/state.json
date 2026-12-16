@@ -48,14 +48,14 @@
       "version": 22
     },
     "task_6bf11734ba0b46c2": {
-      "created_at": "2026-12-16T22:51:05Z",
+      "created_at": "2026-12-16T22:51:07Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-16-4-continuous-49924671128"
+        "shift_run_id": "shift-2026-12-16-4-continuous-49924671128"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_6bf11734ba0b46c2",
-      "version": 1
+      "version": 24
     },
     "task_73e1b3963d284892": {
       "created_at": "2026-12-16T15:51:47Z",
@@ -1183,7 +1183,7 @@
       ]
     }
   ],
-  "revision": 197,
+  "revision": 198,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1643,14 +1643,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-16T22:51:05Z",
+        "created_at": "2026-12-16T22:51:07Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-16-4-continuous-49924671128"
+          "shift_run_id": "shift-2026-12-16-4-continuous-49924671128"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_6bf11734ba0b46c2",
-        "version": 1
+        "version": 24
       },
       "created_at": "2026-12-16T22:50:53Z",
       "description": "When auto_pull_requests is false, _prepare_pull_request returns without persisting workspace edits, so completed work is discarded with the ephemeral runner. Implement a durable, controller-managed task-change artifact (for example a patch/journal stored through StateStore.write_report or a dedicated branch) and document or automate how the next runner restores or reviews it. Add tests with a fake durable store proving changes are captured only after verification and remain available to a fresh runner.",
@@ -1667,7 +1667,7 @@
       "id": "task_6bf11734ba0b46c2",
       "idempotency_key": "plan:bf64af08bfef05e480030149",
       "last_error": null,
-      "last_updated": "2026-12-16T22:51:04Z",
+      "last_updated": "2026-12-16T22:51:07Z",
       "lock_expires_at": "2026-12-16T23:06:04Z",
       "lock_owner": "shift-2026-12-16-4-continuous-49924671128",
       "max_attempts": 3,
@@ -1951,5 +1951,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:51:05Z"
+  "updated_at": "2026-12-16T22:51:07Z"
 }
