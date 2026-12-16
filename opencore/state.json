@@ -878,6 +878,19 @@
       "source": "task:task_9cbed8e2e7574e6b",
       "updated_at": "2026-12-16T23:00:25Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ResearchService.record_note previously appended a fresh MemoryRecord directly; it now routes through MemoryService.remember_keyed so reruns update an existing knowledge record instead of duplicating it.",
+      "content_hash": "6b840c05e33c218aecd903dfff48a1e9cdaba827083f3d306a6d7a9ae479f274",
+      "created_at": "2026-12-16T23:03:16Z",
+      "expires_at": "2027-12-16T23:03:16Z",
+      "id": "memory_54614e452f68437b",
+      "metadata": {},
+      "source": "task:task_c3a576d285384440",
+      "updated_at": "2026-12-16T23:03:16Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1405,7 +1418,7 @@
       ]
     }
   ],
-  "revision": 227,
+  "revision": 228,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2284,5 +2297,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:03:15Z"
+  "updated_at": "2026-12-16T23:03:17Z"
 }
