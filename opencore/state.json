@@ -434,6 +434,19 @@
       "source": "task:task_633d52d6b38e4680",
       "updated_at": "2026-12-16T15:48:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Reports are persisted locally and in durable state, and uploaded as workflow artifacts, making them suitable for referencing bounded patches.",
+      "content_hash": "acc094ad79756fb450e6aa7269fa1712f53b56e16a6e5ca9a5b258e9a1bad9ce",
+      "created_at": "2026-12-16T15:49:00Z",
+      "expires_at": "2027-12-16T15:49:00Z",
+      "id": "memory_04b117dd974f49bb",
+      "metadata": {},
+      "source": "task:task_633d52d6b38e4680",
+      "updated_at": "2026-12-16T15:49:00Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -819,7 +832,7 @@
       ]
     }
   ],
-  "revision": 152,
+  "revision": 153,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1339,5 +1352,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:48:58Z"
+  "updated_at": "2026-12-16T15:49:01Z"
 }
