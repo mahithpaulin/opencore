@@ -48,12 +48,12 @@
       "version": 22
     },
     "task_6bf11734ba0b46c2": {
-      "created_at": "2026-12-16T22:50:53Z",
+      "created_at": "2026-12-16T22:51:05Z",
       "data": {
-        "description": "When auto_pull_requests is false, _prepare_pull_request returns without persisting workspace edits, so completed work is discarded with the ephemeral runner. Implement a durable, controller-managed task-change artifact (for example a patch/journal stored through StateStore.write_report or a dedicated branch) and document or automate how the next runner restores or reviews it. Add tests with a fake durable store proving changes are captured only after verification and remain available to a fresh runner.",
-        "expected_result": "Verified task diffs are captured durably when PR automation is disabled, and a test proves a fresh runner can recover or inspect them without losing work."
+        "attempt": 1,
+        "owner": "shift-2026-12-16-4-continuous-49924671128"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_6bf11734ba0b46c2",
       "version": 1
     },
@@ -1183,7 +1183,7 @@
       ]
     }
   ],
-  "revision": 196,
+  "revision": 197,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1640,27 +1640,43 @@
       "title": "Preserve completed task changes when PR automation is off"
     },
     "task_6bf11734ba0b46c2": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-16T22:51:05Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-16-4-continuous-49924671128"
+        },
+        "stage": "claimed",
+        "task_id": "task_6bf11734ba0b46c2",
+        "version": 1
+      },
       "created_at": "2026-12-16T22:50:53Z",
       "description": "When auto_pull_requests is false, _prepare_pull_request returns without persisting workspace edits, so completed work is discarded with the ephemeral runner. Implement a durable, controller-managed task-change artifact (for example a patch/journal stored through StateStore.write_report or a dedicated branch) and document or automate how the next runner restores or reviews it. Add tests with a fake durable store proving changes are captured only after verification and remain available to a fresh runner.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-16-4-continuous-49924671128",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-16T22:51:04Z"
+        }
+      ],
       "expected_result": "Verified task diffs are captured durably when PR automation is disabled, and a test proves a fresh runner can recover or inspect them without losing work.",
       "goal_id": "goal-operational",
       "id": "task_6bf11734ba0b46c2",
       "idempotency_key": "plan:bf64af08bfef05e480030149",
       "last_error": null,
-      "last_updated": "2026-12-16T22:50:53Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-16T22:51:04Z",
+      "lock_expires_at": "2026-12-16T23:06:04Z",
+      "lock_owner": "shift-2026-12-16-4-continuous-49924671128",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 96,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "durability",
         "handoff",
@@ -1935,5 +1951,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:51:03Z"
+  "updated_at": "2026-12-16T22:51:05Z"
 }
