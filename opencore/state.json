@@ -432,6 +432,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 2 had errors"
+    },
+    {
+      "body": "Implemented permanent permission-denial handling in the OpenCode runtime and shift engine: denied action/resource are extracted and redacted, persisted in task checkpoints and reports, and no longer consume all task attempts; transient provider retries remain unchanged. Added unit tests for permanent versus transient errors, engine checkpoint/report persistence, redaction, and repeated identical denials.",
+      "created_at": "2026-12-16T05:02:34Z",
+      "delivered_to": [],
+      "id": "notification_d0e994aa03e941df",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Checkpoint exact permission-denial evidence"
     }
   ],
   "reports": [
@@ -687,7 +696,7 @@
       ]
     }
   ],
-  "revision": 128,
+  "revision": 129,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1070,5 +1079,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:02:31Z"
+  "updated_at": "2026-12-16T05:02:35Z"
 }
