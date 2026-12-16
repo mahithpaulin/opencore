@@ -74,6 +74,16 @@
       "task_id": "task_73e1b3963d284892",
       "version": 22
     },
+    "task_9cbed8e2e7574e6b": {
+      "created_at": "2026-12-16T22:51:00Z",
+      "data": {
+        "description": "_create_planned_tasks casts priority with int(), iterates tags and next_shift_plan without validating types, and can abort all task creation or the shift when one proposal is malformed. Validate each proposal independently, coerce or skip invalid fields, bound lengths, and preserve valid proposals plus a valid next_shift_plan. Add tests for non-numeric priorities, string tags or plans, missing fields, and mixed valid and invalid batches.",
+        "expected_result": "Malformed planner entries are skipped safely while valid proposals still create tasks with normalized fields."
+      },
+      "stage": "created",
+      "task_id": "task_9cbed8e2e7574e6b",
+      "version": 1
+    },
     "task_acfba4371d274a0f": {
       "created_at": "2026-12-16T15:54:04Z",
       "data": {
@@ -1163,7 +1173,7 @@
       ]
     }
   ],
-  "revision": 194,
+  "revision": 195,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1708,6 +1718,36 @@
       ],
       "title": "Restore missing permission-denial handling on main"
     },
+    "task_9cbed8e2e7574e6b": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-16T22:51:00Z",
+      "description": "_create_planned_tasks casts priority with int(), iterates tags and next_shift_plan without validating types, and can abort all task creation or the shift when one proposal is malformed. Validate each proposal independently, coerce or skip invalid fields, bound lengths, and preserve valid proposals plus a valid next_shift_plan. Add tests for non-numeric priorities, string tags or plans, missing fields, and mixed valid and invalid batches.",
+      "execution_history": [],
+      "expected_result": "Malformed planner entries are skipped safely while valid proposals still create tasks with normalized fields.",
+      "goal_id": "goal-operational",
+      "id": "task_9cbed8e2e7574e6b",
+      "idempotency_key": "plan:362fd5c1d55089b79a7f7edf",
+      "last_error": null,
+      "last_updated": "2026-12-16T22:51:00Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 86,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "planning",
+        "robustness",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Harden planner output parsing against malformed proposals"
+    },
     "task_acfba4371d274a0f": {
       "attempts": 1,
       "branch": null,
@@ -1855,5 +1895,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:50:56Z"
+  "updated_at": "2026-12-16T22:51:00Z"
 }
