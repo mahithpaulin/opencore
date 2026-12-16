@@ -711,6 +711,19 @@
       "source": "task:task_6bf11734ba0b46c2",
       "updated_at": "2026-12-16T22:55:09Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Verification failure leaves the task non-COMPLETED, so artifact capture must remain downstream of completed verified tasks.",
+      "content_hash": "c1b6f4bd9300248ba2636f9822b001e67074b760cd171567cd4d9b717d247bb6",
+      "created_at": "2026-12-16T22:55:11Z",
+      "expires_at": "2027-12-16T22:55:11Z",
+      "id": "memory_efc6cecc86544e0c",
+      "metadata": {},
+      "source": "task:task_6bf11734ba0b46c2",
+      "updated_at": "2026-12-16T22:55:11Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1211,7 +1224,7 @@
       ]
     }
   ],
-  "revision": 202,
+  "revision": 203,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1987,5 +2000,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:55:10Z"
+  "updated_at": "2026-12-16T22:55:12Z"
 }
