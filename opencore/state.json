@@ -1405,7 +1405,7 @@
       ]
     }
   ],
-  "revision": 226,
+  "revision": 227,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2193,6 +2193,12 @@
           "owner": "shift-2026-12-16-4-continuous-49924671128",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-16T23:00:33Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Research note writes now upsert a single durable knowledge record keyed by normalized topic (with content-hash and note-id fallbacks), preserving and merging sources and hypotheses across reruns. Added a rerun regression test; the full suite passes.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-16T23:03:15Z"
         }
       ],
       "expected_result": "Repeated research tasks update one durable knowledge record instead of creating duplicate memory entries.",
@@ -2200,16 +2206,16 @@
       "id": "task_c3a576d285384440",
       "idempotency_key": "plan:614bf358d627adad074048d0",
       "last_error": null,
-      "last_updated": "2026-12-16T23:03:10Z",
-      "lock_expires_at": "2026-12-16T23:15:33Z",
-      "lock_owner": "shift-2026-12-16-4-continuous-49924671128",
+      "last_updated": "2026-12-16T23:03:15Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 62,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Research note writes now upsert a single durable knowledge record keyed by normalized topic (with content-hash and note-id fallbacks), preserving and merging sources and hypotheses across reruns. Added a rerun regression test; the full suite passes.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "research",
         "memory",
@@ -2278,5 +2284,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:03:10Z"
+  "updated_at": "2026-12-16T23:03:15Z"
 }
