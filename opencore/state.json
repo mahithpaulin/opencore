@@ -698,6 +698,19 @@
       "source": "task:task_6bf11734ba0b46c2",
       "updated_at": "2026-12-16T22:55:07Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitStateStore writes reports/artifacts to the opencore-state branch, while other state stores previously lacked a report artifact API.",
+      "content_hash": "a1aceaf475ad8fcf8b894bcc0d01dc760720be8073baacd91f61776bbb9da9f5",
+      "created_at": "2026-12-16T22:55:09Z",
+      "expires_at": "2027-12-16T22:55:09Z",
+      "id": "memory_025d6c8a882f4163",
+      "metadata": {},
+      "source": "task:task_6bf11734ba0b46c2",
+      "updated_at": "2026-12-16T22:55:09Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1198,7 +1211,7 @@
       ]
     }
   ],
-  "revision": 201,
+  "revision": 202,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1974,5 +1987,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:55:08Z"
+  "updated_at": "2026-12-16T22:55:10Z"
 }
