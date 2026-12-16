@@ -775,6 +775,19 @@
       "source": "task:task_b77efde3d49941d3",
       "updated_at": "2026-12-16T22:57:24Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Long-term findings and research notes receive `verified` confidence only when configured verification commands execute and pass; otherwise they are `unverified`.",
+      "content_hash": "5c5c0af4b021f35d39d95df8b5db559df0ff19d2e988819960923ca0736cea29",
+      "created_at": "2026-12-16T22:57:26Z",
+      "expires_at": "2027-12-16T22:57:26Z",
+      "id": "memory_12846a6508784856",
+      "metadata": {},
+      "source": "task:task_b77efde3d49941d3",
+      "updated_at": "2026-12-16T22:57:26Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1284,7 +1297,7 @@
       ]
     }
   ],
-  "revision": 211,
+  "revision": 212,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2094,5 +2107,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:57:25Z"
+  "updated_at": "2026-12-16T22:57:27Z"
 }
