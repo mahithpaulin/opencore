@@ -982,7 +982,7 @@
       ]
     }
   ],
-  "revision": 175,
+  "revision": 176,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1496,6 +1496,12 @@
           "owner": "shift-2026-12-16-3-continuous-49836397590",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-16T15:53:07Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Updated planner proposal creation to skip tasks whose normalized title matches an existing active task (PENDING, IN_PROGRESS, or WAITING_FOR_APPROVAL) in durable state, while preserving revisit of COMPLETED/BLOCKED work and normal creation semantics. Added a regression test covering deduplication across different shift keys.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-16T15:54:08Z"
         }
       ],
       "expected_result": "Planner creation avoids duplicating active tasks across shifts, with a passing regression test and no changes to normal task creation semantics.",
@@ -1503,16 +1509,16 @@
       "id": "task_acfba4371d274a0f",
       "idempotency_key": "plan:5a126c8f82a86f237461dce5",
       "last_error": null,
-      "last_updated": "2026-12-16T15:54:04Z",
-      "lock_expires_at": "2026-12-16T16:08:07Z",
-      "lock_owner": "shift-2026-12-16-3-continuous-49836397590",
+      "last_updated": "2026-12-16T15:54:08Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 65,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Updated planner proposal creation to skip tasks whose normalized title matches an existing active task (PENDING, IN_PROGRESS, or WAITING_FOR_APPROVAL) in durable state, while preserving revisit of COMPLETED/BLOCKED work and normal creation semantics. Added a regression test covering deduplication across different shift keys.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "planning",
@@ -1581,5 +1587,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:54:04Z"
+  "updated_at": "2026-12-16T15:54:08Z"
 }
