@@ -543,6 +543,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 1 had errors"
+    },
+    {
+      "body": "Added bounded workspace-diff capture for completed tasks so code-changing tasks persist a reviewable patch and task/report artifact, while unchanged tasks are explicitly recorded as no-change even when PR automation is disabled.",
+      "created_at": "2026-12-16T15:49:07Z",
+      "delivered_to": [],
+      "id": "notification_d9aa1b878c32459b",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Preserve completed task changes when PR automation is off"
     }
   ],
   "reports": [
@@ -845,7 +854,7 @@
       ]
     }
   ],
-  "revision": 154,
+  "revision": 155,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1365,5 +1374,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:49:03Z"
+  "updated_at": "2026-12-16T15:49:08Z"
 }
