@@ -526,6 +526,19 @@
       "source": "task:task_73e1b3963d284892",
       "updated_at": "2026-12-16T15:52:00Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Task prompts are constructed in ShiftEngine._task_prompt and previously only said to work in the current repository without explicitly forbidding external-directory paths.",
+      "content_hash": "63de088a603f39eb5af6b27df0d2300a7881fe440860afd58af81004a6d9cc08",
+      "created_at": "2026-12-16T15:52:56Z",
+      "expires_at": "2027-12-16T15:52:56Z",
+      "id": "memory_3c041800afec4929",
+      "metadata": {},
+      "source": "task:task_cae4e61f9af94600",
+      "updated_at": "2026-12-16T15:52:56Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -929,7 +942,7 @@
       ]
     }
   ],
-  "revision": 168,
+  "revision": 169,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1507,5 +1520,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:52:54Z"
+  "updated_at": "2026-12-16T15:52:56Z"
 }
