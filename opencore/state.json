@@ -583,6 +583,19 @@
       "source": "task:task_acfba4371d274a0f",
       "updated_at": "2026-12-16T15:54:09Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Normalizing titles with whitespace collapse and casefold prevents case/spacing variants from bypassing deduplication.",
+      "content_hash": "8d955eca4228f5e481682c324a34a81ab0a62cdd11583b660cd6067eb3b1d190",
+      "created_at": "2026-12-16T15:54:12Z",
+      "expires_at": "2027-12-16T15:54:12Z",
+      "id": "memory_2d8b2cd08ef04fbd",
+      "metadata": {},
+      "source": "task:task_acfba4371d274a0f",
+      "updated_at": "2026-12-16T15:54:12Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -995,7 +1008,7 @@
       ]
     }
   ],
-  "revision": 177,
+  "revision": 178,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1600,5 +1613,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:54:10Z"
+  "updated_at": "2026-12-16T15:54:12Z"
 }
