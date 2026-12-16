@@ -917,6 +917,19 @@
       "source": "task:task_c3a576d285384440",
       "updated_at": "2026-12-16T23:03:21Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The rerun regression test confirms two same-topic notes produce one record with merged sources/hypotheses, while a distinct topic produces a separate record.",
+      "content_hash": "bb163517a2ac9187de35eb3a7132eb6c92afe3306009e38c4f21020c83ef1a5e",
+      "created_at": "2026-12-16T23:03:24Z",
+      "expires_at": "2027-12-16T23:03:24Z",
+      "id": "memory_421a724e3f0a42c5",
+      "metadata": {},
+      "source": "task:task_c3a576d285384440",
+      "updated_at": "2026-12-16T23:03:24Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1444,7 +1457,7 @@
       ]
     }
   ],
-  "revision": 230,
+  "revision": 231,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2323,5 +2336,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:03:22Z"
+  "updated_at": "2026-12-16T23:03:25Z"
 }
