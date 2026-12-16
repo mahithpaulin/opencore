@@ -736,6 +736,19 @@
       "source": "task:task_6bf11734ba0b46c2",
       "updated_at": "2026-12-16T22:55:11Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Model `verification` strings are now stored separately as `model_claims` and are never used to assign verified confidence.",
+      "content_hash": "e51523195fcc5e37ce375bd90cc6ead03f464247e04351ac5ca55955dd9bce85",
+      "created_at": "2026-12-16T22:57:19Z",
+      "expires_at": "2027-12-16T22:57:19Z",
+      "id": "memory_9d26ef3e227a4e25",
+      "metadata": {},
+      "source": "task:task_b77efde3d49941d3",
+      "updated_at": "2026-12-16T22:57:19Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1245,7 +1258,7 @@
       ]
     }
   ],
-  "revision": 208,
+  "revision": 209,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2055,5 +2068,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:57:17Z"
+  "updated_at": "2026-12-16T22:57:20Z"
 }
