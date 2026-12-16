@@ -849,6 +849,19 @@
       "source": "task:task_9cbed8e2e7574e6b",
       "updated_at": "2026-12-16T23:00:22Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Malformed proposals consumed the max_new_tasks_per_shift slice before validation, preventing later valid proposals from being created.",
+      "content_hash": "050d5b5d17dec5cc929c9f32c26445fe9843d371ea95273605a7af6b326f231f",
+      "created_at": "2026-12-16T23:00:25Z",
+      "expires_at": "2027-12-16T23:00:25Z",
+      "id": "memory_f6f2c53ff1aa4ece",
+      "metadata": {},
+      "source": "task:task_9cbed8e2e7574e6b",
+      "updated_at": "2026-12-16T23:00:25Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1367,7 +1380,7 @@
       ]
     }
   ],
-  "revision": 221,
+  "revision": 222,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2208,5 +2221,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:00:23Z"
+  "updated_at": "2026-12-16T23:00:26Z"
 }
