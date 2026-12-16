@@ -694,9 +694,56 @@
         "task_3dfd7565ddca4d51",
         "task_5078056602694397"
       ]
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-16T05:06:14Z",
+      "errors": [
+        "planning failed: opencode model failure: Permission denied: external_directory",
+        "Preserve completed task changes when PR automation is off: opencode model failure: Permission denied: external_directory"
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 3,
+      "model_usage": {
+        "planning": {},
+        "task:task_330034ce7087487e": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5224,
+          "output": 51,
+          "reasoning": 17
+        },
+        "task:task_633d52d6b38e4680": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-16-1-continuous-49721468539.md",
+      "remaining_tasks": [
+        {
+          "id": "task_633d52d6b38e4680",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 80,
+          "status": "PENDING",
+          "title": "Preserve completed task changes when PR automation is off"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-16-1-continuous-49721468539",
+      "started_at": "2026-12-16T04:50:58Z",
+      "tasks_attempted": [
+        "task_330034ce7087487e",
+        "task_633d52d6b38e4680"
+      ],
+      "tasks_completed": [
+        "task_330034ce7087487e"
+      ]
     }
   ],
-  "revision": 133,
+  "revision": 134,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -827,16 +874,24 @@
     },
     "shift-2026-12-16-1-continuous-49721468539": {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_330034ce7087487e"
+      ],
+      "ended_at": "2026-12-16T05:06:14Z",
+      "errors": [
+        "planning failed: opencode model failure: Permission denied: external_directory",
+        "Preserve completed task changes when PR automation is off: opencode model failure: Permission denied: external_directory"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-16-1-continuous-49721468539",
       "next_shift_plan": [],
-      "planned_tasks": [],
+      "planned_tasks": [
+        "task_330034ce7087487e",
+        "task_633d52d6b38e4680"
+      ],
       "report_path": null,
       "started_at": "2026-12-16T04:50:58Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -1090,5 +1145,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:06:13Z"
+  "updated_at": "2026-12-16T05:06:15Z"
 }
