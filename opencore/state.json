@@ -48,14 +48,14 @@
       "version": 22
     },
     "task_73e1b3963d284892": {
-      "created_at": "2026-12-16T15:49:11Z",
+      "created_at": "2026-12-16T15:49:13Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-16-3-continuous-49836397590"
+        "shift_run_id": "shift-2026-12-16-3-continuous-49836397590"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_73e1b3963d284892",
-      "version": 1
+      "version": 22
     },
     "task_acfba4371d274a0f": {
       "created_at": "2026-12-16T15:45:30Z",
@@ -854,7 +854,7 @@
       ]
     }
   ],
-  "revision": 156,
+  "revision": 157,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1287,14 +1287,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-16T15:49:11Z",
+        "created_at": "2026-12-16T15:49:13Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-16-3-continuous-49836397590"
+          "shift_run_id": "shift-2026-12-16-3-continuous-49836397590"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_73e1b3963d284892",
-        "version": 1
+        "version": 22
       },
       "created_at": "2026-12-16T15:45:23Z",
       "description": "The current main branch does not contain the permission-denial classification and retry-suppression changes recorded as completed by task_330034ce7087487e: repository inspection shows no permission-denial handling in agent/engine.py, agent/runtime/base.py, agent/runtime/opencode.py, or tests/test_core.py. Reimplement the smallest equivalent behavior so OpenCode permission denials are classified as permanent, redacted in checkpoint/report errors, and not retried. Add focused regression tests and verify with python -m pytest -q.",
@@ -1311,7 +1311,7 @@
       "id": "task_73e1b3963d284892",
       "idempotency_key": "plan:422ac0c5d224f70c512f63d3",
       "last_error": null,
-      "last_updated": "2026-12-16T15:49:10Z",
+      "last_updated": "2026-12-16T15:49:13Z",
       "lock_expires_at": "2026-12-16T16:04:10Z",
       "lock_owner": "shift-2026-12-16-3-continuous-49836397590",
       "max_attempts": 3,
@@ -1390,5 +1390,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:49:11Z"
+  "updated_at": "2026-12-16T15:49:13Z"
 }
