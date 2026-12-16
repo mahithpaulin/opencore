@@ -1245,7 +1245,7 @@
       ]
     }
   ],
-  "revision": 207,
+  "revision": 208,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1934,6 +1934,12 @@
           "owner": "shift-2026-12-16-4-continuous-49924671128",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-16T22:55:19Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Separated model-supplied verification claims from controller-observed verification. `_save_result` now records model claims as evidence-only metadata, runs configured verification commands through `_run_verification`, persists per-command results in a `verification` checkpoint and execution-history event, and only assigns `verified` confidence when controller commands actually execute and pass. Repositories without verification commands still complete but remain unverified. Added tests for claim-only verification, failed controller verification, and successful controller verification.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-16T22:57:17Z"
         }
       ],
       "expected_result": "Findings and research notes are marked verified only from controller-observed verification, and verification output is durably recorded as task evidence.",
@@ -1941,16 +1947,16 @@
       "id": "task_b77efde3d49941d3",
       "idempotency_key": "plan:43222a833c26ed8caaed5f0e",
       "last_error": null,
-      "last_updated": "2026-12-16T22:57:13Z",
-      "lock_expires_at": "2026-12-16T23:10:19Z",
-      "lock_owner": "shift-2026-12-16-4-continuous-49924671128",
+      "last_updated": "2026-12-16T22:57:17Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Separated model-supplied verification claims from controller-observed verification. `_save_result` now records model claims as evidence-only metadata, runs configured verification commands through `_run_verification`, persists per-command results in a `verification` checkpoint and execution-history event, and only assigns `verified` confidence when controller commands actually execute and pass. Repositories without verification commands still complete but remain unverified. Added tests for claim-only verification, failed controller verification, and successful controller verification.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "verification",
         "memory",
@@ -2049,5 +2055,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:57:13Z"
+  "updated_at": "2026-12-16T22:57:17Z"
 }
