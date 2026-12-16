@@ -102,14 +102,14 @@
       "version": 22
     },
     "task_b77efde3d49941d3": {
-      "created_at": "2026-12-16T22:55:20Z",
+      "created_at": "2026-12-16T22:55:22Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-16-4-continuous-49924671128"
+        "shift_run_id": "shift-2026-12-16-4-continuous-49924671128"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_b77efde3d49941d3",
-      "version": 1
+      "version": 24
     },
     "task_c3a576d285384440": {
       "created_at": "2026-12-16T22:51:03Z",
@@ -1233,7 +1233,7 @@
       ]
     }
   ],
-  "revision": 205,
+  "revision": 206,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1893,14 +1893,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-16T22:55:20Z",
+        "created_at": "2026-12-16T22:55:22Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-16-4-continuous-49924671128"
+          "shift_run_id": "shift-2026-12-16-4-continuous-49924671128"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_b77efde3d49941d3",
-        "version": 1
+        "version": 24
       },
       "created_at": "2026-12-16T22:50:56Z",
       "description": "_save_result currently treats model-supplied verification strings as evidence, and configured command output is not stored in the task checkpoint. Distinguish model claims from controller-observed command results, only assign verified confidence when configured verification commands actually pass (or explicitly handle repositories with no verification commands), persist command results in the task checkpoint and execution history, and add tests covering misleading model claims and failed verification.",
@@ -1917,7 +1917,7 @@
       "id": "task_b77efde3d49941d3",
       "idempotency_key": "plan:43222a833c26ed8caaed5f0e",
       "last_error": null,
-      "last_updated": "2026-12-16T22:55:19Z",
+      "last_updated": "2026-12-16T22:55:22Z",
       "lock_expires_at": "2026-12-16T23:10:19Z",
       "lock_owner": "shift-2026-12-16-4-continuous-49924671128",
       "max_attempts": 3,
@@ -2025,5 +2025,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:55:20Z"
+  "updated_at": "2026-12-16T22:55:22Z"
 }
