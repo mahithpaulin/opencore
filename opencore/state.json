@@ -35,14 +35,14 @@
       "version": 17
     },
     "task_633d52d6b38e4680": {
-      "created_at": "2026-12-15T10:43:50Z",
+      "created_at": "2026-12-16T05:02:37Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-15-2-continuous-49518374902"
+        "attempt": 2,
+        "owner": "shift-2026-12-16-1-continuous-49721468539"
       },
-      "stage": "executing",
+      "stage": "claimed",
       "task_id": "task_633d52d6b38e4680",
-      "version": 17
+      "version": 1
     }
   },
   "events": [
@@ -696,7 +696,7 @@
       ]
     }
   ],
-  "revision": 129,
+  "revision": 130,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1029,17 +1029,17 @@
       "title": "Audit OpenCore against its active goals"
     },
     "task_633d52d6b38e4680": {
-      "attempts": 1,
+      "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-15T10:43:50Z",
+        "created_at": "2026-12-16T05:02:37Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-15-2-continuous-49518374902"
+          "attempt": 2,
+          "owner": "shift-2026-12-16-1-continuous-49721468539"
         },
-        "stage": "executing",
+        "stage": "claimed",
         "task_id": "task_633d52d6b38e4680",
-        "version": 17
+        "version": 1
       },
       "created_at": "2026-12-15T10:28:26Z",
       "description": "With `auto_pull_requests: false`, the controller can verify workspace edits and mark a task COMPLETED even though no durable code artifact is produced. Capture a bounded workspace diff for completed tasks that changed files and persist it as a reviewable patch or explicit no-change marker in durable state or the shift report. Do not push, open pull requests, or communicate externally. Add tests for both changed and unchanged tasks.",
@@ -1054,6 +1054,12 @@
           "error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331444021,\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"part\":{\"id\":\"prt_2794d6135001rNaExECLbKKTTv\",\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"messageID\":\"msg_2794d608f001gBimbG14GheRas\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
           "status": "FAILED",
           "timestamp": "2026-12-15T10:44:04Z"
+        },
+        {
+          "attempt": 2,
+          "owner": "shift-2026-12-16-1-continuous-49721468539",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-16T05:02:36Z"
         }
       ],
       "expected_result": "Completed code-changing tasks leave a durable reviewable patch referenced by the task or report; unchanged tasks are explicitly recorded as no-change; `python -m pytest -q` passes.",
@@ -1061,16 +1067,16 @@
       "id": "task_633d52d6b38e4680",
       "idempotency_key": "plan:d0386e9330d2e06c434b9027",
       "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331444021,\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"part\":{\"id\":\"prt_2794d6135001rNaExECLbKKTTv\",\"sessionID\":\"ses_d86b29f8fffes4icWTDYzBijhp\",\"messageID\":\"msg_2794d608f001gBimbG14GheRas\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
-      "last_updated": "2026-12-15T10:44:04Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-16T05:02:36Z",
+      "lock_expires_at": "2026-12-16T05:17:36Z",
+      "lock_owner": "shift-2026-12-16-1-continuous-49721468539",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-15T10:45:04Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "durability",
@@ -1079,5 +1085,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:02:35Z"
+  "updated_at": "2026-12-16T05:02:37Z"
 }
