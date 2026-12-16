@@ -467,6 +467,19 @@
       "source": "task:task_633d52d6b38e4680",
       "updated_at": "2026-12-16T15:49:02Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "OpenCode permission denials now classify as permanent and non-retryable for both parsed error events and nonzero-process stderr.",
+      "content_hash": "2d37ca1a0839dc8d15a7d99a11d924d05017b18c32c27ed2829b342f431e4f88",
+      "created_at": "2026-12-16T15:51:52Z",
+      "expires_at": "2027-12-16T15:51:52Z",
+      "id": "memory_f37d67edb13e491b",
+      "metadata": {},
+      "source": "task:task_73e1b3963d284892",
+      "updated_at": "2026-12-16T15:51:52Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -861,7 +874,7 @@
       ]
     }
   ],
-  "revision": 159,
+  "revision": 160,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1410,5 +1423,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:51:51Z"
+  "updated_at": "2026-12-16T15:51:53Z"
 }
