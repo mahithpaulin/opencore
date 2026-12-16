@@ -1138,6 +1138,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Deduplicate research notes in durable memory"
+    },
+    {
+      "body": "research note remains assumption: Deduplicate research notes in durable memory",
+      "created_at": "2026-12-16T23:03:50Z",
+      "delivered_to": [],
+      "id": "notification_23fcf695bb2640a4",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 4 had errors"
     }
   ],
   "reports": [
@@ -1600,7 +1609,7 @@
       ]
     }
   ],
-  "revision": 237,
+  "revision": 238,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2495,5 +2504,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:03:48Z"
+  "updated_at": "2026-12-16T23:03:50Z"
 }
