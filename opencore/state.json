@@ -843,6 +843,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Deduplicate planner proposals against active tasks across shifts"
+    },
+    {
+      "body": "Implemented durable controller-managed task change artifacts for verified tasks when pull-request automation is disabled. Captured patches include tracked and untracked changes, are secret-scanned and digest-addressed, and are stored via StateStore.write_report with execution-history metadata. Added a fresh-runner CLI review/patch command and documented restore workflow. Tests use a fake durable store to prove capture happens only after verification, survives a fresh store/runner, and can be reapplied with git apply.",
+      "created_at": "2026-12-16T22:55:16Z",
+      "delivered_to": [],
+      "id": "notification_39f21925382e4800",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Make verified task changes survive fresh-runner handoffs"
     }
   ],
   "reports": [
@@ -1224,7 +1233,7 @@
       ]
     }
   ],
-  "revision": 203,
+  "revision": 204,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2000,5 +2009,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:55:12Z"
+  "updated_at": "2026-12-16T22:55:17Z"
 }
