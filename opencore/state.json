@@ -2,12 +2,21 @@
   "agent_id": "opencore",
   "checkpoints": {
     "task_330034ce7087487e": {
-      "created_at": "2026-12-16T04:53:58Z",
+      "created_at": "2026-12-16T05:02:23Z",
       "data": {
         "attempt": 2,
-        "shift_run_id": "shift-2026-12-16-1-continuous-49721468539"
+        "files_changed": [
+          "agent/engine.py",
+          "agent/runtime/base.py",
+          "agent/runtime/opencode.py",
+          "tests/test_core.py"
+        ],
+        "implementation": "permission-denial evidence extraction, redaction, checkpoint/report persistence, and retry suppression verified",
+        "stage": "completed",
+        "task_id": "task_330034ce7087487e",
+        "tests_passed": 20
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_330034ce7087487e",
       "version": 20
     },
@@ -639,7 +648,7 @@
       ]
     }
   ],
-  "revision": 123,
+  "revision": 124,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -787,12 +796,21 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-16T04:53:58Z",
+        "created_at": "2026-12-16T05:02:23Z",
         "data": {
           "attempt": 2,
-          "shift_run_id": "shift-2026-12-16-1-continuous-49721468539"
+          "files_changed": [
+            "agent/engine.py",
+            "agent/runtime/base.py",
+            "agent/runtime/opencode.py",
+            "tests/test_core.py"
+          ],
+          "implementation": "permission-denial evidence extraction, redaction, checkpoint/report persistence, and retry suppression verified",
+          "stage": "completed",
+          "task_id": "task_330034ce7087487e",
+          "tests_passed": 20
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_330034ce7087487e",
         "version": 20
       },
@@ -822,7 +840,7 @@
       "id": "task_330034ce7087487e",
       "idempotency_key": "plan:33f907119103d3501541216d",
       "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797331424919,\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"part\":{\"id\":\"prt_2794d1697001yDMpHLBK7Uvsyf\",\"sessionID\":\"ses_d86b2ea2affeTgxx5L07DnD309\",\"messageID\":\"msg_2794d15f40016EyhnBO3LWDS92\",\"type\":\"step-start\",\"snapshot\":\"0ad1007d06a2cc3d7551d6e1dd563baa0bcbb...",
-      "last_updated": "2026-12-16T04:53:58Z",
+      "last_updated": "2026-12-16T05:02:23Z",
       "lock_expires_at": "2026-12-16T05:08:55Z",
       "lock_owner": "shift-2026-12-16-1-continuous-49721468539",
       "max_attempts": 3,
@@ -1007,5 +1025,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T04:53:58Z"
+  "updated_at": "2026-12-16T05:02:23Z"
 }
