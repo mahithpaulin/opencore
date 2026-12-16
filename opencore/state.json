@@ -47,6 +47,16 @@
       "task_id": "task_633d52d6b38e4680",
       "version": 22
     },
+    "task_6bf11734ba0b46c2": {
+      "created_at": "2026-12-16T22:50:53Z",
+      "data": {
+        "description": "When auto_pull_requests is false, _prepare_pull_request returns without persisting workspace edits, so completed work is discarded with the ephemeral runner. Implement a durable, controller-managed task-change artifact (for example a patch/journal stored through StateStore.write_report or a dedicated branch) and document or automate how the next runner restores or reviews it. Add tests with a fake durable store proving changes are captured only after verification and remain available to a fresh runner.",
+        "expected_result": "Verified task diffs are captured durably when PR automation is disabled, and a test proves a fresh runner can recover or inspect them without losing work."
+      },
+      "stage": "created",
+      "task_id": "task_6bf11734ba0b46c2",
+      "version": 1
+    },
     "task_73e1b3963d284892": {
       "created_at": "2026-12-16T15:51:47Z",
       "data": {
@@ -1143,7 +1153,7 @@
       ]
     }
   ],
-  "revision": 192,
+  "revision": 193,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1599,6 +1609,36 @@
       ],
       "title": "Preserve completed task changes when PR automation is off"
     },
+    "task_6bf11734ba0b46c2": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-16T22:50:53Z",
+      "description": "When auto_pull_requests is false, _prepare_pull_request returns without persisting workspace edits, so completed work is discarded with the ephemeral runner. Implement a durable, controller-managed task-change artifact (for example a patch/journal stored through StateStore.write_report or a dedicated branch) and document or automate how the next runner restores or reviews it. Add tests with a fake durable store proving changes are captured only after verification and remain available to a fresh runner.",
+      "execution_history": [],
+      "expected_result": "Verified task diffs are captured durably when PR automation is disabled, and a test proves a fresh runner can recover or inspect them without losing work.",
+      "goal_id": "goal-operational",
+      "id": "task_6bf11734ba0b46c2",
+      "idempotency_key": "plan:bf64af08bfef05e480030149",
+      "last_error": null,
+      "last_updated": "2026-12-16T22:50:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 96,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "durability",
+        "handoff",
+        "operations",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Make verified task changes survive fresh-runner handoffs"
+    },
     "task_73e1b3963d284892": {
       "attempts": 1,
       "branch": null,
@@ -1775,5 +1815,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:48:46Z"
+  "updated_at": "2026-12-16T22:50:53Z"
 }
