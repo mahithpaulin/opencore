@@ -65,12 +65,17 @@
       "version": 22
     },
     "task_acfba4371d274a0f": {
-      "created_at": "2026-12-16T15:53:11Z",
+      "created_at": "2026-12-16T15:54:04Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-16-3-continuous-49836397590"
+        "data": {
+          "tests_passed": 25
+        },
+        "shift_run_id": "shift-2026-12-16-3-continuous-49836397590",
+        "stage": "completed",
+        "task_id": "task_acfba4371d274a0f"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_acfba4371d274a0f",
       "version": 22
     },
@@ -977,7 +982,7 @@
       ]
     }
   ],
-  "revision": 174,
+  "revision": 175,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1469,12 +1474,17 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-16T15:53:11Z",
+        "created_at": "2026-12-16T15:54:04Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-16-3-continuous-49836397590"
+          "data": {
+            "tests_passed": 25
+          },
+          "shift_run_id": "shift-2026-12-16-3-continuous-49836397590",
+          "stage": "completed",
+          "task_id": "task_acfba4371d274a0f"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_acfba4371d274a0f",
         "version": 22
       },
@@ -1493,7 +1503,7 @@
       "id": "task_acfba4371d274a0f",
       "idempotency_key": "plan:5a126c8f82a86f237461dce5",
       "last_error": null,
-      "last_updated": "2026-12-16T15:53:11Z",
+      "last_updated": "2026-12-16T15:54:04Z",
       "lock_expires_at": "2026-12-16T16:08:07Z",
       "lock_owner": "shift-2026-12-16-3-continuous-49836397590",
       "max_attempts": 3,
@@ -1571,5 +1581,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:53:11Z"
+  "updated_at": "2026-12-16T15:54:04Z"
 }
