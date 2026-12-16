@@ -133,12 +133,12 @@
       "version": 24
     },
     "task_c3a576d285384440": {
-      "created_at": "2026-12-16T22:51:03Z",
+      "created_at": "2026-12-16T23:00:34Z",
       "data": {
-        "description": "ResearchService.record_note appends a fresh MemoryRecord directly, bypassing MemoryService content-hash deduplication, so repeated or retried research tasks can accumulate duplicate knowledge entries. Route research memory writes through deterministic dedup or update behavior keyed by topic and content or note id, preserve source and hypothesis metadata, and add a rerun regression test.",
-        "expected_result": "Repeated research tasks update one durable knowledge record instead of creating duplicate memory entries."
+        "attempt": 1,
+        "owner": "shift-2026-12-16-4-continuous-49924671128"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_c3a576d285384440",
       "version": 1
     },
@@ -1389,7 +1389,7 @@
       ]
     }
   ],
-  "revision": 223,
+  "revision": 224,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2141,27 +2141,43 @@
       "title": "Require controller-run verification before marking findings verified"
     },
     "task_c3a576d285384440": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-16T23:00:34Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-16-4-continuous-49924671128"
+        },
+        "stage": "claimed",
+        "task_id": "task_c3a576d285384440",
+        "version": 1
+      },
       "created_at": "2026-12-16T22:51:03Z",
       "description": "ResearchService.record_note appends a fresh MemoryRecord directly, bypassing MemoryService content-hash deduplication, so repeated or retried research tasks can accumulate duplicate knowledge entries. Route research memory writes through deterministic dedup or update behavior keyed by topic and content or note id, preserve source and hypothesis metadata, and add a rerun regression test.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-16-4-continuous-49924671128",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-16T23:00:33Z"
+        }
+      ],
       "expected_result": "Repeated research tasks update one durable knowledge record instead of creating duplicate memory entries.",
       "goal_id": "goal-research",
       "id": "task_c3a576d285384440",
       "idempotency_key": "plan:614bf358d627adad074048d0",
       "last_error": null,
-      "last_updated": "2026-12-16T22:51:03Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-16T23:00:33Z",
+      "lock_expires_at": "2026-12-16T23:15:33Z",
+      "lock_owner": "shift-2026-12-16-4-continuous-49924671128",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 62,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "research",
         "memory",
@@ -2230,5 +2246,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:00:31Z"
+  "updated_at": "2026-12-16T23:00:34Z"
 }
