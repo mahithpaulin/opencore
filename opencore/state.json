@@ -762,6 +762,19 @@
       "source": "task:task_b77efde3d49941d3",
       "updated_at": "2026-12-16T22:57:21Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Verification evidence is persisted both to a `verification` task checkpoint and an execution-history `verification` event, including failed verification runs.",
+      "content_hash": "5476ecdbf2a79fc58ff97789dbff5fe9fc24727e32deaaab8f190abc00e4192f",
+      "created_at": "2026-12-16T22:57:24Z",
+      "expires_at": "2027-12-16T22:57:24Z",
+      "id": "memory_cac409f6e94447ab",
+      "metadata": {},
+      "source": "task:task_b77efde3d49941d3",
+      "updated_at": "2026-12-16T22:57:24Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1271,7 +1284,7 @@
       ]
     }
   ],
-  "revision": 210,
+  "revision": 211,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2081,5 +2094,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T22:57:22Z"
+  "updated_at": "2026-12-16T22:57:25Z"
 }
