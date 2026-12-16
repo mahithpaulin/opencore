@@ -421,6 +421,19 @@
       "source": "task:task_330034ce7087487e",
       "updated_at": "2026-12-16T05:02:30Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Shift engine previously marked tasks COMPLETED after verification without preserving any workspace diff when auto_pull_requests was false.",
+      "content_hash": "328e53a80f4dc662f8df5d5d1c799c93f6681749ffb885a7484b3cf1e93121bf",
+      "created_at": "2026-12-16T15:48:57Z",
+      "expires_at": "2027-12-16T15:48:57Z",
+      "id": "memory_230168ed877646e7",
+      "metadata": {},
+      "source": "task:task_633d52d6b38e4680",
+      "updated_at": "2026-12-16T15:48:57Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -806,7 +819,7 @@
       ]
     }
   ],
-  "revision": 151,
+  "revision": 152,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1326,5 +1339,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:48:56Z"
+  "updated_at": "2026-12-16T15:48:58Z"
 }
