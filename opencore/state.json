@@ -75,12 +75,19 @@
       "version": 1
     },
     "task_cae4e61f9af94600": {
-      "created_at": "2026-12-16T15:52:11Z",
+      "created_at": "2026-12-16T15:52:50Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-16-3-continuous-49836397590"
+        "created_at": "2026-12-16T15:52:11Z",
+        "data": {
+          "attempt": 1,
+          "result": "prompt_path_constraint_added_and_verified",
+          "shift_run_id": "shift-2026-12-16-3-continuous-49836397590"
+        },
+        "stage": "completed",
+        "task_id": "task_cae4e61f9af94600",
+        "version": 23
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_cae4e61f9af94600",
       "version": 22
     }
@@ -922,7 +929,7 @@
       ]
     }
   ],
-  "revision": 166,
+  "revision": 167,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1444,12 +1451,19 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-16T15:52:11Z",
+        "created_at": "2026-12-16T15:52:50Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-16-3-continuous-49836397590"
+          "created_at": "2026-12-16T15:52:11Z",
+          "data": {
+            "attempt": 1,
+            "result": "prompt_path_constraint_added_and_verified",
+            "shift_run_id": "shift-2026-12-16-3-continuous-49836397590"
+          },
+          "stage": "completed",
+          "task_id": "task_cae4e61f9af94600",
+          "version": 23
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_cae4e61f9af94600",
         "version": 22
       },
@@ -1468,7 +1482,7 @@
       "id": "task_cae4e61f9af94600",
       "idempotency_key": "plan:bd4104ae23138b4f08851e52",
       "last_error": null,
-      "last_updated": "2026-12-16T15:52:11Z",
+      "last_updated": "2026-12-16T15:52:50Z",
       "lock_expires_at": "2026-12-16T16:07:07Z",
       "lock_owner": "shift-2026-12-16-3-continuous-49836397590",
       "max_attempts": 3,
@@ -1487,5 +1501,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T15:52:11Z"
+  "updated_at": "2026-12-16T15:52:50Z"
 }
