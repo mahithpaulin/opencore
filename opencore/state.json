@@ -354,6 +354,19 @@
       "source": "task:task_330034ce7087487e",
       "updated_at": "2026-12-16T05:02:29Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "OpenCode permission errors can arrive as parsed error events or nonzero process stderr; both paths now classify permanent denials as non-retryable.",
+      "content_hash": "b2a2a1fcafc5108efee0b5d3a73f62a5ad4471c085862e280172be77c4154f0f",
+      "created_at": "2026-12-16T05:02:30Z",
+      "expires_at": "2027-12-16T05:02:30Z",
+      "id": "memory_8b56bf680e274061",
+      "metadata": {},
+      "source": "task:task_330034ce7087487e",
+      "updated_at": "2026-12-16T05:02:30Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -674,7 +687,7 @@
       ]
     }
   ],
-  "revision": 127,
+  "revision": 128,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1057,5 +1070,5 @@
       "title": "Preserve completed task changes when PR automation is off"
     }
   },
-  "updated_at": "2026-12-16T05:02:29Z"
+  "updated_at": "2026-12-16T05:02:31Z"
 }
