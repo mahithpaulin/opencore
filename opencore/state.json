@@ -3510,7 +3510,7 @@
       ]
     }
   ],
-  "revision": 488,
+  "revision": 489,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5324,6 +5324,12 @@
           "owner": "shift-2026-12-17-4-continuous-50181825756",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T23:23:41Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added MemoryService.remember_keyed for keyed upsert/refresh of prompt-seeded memory, switched ShiftEngine._seed_context to use it, and added tests covering content refresh, no-op idempotence, and fresh-runner reload.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T23:25:38Z"
         }
       ],
       "expected_result": "Changed prompt files are reflected in durable identity memory on the next shift; unchanged prompts do not churn state; tests and full suite pass.",
@@ -5331,16 +5337,16 @@
       "id": "task_b5dd47e861af4cbf",
       "idempotency_key": "plan:6566a92e5ab5c9336131558f",
       "last_error": null,
-      "last_updated": "2026-12-17T23:25:34Z",
-      "lock_expires_at": "2026-12-17T23:38:41Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
+      "last_updated": "2026-12-17T23:25:38Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 61,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added MemoryService.remember_keyed for keyed upsert/refresh of prompt-seeded memory, switched ShiftEngine._seed_context to use it, and added tests covering content refresh, no-op idempotence, and fresh-runner reload.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "memory",
         "identity",
@@ -5860,5 +5866,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:25:34Z"
+  "updated_at": "2026-12-17T23:25:38Z"
 }
