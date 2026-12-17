@@ -1319,6 +1319,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Persist verified task workspace patches across fresh-runner handoffs"
+    },
+    {
+      "body": "Hardened ShiftEngine._save_result field normalization so string, null, mapping, and mixed-type values cannot crash a shift or produce per-character entries, while preserving structured verification evidence. Added regression tests; full suite passes.",
+      "created_at": "2026-12-17T03:08:04Z",
+      "delivered_to": [],
+      "id": "notification_adca90463e7749fa",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Harden task result parsing against malformed model fields"
     }
   ],
   "reports": [
@@ -1781,7 +1790,7 @@
       ]
     }
   ],
-  "revision": 267,
+  "revision": 268,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2894,5 +2903,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:08:00Z"
+  "updated_at": "2026-12-17T03:08:05Z"
 }
