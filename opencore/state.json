@@ -2078,7 +2078,7 @@
       ]
     }
   ],
-  "revision": 298,
+  "revision": 299,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3314,5 +3314,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:17:41Z"
+  "updated_at": "2026-12-17T09:01:55Z"
 }
