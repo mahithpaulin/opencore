@@ -2361,6 +2361,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Require an explicit structured result before completing a task"
+    },
+    {
+      "body": "Enforced task lease ownership on execution-time mutations. TaskService now requires the caller's owner to match task.lock_owner for update_status/complete/fail/checkpoint/append_execution (and block/request_approval/cancel), raising TaskOwnershipError before any state change. append_execution still permits post-completion audit entries on terminal tasks. ShiftEngine now threads the active shift run id as owner through checkpoint, fail, complete, block, request_approval, and the post-completion append_execution. Added tests for stale-owner rejection, reclaimed-task behavior, missing ownership, current-owner completion/failure/checkpoint, and post-completion audit legality.",
+      "created_at": "2026-12-17T20:23:51Z",
+      "delivered_to": [],
+      "id": "notification_7f2cbc87e8584f21",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Enforce task lease ownership on execution-time task mutations"
     }
   ],
   "reports": [
@@ -3117,7 +3126,7 @@
       ]
     }
   ],
-  "revision": 445,
+  "revision": 446,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5229,5 +5238,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:23:47Z"
+  "updated_at": "2026-12-17T20:23:51Z"
 }
