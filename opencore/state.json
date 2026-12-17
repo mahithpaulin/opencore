@@ -38,6 +38,16 @@
       "task_id": "task_1d3d5849c6914a9e",
       "version": 28
     },
+    "task_32f462dfe9fb48c9": {
+      "created_at": "2026-12-17T20:03:07Z",
+      "data": {
+        "description": "In agent/engine.py, ShiftEngine.run currently substitutes a COMPLETED status when a successful runtime response has no structured payload, and _save_result defaults a missing status to COMPLETED. This lets plain-text or malformed model output complete tasks, persist findings, and trigger notifications. Reject missing, non-dict, or status-less structured results as bounded retryable task failures before _save_result, while preserving valid structured results and planner fallback behavior. Add unit tests for plain text, non-dict JSON, missing status, and valid COMPLETED output.",
+        "expected_result": "A task cannot reach COMPLETED without an explicit supported structured status; invalid or absent result payloads fail safely with tests covering each case."
+      },
+      "stage": "created",
+      "task_id": "task_32f462dfe9fb48c9",
+      "version": 1
+    },
     "task_330034ce7087487e": {
       "created_at": "2026-12-16T05:02:23Z",
       "data": {
@@ -2715,7 +2725,7 @@
       ]
     }
   ],
-  "revision": 393,
+  "revision": 394,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3148,6 +3158,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Strip credentials from verification subprocess environment"
+    },
+    "task_32f462dfe9fb48c9": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T20:03:07Z",
+      "description": "In agent/engine.py, ShiftEngine.run currently substitutes a COMPLETED status when a successful runtime response has no structured payload, and _save_result defaults a missing status to COMPLETED. This lets plain-text or malformed model output complete tasks, persist findings, and trigger notifications. Reject missing, non-dict, or status-less structured results as bounded retryable task failures before _save_result, while preserving valid structured results and planner fallback behavior. Add unit tests for plain text, non-dict JSON, missing status, and valid COMPLETED output.",
+      "execution_history": [],
+      "expected_result": "A task cannot reach COMPLETED without an explicit supported structured status; invalid or absent result payloads fail safely with tests covering each case.",
+      "goal_id": "goal-operational",
+      "id": "task_32f462dfe9fb48c9",
+      "idempotency_key": "plan:17a3798ee2624a719a10ca73",
+      "last_error": null,
+      "last_updated": "2026-12-17T20:03:07Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 69,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "runtime",
+        "state",
+        "validation",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Require an explicit structured result before completing a task"
     },
     "task_330034ce7087487e": {
       "attempts": 2,
@@ -4522,5 +4562,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T19:59:50Z"
+  "updated_at": "2026-12-17T20:03:07Z"
 }
