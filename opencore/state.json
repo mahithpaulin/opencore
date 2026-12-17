@@ -2444,6 +2444,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Enforce task lease ownership on execution-time task mutations"
+    },
+    {
+      "body": "Dry-run shifts now execute against an isolated in-memory state store instead of the durable store. Durable state, leases, shift runs, report appends, and durable report writes are never touched, while prompt/report assembly still runs locally and a local validation report is written. Normal runs keep using the supplied durable store unchanged.",
+      "created_at": "2026-12-17T20:26:39Z",
+      "delivered_to": [],
+      "id": "notification_94a08a5e00cc465e",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Keep dry-run shifts from mutating durable state"
     }
   ],
   "reports": [
@@ -3200,7 +3209,7 @@
       ]
     }
   ],
-  "revision": 455,
+  "revision": 456,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5343,5 +5352,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:26:36Z"
+  "updated_at": "2026-12-17T20:26:40Z"
 }
