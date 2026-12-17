@@ -2520,6 +2520,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Bound repository observations as valid JSON before planner injection"
+    },
+    {
+      "body": "Retry transient durable state failures with bounded backoff: opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/memory/base.py Did you mean one of these? /home/runner/work/opencore/opencore/agent/memory/supabase.py",
+      "created_at": "2026-12-17T20:30:26Z",
+      "delivered_to": [],
+      "id": "notification_56d79813074e4c60",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 4 had errors"
     }
   ],
   "reports": [
@@ -3413,7 +3422,7 @@
       ]
     }
   ],
-  "revision": 466,
+  "revision": 467,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5610,5 +5619,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:30:24Z"
+  "updated_at": "2026-12-17T20:30:26Z"
 }
