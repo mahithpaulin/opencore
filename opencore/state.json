@@ -2245,6 +2245,19 @@
       "source": "task:task_bcd0f3e5b4a14c07",
       "updated_at": "2026-12-17T23:23:30Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "LocalStateStore does not persist when the mutator raises, and validation occurs before task mutation, so state remains unchanged on invalid input.",
+      "content_hash": "70b396bacf4630ac093e14eb84ebcf00889cd7b76b1c227683aa095b369a8384",
+      "created_at": "2026-12-17T23:23:33Z",
+      "expires_at": "2027-12-17T23:23:33Z",
+      "id": "memory_4c60056c31a948b8",
+      "metadata": {},
+      "source": "task:task_bcd0f3e5b4a14c07",
+      "updated_at": "2026-12-17T23:23:33Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3482,7 +3495,7 @@
       ]
     }
   ],
-  "revision": 483,
+  "revision": 484,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5810,5 +5823,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:23:31Z"
+  "updated_at": "2026-12-17T23:23:34Z"
 }
