@@ -321,12 +321,12 @@
       "version": 24
     },
     "task_9f4913af4d334d8e": {
-      "created_at": "2026-12-17T20:03:16Z",
+      "created_at": "2026-12-17T20:26:43Z",
       "data": {
-        "description": "agent/engine.py serializes repository snapshots and truncates the JSON text at 30000 characters, which can cut mid-structure and produce invalid or partial JSON in the planner prompt. Replace raw string slicing with a deterministic structural bound over repository count, list lengths, and field text with explicit truncation markers so the observation section is always valid, bounded JSON. Keep the untrusted-data framing and add tests with oversized snapshots and multi-repository payloads.",
-        "expected_result": "Planner repository observations remain valid JSON under a fixed size budget, with deterministic truncation and tests covering oversized input."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-4-continuous-50144554084"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_9f4913af4d334d8e",
       "version": 1
     },
@@ -3209,7 +3209,7 @@
       ]
     }
   ],
-  "revision": 456,
+  "revision": 457,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4753,27 +4753,43 @@
       "title": "Harden planner output parsing against malformed proposals"
     },
     "task_9f4913af4d334d8e": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T20:26:43Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50144554084"
+        },
+        "stage": "claimed",
+        "task_id": "task_9f4913af4d334d8e",
+        "version": 1
+      },
       "created_at": "2026-12-17T20:03:16Z",
       "description": "agent/engine.py serializes repository snapshots and truncates the JSON text at 30000 characters, which can cut mid-structure and produce invalid or partial JSON in the planner prompt. Replace raw string slicing with a deterministic structural bound over repository count, list lengths, and field text with explicit truncation markers so the observation section is always valid, bounded JSON. Keep the untrusted-data framing and add tests with oversized snapshots and multi-repository payloads.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50144554084",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T20:26:42Z"
+        }
+      ],
       "expected_result": "Planner repository observations remain valid JSON under a fixed size budget, with deterministic truncation and tests covering oversized input.",
       "goal_id": "goal-operational",
       "id": "task_9f4913af4d334d8e",
       "idempotency_key": "plan:7021ff1bd2852feba3607c37",
       "last_error": null,
-      "last_updated": "2026-12-17T20:03:16Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T20:26:42Z",
+      "lock_expires_at": "2026-12-17T20:41:42Z",
+      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 64,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "prompt",
         "reliability",
@@ -5352,5 +5368,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:26:40Z"
+  "updated_at": "2026-12-17T20:26:43Z"
 }
