@@ -2169,6 +2169,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Bound persisted shift-run history and report payload sizes"
+    },
+    {
+      "body": "Verified the bounded retry implementation for GitStateStore and SupabaseStateStore (present in working tree from prior attempts). Safe reads and re-read/rerun mutations retry transient 5xx/timeout/rate-limit failures with capped exponential backoff; 401/403(non-rate-limit)/400/422 and corrupt-state errors fail immediately. Retry configuration is wired through config/agent.yaml and agent/storage.py. All 19 new retry tests and the full 38-test suite pass. No additional edits were required this shift.",
+      "created_at": "2026-12-17T20:16:02Z",
+      "delivered_to": [],
+      "id": "notification_669ae2f84bbe479f",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Retry transient durable state failures with bounded backoff"
     }
   ],
   "reports": [
@@ -2925,7 +2934,7 @@
       ]
     }
   ],
-  "revision": 419,
+  "revision": 420,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4949,5 +4958,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:15:59Z"
+  "updated_at": "2026-12-17T20:16:03Z"
 }
