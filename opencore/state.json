@@ -161,12 +161,32 @@
       "version": 24
     },
     "task_6cedcc5c76ba47fd": {
-      "created_at": "2026-12-17T20:10:31Z",
+      "created_at": "2026-12-17T20:14:14Z",
       "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+        "created_at": "2026-12-17T20:10:31Z",
+        "data": {
+          "attempt": 2,
+          "changed_files": [
+            "agent/domain.py",
+            "tests/test_core.py"
+          ],
+          "preexisting_unrelated_changes_left_untouched": [
+            "agent/memory/git.py",
+            "agent/memory/supabase.py",
+            "agent/state.py",
+            "agent/storage.py",
+            "config/agent.yaml",
+            "tests/test_state_retries.py"
+          ],
+          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084",
+          "status": "completed",
+          "verification": "38 passed"
+        },
+        "stage": "completed",
+        "task_id": "task_6cedcc5c76ba47fd",
+        "version": 34
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_6cedcc5c76ba47fd",
       "version": 33
     },
@@ -2765,7 +2785,7 @@
       ]
     }
   ],
-  "revision": 403,
+  "revision": 404,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3771,12 +3791,32 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:10:31Z",
+        "created_at": "2026-12-17T20:14:14Z",
         "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+          "created_at": "2026-12-17T20:10:31Z",
+          "data": {
+            "attempt": 2,
+            "changed_files": [
+              "agent/domain.py",
+              "tests/test_core.py"
+            ],
+            "preexisting_unrelated_changes_left_untouched": [
+              "agent/memory/git.py",
+              "agent/memory/supabase.py",
+              "agent/state.py",
+              "agent/storage.py",
+              "config/agent.yaml",
+              "tests/test_state_retries.py"
+            ],
+            "shift_run_id": "shift-2026-12-17-4-continuous-50144554084",
+            "status": "completed",
+            "verification": "38 passed"
+          },
+          "stage": "completed",
+          "task_id": "task_6cedcc5c76ba47fd",
+          "version": 34
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_6cedcc5c76ba47fd",
         "version": 33
       },
@@ -3806,7 +3846,7 @@
       "id": "task_6cedcc5c76ba47fd",
       "idempotency_key": "plan:fec5aa23ae9921c1b061610d",
       "last_error": "worker lease expired; task recovered",
-      "last_updated": "2026-12-17T20:10:31Z",
+      "last_updated": "2026-12-17T20:14:14Z",
       "lock_expires_at": "2026-12-17T20:25:28Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -4737,5 +4777,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:10:31Z"
+  "updated_at": "2026-12-17T20:14:14Z"
 }
