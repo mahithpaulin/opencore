@@ -2990,7 +2990,7 @@
       ]
     }
   ],
-  "revision": 431,
+  "revision": 432,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3481,6 +3481,12 @@
           "owner": "shift-2026-12-17-4-continuous-50144554084",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T20:19:42Z"
+        },
+        {
+          "error": null,
+          "result_summary": "ShiftEngine now rejects missing, non-dict, or status-less structured task results as bounded retryable task failures before _save_result, and _save_result no longer defaults a missing status to COMPLETED. Added unit tests for plain text, non-dict JSON, missing status, and valid COMPLETED output; full suite passes (49 passed).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T20:21:05Z"
         }
       ],
       "expected_result": "A task cannot reach COMPLETED without an explicit supported structured status; invalid or absent result payloads fail safely with tests covering each case.",
@@ -3488,16 +3494,16 @@
       "id": "task_32f462dfe9fb48c9",
       "idempotency_key": "plan:17a3798ee2624a719a10ca73",
       "last_error": null,
-      "last_updated": "2026-12-17T20:21:01Z",
-      "lock_expires_at": "2026-12-17T20:34:42Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
+      "last_updated": "2026-12-17T20:21:05Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 69,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "ShiftEngine now rejects missing, non-dict, or status-less structured task results as bounded retryable task failures before _save_result, and _save_result no longer defaults a missing status to COMPLETED. Added unit tests for plain text, non-dict JSON, missing status, and valid COMPLETED output; full suite passes (49 passed).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "runtime",
         "state",
@@ -5060,5 +5066,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:21:01Z"
+  "updated_at": "2026-12-17T20:21:05Z"
 }
