@@ -27,6 +27,16 @@
       "task_id": "task_14385bf44cce4304",
       "version": 26
     },
+    "task_1d3d5849c6914a9e": {
+      "created_at": "2026-12-17T09:04:16Z",
+      "data": {
+        "description": "ShiftEngine._verify runs configured repository verification commands via subprocess.run without env filtering, so verification commands inherit controller secrets such as OPENCODE_API_KEY, GH_TOKEN, and SUPABASE keys. Add a shared environment-sanitizing helper that exposes only basic non-credential variables (PATH, HOME, locale, temp dirs, etc.) and use it for verification commands, while leaving the model runtime's configured credential behavior intact. Add tests that inject secret-named variables and assert they are absent from the verification environment.",
+        "expected_result": "Verification subprocesses run with a credential-stripped environment and tests confirm secret-named variables are not passed through."
+      },
+      "stage": "created",
+      "task_id": "task_1d3d5849c6914a9e",
+      "version": 1
+    },
     "task_330034ce7087487e": {
       "created_at": "2026-12-16T05:02:23Z",
       "data": {
@@ -2099,7 +2109,7 @@
       ]
     }
   ],
-  "revision": 307,
+  "revision": 308,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2419,6 +2429,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Persist notification deduplication across runner restarts"
+    },
+    "task_1d3d5849c6914a9e": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T09:04:16Z",
+      "description": "ShiftEngine._verify runs configured repository verification commands via subprocess.run without env filtering, so verification commands inherit controller secrets such as OPENCODE_API_KEY, GH_TOKEN, and SUPABASE keys. Add a shared environment-sanitizing helper that exposes only basic non-credential variables (PATH, HOME, locale, temp dirs, etc.) and use it for verification commands, while leaving the model runtime's configured credential behavior intact. Add tests that inject secret-named variables and assert they are absent from the verification environment.",
+      "execution_history": [],
+      "expected_result": "Verification subprocesses run with a credential-stripped environment and tests confirm secret-named variables are not passed through.",
+      "goal_id": "goal-improvement",
+      "id": "task_1d3d5849c6914a9e",
+      "idempotency_key": "plan:0f93e846a591ff1f532cc5dd",
+      "last_error": null,
+      "last_updated": "2026-12-17T09:04:16Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 84,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "security",
+        "verification",
+        "repo:mahithpaulin/opencore",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Strip credentials from verification subprocess environment"
     },
     "task_330034ce7087487e": {
       "attempts": 2,
@@ -3378,5 +3418,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:04:14Z"
+  "updated_at": "2026-12-17T09:04:16Z"
 }
