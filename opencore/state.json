@@ -2388,6 +2388,19 @@
       "source": "task:task_f49415b738404242",
       "updated_at": "2026-12-17T23:32:52Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Rejected splits leave both LocalStateStore and task state unchanged; successful splits clear parent lock ownership and expiry.",
+      "content_hash": "a97154fd43c1cc6d3c32dedd901658d454a17f0aae0695c5851f9fe6b0d2941c",
+      "created_at": "2026-12-17T23:32:55Z",
+      "expires_at": "2027-12-17T23:32:55Z",
+      "id": "memory_cc79bbba083d4934",
+      "metadata": {},
+      "source": "task:task_f49415b738404242",
+      "updated_at": "2026-12-17T23:32:55Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3652,7 +3665,7 @@
       ]
     }
   ],
-  "revision": 508,
+  "revision": 509,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6059,5 +6072,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:32:53Z"
+  "updated_at": "2026-12-17T23:32:56Z"
 }
