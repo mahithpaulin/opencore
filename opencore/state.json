@@ -118,12 +118,24 @@
       "version": 22
     },
     "task_9815bc6472ee42f9": {
-      "created_at": "2026-12-17T03:12:37Z",
+      "created_at": "2026-12-17T03:14:12Z",
       "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-17-1-continuous-49963471428"
+        "created_at": "2026-12-17T03:14:02Z",
+        "data": {
+          "attempt": 2,
+          "files": [
+            "agent/memory/service.py",
+            "agent/goals/service.py",
+            "tests/test_core.py"
+          ],
+          "shift_run_id": "shift-2026-12-17-1-continuous-49963471428",
+          "tests_passed": 34
+        },
+        "stage": "completed",
+        "task_id": "task_9815bc6472ee42f9",
+        "version": 27
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_9815bc6472ee42f9",
       "version": 26
     },
@@ -1880,7 +1892,7 @@
       ]
     }
   ],
-  "revision": 283,
+  "revision": 284,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2607,12 +2619,24 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T03:12:37Z",
+        "created_at": "2026-12-17T03:14:12Z",
         "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-17-1-continuous-49963471428"
+          "created_at": "2026-12-17T03:14:02Z",
+          "data": {
+            "attempt": 2,
+            "files": [
+              "agent/memory/service.py",
+              "agent/goals/service.py",
+              "tests/test_core.py"
+            ],
+            "shift_run_id": "shift-2026-12-17-1-continuous-49963471428",
+            "tests_passed": 34
+          },
+          "stage": "completed",
+          "task_id": "task_9815bc6472ee42f9",
+          "version": 27
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_9815bc6472ee42f9",
         "version": 26
       },
@@ -2642,7 +2666,7 @@
       "id": "task_9815bc6472ee42f9",
       "idempotency_key": "plan:16c1498a224ecb2b556c89c1",
       "last_error": "opencode model failure: Could not find oldString in tests/test_core.py. It must match exactly, including whitespace and indentation. newString is already in the file, so this edit may already be applied.",
-      "last_updated": "2026-12-17T03:12:37Z",
+      "last_updated": "2026-12-17T03:14:12Z",
       "lock_expires_at": "2026-12-17T03:27:34Z",
       "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
       "max_attempts": 3,
@@ -3058,5 +3082,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:12:37Z"
+  "updated_at": "2026-12-17T03:14:12Z"
 }
