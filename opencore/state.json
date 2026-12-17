@@ -49,12 +49,18 @@
       "version": 1
     },
     "task_32f462dfe9fb48c9": {
-      "created_at": "2026-12-17T20:19:45Z",
+      "created_at": "2026-12-17T20:21:01Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+        "created_at": "2026-12-17T20:19:45Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+        },
+        "stage": "completed",
+        "task_id": "task_32f462dfe9fb48c9",
+        "version": 34
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_32f462dfe9fb48c9",
       "version": 33
     },
@@ -2984,7 +2990,7 @@
       ]
     }
   ],
-  "revision": 430,
+  "revision": 431,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3452,12 +3458,18 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:19:45Z",
+        "created_at": "2026-12-17T20:21:01Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+          "created_at": "2026-12-17T20:19:45Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+          },
+          "stage": "completed",
+          "task_id": "task_32f462dfe9fb48c9",
+          "version": 34
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_32f462dfe9fb48c9",
         "version": 33
       },
@@ -3476,7 +3488,7 @@
       "id": "task_32f462dfe9fb48c9",
       "idempotency_key": "plan:17a3798ee2624a719a10ca73",
       "last_error": null,
-      "last_updated": "2026-12-17T20:19:45Z",
+      "last_updated": "2026-12-17T20:21:01Z",
       "lock_expires_at": "2026-12-17T20:34:42Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -5048,5 +5060,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:19:45Z"
+  "updated_at": "2026-12-17T20:21:01Z"
 }
