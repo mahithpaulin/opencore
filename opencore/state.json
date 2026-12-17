@@ -2264,6 +2264,19 @@
       "source": "task:task_bcd0f3e5b4a14c07",
       "updated_at": "2026-12-17T23:23:33Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "remember_once returned existing keyed records without comparing content, so edited prompts never refreshed durable identity memory.",
+      "content_hash": "dc49d5366355e569810c3ebcb16b86cb466b28a8340dc79dafffa229ecd29767",
+      "created_at": "2026-12-17T23:25:39Z",
+      "expires_at": "2027-12-17T23:25:39Z",
+      "id": "memory_f56be909f57441c3",
+      "metadata": {},
+      "source": "task:task_b5dd47e861af4cbf",
+      "updated_at": "2026-12-17T23:25:39Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3510,7 +3523,7 @@
       ]
     }
   ],
-  "revision": 489,
+  "revision": 490,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5866,5 +5879,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:25:38Z"
+  "updated_at": "2026-12-17T23:25:40Z"
 }
