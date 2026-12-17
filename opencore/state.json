@@ -1675,7 +1675,7 @@
       ]
     }
   ],
-  "revision": 254,
+  "revision": 255,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2140,6 +2140,12 @@
           "owner": "shift-2026-12-17-1-continuous-49963471428",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T02:58:58Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added durable workspace patch capture/restore backed by the existing state backend. Verified completed tasks now have their workspace diff captured after controller verification, and pending patches are safely replayed at shift start on fresh runners without pushing or merging main. Conflicts and apply failures are recorded without mutating the workspace.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T03:03:53Z"
         }
       ],
       "expected_result": "Verified task edits are durably captured after controller verification and restored on the next fresh runner, with tests proving capture, replay, and safe conflict handling; main is never pushed or merged directly.",
@@ -2147,16 +2153,16 @@
       "id": "task_50d0585939574cf4",
       "idempotency_key": "plan:cf1bc3b17eb44b4d61f1fb3a",
       "last_error": null,
-      "last_updated": "2026-12-17T03:03:49Z",
-      "lock_expires_at": "2026-12-17T03:13:58Z",
-      "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
+      "last_updated": "2026-12-17T03:03:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 99,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added durable workspace patch capture/restore backed by the existing state backend. Verified completed tasks now have their workspace diff captured after controller verification, and pending patches are safely replayed at shift start on fresh runners without pushing or merging main. Conflicts and apply failures are recorded without mutating the workspace.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "fresh-runner",
         "persistence",
@@ -2754,5 +2760,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:03:49Z"
+  "updated_at": "2026-12-17T03:03:53Z"
 }
