@@ -427,12 +427,14 @@
       "version": 22
     },
     "task_cc6ea6f9c42243dc": {
-      "created_at": "2026-12-17T20:16:08Z",
+      "created_at": "2026-12-17T20:19:26Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+        "stage": "completed",
+        "summary": "Durable memory write bounds implemented and verified.",
+        "task_id": "task_cc6ea6f9c42243dc"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_cc6ea6f9c42243dc",
       "version": 33
     },
@@ -2934,7 +2936,7 @@
       ]
     }
   ],
-  "revision": 422,
+  "revision": 423,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4811,12 +4813,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:16:08Z",
+        "created_at": "2026-12-17T20:19:26Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+          "stage": "completed",
+          "summary": "Durable memory write bounds implemented and verified.",
+          "task_id": "task_cc6ea6f9c42243dc"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_cc6ea6f9c42243dc",
         "version": 33
       },
@@ -4835,7 +4839,7 @@
       "id": "task_cc6ea6f9c42243dc",
       "idempotency_key": "plan:ae49bac518b0bcb6f18276d4",
       "last_error": null,
-      "last_updated": "2026-12-17T20:16:08Z",
+      "last_updated": "2026-12-17T20:19:26Z",
       "lock_expires_at": "2026-12-17T20:31:04Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -4974,5 +4978,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:16:08Z"
+  "updated_at": "2026-12-17T20:19:26Z"
 }
