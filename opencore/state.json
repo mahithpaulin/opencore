@@ -1446,6 +1446,19 @@
       "source": "task:task_e0a19c2db15c48f1",
       "updated_at": "2026-12-17T09:07:37Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "MemoryService.context now enforces configurable context_max_chars (default 12000) and context_record_chars (default 2000) from config/agent.yaml, with safe bounded integer parsing.",
+      "content_hash": "993c292e95bbeb427233f9ea1f2d14a8a672b84723e51becb43f266764af439a",
+      "created_at": "2026-12-17T09:08:41Z",
+      "expires_at": "2027-12-17T09:08:41Z",
+      "id": "memory_c7ee09252d31459e",
+      "metadata": {},
+      "source": "task:task_eb88a2a4572c4ca5",
+      "updated_at": "2026-12-17T09:08:41Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2228,7 +2241,7 @@
       ]
     }
   ],
-  "revision": 330,
+  "revision": 331,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3689,5 +3702,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:08:39Z"
+  "updated_at": "2026-12-17T09:08:41Z"
 }
