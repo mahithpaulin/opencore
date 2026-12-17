@@ -102,12 +102,12 @@
       "version": 22
     },
     "task_9815bc6472ee42f9": {
-      "created_at": "2026-12-17T02:58:50Z",
+      "created_at": "2026-12-17T03:08:08Z",
       "data": {
-        "description": "MemoryService.update accepts empty content or invalid confidence, and GoalService.update accepts out-of-range priority or progress, writing state that fails dataclass validation when a fresh runner reloads it. Validate candidate values against domain rules and raise ValueError before mutating, leaving the prior record or goal untouched. Add round-trip tests that reload invalid and valid updates through a fresh LocalStateStore.",
-        "expected_result": "Invalid memory and goal updates raise ValueError without mutating durable state, valid updates reload cleanly in a fresh store, and tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-1-continuous-49963471428"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_9815bc6472ee42f9",
       "version": 1
     },
@@ -1790,7 +1790,7 @@
       ]
     }
   ],
-  "revision": 268,
+  "revision": 269,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2476,27 +2476,43 @@
       "title": "Restore missing permission-denial handling on main"
     },
     "task_9815bc6472ee42f9": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T03:08:08Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-1-continuous-49963471428"
+        },
+        "stage": "claimed",
+        "task_id": "task_9815bc6472ee42f9",
+        "version": 1
+      },
       "created_at": "2026-12-17T02:58:50Z",
       "description": "MemoryService.update accepts empty content or invalid confidence, and GoalService.update accepts out-of-range priority or progress, writing state that fails dataclass validation when a fresh runner reloads it. Validate candidate values against domain rules and raise ValueError before mutating, leaving the prior record or goal untouched. Add round-trip tests that reload invalid and valid updates through a fresh LocalStateStore.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-1-continuous-49963471428",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T03:08:07Z"
+        }
+      ],
       "expected_result": "Invalid memory and goal updates raise ValueError without mutating durable state, valid updates reload cleanly in a fresh store, and tests pass.",
       "goal_id": "goal-operational",
       "id": "task_9815bc6472ee42f9",
       "idempotency_key": "plan:16c1498a224ecb2b556c89c1",
       "last_error": null,
-      "last_updated": "2026-12-17T02:58:50Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T03:08:07Z",
+      "lock_expires_at": "2026-12-17T03:23:07Z",
+      "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "state-integrity",
         "validation",
@@ -2903,5 +2919,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:08:05Z"
+  "updated_at": "2026-12-17T03:08:08Z"
 }
