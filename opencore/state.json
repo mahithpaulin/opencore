@@ -3626,7 +3626,7 @@
       ]
     }
   ],
-  "revision": 505,
+  "revision": 506,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6001,6 +6001,12 @@
           "owner": "shift-2026-12-17-4-continuous-50181825756",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T23:29:56Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Fenced TaskService.split with lease-owner and lease-expiry checks, validated all subtask payloads before mutation, cleared the parent lock on successful split, and added service- and engine-level regression tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T23:32:48Z"
         }
       ],
       "expected_result": "Only the current lease owner can split an active task; rejected splits leave state unchanged; tests cover stale-owner and malformed-payload paths; full suite passes.",
@@ -6008,16 +6014,16 @@
       "id": "task_f49415b738404242",
       "idempotency_key": "plan:e3b0e8835eceb00e783b28f8",
       "last_error": null,
-      "last_updated": "2026-12-17T23:32:45Z",
-      "lock_expires_at": "2026-12-17T23:44:56Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
+      "last_updated": "2026-12-17T23:32:48Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 59,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Fenced TaskService.split with lease-owner and lease-expiry checks, validated all subtask payloads before mutation, cleared the parent lock on successful split, and added service- and engine-level regression tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "task-leases",
         "ownership",
@@ -6027,5 +6033,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:32:45Z"
+  "updated_at": "2026-12-17T23:32:48Z"
 }
