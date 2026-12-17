@@ -2088,6 +2088,19 @@
       "source": "task:task_ab66897768264b10",
       "updated_at": "2026-12-17T20:26:25Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Dry-run notifications are recorded only in the in-memory store and are not delivered externally or durably.",
+      "content_hash": "26a008e6baee13d29b59442cc5c7dd8225f978b48e6728c2840b3c01be057b4a",
+      "created_at": "2026-12-17T20:26:30Z",
+      "expires_at": "2027-12-17T20:26:30Z",
+      "id": "memory_26b1a47ab8ae4cab",
+      "metadata": {},
+      "source": "task:task_ab66897768264b10",
+      "updated_at": "2026-12-17T20:26:30Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3161,7 +3174,7 @@
       ]
     }
   ],
-  "revision": 452,
+  "revision": 453,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5304,5 +5317,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:26:28Z"
+  "updated_at": "2026-12-17T20:26:31Z"
 }
