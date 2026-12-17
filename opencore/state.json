@@ -1514,6 +1514,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Validate memory and goal updates before durable persistence"
+    },
+    {
+      "body": "Validate memory and goal updates before durable persistence: opencode model failure: Could not find oldString in tests/test_core.py. It must match exactly, including whitespace and indentation. newString is already in the file, so this edit may already be applied.\nBound durable memory context injected into planner and task prompts: opencode model failure: No changes to apply: oldString and newString are identical.",
+      "created_at": "2026-12-17T03:17:40Z",
+      "delivered_to": [],
+      "id": "notification_9c71eb3ba05b456e",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 1 had errors"
     }
   ],
   "reports": [
@@ -2069,7 +2078,7 @@
       ]
     }
   ],
-  "revision": 297,
+  "revision": 298,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3305,5 +3314,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:17:38Z"
+  "updated_at": "2026-12-17T03:17:41Z"
 }
