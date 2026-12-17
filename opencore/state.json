@@ -2362,6 +2362,19 @@
       "source": "task:task_1649ff02bb5a4e4c",
       "updated_at": "2026-12-17T23:29:48Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService.split previously mutated subtasks before validating payloads and never checked the parent's status, lock owner, or lease expiry.",
+      "content_hash": "4bd2418bdb25434668a71f58161ae6319803aef606f73227fb01a0a25a7adf8a",
+      "created_at": "2026-12-17T23:32:50Z",
+      "expires_at": "2027-12-17T23:32:50Z",
+      "id": "memory_0c839929f84c4ecd",
+      "metadata": {},
+      "source": "task:task_f49415b738404242",
+      "updated_at": "2026-12-17T23:32:50Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3626,7 +3639,7 @@
       ]
     }
   ],
-  "revision": 506,
+  "revision": 507,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6033,5 +6046,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:32:48Z"
+  "updated_at": "2026-12-17T23:32:51Z"
 }
