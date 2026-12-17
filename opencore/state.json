@@ -1409,6 +1409,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Harden task result parsing against malformed model fields"
+    },
+    {
+      "body": "Persisted notification deduplication across fresh NotificationService instances and runner restarts using both durable AgentState.notification_dedupe storage and a file-path dedupe sidecar. Engine and CLI now pass the state store into NotificationService, and external webhooks remain disabled by default. Added regression tests for restart suppression, 24-hour expiry, single file-adapter delivery, state-store persistence, and default webhook disablement.",
+      "created_at": "2026-12-17T03:12:32Z",
+      "delivered_to": [],
+      "id": "notification_495a080a223b48a5",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Persist notification deduplication across runner restarts"
     }
   ],
   "reports": [
@@ -1871,7 +1880,7 @@
       ]
     }
   ],
-  "revision": 280,
+  "revision": 281,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3043,5 +3052,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:12:28Z"
+  "updated_at": "2026-12-17T03:12:32Z"
 }
