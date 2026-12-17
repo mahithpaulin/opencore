@@ -141,14 +141,14 @@
       "version": 22
     },
     "task_746102ef9d084b26": {
-      "created_at": "2026-12-17T09:14:09Z",
+      "created_at": "2026-12-17T09:14:11Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-2-continuous-50015944256"
+        "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_746102ef9d084b26",
-      "version": 1
+      "version": 28
     },
     "task_7a6be2168ff04722": {
       "created_at": "2026-12-17T09:13:53Z",
@@ -2395,7 +2395,7 @@
       ]
     }
   ],
-  "revision": 352,
+  "revision": 353,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3261,14 +3261,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T09:14:09Z",
+        "created_at": "2026-12-17T09:14:11Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-2-continuous-50015944256"
+          "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_746102ef9d084b26",
-        "version": 1
+        "version": 28
       },
       "created_at": "2026-12-17T09:04:23Z",
       "description": "Research the documented OpenCode CLI non-interactive `run --format json` event schema and error reporting contract, focusing on assistant text extraction, usage/session fields, and retryable failure signals used by agent/runtime/opencode.py. Preserve only real http/https source URLs, distinguish documented facts from hypotheses, and produce concise findings that identify any parsing assumptions that should be hardened or tested next. Do not make code changes in this research task.",
@@ -3285,7 +3285,7 @@
       "id": "task_746102ef9d084b26",
       "idempotency_key": "plan:1a33ece3e5f0163354306df1",
       "last_error": null,
-      "last_updated": "2026-12-17T09:14:08Z",
+      "last_updated": "2026-12-17T09:14:11Z",
       "lock_expires_at": "2026-12-17T09:29:08Z",
       "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
       "max_attempts": 3,
@@ -3926,5 +3926,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:14:09Z"
+  "updated_at": "2026-12-17T09:14:11Z"
 }
