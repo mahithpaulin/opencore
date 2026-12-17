@@ -331,12 +331,12 @@
       "version": 1
     },
     "task_ab66897768264b10": {
-      "created_at": "2026-12-17T20:03:13Z",
+      "created_at": "2026-12-17T20:23:54Z",
       "data": {
-        "description": "ShiftEngine only uses the dry_run flag to skip task claiming; dry runs still seed memory, recover leases, start a shift run, append reports, and call the durable report writer on Git or Supabase stores. Make dry-run execution read-only for durable state, for example via an isolated in-memory store or explicit no-mutation mode, while still exercising local prompt and report assembly and reporting failures without altering normal shift behavior. Add tests with a mutation-recording store asserting dry runs perform no durable state mutations or durable report writes.",
-        "expected_result": "Dry-run shifts leave durable state, leases, and durable reports untouched while still producing a local validation report; normal runs remain unchanged and tests verify it."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-4-continuous-50144554084"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_ab66897768264b10",
       "version": 1
     },
@@ -3126,7 +3126,7 @@
       ]
     }
   ],
-  "revision": 446,
+  "revision": 447,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4699,27 +4699,43 @@
       "title": "Bound repository observations as valid JSON before planner injection"
     },
     "task_ab66897768264b10": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T20:23:54Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50144554084"
+        },
+        "stage": "claimed",
+        "task_id": "task_ab66897768264b10",
+        "version": 1
+      },
       "created_at": "2026-12-17T20:03:13Z",
       "description": "ShiftEngine only uses the dry_run flag to skip task claiming; dry runs still seed memory, recover leases, start a shift run, append reports, and call the durable report writer on Git or Supabase stores. Make dry-run execution read-only for durable state, for example via an isolated in-memory store or explicit no-mutation mode, while still exercising local prompt and report assembly and reporting failures without altering normal shift behavior. Add tests with a mutation-recording store asserting dry runs perform no durable state mutations or durable report writes.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50144554084",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T20:23:53Z"
+        }
+      ],
       "expected_result": "Dry-run shifts leave durable state, leases, and durable reports untouched while still producing a local validation report; normal runs remain unchanged and tests verify it.",
       "goal_id": "goal-operational",
       "id": "task_ab66897768264b10",
       "idempotency_key": "plan:e9c06077ddd7000b1c404383",
       "last_error": null,
-      "last_updated": "2026-12-17T20:03:13Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T20:23:53Z",
+      "lock_expires_at": "2026-12-17T20:38:53Z",
+      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 66,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "safety",
         "state",
@@ -5238,5 +5254,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:23:51Z"
+  "updated_at": "2026-12-17T20:23:54Z"
 }
