@@ -2501,6 +2501,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Keep dry-run shifts from mutating durable state"
+    },
+    {
+      "body": "Replaced raw 30000-character JSON string slicing of planner repository observations with deterministic structural bounding that caps repository count, list lengths, map sizes, nesting depth, and field text with explicit truncation markers while guaranteeing valid bounded JSON. Added tests for oversized snapshots, multi-repository caps, determinism, and untrusted-data framing.",
+      "created_at": "2026-12-17T20:30:16Z",
+      "delivered_to": [],
+      "id": "notification_c2aff62a4bf54818",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound repository observations as valid JSON before planner injection"
     }
   ],
   "reports": [
@@ -3257,7 +3266,7 @@
       ]
     }
   ],
-  "revision": 463,
+  "revision": 464,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5431,5 +5440,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:30:12Z"
+  "updated_at": "2026-12-17T20:30:16Z"
 }
