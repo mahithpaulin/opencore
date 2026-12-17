@@ -331,14 +331,14 @@
       "version": 1
     },
     "task_ab66897768264b10": {
-      "created_at": "2026-12-17T20:23:54Z",
+      "created_at": "2026-12-17T20:23:57Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-4-continuous-50144554084"
+        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_ab66897768264b10",
-      "version": 1
+      "version": 33
     },
     "task_acfba4371d274a0f": {
       "created_at": "2026-12-16T15:54:04Z",
@@ -3126,7 +3126,7 @@
       ]
     }
   ],
-  "revision": 447,
+  "revision": 448,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4702,14 +4702,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:23:54Z",
+        "created_at": "2026-12-17T20:23:57Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-4-continuous-50144554084"
+          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_ab66897768264b10",
-        "version": 1
+        "version": 33
       },
       "created_at": "2026-12-17T20:03:13Z",
       "description": "ShiftEngine only uses the dry_run flag to skip task claiming; dry runs still seed memory, recover leases, start a shift run, append reports, and call the durable report writer on Git or Supabase stores. Make dry-run execution read-only for durable state, for example via an isolated in-memory store or explicit no-mutation mode, while still exercising local prompt and report assembly and reporting failures without altering normal shift behavior. Add tests with a mutation-recording store asserting dry runs perform no durable state mutations or durable report writes.",
@@ -4726,7 +4726,7 @@
       "id": "task_ab66897768264b10",
       "idempotency_key": "plan:e9c06077ddd7000b1c404383",
       "last_error": null,
-      "last_updated": "2026-12-17T20:23:53Z",
+      "last_updated": "2026-12-17T20:23:57Z",
       "lock_expires_at": "2026-12-17T20:38:53Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -5254,5 +5254,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:23:54Z"
+  "updated_at": "2026-12-17T20:23:57Z"
 }
