@@ -1485,6 +1485,19 @@
       "source": "task:task_eb88a2a4572c4ca5",
       "updated_at": "2026-12-17T09:08:44Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The working tree also contains pre-existing uncommitted changes for unrelated prior tasks (security sanitization/runtime environment); those were left untouched.",
+      "content_hash": "71fc005ac5df6a480e5dc6628698c20802c2b9f5a5ee5b01340e8c2da842a500",
+      "created_at": "2026-12-17T09:08:46Z",
+      "expires_at": "2027-12-17T09:08:46Z",
+      "id": "memory_50f1c9c9304441e4",
+      "metadata": {},
+      "source": "task:task_eb88a2a4572c4ca5",
+      "updated_at": "2026-12-17T09:08:46Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2267,7 +2280,7 @@
       ]
     }
   ],
-  "revision": 333,
+  "revision": 334,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3728,5 +3741,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:08:45Z"
+  "updated_at": "2026-12-17T09:08:47Z"
 }
