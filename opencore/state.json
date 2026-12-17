@@ -236,14 +236,14 @@
       "version": 28
     },
     "task_81b1b942530a4564": {
-      "created_at": "2026-12-17T20:14:35Z",
+      "created_at": "2026-12-17T20:14:37Z",
       "data": {
         "attempt": 3,
-        "owner": "shift-2026-12-17-4-continuous-50144554084"
+        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_81b1b942530a4564",
-      "version": 1
+      "version": 33
     },
     "task_9815bc6472ee42f9": {
       "created_at": "2026-12-17T03:14:12Z",
@@ -2846,7 +2846,7 @@
       ]
     }
   ],
-  "revision": 411,
+  "revision": 412,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4105,14 +4105,14 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:14:35Z",
+        "created_at": "2026-12-17T20:14:37Z",
         "data": {
           "attempt": 3,
-          "owner": "shift-2026-12-17-4-continuous-50144554084"
+          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_81b1b942530a4564",
-        "version": 1
+        "version": 33
       },
       "created_at": "2026-12-17T15:42:27Z",
       "description": "GitStateStore and SupabaseStateStore currently retry only detected optimistic-concurrency conflicts, while transient 5xx responses, timeouts, and rate limits fail the mutation immediately. Add explicit bounded retry classification for safe reads and re-read/rerun mutations, with exponential backoff, while failing fast on authentication, malformed-state, and non-retryable client errors.",
@@ -4151,7 +4151,7 @@
       "id": "task_81b1b942530a4564",
       "idempotency_key": "plan:b1724796a9d5bb2aee85f957",
       "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/memory/base.py Did you mean one of these? /home/runner/work/opencore/opencore/agent/memory/supabase.py",
-      "last_updated": "2026-12-17T20:14:32Z",
+      "last_updated": "2026-12-17T20:14:37Z",
       "lock_expires_at": "2026-12-17T20:29:32Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -4850,5 +4850,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:14:35Z"
+  "updated_at": "2026-12-17T20:14:37Z"
 }
