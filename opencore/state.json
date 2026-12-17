@@ -3687,7 +3687,7 @@
       ]
     }
   ],
-  "revision": 513,
+  "revision": 514,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4533,23 +4533,28 @@
           "owner": "shift-2026-12-17-4-continuous-50181825756",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T23:33:04Z"
+        },
+        {
+          "error": "opencode model failure: StatusCode: non 2xx status code (403 GET https://www.npmjs.com/package/@opencode/cli/v/2.5.1)",
+          "status": "FAILED",
+          "timestamp": "2026-12-17T23:41:51Z"
         }
       ],
       "expected_result": "A durable research note containing verified CLI flags, JSON output/error semantics, and cited sources, with unresolved points explicitly marked unverified and no speculative code edits.",
       "goal_id": "goal-research",
       "id": "task_48326457038541bd",
       "idempotency_key": "plan:9a819d00eeffb2a10f688426",
-      "last_error": null,
-      "last_updated": "2026-12-17T23:33:08Z",
-      "lock_expires_at": "2026-12-17T23:48:04Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
+      "last_error": "opencode model failure: StatusCode: non 2xx status code (403 GET https://www.npmjs.com/package/@opencode/cli/v/2.5.1)",
+      "last_updated": "2026-12-17T23:41:51Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 58,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-17T23:42:51Z",
+      "status": "PENDING",
       "tags": [
         "research",
         "opencode",
@@ -6110,5 +6115,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:33:08Z"
+  "updated_at": "2026-12-17T23:41:51Z"
 }
