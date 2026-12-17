@@ -1376,6 +1376,19 @@
       "source": "task:task_9815bc6472ee42f9",
       "updated_at": "2026-12-17T03:14:27Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine._verify previously called subprocess.run without an env argument, inheriting all controller environment variables.",
+      "content_hash": "dd31b69cca60d9a3a9bc243f2ce7ed63b5b43d00e520bbee6ec17b68bd304e97",
+      "created_at": "2026-12-17T09:05:54Z",
+      "expires_at": "2027-12-17T09:05:54Z",
+      "id": "memory_533f4ab6dc4146da",
+      "metadata": {},
+      "source": "task:task_1d3d5849c6914a9e",
+      "updated_at": "2026-12-17T09:05:54Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2140,7 +2153,7 @@
       ]
     }
   ],
-  "revision": 315,
+  "revision": 316,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3562,5 +3575,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:05:53Z"
+  "updated_at": "2026-12-17T09:05:55Z"
 }
