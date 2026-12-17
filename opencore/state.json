@@ -3687,7 +3687,7 @@
       ]
     }
   ],
-  "revision": 516,
+  "revision": 517,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5041,23 +5041,28 @@
           "owner": "shift-2026-12-17-4-continuous-50181825756",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T23:41:52Z"
+        },
+        {
+          "error": "opencode model failure: Web search request failed (HTTP 402)",
+          "status": "FAILED",
+          "timestamp": "2026-12-17T23:45:58Z"
         }
       ],
       "expected_result": "A sourced research note separating verified JSON/error contract findings from hypotheses, with concrete follow-up recommendations for runtime parsing tests.",
       "goal_id": "goal-research",
       "id": "task_746102ef9d084b26",
       "idempotency_key": "plan:1a33ece3e5f0163354306df1",
-      "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)",
-      "last_updated": "2026-12-17T23:41:55Z",
-      "lock_expires_at": "2026-12-17T23:56:52Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
+      "last_error": "opencode model failure: Web search request failed (HTTP 402)",
+      "last_updated": "2026-12-17T23:45:58Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 55,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": "2026-12-17T09:19:11Z",
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-17T23:47:58Z",
+      "status": "PENDING",
       "tags": [
         "research",
         "runtime",
@@ -6121,5 +6126,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:41:55Z"
+  "updated_at": "2026-12-17T23:45:58Z"
 }
