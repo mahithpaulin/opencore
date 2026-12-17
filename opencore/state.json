@@ -3052,7 +3052,7 @@
       ]
     }
   ],
-  "revision": 439,
+  "revision": 440,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3521,6 +3521,12 @@
           "owner": "shift-2026-12-17-4-continuous-50144554084",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T20:21:17Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Enforced task lease ownership on execution-time mutations. TaskService now requires the caller's owner to match task.lock_owner for update_status/complete/fail/checkpoint/append_execution (and block/request_approval/cancel), raising TaskOwnershipError before any state change. append_execution still permits post-completion audit entries on terminal tasks. ShiftEngine now threads the active shift run id as owner through checkpoint, fail, complete, block, request_approval, and the post-completion append_execution. Added tests for stale-owner rejection, reclaimed-task behavior, missing ownership, current-owner completion/failure/checkpoint, and post-completion audit legality.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T20:23:36Z"
         }
       ],
       "expected_result": "Execution-time task writes are fenced by the active lease owner; stale workers fail without changing task state, and normal completion, failure, and checkpoint flows pass tests.",
@@ -3528,16 +3534,16 @@
       "id": "task_2507092a1aea4201",
       "idempotency_key": "plan:1dda88963af2d4aa5ee7ed43",
       "last_error": null,
-      "last_updated": "2026-12-17T20:23:33Z",
-      "lock_expires_at": "2026-12-17T20:36:17Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
+      "last_updated": "2026-12-17T20:23:36Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 68,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Enforced task lease ownership on execution-time mutations. TaskService now requires the caller's owner to match task.lock_owner for update_status/complete/fail/checkpoint/append_execution (and block/request_approval/cancel), raising TaskOwnershipError before any state change. append_execution still permits post-completion audit entries on terminal tasks. ShiftEngine now threads the active shift run id as owner through checkpoint, fail, complete, block, request_approval, and the post-completion append_execution. Added tests for stale-owner rejection, reclaimed-task behavior, missing ownership, current-owner completion/failure/checkpoint, and post-completion audit legality.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "concurrency",
@@ -5158,5 +5164,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:23:33Z"
+  "updated_at": "2026-12-17T20:23:36Z"
 }
