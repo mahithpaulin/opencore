@@ -49,14 +49,14 @@
       "version": 1
     },
     "task_32f462dfe9fb48c9": {
-      "created_at": "2026-12-17T20:19:42Z",
+      "created_at": "2026-12-17T20:19:45Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-4-continuous-50144554084"
+        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_32f462dfe9fb48c9",
-      "version": 1
+      "version": 33
     },
     "task_330034ce7087487e": {
       "created_at": "2026-12-16T05:02:23Z",
@@ -2984,7 +2984,7 @@
       ]
     }
   ],
-  "revision": 429,
+  "revision": 430,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3452,14 +3452,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:19:42Z",
+        "created_at": "2026-12-17T20:19:45Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-4-continuous-50144554084"
+          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_32f462dfe9fb48c9",
-        "version": 1
+        "version": 33
       },
       "created_at": "2026-12-17T20:03:07Z",
       "description": "In agent/engine.py, ShiftEngine.run currently substitutes a COMPLETED status when a successful runtime response has no structured payload, and _save_result defaults a missing status to COMPLETED. This lets plain-text or malformed model output complete tasks, persist findings, and trigger notifications. Reject missing, non-dict, or status-less structured results as bounded retryable task failures before _save_result, while preserving valid structured results and planner fallback behavior. Add unit tests for plain text, non-dict JSON, missing status, and valid COMPLETED output.",
@@ -3476,7 +3476,7 @@
       "id": "task_32f462dfe9fb48c9",
       "idempotency_key": "plan:17a3798ee2624a719a10ca73",
       "last_error": null,
-      "last_updated": "2026-12-17T20:19:42Z",
+      "last_updated": "2026-12-17T20:19:45Z",
       "lock_expires_at": "2026-12-17T20:34:42Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -5048,5 +5048,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:19:42Z"
+  "updated_at": "2026-12-17T20:19:45Z"
 }
