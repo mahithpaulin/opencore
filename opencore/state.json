@@ -132,12 +132,18 @@
       "version": 17
     },
     "task_48326457038541bd": {
-      "created_at": "2026-12-17T23:46:02Z",
+      "created_at": "2026-12-17T23:48:30Z",
       "data": {
+        "artifact": "docs/research/opencode-cli-2-5-1-json-contract.md",
         "attempt": 2,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50181825756"
+        "code_edits": false,
+        "raw_github_fetch_repeated": false,
+        "shift_run_id": "shift-2026-12-17-4-continuous-50181825756",
+        "stage": "completed",
+        "task_id": "task_48326457038541bd",
+        "verified": true
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_48326457038541bd",
       "version": 35
     },
@@ -3687,7 +3693,7 @@
       ]
     }
   ],
-  "revision": 519,
+  "revision": 520,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4516,12 +4522,18 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T23:46:02Z",
+        "created_at": "2026-12-17T23:48:30Z",
         "data": {
+          "artifact": "docs/research/opencode-cli-2-5-1-json-contract.md",
           "attempt": 2,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50181825756"
+          "code_edits": false,
+          "raw_github_fetch_repeated": false,
+          "shift_run_id": "shift-2026-12-17-4-continuous-50181825756",
+          "stage": "completed",
+          "task_id": "task_48326457038541bd",
+          "verified": true
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_48326457038541bd",
         "version": 35
       },
@@ -4551,7 +4563,7 @@
       "id": "task_48326457038541bd",
       "idempotency_key": "plan:9a819d00eeffb2a10f688426",
       "last_error": "opencode model failure: StatusCode: non 2xx status code (403 GET https://www.npmjs.com/package/@opencode/cli/v/2.5.1)",
-      "last_updated": "2026-12-17T23:46:02Z",
+      "last_updated": "2026-12-17T23:48:30Z",
       "lock_expires_at": "2026-12-18T00:00:59Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
       "max_attempts": 3,
@@ -6132,5 +6144,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:46:02Z"
+  "updated_at": "2026-12-17T23:48:30Z"
 }
