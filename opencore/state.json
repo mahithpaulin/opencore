@@ -1513,6 +1513,19 @@
       "source": "task:task_3635767f74f24b0b",
       "updated_at": "2026-12-17T09:09:41Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine._notify stored notifications via state.notifications.append with no bound, unlike events (2000) and reports (100).",
+      "content_hash": "de1da8d709a7b682434dd3cfadf1b912145e944627bb5796a0bf1977c0a4e326",
+      "created_at": "2026-12-17T09:09:43Z",
+      "expires_at": "2027-12-17T09:09:43Z",
+      "id": "memory_6b6dab64812a47fe",
+      "metadata": {},
+      "source": "task:task_3635767f74f24b0b",
+      "updated_at": "2026-12-17T09:09:43Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2304,7 +2317,7 @@
       ]
     }
   ],
-  "revision": 340,
+  "revision": 341,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3789,5 +3802,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:09:42Z"
+  "updated_at": "2026-12-17T09:09:44Z"
 }
