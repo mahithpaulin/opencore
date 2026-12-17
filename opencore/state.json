@@ -1742,7 +1742,7 @@
       ]
     }
   ],
-  "revision": 263,
+  "revision": 264,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2666,6 +2666,12 @@
           "owner": "shift-2026-12-17-1-continuous-49963471428",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T03:04:08Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened ShiftEngine._save_result field normalization so string, null, mapping, and mixed-type values cannot crash a shift or produce per-character entries, while preserving structured verification evidence. Added regression tests; full suite passes.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T03:07:53Z"
         }
       ],
       "expected_result": "Malformed task result fields cannot crash a shift or produce per-character memory or verification entries; regression tests for string, null, and mixed-type fields pass under python -m pytest -q.",
@@ -2673,16 +2679,16 @@
       "id": "task_b84f0dd56f5e4632",
       "idempotency_key": "plan:30f2915d80d4453a8a3a3cf6",
       "last_error": null,
-      "last_updated": "2026-12-17T03:07:48Z",
-      "lock_expires_at": "2026-12-17T03:19:08Z",
-      "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
+      "last_updated": "2026-12-17T03:07:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened ShiftEngine._save_result field normalization so string, null, mapping, and mixed-type values cannot crash a shift or produce per-character entries, while preserving structured verification evidence. Added regression tests; full suite passes.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "robustness",
         "result-parsing",
@@ -2849,5 +2855,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:07:48Z"
+  "updated_at": "2026-12-17T03:07:53Z"
 }
