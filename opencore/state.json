@@ -1062,6 +1062,19 @@
       "source": "task:task_50d0585939574cf4",
       "updated_at": "2026-12-17T03:03:54Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Patch capture uses a temporary Git index to diff a pre-task worktree snapshot against post-task worktree, including untracked files, without mutating the real index or HEAD.",
+      "content_hash": "f342b0319fa362a7d5e7a36cc798ccd8921dd53818aaf712525382613d696900",
+      "created_at": "2026-12-17T03:03:57Z",
+      "expires_at": "2027-12-17T03:03:57Z",
+      "id": "memory_2f5ce6e56859452d",
+      "metadata": {},
+      "source": "task:task_50d0585939574cf4",
+      "updated_at": "2026-12-17T03:03:57Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1688,7 +1701,7 @@
       ]
     }
   ],
-  "revision": 256,
+  "revision": 257,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2773,5 +2786,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:03:55Z"
+  "updated_at": "2026-12-17T03:03:57Z"
 }
