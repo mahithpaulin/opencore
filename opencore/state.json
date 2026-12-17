@@ -2273,6 +2273,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Enforce size limits on durable memory writes"
+    },
+    {
+      "body": "ShiftEngine now rejects missing, non-dict, or status-less structured task results as bounded retryable task failures before _save_result, and _save_result no longer defaults a missing status to COMPLETED. Added unit tests for plain text, non-dict JSON, missing status, and valid COMPLETED output; full suite passes (49 passed).",
+      "created_at": "2026-12-17T20:21:15Z",
+      "delivered_to": [],
+      "id": "notification_9405a94a01bb495c",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Require an explicit structured result before completing a task"
     }
   ],
   "reports": [
@@ -3029,7 +3038,7 @@
       ]
     }
   ],
-  "revision": 435,
+  "revision": 436,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5105,5 +5114,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:21:11Z"
+  "updated_at": "2026-12-17T20:21:15Z"
 }
