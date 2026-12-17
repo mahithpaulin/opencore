@@ -2375,6 +2375,19 @@
       "source": "task:task_f49415b738404242",
       "updated_at": "2026-12-17T23:32:50Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Validation now rejects malformed subtasks (non-mapping items, missing/blank titles, invalid priority types/ranges, invalid tags, invalid idempotency keys, empty input) before mutating state.",
+      "content_hash": "8334d17139ee7a78877364d6ba4d710aff35cec73daa608b7802ec4c9da39e95",
+      "created_at": "2026-12-17T23:32:52Z",
+      "expires_at": "2027-12-17T23:32:52Z",
+      "id": "memory_f011962813004155",
+      "metadata": {},
+      "source": "task:task_f49415b738404242",
+      "updated_at": "2026-12-17T23:32:52Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3639,7 +3652,7 @@
       ]
     }
   ],
-  "revision": 507,
+  "revision": 508,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6046,5 +6059,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:32:51Z"
+  "updated_at": "2026-12-17T23:32:53Z"
 }
