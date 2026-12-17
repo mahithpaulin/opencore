@@ -2075,6 +2075,19 @@
       "source": "task:task_ab66897768264b10",
       "updated_at": "2026-12-17T20:26:23Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine now captures dry_run at construction and substitutes InMemoryStateStore for the durable store, rebuilding memory, goals, tasks, and research services against that isolated store.",
+      "content_hash": "548ccd848a988cedcf931a04bc4786e5c239b346cb1fb751bd892d00328f44a9",
+      "created_at": "2026-12-17T20:26:25Z",
+      "expires_at": "2027-12-17T20:26:25Z",
+      "id": "memory_452b5dc0062b4890",
+      "metadata": {},
+      "source": "task:task_ab66897768264b10",
+      "updated_at": "2026-12-17T20:26:25Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3148,7 +3161,7 @@
       ]
     }
   ],
-  "revision": 451,
+  "revision": 452,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5291,5 +5304,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:26:24Z"
+  "updated_at": "2026-12-17T20:26:28Z"
 }
