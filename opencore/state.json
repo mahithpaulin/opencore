@@ -1609,7 +1609,7 @@
       ]
     }
   ],
-  "revision": 238,
+  "revision": 239,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2504,5 +2504,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-16T23:03:50Z"
+  "updated_at": "2026-12-17T02:57:06Z"
 }
