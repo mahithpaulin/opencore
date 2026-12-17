@@ -3563,7 +3563,7 @@
       ]
     }
   ],
-  "revision": 496,
+  "revision": 497,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4006,6 +4006,12 @@
           "owner": "shift-2026-12-17-4-continuous-50181825756",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T23:25:52Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added bounded, redacted failure checkpoints before TaskService.fail for runtime failures, verification rejections, and model-declared task failures. Runtime and verification checkpoints include attempt, error, shift run ID, and relevant command/error evidence; checkpoint data now reuses security.redact with known secrets and enforces an 8,000-character serialized bound via iterative structural shrinking. Successful verification behavior is unchanged. Added tests for both failure paths, redaction, size bounds, and successful verification, with the full suite passing.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T23:29:40Z"
         }
       ],
       "expected_result": "Runtime and verification failures leave accurate resumable checkpoints within existing size limits; tests cover both failure paths and redaction; full suite passes.",
@@ -4013,16 +4019,16 @@
       "id": "task_1649ff02bb5a4e4c",
       "idempotency_key": "plan:5ffe34949a43417b066f9391",
       "last_error": null,
-      "last_updated": "2026-12-17T23:29:37Z",
-      "lock_expires_at": "2026-12-17T23:40:52Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
+      "last_updated": "2026-12-17T23:29:40Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 60,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added bounded, redacted failure checkpoints before TaskService.fail for runtime failures, verification rejections, and model-declared task failures. Runtime and verification checkpoints include attempt, error, shift run ID, and relevant command/error evidence; checkpoint data now reuses security.redact with known secrets and enforces an 8,000-character serialized bound via iterative structural shrinking. Successful verification behavior is unchanged. Added tests for both failure paths, redaction, size bounds, and successful verification, with the full suite passing.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "checkpoints",
         "verification",
@@ -5940,5 +5946,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:29:37Z"
+  "updated_at": "2026-12-17T23:29:40Z"
 }
