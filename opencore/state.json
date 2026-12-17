@@ -384,12 +384,12 @@
       "version": 22
     },
     "task_b5dd47e861af4cbf": {
-      "created_at": "2026-12-17T23:22:13Z",
+      "created_at": "2026-12-17T23:23:42Z",
       "data": {
-        "description": "ShiftEngine._seed_context seeds identity, operating-instruction, and shift-instruction text with MemoryService.remember_once. remember_once returns the existing keyed record without comparing content, so edits to prompts/*.md never reach planner or task prompts and the agent can operate on stale trusted instructions. Add a keyed upsert/refresh path that updates content, source, and updated_at only when the prompt text actually changes, preserves record id and metadata, and does not create duplicates. Cover refresh, no-op idempotence, and fresh-runner reload in tests.",
-        "expected_result": "Changed prompt files are reflected in durable identity memory on the next shift; unchanged prompts do not churn state; tests and full suite pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-4-continuous-50181825756"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_b5dd47e861af4cbf",
       "version": 1
     },
@@ -3504,7 +3504,7 @@
       ]
     }
   ],
-  "revision": 485,
+  "revision": 486,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5292,27 +5292,43 @@
       "title": "Deduplicate planner proposals against active tasks across shifts"
     },
     "task_b5dd47e861af4cbf": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T23:23:42Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50181825756"
+        },
+        "stage": "claimed",
+        "task_id": "task_b5dd47e861af4cbf",
+        "version": 1
+      },
       "created_at": "2026-12-17T23:22:13Z",
       "description": "ShiftEngine._seed_context seeds identity, operating-instruction, and shift-instruction text with MemoryService.remember_once. remember_once returns the existing keyed record without comparing content, so edits to prompts/*.md never reach planner or task prompts and the agent can operate on stale trusted instructions. Add a keyed upsert/refresh path that updates content, source, and updated_at only when the prompt text actually changes, preserves record id and metadata, and does not create duplicates. Cover refresh, no-op idempotence, and fresh-runner reload in tests.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50181825756",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T23:23:41Z"
+        }
+      ],
       "expected_result": "Changed prompt files are reflected in durable identity memory on the next shift; unchanged prompts do not churn state; tests and full suite pass.",
       "goal_id": "goal-operational",
       "id": "task_b5dd47e861af4cbf",
       "idempotency_key": "plan:6566a92e5ab5c9336131558f",
       "last_error": null,
-      "last_updated": "2026-12-17T23:22:13Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T23:23:41Z",
+      "lock_expires_at": "2026-12-17T23:38:41Z",
+      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 61,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "memory",
         "identity",
@@ -5832,5 +5848,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:23:39Z"
+  "updated_at": "2026-12-17T23:23:42Z"
 }
