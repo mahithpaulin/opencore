@@ -1831,6 +1831,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Bound durable state growth for task history and notifications"
+    },
+    {
+      "body": "Added deterministic bounded normalization for checkpoint payloads, applied it to checkpoint storage (including model results) and prompt embedding, and added tests for oversized checkpoints.",
+      "created_at": "2026-12-17T09:14:06Z",
+      "delivered_to": [],
+      "id": "notification_b7b95ed3dcc146d0",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound model-supplied checkpoint payloads in durable state and prompts"
     }
   ],
   "reports": [
@@ -2386,7 +2395,7 @@
       ]
     }
   ],
-  "revision": 350,
+  "revision": 351,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3901,5 +3910,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:14:03Z"
+  "updated_at": "2026-12-17T09:14:07Z"
 }
