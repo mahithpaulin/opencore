@@ -236,12 +236,26 @@
       "version": 28
     },
     "task_81b1b942530a4564": {
-      "created_at": "2026-12-17T20:14:37Z",
+      "created_at": "2026-12-17T20:15:43Z",
       "data": {
         "attempt": 3,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+        "files": [
+          "agent/state.py",
+          "agent/memory/git.py",
+          "agent/memory/supabase.py",
+          "agent/storage.py",
+          "config/agent.yaml",
+          "tests/test_state_retries.py"
+        ],
+        "stage": "completed",
+        "summary": "Bounded retry classification/backoff implementation verified; all tests pass.",
+        "task_id": "task_81b1b942530a4564",
+        "tests": {
+          "full_suite": "38 passed",
+          "retry_suite": "19 passed"
+        }
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_81b1b942530a4564",
       "version": 33
     },
@@ -2846,7 +2860,7 @@
       ]
     }
   ],
-  "revision": 412,
+  "revision": 413,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4105,12 +4119,26 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:14:37Z",
+        "created_at": "2026-12-17T20:15:43Z",
         "data": {
           "attempt": 3,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+          "files": [
+            "agent/state.py",
+            "agent/memory/git.py",
+            "agent/memory/supabase.py",
+            "agent/storage.py",
+            "config/agent.yaml",
+            "tests/test_state_retries.py"
+          ],
+          "stage": "completed",
+          "summary": "Bounded retry classification/backoff implementation verified; all tests pass.",
+          "task_id": "task_81b1b942530a4564",
+          "tests": {
+            "full_suite": "38 passed",
+            "retry_suite": "19 passed"
+          }
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_81b1b942530a4564",
         "version": 33
       },
@@ -4151,7 +4179,7 @@
       "id": "task_81b1b942530a4564",
       "idempotency_key": "plan:b1724796a9d5bb2aee85f957",
       "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/memory/base.py Did you mean one of these? /home/runner/work/opencore/opencore/agent/memory/supabase.py",
-      "last_updated": "2026-12-17T20:14:37Z",
+      "last_updated": "2026-12-17T20:15:43Z",
       "lock_expires_at": "2026-12-17T20:29:32Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -4850,5 +4878,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:14:37Z"
+  "updated_at": "2026-12-17T20:15:43Z"
 }
