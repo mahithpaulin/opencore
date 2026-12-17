@@ -151,14 +151,14 @@
       "version": 1
     },
     "task_7a6be2168ff04722": {
-      "created_at": "2026-12-17T09:09:51Z",
+      "created_at": "2026-12-17T09:09:53Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-2-continuous-50015944256"
+        "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_7a6be2168ff04722",
-      "version": 1
+      "version": 28
     },
     "task_9815bc6472ee42f9": {
       "created_at": "2026-12-17T03:14:12Z",
@@ -2339,7 +2339,7 @@
       ]
     }
   ],
-  "revision": 344,
+  "revision": 345,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3235,14 +3235,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T09:09:51Z",
+        "created_at": "2026-12-17T09:09:53Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-2-continuous-50015944256"
+          "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_7a6be2168ff04722",
-        "version": 1
+        "version": 28
       },
       "created_at": "2026-12-17T09:04:21Z",
       "description": "Engine._save_result stores arbitrary model-provided checkpoint dictionaries on task.checkpoint, and _task_prompt/_planner_prompt serialize that data without size limits. A malformed or verbose model response can therefore bloat durable state and future prompts. Add bounded normalization for checkpoint payloads (limit total serialized size and truncate oversized string/nested values deterministically while preserving a marker), apply it when saving model checkpoints and when embedding checkpoints in prompts, and add tests for oversized checkpoint handling.",
@@ -3259,7 +3259,7 @@
       "id": "task_7a6be2168ff04722",
       "idempotency_key": "plan:1a1b51065c0b434c214ba305",
       "last_error": null,
-      "last_updated": "2026-12-17T09:09:50Z",
+      "last_updated": "2026-12-17T09:09:53Z",
       "lock_expires_at": "2026-12-17T09:24:50Z",
       "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
       "max_attempts": 3,
@@ -3840,5 +3840,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:09:51Z"
+  "updated_at": "2026-12-17T09:09:53Z"
 }
