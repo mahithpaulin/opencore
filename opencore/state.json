@@ -1806,7 +1806,7 @@
       ]
     }
   ],
-  "revision": 274,
+  "revision": 275,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2064,6 +2064,12 @@
           "owner": "shift-2026-12-17-1-continuous-49963471428",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T03:09:27Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Persisted notification deduplication across fresh NotificationService instances and runner restarts using both durable AgentState.notification_dedupe storage and a file-path dedupe sidecar. Engine and CLI now pass the state store into NotificationService, and external webhooks remain disabled by default. Added regression tests for restart suppression, 24-hour expiry, single file-adapter delivery, state-store persistence, and default webhook disablement.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T03:12:17Z"
         }
       ],
       "expected_result": "Repeated notifications with the same dedupe_key are suppressed across fresh NotificationService instances for 24 hours and delivered again after expiry, with tests verifying one file-adapter write per window.",
@@ -2071,16 +2077,16 @@
       "id": "task_14385bf44cce4304",
       "idempotency_key": "plan:2ad785c39505f644dba86775",
       "last_error": null,
-      "last_updated": "2026-12-17T03:12:12Z",
-      "lock_expires_at": "2026-12-17T03:24:27Z",
-      "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
+      "last_updated": "2026-12-17T03:12:17Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 77,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Persisted notification deduplication across fresh NotificationService instances and runner restarts using both durable AgentState.notification_dedupe storage and a file-path dedupe sidecar. Engine and CLI now pass the state store into NotificationService, and external webhooks remain disabled by default. Added regression tests for restart suppression, 24-hour expiry, single file-adapter delivery, state-store persistence, and default webhook disablement.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "notifications",
         "fresh-runner",
@@ -2972,5 +2978,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:12:12Z"
+  "updated_at": "2026-12-17T03:12:17Z"
 }
