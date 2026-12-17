@@ -2219,6 +2219,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Retry transient durable state failures with bounded backoff"
+    },
+    {
+      "body": "Added configurable deterministic size bounds for durable MemoryService writes across remember, remember_once, and update, including content, source, metadata strings/items/depth/serialized payload with truncation markers, validation, and preserved record identity/confidence semantics. Wired limits from config/agent.yaml into ShiftEngine and added passing tests.",
+      "created_at": "2026-12-17T20:19:39Z",
+      "delivered_to": [],
+      "id": "notification_6210d553148d4f8f",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Enforce size limits on durable memory writes"
     }
   ],
   "reports": [
@@ -2975,7 +2984,7 @@
       ]
     }
   ],
-  "revision": 427,
+  "revision": 428,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5023,5 +5032,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:19:36Z"
+  "updated_at": "2026-12-17T20:19:40Z"
 }
