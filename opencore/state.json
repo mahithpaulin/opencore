@@ -1783,6 +1783,19 @@
       "source": "task:task_6cedcc5c76ba47fd",
       "updated_at": "2026-12-17T20:14:21Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "AgentState.reports count was capped to 100 in the engine, but stored reports and nested fields had no size bounds.",
+      "content_hash": "a9bd19412215af744ca64eea0a66be5b15e959956ae6bbcdc2ad88f21d2f044d",
+      "created_at": "2026-12-17T20:14:23Z",
+      "expires_at": "2027-12-17T20:14:23Z",
+      "id": "memory_3859a6f2e8d94837",
+      "metadata": {},
+      "source": "task:task_6cedcc5c76ba47fd",
+      "updated_at": "2026-12-17T20:14:23Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2811,7 +2824,7 @@
       ]
     }
   ],
-  "revision": 407,
+  "revision": 408,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4809,5 +4822,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:14:22Z"
+  "updated_at": "2026-12-17T20:14:24Z"
 }
