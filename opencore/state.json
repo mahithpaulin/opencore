@@ -2785,7 +2785,7 @@
       ]
     }
   ],
-  "revision": 404,
+  "revision": 405,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3839,23 +3839,29 @@
           "owner": "shift-2026-12-17-4-continuous-50144554084",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T20:10:28Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Bounded durable shift-run history and persisted report payload sizes in AgentState serialization, preserving active runs and recent completed runs with deterministic truncation markers, and added regression tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T20:14:18Z"
         }
       ],
       "expected_result": "Serialized durable state has bounded shift-run history and report field sizes with deterministic truncation markers; tests verify preserved active runs and bounded output, and pytest passes.",
       "goal_id": "goal-operational",
       "id": "task_6cedcc5c76ba47fd",
       "idempotency_key": "plan:fec5aa23ae9921c1b061610d",
-      "last_error": "worker lease expired; task recovered",
-      "last_updated": "2026-12-17T20:14:14Z",
-      "lock_expires_at": "2026-12-17T20:25:28Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
+      "last_error": null,
+      "last_updated": "2026-12-17T20:14:18Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 74,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Bounded durable shift-run history and persisted report payload sizes in AgentState serialization, preserving active runs and recent completed runs with deterministic truncation markers, and added regression tests.",
       "retry_at": "2026-12-17T19:59:30Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "bounded-growth",
@@ -4777,5 +4783,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:14:14Z"
+  "updated_at": "2026-12-17T20:14:18Z"
 }
