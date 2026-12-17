@@ -1850,6 +1850,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Bound model-supplied checkpoint payloads in durable state and prompts"
+    },
+    {
+      "body": "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)",
+      "created_at": "2026-12-17T09:18:20Z",
+      "delivered_to": [],
+      "id": "notification_b06b4756c1e34f44",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 2 had errors"
     }
   ],
   "reports": [
@@ -2509,7 +2518,7 @@
       ]
     }
   ],
-  "revision": 357,
+  "revision": 358,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4066,5 +4075,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:18:19Z"
+  "updated_at": "2026-12-17T09:18:21Z"
 }
