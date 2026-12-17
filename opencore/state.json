@@ -2001,6 +2001,19 @@
       "source": "task:task_2507092a1aea4201",
       "updated_at": "2026-12-17T20:23:38Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Ownership is now validated as the first statement inside each atomic store.mutate callback, so a rejected caller changes no task state and the check stays race-free with concurrent recovery/reclaim re-reads.",
+      "content_hash": "0d68af3d46ee61374f6e105c01b0b9ae50b7e5f18080fcc56784309ab5b558a8",
+      "created_at": "2026-12-17T20:23:40Z",
+      "expires_at": "2027-12-17T20:23:40Z",
+      "id": "memory_4e4a978b65054b33",
+      "metadata": {},
+      "source": "task:task_2507092a1aea4201",
+      "updated_at": "2026-12-17T20:23:40Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3065,7 +3078,7 @@
       ]
     }
   ],
-  "revision": 441,
+  "revision": 442,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5177,5 +5190,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:23:39Z"
+  "updated_at": "2026-12-17T20:23:41Z"
 }
