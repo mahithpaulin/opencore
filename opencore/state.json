@@ -1964,9 +1964,102 @@
         "task_b77efde3d49941d3",
         "task_c3a576d285384440"
       ]
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-17T03:17:32Z",
+      "errors": [
+        "Validate memory and goal updates before durable persistence: opencode model failure: Could not find oldString in tests/test_core.py. It must match exactly, including whitespace and indentation. newString is already in the file, so this edit may already be applied.",
+        "Bound durable memory context injected into planner and task prompts: opencode model failure: No changes to apply: oldString and newString are identical."
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 17,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 9656,
+          "output": 134,
+          "reasoning": 58
+        },
+        "task:task_14385bf44cce4304": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5866,
+          "output": 108,
+          "reasoning": 11
+        },
+        "task:task_50d0585939574cf4": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5818,
+          "output": 97,
+          "reasoning": 15
+        },
+        "task:task_9815bc6472ee42f9": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1055,
+          "output": 86,
+          "reasoning": 16
+        },
+        "task:task_b84f0dd56f5e4632": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5813,
+          "output": 83,
+          "reasoning": 29
+        },
+        "task:task_eb88a2a4572c4ca5": {}
+      },
+      "next_shift_plan": [
+        "Apply the fresh-runner patch persistence task first because it protects every later verified change; verify capture and restore with tests.",
+        "Then harden task-result parsing and validate memory/goal updates so malformed outputs cannot corrupt state or abort a shift.",
+        "Follow with durable notification deduplication and bounded memory context prompts.",
+        "Re-run the full test suite after each task and confirm changes are durably recoverable before scheduling research work."
+      ],
+      "path": "reports/shift-2026-12-17-1-continuous-49963471428.md",
+      "remaining_tasks": [
+        {
+          "id": "task_eb88a2a4572c4ca5",
+          "last_error": "opencode model failure: No changes to apply: oldString and newString are identical.",
+          "priority": 72,
+          "status": "PENDING",
+          "title": "Bound durable memory context injected into planner and task prompts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-17-1-continuous-49963471428",
+      "started_at": "2026-12-17T02:57:05Z",
+      "tasks_attempted": [
+        "task_14385bf44cce4304",
+        "task_50d0585939574cf4",
+        "task_9815bc6472ee42f9",
+        "task_b84f0dd56f5e4632",
+        "task_eb88a2a4572c4ca5"
+      ],
+      "tasks_completed": [
+        "task_14385bf44cce4304",
+        "task_50d0585939574cf4",
+        "task_9815bc6472ee42f9",
+        "task_b84f0dd56f5e4632"
+      ]
     }
   ],
-  "revision": 295,
+  "revision": 296,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2174,16 +2267,35 @@
     },
     "shift-2026-12-17-1-continuous-49963471428": {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_14385bf44cce4304",
+        "task_50d0585939574cf4",
+        "task_9815bc6472ee42f9",
+        "task_b84f0dd56f5e4632"
+      ],
+      "ended_at": "2026-12-17T03:17:32Z",
+      "errors": [
+        "Validate memory and goal updates before durable persistence: opencode model failure: Could not find oldString in tests/test_core.py. It must match exactly, including whitespace and indentation. newString is already in the file, so this edit may already be applied.",
+        "Bound durable memory context injected into planner and task prompts: opencode model failure: No changes to apply: oldString and newString are identical."
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-17-1-continuous-49963471428",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Apply the fresh-runner patch persistence task first because it protects every later verified change; verify capture and restore with tests.",
+        "Then harden task-result parsing and validate memory/goal updates so malformed outputs cannot corrupt state or abort a shift.",
+        "Follow with durable notification deduplication and bounded memory context prompts.",
+        "Re-run the full test suite after each task and confirm changes are durably recoverable before scheduling research work."
+      ],
+      "planned_tasks": [
+        "task_14385bf44cce4304",
+        "task_50d0585939574cf4",
+        "task_9815bc6472ee42f9",
+        "task_b84f0dd56f5e4632",
+        "task_eb88a2a4572c4ca5"
+      ],
       "report_path": null,
       "started_at": "2026-12-17T02:57:05Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -3183,5 +3295,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:17:31Z"
+  "updated_at": "2026-12-17T03:17:34Z"
 }
