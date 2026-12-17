@@ -1875,6 +1875,19 @@
       "source": "task:task_81b1b942530a4564",
       "updated_at": "2026-12-17T20:15:55Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Pre-existing uncommitted changes in agent/domain.py and tests/test_core.py relate to a prior state-bounds task and were left untouched.",
+      "content_hash": "e3e40eb00ba62622f5e3c2acb87d4295d7babfdd95a7f6a5682ea7489306e05c",
+      "created_at": "2026-12-17T20:15:58Z",
+      "expires_at": "2027-12-17T20:15:58Z",
+      "id": "memory_15f6160d096e42ab",
+      "metadata": {},
+      "source": "task:task_81b1b942530a4564",
+      "updated_at": "2026-12-17T20:15:58Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2912,7 +2925,7 @@
       ]
     }
   ],
-  "revision": 418,
+  "revision": 419,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4936,5 +4949,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:15:56Z"
+  "updated_at": "2026-12-17T20:15:59Z"
 }
