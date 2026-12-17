@@ -2040,6 +2040,19 @@
       "source": "task:task_2507092a1aea4201",
       "updated_at": "2026-12-17T20:23:45Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Pre-existing uncommitted changes in agent/domain.py, agent/memory/*, agent/state.py, agent/storage.py, config/agent.yaml, and unrelated parts of tests/test_core.py were left untouched.",
+      "content_hash": "2a5ae694ad215f1b0c026254894c2bbfe7958abf0697a60b1538978564b4f06f",
+      "created_at": "2026-12-17T20:23:47Z",
+      "expires_at": "2027-12-17T20:23:47Z",
+      "id": "memory_c7d5c622e9a14ed7",
+      "metadata": {},
+      "source": "task:task_2507092a1aea4201",
+      "updated_at": "2026-12-17T20:23:47Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3104,7 +3117,7 @@
       ]
     }
   ],
-  "revision": 444,
+  "revision": 445,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5216,5 +5229,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:23:45Z"
+  "updated_at": "2026-12-17T20:23:47Z"
 }
