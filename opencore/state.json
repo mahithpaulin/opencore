@@ -1500,6 +1500,19 @@
       "source": "task:task_eb88a2a4572c4ca5",
       "updated_at": "2026-12-17T09:08:46Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService appended execution history in 7 write paths (update_status, append_execution, claim_next, recover_expired, recover_owners, fail, split) with no bound.",
+      "content_hash": "5713b5f781f8a6ebe1ca89d1916cde6d0e0112c2a4a2f0c3f0c6ed1de90a88b4",
+      "created_at": "2026-12-17T09:09:41Z",
+      "expires_at": "2027-12-17T09:09:41Z",
+      "id": "memory_f9635fb3c7bf483e",
+      "metadata": {},
+      "source": "task:task_3635767f74f24b0b",
+      "updated_at": "2026-12-17T09:09:41Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2291,7 +2304,7 @@
       ]
     }
   ],
-  "revision": 339,
+  "revision": 340,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3776,5 +3789,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:09:40Z"
+  "updated_at": "2026-12-17T09:09:42Z"
 }
