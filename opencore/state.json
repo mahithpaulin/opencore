@@ -1,6 +1,16 @@
 {
   "agent_id": "opencore",
   "checkpoints": {
+    "task_14385bf44cce4304": {
+      "created_at": "2026-12-17T02:58:53Z",
+      "data": {
+        "description": "NotificationService keeps deduplication timestamps only in process memory, so completion, approval, and shift-error notifications sharing a dedupe_key are resent after every fresh runner handoff. Persist dedupe state or consult durable notification records within the 24-hour window before delivery, while keeping external webhooks disabled by default. Add tests for restart suppression, expiry, and single file-adapter delivery.",
+        "expected_result": "Repeated notifications with the same dedupe_key are suppressed across fresh NotificationService instances for 24 hours and delivered again after expiry, with tests verifying one file-adapter write per window."
+      },
+      "stage": "created",
+      "task_id": "task_14385bf44cce4304",
+      "version": 1
+    },
     "task_330034ce7087487e": {
       "created_at": "2026-12-16T05:02:23Z",
       "data": {
@@ -1650,7 +1660,7 @@
       ]
     }
   ],
-  "revision": 249,
+  "revision": 250,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -1871,6 +1881,36 @@
     }
   },
   "tasks": {
+    "task_14385bf44cce4304": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T02:58:53Z",
+      "description": "NotificationService keeps deduplication timestamps only in process memory, so completion, approval, and shift-error notifications sharing a dedupe_key are resent after every fresh runner handoff. Persist dedupe state or consult durable notification records within the 24-hour window before delivery, while keeping external webhooks disabled by default. Add tests for restart suppression, expiry, and single file-adapter delivery.",
+      "execution_history": [],
+      "expected_result": "Repeated notifications with the same dedupe_key are suppressed across fresh NotificationService instances for 24 hours and delivered again after expiry, with tests verifying one file-adapter write per window.",
+      "goal_id": "goal-operational",
+      "id": "task_14385bf44cce4304",
+      "idempotency_key": "plan:2ad785c39505f644dba86775",
+      "last_error": null,
+      "last_updated": "2026-12-17T02:58:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 77,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "notifications",
+        "fresh-runner",
+        "deduplication",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Persist notification deduplication across runner restarts"
+    },
     "task_330034ce7087487e": {
       "attempts": 2,
       "branch": null,
@@ -2648,5 +2688,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-17T02:58:50Z"
+  "updated_at": "2026-12-17T02:58:53Z"
 }
