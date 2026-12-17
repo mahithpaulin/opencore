@@ -45,14 +45,14 @@
       "version": 17
     },
     "task_50d0585939574cf4": {
-      "created_at": "2026-12-17T02:58:59Z",
+      "created_at": "2026-12-17T02:59:01Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-1-continuous-49963471428"
+        "shift_run_id": "shift-2026-12-17-1-continuous-49963471428"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_50d0585939574cf4",
-      "version": 1
+      "version": 26
     },
     "task_633d52d6b38e4680": {
       "created_at": "2026-12-16T15:48:52Z",
@@ -1670,7 +1670,7 @@
       ]
     }
   ],
-  "revision": 252,
+  "revision": 253,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2113,14 +2113,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T02:58:59Z",
+        "created_at": "2026-12-17T02:59:01Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-1-continuous-49963471428"
+          "shift_run_id": "shift-2026-12-17-1-continuous-49963471428"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_50d0585939574cf4",
-        "version": 1
+        "version": 26
       },
       "created_at": "2026-12-17T02:58:44Z",
       "description": "On main, task edits live only in the ephemeral Actions workspace and auto_pull_requests is false, so verified changes disappear when a runner exits. Recorded completed tasks are not reflected in HEAD and the suite still has 15 tests rather than the recorded 25. Add a durable patch capture/restore path using the state backend or a dedicated non-main branch after controller verification, and restore pending verified patches at shift start without pushing to or merging main. Cover round-trip, conflict, and failure-safe restore behavior with tests.",
@@ -2137,7 +2137,7 @@
       "id": "task_50d0585939574cf4",
       "idempotency_key": "plan:cf1bc3b17eb44b4d61f1fb3a",
       "last_error": null,
-      "last_updated": "2026-12-17T02:58:58Z",
+      "last_updated": "2026-12-17T02:59:01Z",
       "lock_expires_at": "2026-12-17T03:13:58Z",
       "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
       "max_attempts": 3,
@@ -2744,5 +2744,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T02:58:59Z"
+  "updated_at": "2026-12-17T02:59:01Z"
 }
