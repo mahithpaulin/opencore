@@ -1265,6 +1265,19 @@
       "source": "task:task_9815bc6472ee42f9",
       "updated_at": "2026-12-17T03:14:20Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Validation now runs before store.mutate, so invalid updates raise ValueError without changing the stored record or goal.",
+      "content_hash": "bf79e01e3ebe2c05f136b34c725816373e85f2b1cc07de3183ea8a802547cb27",
+      "created_at": "2026-12-17T03:14:23Z",
+      "expires_at": "2027-12-17T03:14:23Z",
+      "id": "memory_b544895c6eb84b40",
+      "metadata": {},
+      "source": "task:task_9815bc6472ee42f9",
+      "updated_at": "2026-12-17T03:14:23Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1918,7 +1931,7 @@
       ]
     }
   ],
-  "revision": 287,
+  "revision": 288,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3114,5 +3127,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:14:21Z"
+  "updated_at": "2026-12-17T03:14:24Z"
 }
