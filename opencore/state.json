@@ -1404,6 +1404,19 @@
       "source": "task:task_1d3d5849c6914a9e",
       "updated_at": "2026-12-17T09:05:56Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "MemoryService.context previously emitted up to 12 full records per category without any total or per-record character limit.",
+      "content_hash": "2b6677320ffeb9679b083c80c8cd18d224e682987e65c6097e97bd48c613bd12",
+      "created_at": "2026-12-17T09:07:34Z",
+      "expires_at": "2027-12-17T09:07:34Z",
+      "id": "memory_fde08449ef874867",
+      "metadata": {},
+      "source": "task:task_e0a19c2db15c48f1",
+      "updated_at": "2026-12-17T09:07:34Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2177,7 +2190,7 @@
       ]
     }
   ],
-  "revision": 322,
+  "revision": 323,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3623,5 +3636,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:07:32Z"
+  "updated_at": "2026-12-17T09:07:34Z"
 }
