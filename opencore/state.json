@@ -142,6 +142,16 @@
       "task_id": "task_b77efde3d49941d3",
       "version": 24
     },
+    "task_b84f0dd56f5e4632": {
+      "created_at": "2026-12-17T02:58:47Z",
+      "data": {
+        "description": "ShiftEngine._save_result iterates findings, sources, hypotheses, and verification directly. A string is split into per-character entries and a null or mapping raises TypeError, aborting the rest of the shift. Normalize these fields defensively, accepting a single string or rejecting non-list values without character iteration, preserve structured verification evidence, and add regression tests for string, null, and mixed-type field values.",
+        "expected_result": "Malformed task result fields cannot crash a shift or produce per-character memory or verification entries; regression tests for string, null, and mixed-type fields pass under python -m pytest -q."
+      },
+      "stage": "created",
+      "task_id": "task_b84f0dd56f5e4632",
+      "version": 1
+    },
     "task_c3a576d285384440": {
       "created_at": "2026-12-16T23:03:10Z",
       "data": {
@@ -1630,7 +1640,7 @@
       ]
     }
   ],
-  "revision": 247,
+  "revision": 248,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2440,6 +2450,36 @@
       ],
       "title": "Require controller-run verification before marking findings verified"
     },
+    "task_b84f0dd56f5e4632": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T02:58:47Z",
+      "description": "ShiftEngine._save_result iterates findings, sources, hypotheses, and verification directly. A string is split into per-character entries and a null or mapping raises TypeError, aborting the rest of the shift. Normalize these fields defensively, accepting a single string or rejecting non-list values without character iteration, preserve structured verification evidence, and add regression tests for string, null, and mixed-type field values.",
+      "execution_history": [],
+      "expected_result": "Malformed task result fields cannot crash a shift or produce per-character memory or verification entries; regression tests for string, null, and mixed-type fields pass under python -m pytest -q.",
+      "goal_id": "goal-operational",
+      "id": "task_b84f0dd56f5e4632",
+      "idempotency_key": "plan:30f2915d80d4453a8a3a3cf6",
+      "last_error": null,
+      "last_updated": "2026-12-17T02:58:47Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "robustness",
+        "result-parsing",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Harden task result parsing against malformed model fields"
+    },
     "task_c3a576d285384440": {
       "attempts": 1,
       "branch": null,
@@ -2568,5 +2608,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-17T02:58:44Z"
+  "updated_at": "2026-12-17T02:58:47Z"
 }
