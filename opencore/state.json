@@ -2393,9 +2393,113 @@
         "task_9815bc6472ee42f9",
         "task_b84f0dd56f5e4632"
       ]
+    },
+    {
+      "actual_shift": 2,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-17T09:18:14Z",
+      "errors": [
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)"
+      ],
+      "expected_shift": 2,
+      "github_changes": [],
+      "memory_updates": 15,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 10760,
+          "output": 112,
+          "reasoning": 126
+        },
+        "task:task_1d3d5849c6914a9e": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5784,
+          "output": 80,
+          "reasoning": 6
+        },
+        "task:task_3635767f74f24b0b": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1106,
+          "output": 104,
+          "reasoning": 13
+        },
+        "task:task_746102ef9d084b26": {},
+        "task:task_7a6be2168ff04722": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5897,
+          "output": 103,
+          "reasoning": 36
+        },
+        "task:task_e0a19c2db15c48f1": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5809,
+          "output": 118,
+          "reasoning": 34
+        },
+        "task:task_eb88a2a4572c4ca5": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5748,
+          "output": 102,
+          "reasoning": 57
+        }
+      },
+      "next_shift_plan": [
+        "Finish the pending task by adding a bounded MemoryService.context character budget and tests, then run python -m pytest -q.",
+        "Strip credential-named environment variables from verification subprocesses and add regression tests.",
+        "Cap per-task execution_history and state.notifications to prevent unbounded durable state growth.",
+        "Bound model-supplied checkpoint payloads before storing or serializing them into prompts.",
+        "Run the research task with verified sources and convert any confirmed runtime parsing gaps into a concrete follow-up task."
+      ],
+      "path": "reports/shift-2026-12-17-2-continuous-50015944256.md",
+      "remaining_tasks": [
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)",
+          "priority": 55,
+          "status": "PENDING",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-17-2-continuous-50015944256",
+      "started_at": "2026-12-17T09:01:54Z",
+      "tasks_attempted": [
+        "task_1d3d5849c6914a9e",
+        "task_3635767f74f24b0b",
+        "task_746102ef9d084b26",
+        "task_7a6be2168ff04722",
+        "task_e0a19c2db15c48f1",
+        "task_eb88a2a4572c4ca5"
+      ],
+      "tasks_completed": [
+        "task_1d3d5849c6914a9e",
+        "task_3635767f74f24b0b",
+        "task_7a6be2168ff04722",
+        "task_e0a19c2db15c48f1",
+        "task_eb88a2a4572c4ca5"
+      ]
     }
   ],
-  "revision": 355,
+  "revision": 356,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2635,16 +2739,37 @@
     },
     "shift-2026-12-17-2-continuous-50015944256": {
       "actual_shift": 2,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_1d3d5849c6914a9e",
+        "task_3635767f74f24b0b",
+        "task_7a6be2168ff04722",
+        "task_e0a19c2db15c48f1",
+        "task_eb88a2a4572c4ca5"
+      ],
+      "ended_at": "2026-12-17T09:18:14Z",
+      "errors": [
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)"
+      ],
       "expected_shift": 2,
       "id": "shift-2026-12-17-2-continuous-50015944256",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Finish the pending task by adding a bounded MemoryService.context character budget and tests, then run python -m pytest -q.",
+        "Strip credential-named environment variables from verification subprocesses and add regression tests.",
+        "Cap per-task execution_history and state.notifications to prevent unbounded durable state growth.",
+        "Bound model-supplied checkpoint payloads before storing or serializing them into prompts.",
+        "Run the research task with verified sources and convert any confirmed runtime parsing gaps into a concrete follow-up task."
+      ],
+      "planned_tasks": [
+        "task_1d3d5849c6914a9e",
+        "task_3635767f74f24b0b",
+        "task_746102ef9d084b26",
+        "task_7a6be2168ff04722",
+        "task_e0a19c2db15c48f1",
+        "task_eb88a2a4572c4ca5"
+      ],
       "report_path": null,
       "started_at": "2026-12-17T09:01:54Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -3931,5 +4056,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:18:13Z"
+  "updated_at": "2026-12-17T09:18:15Z"
 }
