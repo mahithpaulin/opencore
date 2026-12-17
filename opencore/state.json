@@ -1892,7 +1892,7 @@
       ]
     }
   ],
-  "revision": 284,
+  "revision": 285,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2659,23 +2659,29 @@
           "owner": "shift-2026-12-17-1-continuous-49963471428",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T03:12:34Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Validated memory and goal updates before durable persistence. MemoryService.update now rejects empty/non-string content and invalid confidence with ValueError, and GoalService.update rejects out-of-range or non-numeric priority/progress before store.mutate. Invalid updates leave durable state untouched; valid updates reload cleanly through a fresh LocalStateStore. Full test suite passes (34 passed).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T03:14:16Z"
         }
       ],
       "expected_result": "Invalid memory and goal updates raise ValueError without mutating durable state, valid updates reload cleanly in a fresh store, and tests pass.",
       "goal_id": "goal-operational",
       "id": "task_9815bc6472ee42f9",
       "idempotency_key": "plan:16c1498a224ecb2b556c89c1",
-      "last_error": "opencode model failure: Could not find oldString in tests/test_core.py. It must match exactly, including whitespace and indentation. newString is already in the file, so this edit may already be applied.",
-      "last_updated": "2026-12-17T03:14:12Z",
-      "lock_expires_at": "2026-12-17T03:27:34Z",
-      "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
+      "last_error": null,
+      "last_updated": "2026-12-17T03:14:16Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Validated memory and goal updates before durable persistence. MemoryService.update now rejects empty/non-string content and invalid confidence with ValueError, and GoalService.update rejects out-of-range or non-numeric priority/progress before store.mutate. Invalid updates leave durable state untouched; valid updates reload cleanly through a fresh LocalStateStore. Full test suite passes (34 passed).",
       "retry_at": "2026-12-17T03:10:25Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state-integrity",
         "validation",
@@ -3082,5 +3088,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:14:12Z"
+  "updated_at": "2026-12-17T03:14:16Z"
 }
