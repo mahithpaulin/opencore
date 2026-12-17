@@ -3264,9 +3264,146 @@
       "tasks_completed": [
         "task_5b8fe3583d2045e8"
       ]
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-17T20:30:18Z",
+      "errors": [
+        "Retry transient durable state failures with bounded backoff: opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/memory/base.py Did you mean one of these? /home/runner/work/opencore/opencore/agent/memory/supabase.py"
+      ],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 28,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 12452,
+          "output": 148,
+          "reasoning": 88
+        },
+        "task:task_2507092a1aea4201": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1274,
+          "output": 124,
+          "reasoning": 12
+        },
+        "task:task_32f462dfe9fb48c9": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1237,
+          "output": 108,
+          "reasoning": 12
+        },
+        "task:task_6cedcc5c76ba47fd": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5829,
+          "output": 91,
+          "reasoning": 43
+        },
+        "task:task_81b1b942530a4564": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1053,
+          "output": 115,
+          "reasoning": 13
+        },
+        "task:task_9f4913af4d334d8e": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1153,
+          "output": 156,
+          "reasoning": 91
+        },
+        "task:task_ab66897768264b10": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1135,
+          "output": 99,
+          "reasoning": 0
+        },
+        "task:task_cc6ea6f9c42243dc": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5963,
+          "output": 81,
+          "reasoning": 44
+        }
+      },
+      "next_shift_plan": [
+        "Resume pending tasks first in priority order: task_81b1b942530a4564 (retry transient durable state failures), task_6cedcc5c76ba47fd (bound shift-run history and report payloads), and task_cc6ea6f9c42243dc (enforce durable memory write size limits); checkpoint before the safety margin and run python -m pytest -q after each change.",
+        "Treat the two pending OpenCode CLI research tasks as duplicates: execute at most one, require normalized http or https sources, and do not create another research task.",
+        "Then execute the new task proposals in priority order, beginning with structured task results, lease-owner fencing, and dry-run isolation.",
+        "If a model edit fails or ambiguity blocks progress, keep the task PENDING with an accurate checkpoint and record the exact error instead of claiming completion."
+      ],
+      "path": "reports/shift-2026-12-17-4-continuous-50144554084.md",
+      "remaining_tasks": [
+        {
+          "id": "task_bcd0f3e5b4a14c07",
+          "last_error": null,
+          "priority": 62,
+          "status": "PENDING",
+          "title": "Validate task status updates before durable persistence"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": null,
+          "priority": 58,
+          "status": "PENDING",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)",
+          "priority": 55,
+          "status": "PENDING",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-17-4-continuous-50144554084",
+      "started_at": "2026-12-17T19:59:30Z",
+      "tasks_attempted": [
+        "task_2507092a1aea4201",
+        "task_32f462dfe9fb48c9",
+        "task_6cedcc5c76ba47fd",
+        "task_81b1b942530a4564",
+        "task_9f4913af4d334d8e",
+        "task_ab66897768264b10",
+        "task_cc6ea6f9c42243dc"
+      ],
+      "tasks_completed": [
+        "task_2507092a1aea4201",
+        "task_32f462dfe9fb48c9",
+        "task_6cedcc5c76ba47fd",
+        "task_81b1b942530a4564",
+        "task_9f4913af4d334d8e",
+        "task_ab66897768264b10",
+        "task_cc6ea6f9c42243dc"
+      ]
     }
   ],
-  "revision": 464,
+  "revision": 465,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3566,16 +3703,39 @@
     },
     "shift-2026-12-17-4-continuous-50144554084": {
       "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_2507092a1aea4201",
+        "task_32f462dfe9fb48c9",
+        "task_6cedcc5c76ba47fd",
+        "task_81b1b942530a4564",
+        "task_9f4913af4d334d8e",
+        "task_ab66897768264b10",
+        "task_cc6ea6f9c42243dc"
+      ],
+      "ended_at": "2026-12-17T20:30:18Z",
+      "errors": [
+        "Retry transient durable state failures with bounded backoff: opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/memory/base.py Did you mean one of these? /home/runner/work/opencore/opencore/agent/memory/supabase.py"
+      ],
       "expected_shift": 4,
       "id": "shift-2026-12-17-4-continuous-50144554084",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Resume pending tasks first in priority order: task_81b1b942530a4564 (retry transient durable state failures), task_6cedcc5c76ba47fd (bound shift-run history and report payloads), and task_cc6ea6f9c42243dc (enforce durable memory write size limits); checkpoint before the safety margin and run python -m pytest -q after each change.",
+        "Treat the two pending OpenCode CLI research tasks as duplicates: execute at most one, require normalized http or https sources, and do not create another research task.",
+        "Then execute the new task proposals in priority order, beginning with structured task results, lease-owner fencing, and dry-run isolation.",
+        "If a model edit fails or ambiguity blocks progress, keep the task PENDING with an accurate checkpoint and record the exact error instead of claiming completion."
+      ],
+      "planned_tasks": [
+        "task_2507092a1aea4201",
+        "task_32f462dfe9fb48c9",
+        "task_6cedcc5c76ba47fd",
+        "task_81b1b942530a4564",
+        "task_9f4913af4d334d8e",
+        "task_ab66897768264b10",
+        "task_cc6ea6f9c42243dc"
+      ],
       "report_path": null,
       "started_at": "2026-12-17T19:59:30Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -5440,5 +5600,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:30:16Z"
+  "updated_at": "2026-12-17T20:30:19Z"
 }
