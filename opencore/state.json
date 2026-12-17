@@ -2,12 +2,12 @@
   "agent_id": "opencore",
   "checkpoints": {
     "task_14385bf44cce4304": {
-      "created_at": "2026-12-17T02:58:53Z",
+      "created_at": "2026-12-17T03:09:28Z",
       "data": {
-        "description": "NotificationService keeps deduplication timestamps only in process memory, so completion, approval, and shift-error notifications sharing a dedupe_key are resent after every fresh runner handoff. Persist dedupe state or consult durable notification records within the 24-hour window before delivery, while keeping external webhooks disabled by default. Add tests for restart suppression, expiry, and single file-adapter delivery.",
-        "expected_result": "Repeated notifications with the same dedupe_key are suppressed across fresh NotificationService instances for 24 hours and delivered again after expiry, with tests verifying one file-adapter write per window."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-1-continuous-49963471428"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_14385bf44cce4304",
       "version": 1
     },
@@ -1790,7 +1790,7 @@
       ]
     }
   ],
-  "revision": 271,
+  "revision": 272,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2012,27 +2012,43 @@
   },
   "tasks": {
     "task_14385bf44cce4304": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T03:09:28Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-1-continuous-49963471428"
+        },
+        "stage": "claimed",
+        "task_id": "task_14385bf44cce4304",
+        "version": 1
+      },
       "created_at": "2026-12-17T02:58:53Z",
       "description": "NotificationService keeps deduplication timestamps only in process memory, so completion, approval, and shift-error notifications sharing a dedupe_key are resent after every fresh runner handoff. Persist dedupe state or consult durable notification records within the 24-hour window before delivery, while keeping external webhooks disabled by default. Add tests for restart suppression, expiry, and single file-adapter delivery.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-1-continuous-49963471428",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T03:09:27Z"
+        }
+      ],
       "expected_result": "Repeated notifications with the same dedupe_key are suppressed across fresh NotificationService instances for 24 hours and delivered again after expiry, with tests verifying one file-adapter write per window.",
       "goal_id": "goal-operational",
       "id": "task_14385bf44cce4304",
       "idempotency_key": "plan:2ad785c39505f644dba86775",
       "last_error": null,
-      "last_updated": "2026-12-17T02:58:53Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T03:09:27Z",
+      "lock_expires_at": "2026-12-17T03:24:27Z",
+      "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 77,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "notifications",
         "fresh-runner",
@@ -2924,5 +2940,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:09:25Z"
+  "updated_at": "2026-12-17T03:09:28Z"
 }
