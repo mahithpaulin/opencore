@@ -345,6 +345,16 @@
       "task_id": "task_cae4e61f9af94600",
       "version": 22
     },
+    "task_cc6ea6f9c42243dc": {
+      "created_at": "2026-12-17T15:42:32Z",
+      "data": {
+        "description": "Memory context injection is bounded, but MemoryService.remember, remember_once, and update still persist arbitrary content, source, and metadata sizes supplied by model or research output. Add configurable deterministic limits for durable memory record fields and metadata, with truncation markers and validation on both create and update paths.",
+        "expected_result": "Durable memory writes enforce configured size bounds with deterministic markers, preserve record identity and confidence semantics, and are covered by passing tests."
+      },
+      "stage": "created",
+      "task_id": "task_cc6ea6f9c42243dc",
+      "version": 1
+    },
     "task_e0a19c2db15c48f1": {
       "created_at": "2026-12-17T09:07:30Z",
       "data": {
@@ -2569,7 +2579,7 @@
       ]
     }
   ],
-  "revision": 370,
+  "revision": 371,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4138,6 +4148,36 @@
       ],
       "title": "Make task prompts explicitly prohibit external-directory access"
     },
+    "task_cc6ea6f9c42243dc": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T15:42:32Z",
+      "description": "Memory context injection is bounded, but MemoryService.remember, remember_once, and update still persist arbitrary content, source, and metadata sizes supplied by model or research output. Add configurable deterministic limits for durable memory record fields and metadata, with truncation markers and validation on both create and update paths.",
+      "execution_history": [],
+      "expected_result": "Durable memory writes enforce configured size bounds with deterministic markers, preserve record identity and confidence semantics, and are covered by passing tests.",
+      "goal_id": "goal-improvement",
+      "id": "task_cc6ea6f9c42243dc",
+      "idempotency_key": "plan:ae49bac518b0bcb6f18276d4",
+      "last_error": null,
+      "last_updated": "2026-12-17T15:42:32Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 70,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "memory",
+        "state",
+        "bounded-growth",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Enforce size limits on durable memory writes"
+    },
     "task_e0a19c2db15c48f1": {
       "attempts": 1,
       "branch": null,
@@ -4259,5 +4299,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T15:42:29Z"
+  "updated_at": "2026-12-17T15:42:32Z"
 }
