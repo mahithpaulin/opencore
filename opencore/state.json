@@ -151,12 +151,12 @@
       "version": 1
     },
     "task_7a6be2168ff04722": {
-      "created_at": "2026-12-17T09:04:21Z",
+      "created_at": "2026-12-17T09:09:51Z",
       "data": {
-        "description": "Engine._save_result stores arbitrary model-provided checkpoint dictionaries on task.checkpoint, and _task_prompt/_planner_prompt serialize that data without size limits. A malformed or verbose model response can therefore bloat durable state and future prompts. Add bounded normalization for checkpoint payloads (limit total serialized size and truncate oversized string/nested values deterministically while preserving a marker), apply it when saving model checkpoints and when embedding checkpoints in prompts, and add tests for oversized checkpoint handling.",
-        "expected_result": "Checkpoint payloads stored and injected into prompts are bounded and deterministic, verified by tests using oversized model checkpoint data."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-2-continuous-50015944256"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_7a6be2168ff04722",
       "version": 1
     },
@@ -2339,7 +2339,7 @@
       ]
     }
   ],
-  "revision": 343,
+  "revision": 344,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3232,27 +3232,43 @@
       "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
     },
     "task_7a6be2168ff04722": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T09:09:51Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-2-continuous-50015944256"
+        },
+        "stage": "claimed",
+        "task_id": "task_7a6be2168ff04722",
+        "version": 1
+      },
       "created_at": "2026-12-17T09:04:21Z",
       "description": "Engine._save_result stores arbitrary model-provided checkpoint dictionaries on task.checkpoint, and _task_prompt/_planner_prompt serialize that data without size limits. A malformed or verbose model response can therefore bloat durable state and future prompts. Add bounded normalization for checkpoint payloads (limit total serialized size and truncate oversized string/nested values deterministically while preserving a marker), apply it when saving model checkpoints and when embedding checkpoints in prompts, and add tests for oversized checkpoint handling.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-2-continuous-50015944256",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T09:09:50Z"
+        }
+      ],
       "expected_result": "Checkpoint payloads stored and injected into prompts are bounded and deterministic, verified by tests using oversized model checkpoint data.",
       "goal_id": "goal-improvement",
       "id": "task_7a6be2168ff04722",
       "idempotency_key": "plan:1a1b51065c0b434c214ba305",
       "last_error": null,
-      "last_updated": "2026-12-17T09:04:21Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T09:09:50Z",
+      "lock_expires_at": "2026-12-17T09:24:50Z",
+      "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 62,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "state-size",
@@ -3824,5 +3840,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:09:49Z"
+  "updated_at": "2026-12-17T09:09:51Z"
 }
