@@ -1049,6 +1049,19 @@
       "source": "research",
       "updated_at": "2026-12-16T23:03:30Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Task workspace edits were only present in ephemeral runners while auto_pull_requests is false; state now stores verified patches in AgentState.patches across all state backends.",
+      "content_hash": "b5eabcf8c7bc61b1ce88291ff6da8531607fa17aed858dec60d6a9b2101b733d",
+      "created_at": "2026-12-17T03:03:54Z",
+      "expires_at": "2027-12-17T03:03:54Z",
+      "id": "memory_ed4fd38f62ea4e0a",
+      "metadata": {},
+      "source": "task:task_50d0585939574cf4",
+      "updated_at": "2026-12-17T03:03:54Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1675,7 +1688,7 @@
       ]
     }
   ],
-  "revision": 255,
+  "revision": 256,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2760,5 +2773,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:03:53Z"
+  "updated_at": "2026-12-17T03:03:55Z"
 }
