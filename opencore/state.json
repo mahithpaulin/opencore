@@ -1948,6 +1948,19 @@
       "source": "task:task_32f462dfe9fb48c9",
       "updated_at": "2026-12-17T20:21:06Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "_save_result used structured.get('status','COMPLETED'), so a status-less dict could also complete a task.",
+      "content_hash": "8d73f80bbd3ce0a7d597807bac7c809f79f5bda2c57dac4e42463048ceb11ad8",
+      "created_at": "2026-12-17T20:21:08Z",
+      "expires_at": "2027-12-17T20:21:08Z",
+      "id": "memory_ea3eec7ff5814165",
+      "metadata": {},
+      "source": "task:task_32f462dfe9fb48c9",
+      "updated_at": "2026-12-17T20:21:08Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3003,7 +3016,7 @@
       ]
     }
   ],
-  "revision": 433,
+  "revision": 434,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5079,5 +5092,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:21:07Z"
+  "updated_at": "2026-12-17T20:21:09Z"
 }
