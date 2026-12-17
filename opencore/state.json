@@ -1770,6 +1770,19 @@
       "source": "task:task_6cedcc5c76ba47fd",
       "updated_at": "2026-12-17T20:14:19Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftRun.errors and next_shift_plan had no item or character limits.",
+      "content_hash": "b72f05c830350556fb8b010e2d7bcf8b1c78e83b520d753f2e7b77f157bd3dbb",
+      "created_at": "2026-12-17T20:14:21Z",
+      "expires_at": "2027-12-17T20:14:21Z",
+      "id": "memory_0b2210b74cbc4927",
+      "metadata": {},
+      "source": "task:task_6cedcc5c76ba47fd",
+      "updated_at": "2026-12-17T20:14:21Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2798,7 +2811,7 @@
       ]
     }
   ],
-  "revision": 406,
+  "revision": 407,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4796,5 +4809,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:14:20Z"
+  "updated_at": "2026-12-17T20:14:22Z"
 }
