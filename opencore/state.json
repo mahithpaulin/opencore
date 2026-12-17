@@ -691,6 +691,18 @@
         "error": "cannot write GitHub state: unexpected end of JSON input"
       },
       "timestamp": "2026-12-17T15:58:40Z"
+    },
+    {
+      "action": "tasks_recovered",
+      "actor": "opencore",
+      "category": "recovery",
+      "id": "event_3ebf98204c104d6e",
+      "metadata": {
+        "task_ids": [
+          "task_6cedcc5c76ba47fd"
+        ]
+      },
+      "timestamp": "2026-12-17T19:59:45Z"
     }
   ],
   "goals": {
@@ -2692,7 +2704,7 @@
       ]
     }
   ],
-  "revision": 390,
+  "revision": 391,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4486,5 +4498,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T19:59:43Z"
+  "updated_at": "2026-12-17T19:59:46Z"
 }
