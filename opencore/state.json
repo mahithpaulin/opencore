@@ -58,14 +58,14 @@
       "version": 20
     },
     "task_3635767f74f24b0b": {
-      "created_at": "2026-12-17T09:08:52Z",
+      "created_at": "2026-12-17T09:08:54Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-2-continuous-50015944256"
+        "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_3635767f74f24b0b",
-      "version": 1
+      "version": 28
     },
     "task_3dfd7565ddca4d51": {
       "created_at": "2026-12-15T10:33:25Z",
@@ -2289,7 +2289,7 @@
       ]
     }
   ],
-  "revision": 336,
+  "revision": 337,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2738,14 +2738,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T09:08:52Z",
+        "created_at": "2026-12-17T09:08:54Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-2-continuous-50015944256"
+          "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_3635767f74f24b0b",
-        "version": 1
+        "version": 28
       },
       "created_at": "2026-12-17T09:04:19Z",
       "description": "Task execution_history entries and AgentState.notifications are appended without bounds, unlike events (2000) and reports (100), so continuous multi-shift operation grows state.json indefinitely and slows every durable read/mutate. Cap per-task execution_history and stored state.notifications to reasonable recent windows (e.g., last 200 history entries per task and last 500 notifications) in TaskService and engine/domain paths, preserving chronological order and existing task status/checkpoint behavior. Add tests verifying old entries are trimmed while recent entries are retained.",
@@ -2762,7 +2762,7 @@
       "id": "task_3635767f74f24b0b",
       "idempotency_key": "plan:4633a7b0a009a299ca586919",
       "last_error": null,
-      "last_updated": "2026-12-17T09:08:51Z",
+      "last_updated": "2026-12-17T09:08:54Z",
       "lock_expires_at": "2026-12-17T09:23:51Z",
       "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
       "max_attempts": 3,
@@ -3766,5 +3766,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:08:52Z"
+  "updated_at": "2026-12-17T09:08:54Z"
 }
