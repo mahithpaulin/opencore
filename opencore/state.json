@@ -2140,7 +2140,7 @@
       ]
     }
   ],
-  "revision": 314,
+  "revision": 315,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2483,6 +2483,12 @@
           "owner": "shift-2026-12-17-2-continuous-50015944256",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T09:04:25Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added a shared sanitized_environment helper in agent/security.py that exposes only basic non-credential variables, used it for ShiftEngine._verify subprocesses, refactored the OpenCode runtime to reuse the shared helper while preserving its configured credential injection, and added tests confirming secret-named variables are stripped from verification environments.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T09:05:53Z"
         }
       ],
       "expected_result": "Verification subprocesses run with a credential-stripped environment and tests confirm secret-named variables are not passed through.",
@@ -2490,16 +2496,16 @@
       "id": "task_1d3d5849c6914a9e",
       "idempotency_key": "plan:0f93e846a591ff1f532cc5dd",
       "last_error": null,
-      "last_updated": "2026-12-17T09:05:50Z",
-      "lock_expires_at": "2026-12-17T09:19:25Z",
-      "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
+      "last_updated": "2026-12-17T09:05:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added a shared sanitized_environment helper in agent/security.py that exposes only basic non-credential variables, used it for ShiftEngine._verify subprocesses, refactored the OpenCode runtime to reuse the shared helper while preserving its configured credential injection, and added tests confirming secret-named variables are stripped from verification environments.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "verification",
@@ -3556,5 +3562,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:05:50Z"
+  "updated_at": "2026-12-17T09:05:53Z"
 }
