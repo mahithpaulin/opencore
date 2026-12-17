@@ -1757,6 +1757,19 @@
       "source": "task:task_7a6be2168ff04722",
       "updated_at": "2026-12-17T09:14:02Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "AgentState.shift_runs had no retention limit and could grow unbounded.",
+      "content_hash": "37679f2f90c92248f30b6201b1665058c583e203f3d0c41ea6605a0393168111",
+      "created_at": "2026-12-17T20:14:19Z",
+      "expires_at": "2027-12-17T20:14:19Z",
+      "id": "memory_fb207a5cdce44975",
+      "metadata": {},
+      "source": "task:task_6cedcc5c76ba47fd",
+      "updated_at": "2026-12-17T20:14:19Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2785,7 +2798,7 @@
       ]
     }
   ],
-  "revision": 405,
+  "revision": 406,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4783,5 +4796,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:14:18Z"
+  "updated_at": "2026-12-17T20:14:20Z"
 }
