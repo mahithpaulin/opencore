@@ -1661,6 +1661,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Strip credentials from verification subprocess environment"
+    },
+    {
+      "body": "Added a bounded durable-memory context API with configurable total character budget and per-record truncation using ellipsis, wired the configurable bounds into planner and task prompts, and verified deterministic truncation plus unchanged short context.",
+      "created_at": "2026-12-17T09:07:41Z",
+      "delivered_to": [],
+      "id": "notification_eb2863252f354445",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound durable memory context injected into planner and task prompts"
     }
   ],
   "reports": [
@@ -2216,7 +2225,7 @@
       ]
     }
   ],
-  "revision": 325,
+  "revision": 326,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3662,5 +3671,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:07:38Z"
+  "updated_at": "2026-12-17T09:07:41Z"
 }
