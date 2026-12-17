@@ -1560,6 +1560,19 @@
       "source": "task:task_7a6be2168ff04722",
       "updated_at": "2026-12-17T09:13:59Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Checkpoint wrappers store data from TaskService.checkpoint, so normalizing there bounds all durable checkpoint writes including model results.",
+      "content_hash": "2f5101f53ce98079c65d42b4a38c939cc8680a240d4311632e6f3e4e6315e826",
+      "created_at": "2026-12-17T09:14:00Z",
+      "expires_at": "2027-12-17T09:14:00Z",
+      "id": "memory_daf45048f529458f",
+      "metadata": {},
+      "source": "task:task_7a6be2168ff04722",
+      "updated_at": "2026-12-17T09:14:00Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2360,7 +2373,7 @@
       ]
     }
   ],
-  "revision": 348,
+  "revision": 349,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3875,5 +3888,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:13:59Z"
+  "updated_at": "2026-12-17T09:14:01Z"
 }
