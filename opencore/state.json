@@ -3135,7 +3135,7 @@
       ]
     }
   ],
-  "revision": 449,
+  "revision": 450,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4737,6 +4737,12 @@
           "owner": "shift-2026-12-17-4-continuous-50144554084",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T20:23:53Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Dry-run shifts now execute against an isolated in-memory state store instead of the durable store. Durable state, leases, shift runs, report appends, and durable report writes are never touched, while prompt/report assembly still runs locally and a local validation report is written. Normal runs keep using the supplied durable store unchanged.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T20:26:21Z"
         }
       ],
       "expected_result": "Dry-run shifts leave durable state, leases, and durable reports untouched while still producing a local validation report; normal runs remain unchanged and tests verify it.",
@@ -4744,16 +4750,16 @@
       "id": "task_ab66897768264b10",
       "idempotency_key": "plan:e9c06077ddd7000b1c404383",
       "last_error": null,
-      "last_updated": "2026-12-17T20:26:18Z",
-      "lock_expires_at": "2026-12-17T20:38:53Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
+      "last_updated": "2026-12-17T20:26:21Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 66,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Dry-run shifts now execute against an isolated in-memory state store instead of the durable store. Durable state, leases, shift runs, report appends, and durable report writes are never touched, while prompt/report assembly still runs locally and a local validation report is written. Normal runs keep using the supplied durable store unchanged.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "safety",
         "state",
@@ -5272,5 +5278,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:26:18Z"
+  "updated_at": "2026-12-17T20:26:21Z"
 }
