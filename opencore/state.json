@@ -2785,6 +2785,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Record bounded failure checkpoints for runtime and verification failures"
+    },
+    {
+      "body": "Fenced TaskService.split with lease-owner and lease-expiry checks, validated all subtask payloads before mutation, cleared the parent lock on successful split, and added service- and engine-level regression tests.",
+      "created_at": "2026-12-17T23:33:02Z",
+      "delivered_to": [],
+      "id": "notification_0e0955c37f834756",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Fence task split with lease ownership and validate subtask payloads"
     }
   ],
   "reports": [
@@ -3678,7 +3687,7 @@
       ]
     }
   ],
-  "revision": 510,
+  "revision": 511,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6085,5 +6094,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:32:58Z"
+  "updated_at": "2026-12-17T23:33:03Z"
 }
