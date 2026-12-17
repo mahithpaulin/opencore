@@ -3218,7 +3218,7 @@
       ]
     }
   ],
-  "revision": 459,
+  "revision": 460,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4791,6 +4791,12 @@
           "owner": "shift-2026-12-17-4-continuous-50144554084",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T20:26:42Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Replaced raw 30000-character JSON string slicing of planner repository observations with deterministic structural bounding that caps repository count, list lengths, map sizes, nesting depth, and field text with explicit truncation markers while guaranteeing valid bounded JSON. Added tests for oversized snapshots, multi-repository caps, determinism, and untrusted-data framing.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T20:30:04Z"
         }
       ],
       "expected_result": "Planner repository observations remain valid JSON under a fixed size budget, with deterministic truncation and tests covering oversized input.",
@@ -4798,16 +4804,16 @@
       "id": "task_9f4913af4d334d8e",
       "idempotency_key": "plan:7021ff1bd2852feba3607c37",
       "last_error": null,
-      "last_updated": "2026-12-17T20:30:00Z",
-      "lock_expires_at": "2026-12-17T20:41:42Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
+      "last_updated": "2026-12-17T20:30:04Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 64,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Replaced raw 30000-character JSON string slicing of planner repository observations with deterministic structural bounding that caps repository count, list lengths, map sizes, nesting depth, and field text with explicit truncation markers while guaranteeing valid bounded JSON. Added tests for oversized snapshots, multi-repository caps, determinism, and untrusted-data framing.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "prompt",
         "reliability",
@@ -5386,5 +5392,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:30:00Z"
+  "updated_at": "2026-12-17T20:30:04Z"
 }
