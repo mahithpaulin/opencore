@@ -1611,6 +1611,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 1 had errors"
+    },
+    {
+      "body": "Added a shared sanitized_environment helper in agent/security.py that exposes only basic non-credential variables, used it for ShiftEngine._verify subprocesses, refactored the OpenCode runtime to reuse the shared helper while preserving its configured credential injection, and added tests confirming secret-named variables are stripped from verification environments.",
+      "created_at": "2026-12-17T09:05:59Z",
+      "delivered_to": [],
+      "id": "notification_621216e182044e94",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Strip credentials from verification subprocess environment"
     }
   ],
   "reports": [
@@ -2166,7 +2175,7 @@
       ]
     }
   ],
-  "revision": 317,
+  "revision": 318,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3588,5 +3597,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:05:56Z"
+  "updated_at": "2026-12-17T09:06:00Z"
 }
