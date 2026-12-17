@@ -539,12 +539,12 @@
       "version": 28
     },
     "task_f49415b738404242": {
-      "created_at": "2026-12-17T23:22:19Z",
+      "created_at": "2026-12-17T23:29:57Z",
       "data": {
-        "description": "TaskService.split currently blocks the parent and creates subtasks without checking the caller's lease owner, so a stale worker can split a task that has been recovered or completed. Extend split to require the current owner, verify the parent is IN_PROGRESS with a matching unexpired lease, and validate subtask payloads before any mutation. Add service-level tests for stale-owner rejection, terminal-parent rejection, and malformed subtasks, plus an engine-level ownership-loss test consistent with the existing task-mutation fencing.",
-        "expected_result": "Only the current lease owner can split an active task; rejected splits leave state unchanged; tests cover stale-owner and malformed-payload paths; full suite passes."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-4-continuous-50181825756"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_f49415b738404242",
       "version": 1
     }
@@ -3624,7 +3624,7 @@
       ]
     }
   ],
-  "revision": 502,
+  "revision": 503,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5977,27 +5977,43 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     },
     "task_f49415b738404242": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T23:29:57Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50181825756"
+        },
+        "stage": "claimed",
+        "task_id": "task_f49415b738404242",
+        "version": 1
+      },
       "created_at": "2026-12-17T23:22:19Z",
       "description": "TaskService.split currently blocks the parent and creates subtasks without checking the caller's lease owner, so a stale worker can split a task that has been recovered or completed. Extend split to require the current owner, verify the parent is IN_PROGRESS with a matching unexpired lease, and validate subtask payloads before any mutation. Add service-level tests for stale-owner rejection, terminal-parent rejection, and malformed subtasks, plus an engine-level ownership-loss test consistent with the existing task-mutation fencing.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50181825756",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T23:29:56Z"
+        }
+      ],
       "expected_result": "Only the current lease owner can split an active task; rejected splits leave state unchanged; tests cover stale-owner and malformed-payload paths; full suite passes.",
       "goal_id": "goal-operational",
       "id": "task_f49415b738404242",
       "idempotency_key": "plan:e3b0e8835eceb00e783b28f8",
       "last_error": null,
-      "last_updated": "2026-12-17T23:22:19Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T23:29:56Z",
+      "lock_expires_at": "2026-12-17T23:44:56Z",
+      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 59,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "task-leases",
         "ownership",
@@ -6007,5 +6023,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:29:54Z"
+  "updated_at": "2026-12-17T23:29:57Z"
 }
