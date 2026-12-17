@@ -38,6 +38,16 @@
       "task_id": "task_1d3d5849c6914a9e",
       "version": 28
     },
+    "task_2507092a1aea4201": {
+      "created_at": "2026-12-17T20:03:10Z",
+      "data": {
+        "description": "agent/tasks/service.py allows complete, fail, checkpoint, and append_execution to mutate by task ID without checking lock_owner. A stale runner whose lease expired can overwrite or complete a task after another runner recovered and reclaimed it. Add an owner precondition for execution-time mutations, pass the current shift run owner from ShiftEngine, and reject mismatched or missing ownership before state.mutate while preserving legality for post-completion audit entries and normal owner flows. Test stale-owner rejection, reclaimed-task behavior, and current-owner completion and failure.",
+        "expected_result": "Execution-time task writes are fenced by the active lease owner; stale workers fail without changing task state, and normal completion, failure, and checkpoint flows pass tests."
+      },
+      "stage": "created",
+      "task_id": "task_2507092a1aea4201",
+      "version": 1
+    },
     "task_32f462dfe9fb48c9": {
       "created_at": "2026-12-17T20:03:07Z",
       "data": {
@@ -2725,7 +2735,7 @@
       ]
     }
   ],
-  "revision": 394,
+  "revision": 395,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3158,6 +3168,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Strip credentials from verification subprocess environment"
+    },
+    "task_2507092a1aea4201": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T20:03:10Z",
+      "description": "agent/tasks/service.py allows complete, fail, checkpoint, and append_execution to mutate by task ID without checking lock_owner. A stale runner whose lease expired can overwrite or complete a task after another runner recovered and reclaimed it. Add an owner precondition for execution-time mutations, pass the current shift run owner from ShiftEngine, and reject mismatched or missing ownership before state.mutate while preserving legality for post-completion audit entries and normal owner flows. Test stale-owner rejection, reclaimed-task behavior, and current-owner completion and failure.",
+      "execution_history": [],
+      "expected_result": "Execution-time task writes are fenced by the active lease owner; stale workers fail without changing task state, and normal completion, failure, and checkpoint flows pass tests.",
+      "goal_id": "goal-operational",
+      "id": "task_2507092a1aea4201",
+      "idempotency_key": "plan:1dda88963af2d4aa5ee7ed43",
+      "last_error": null,
+      "last_updated": "2026-12-17T20:03:10Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 68,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "state",
+        "concurrency",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Enforce task lease ownership on execution-time task mutations"
     },
     "task_32f462dfe9fb48c9": {
       "attempts": 0,
@@ -4562,5 +4602,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:03:07Z"
+  "updated_at": "2026-12-17T20:03:10Z"
 }
