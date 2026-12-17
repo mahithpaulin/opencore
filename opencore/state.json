@@ -214,6 +214,16 @@
       "stage": "model-result",
       "task_id": "task_cae4e61f9af94600",
       "version": 22
+    },
+    "task_eb88a2a4572c4ca5": {
+      "created_at": "2026-12-17T02:58:57Z",
+      "data": {
+        "description": "MemoryService.context selects up to 12 records per category with no character budget, while long-term findings can be thousands of characters each, so prompts can exceed model limits or crowd out task instructions. Add per-record and total character limits that prioritize verified and recent records with deterministic truncation, and add tests for oversized records and identity retention.",
+        "expected_result": "Planner and task prompts stay within a configurable context budget while retaining identity and the highest-confidence recent records; truncation is explicit and covered by tests."
+      },
+      "stage": "created",
+      "task_id": "task_eb88a2a4572c4ca5",
+      "version": 1
     }
   },
   "events": [
@@ -1660,7 +1670,7 @@
       ]
     }
   ],
-  "revision": 250,
+  "revision": 251,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2686,7 +2696,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Make task prompts explicitly prohibit external-directory access"
+    },
+    "task_eb88a2a4572c4ca5": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T02:58:57Z",
+      "description": "MemoryService.context selects up to 12 records per category with no character budget, while long-term findings can be thousands of characters each, so prompts can exceed model limits or crowd out task instructions. Add per-record and total character limits that prioritize verified and recent records with deterministic truncation, and add tests for oversized records and identity retention.",
+      "execution_history": [],
+      "expected_result": "Planner and task prompts stay within a configurable context budget while retaining identity and the highest-confidence recent records; truncation is explicit and covered by tests.",
+      "goal_id": "goal-improvement",
+      "id": "task_eb88a2a4572c4ca5",
+      "idempotency_key": "plan:8c94e52998df4e52668ef13c",
+      "last_error": null,
+      "last_updated": "2026-12-17T02:58:57Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 72,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "memory",
+        "prompt-budget",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T02:58:53Z"
+  "updated_at": "2026-12-17T02:58:57Z"
 }
