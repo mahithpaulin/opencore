@@ -1133,6 +1133,19 @@
       "source": "task:task_b84f0dd56f5e4632",
       "updated_at": "2026-12-17T03:07:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Completion notifications now use the normalized summary text so malformed summaries cannot trigger slicing errors.",
+      "content_hash": "a200a5f77a2dc4217e39c9a04c2cc9dd38e03ab84eb2f60d542f9d8716c26899",
+      "created_at": "2026-12-17T03:07:59Z",
+      "expires_at": "2027-12-17T03:07:59Z",
+      "id": "memory_02b09060b54349d5",
+      "metadata": {},
+      "source": "task:task_b84f0dd56f5e4632",
+      "updated_at": "2026-12-17T03:07:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1768,7 +1781,7 @@
       ]
     }
   ],
-  "revision": 266,
+  "revision": 267,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2881,5 +2894,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:07:58Z"
+  "updated_at": "2026-12-17T03:08:00Z"
 }
