@@ -39,12 +39,26 @@
       "version": 28
     },
     "task_2507092a1aea4201": {
-      "created_at": "2026-12-17T20:21:19Z",
+      "created_at": "2026-12-17T20:23:33Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+        "data": {
+          "attempt": 1,
+          "files_changed": [
+            "agent/tasks/service.py",
+            "agent/engine.py",
+            "tests/test_task_ownership.py",
+            "tests/test_core.py"
+          ],
+          "next": "Optional follow-up: fence split() and add an engine-level ownership-loss test.",
+          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084",
+          "status": "COMPLETED",
+          "tests": "54 passed"
+        },
+        "stage": "completed",
+        "task_id": "task_2507092a1aea4201",
+        "version": 34
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_2507092a1aea4201",
       "version": 33
     },
@@ -3038,7 +3052,7 @@
       ]
     }
   ],
-  "revision": 438,
+  "revision": 439,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3476,12 +3490,26 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:21:19Z",
+        "created_at": "2026-12-17T20:23:33Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+          "data": {
+            "attempt": 1,
+            "files_changed": [
+              "agent/tasks/service.py",
+              "agent/engine.py",
+              "tests/test_task_ownership.py",
+              "tests/test_core.py"
+            ],
+            "next": "Optional follow-up: fence split() and add an engine-level ownership-loss test.",
+            "shift_run_id": "shift-2026-12-17-4-continuous-50144554084",
+            "status": "COMPLETED",
+            "tests": "54 passed"
+          },
+          "stage": "completed",
+          "task_id": "task_2507092a1aea4201",
+          "version": 34
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_2507092a1aea4201",
         "version": 33
       },
@@ -3500,7 +3528,7 @@
       "id": "task_2507092a1aea4201",
       "idempotency_key": "plan:1dda88963af2d4aa5ee7ed43",
       "last_error": null,
-      "last_updated": "2026-12-17T20:21:19Z",
+      "last_updated": "2026-12-17T20:23:33Z",
       "lock_expires_at": "2026-12-17T20:36:17Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -5130,5 +5158,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:21:19Z"
+  "updated_at": "2026-12-17T20:23:33Z"
 }
