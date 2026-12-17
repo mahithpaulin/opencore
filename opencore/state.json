@@ -151,12 +151,20 @@
       "version": 1
     },
     "task_7a6be2168ff04722": {
-      "created_at": "2026-12-17T09:09:53Z",
+      "created_at": "2026-12-17T09:13:53Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
+        "data": {
+          "files": [
+            "agent/engine.py",
+            "agent/tasks/service.py",
+            "tests/test_core.py"
+          ],
+          "tests": "28 passed"
+        },
+        "stage": "completed",
+        "task_id": "task_7a6be2168ff04722"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_7a6be2168ff04722",
       "version": 28
     },
@@ -2339,7 +2347,7 @@
       ]
     }
   ],
-  "revision": 345,
+  "revision": 346,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3235,12 +3243,20 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T09:09:53Z",
+        "created_at": "2026-12-17T09:13:53Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
+          "data": {
+            "files": [
+              "agent/engine.py",
+              "agent/tasks/service.py",
+              "tests/test_core.py"
+            ],
+            "tests": "28 passed"
+          },
+          "stage": "completed",
+          "task_id": "task_7a6be2168ff04722"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_7a6be2168ff04722",
         "version": 28
       },
@@ -3259,7 +3275,7 @@
       "id": "task_7a6be2168ff04722",
       "idempotency_key": "plan:1a1b51065c0b434c214ba305",
       "last_error": null,
-      "last_updated": "2026-12-17T09:09:53Z",
+      "last_updated": "2026-12-17T09:13:53Z",
       "lock_expires_at": "2026-12-17T09:24:50Z",
       "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
       "max_attempts": 3,
@@ -3840,5 +3856,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:09:53Z"
+  "updated_at": "2026-12-17T09:13:53Z"
 }
