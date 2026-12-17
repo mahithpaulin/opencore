@@ -2585,7 +2585,7 @@
       ]
     }
   ],
-  "revision": 378,
+  "revision": 379,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3722,23 +3722,28 @@
           "owner": "shift-2026-12-17-3-continuous-50091130521",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T15:43:50Z"
+        },
+        {
+          "error": "opencode model failure: Found 2 matches for oldString, but expected exactly one. Add more surrounding context to make oldString unique, or set replaceAll to true to replace every occurrence.",
+          "status": "FAILED",
+          "timestamp": "2026-12-17T15:49:23Z"
         }
       ],
       "expected_result": "Transient 5xx/timeout failures retry up to configured limits without duplicate writes; 401/403/422 and corrupt-state errors fail immediately; tests cover retry and fail-fast paths and pytest passes.",
       "goal_id": "goal-operational",
       "id": "task_81b1b942530a4564",
       "idempotency_key": "plan:b1724796a9d5bb2aee85f957",
-      "last_error": null,
-      "last_updated": "2026-12-17T15:43:53Z",
-      "lock_expires_at": "2026-12-17T15:58:50Z",
-      "lock_owner": "shift-2026-12-17-3-continuous-50091130521",
+      "last_error": "opencode model failure: Found 2 matches for oldString, but expected exactly one. Add more surrounding context to make oldString unique, or set replaceAll to true to replace every occurrence.",
+      "last_updated": "2026-12-17T15:49:23Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-17T15:50:23Z",
+      "status": "PENDING",
       "tags": [
         "reliability",
         "state",
@@ -4340,5 +4345,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T15:43:53Z"
+  "updated_at": "2026-12-17T15:49:23Z"
 }
