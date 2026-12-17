@@ -28,12 +28,13 @@
       "version": 26
     },
     "task_1d3d5849c6914a9e": {
-      "created_at": "2026-12-17T09:04:27Z",
+      "created_at": "2026-12-17T09:05:50Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
+        "stage": "completed",
+        "summary": "Verification subprocesses now run with a credential-stripped environment; runtime credential behavior preserved.",
+        "task_id": "task_1d3d5849c6914a9e"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_1d3d5849c6914a9e",
       "version": 28
     },
@@ -2139,7 +2140,7 @@
       ]
     }
   ],
-  "revision": 313,
+  "revision": 314,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2464,12 +2465,13 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T09:04:27Z",
+        "created_at": "2026-12-17T09:05:50Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
+          "stage": "completed",
+          "summary": "Verification subprocesses now run with a credential-stripped environment; runtime credential behavior preserved.",
+          "task_id": "task_1d3d5849c6914a9e"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_1d3d5849c6914a9e",
         "version": 28
       },
@@ -2488,7 +2490,7 @@
       "id": "task_1d3d5849c6914a9e",
       "idempotency_key": "plan:0f93e846a591ff1f532cc5dd",
       "last_error": null,
-      "last_updated": "2026-12-17T09:04:27Z",
+      "last_updated": "2026-12-17T09:05:50Z",
       "lock_expires_at": "2026-12-17T09:19:25Z",
       "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
       "max_attempts": 3,
@@ -3554,5 +3556,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:04:27Z"
+  "updated_at": "2026-12-17T09:05:50Z"
 }
