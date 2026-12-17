@@ -3469,7 +3469,7 @@
       ]
     }
   ],
-  "revision": 481,
+  "revision": 482,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5435,6 +5435,12 @@
           "owner": "shift-2026-12-17-4-continuous-50181825756",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T23:22:20Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Validated task status updates inside the mutation against TASK_STATUSES so invalid values raise ValueError before any task state is modified, while block, request_approval, and cancel remain intact. Added tests confirming invalid updates leave persisted state unchanged and all supported status paths persist.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T23:23:29Z"
         }
       ],
       "expected_result": "Invalid task status updates raise ValueError and leave durable task state unchanged; all supported status paths still persist with tests.",
@@ -5442,16 +5448,16 @@
       "id": "task_bcd0f3e5b4a14c07",
       "idempotency_key": "plan:90643370b67db8ec5cd80034",
       "last_error": null,
-      "last_updated": "2026-12-17T23:23:25Z",
-      "lock_expires_at": "2026-12-17T23:37:20Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
+      "last_updated": "2026-12-17T23:23:29Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 62,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Validated task status updates inside the mutation against TASK_STATUSES so invalid values raise ValueError before any task state is modified, while block, request_approval, and cancel remain intact. Added tests confirming invalid updates leave persisted state unchanged and all supported status paths persist.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "validation",
@@ -5791,5 +5797,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:23:25Z"
+  "updated_at": "2026-12-17T23:23:29Z"
 }
