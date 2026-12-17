@@ -109,12 +109,12 @@
       "version": 26
     },
     "task_5b8fe3583d2045e8": {
-      "created_at": "2026-12-17T15:42:24Z",
+      "created_at": "2026-12-17T15:42:34Z",
       "data": {
-        "description": "TaskService.split, recover_expired, and recover_owners accumulate results in lists outside the store mutator. When optimistic state mutation retries after a conflict, the mutator reruns and can append duplicate IDs to those outer result lists. Refactor mutators so per-attempt results are local or deduplicated before returning, and add a test using a state store that forces one conflict retry.",
-        "expected_result": "Conflict retries return each affected task ID exactly once with idempotent observable behavior; python -m pytest -q passes with regression tests."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-3-continuous-50091130521"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_5b8fe3583d2045e8",
       "version": 1
     },
@@ -2579,7 +2579,7 @@
       ]
     }
   ],
-  "revision": 371,
+  "revision": 372,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3317,27 +3317,43 @@
       "title": "Persist verified task workspace patches across fresh-runner handoffs"
     },
     "task_5b8fe3583d2045e8": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T15:42:34Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-3-continuous-50091130521"
+        },
+        "stage": "claimed",
+        "task_id": "task_5b8fe3583d2045e8",
+        "version": 1
+      },
       "created_at": "2026-12-17T15:42:24Z",
       "description": "TaskService.split, recover_expired, and recover_owners accumulate results in lists outside the store mutator. When optimistic state mutation retries after a conflict, the mutator reruns and can append duplicate IDs to those outer result lists. Refactor mutators so per-attempt results are local or deduplicated before returning, and add a test using a state store that forces one conflict retry.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-3-continuous-50091130521",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T15:42:33Z"
+        }
+      ],
       "expected_result": "Conflict retries return each affected task ID exactly once with idempotent observable behavior; python -m pytest -q passes with regression tests.",
       "goal_id": "goal-operational",
       "id": "task_5b8fe3583d2045e8",
       "idempotency_key": "plan:dd5b7adeb7eb1cb8750f4a2c",
       "last_error": null,
-      "last_updated": "2026-12-17T15:42:24Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T15:42:33Z",
+      "lock_expires_at": "2026-12-17T15:57:33Z",
+      "lock_owner": "shift-2026-12-17-3-continuous-50091130521",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "state",
@@ -4299,5 +4315,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T15:42:32Z"
+  "updated_at": "2026-12-17T15:42:34Z"
 }
