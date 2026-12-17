@@ -196,12 +196,12 @@
       "version": 28
     },
     "task_81b1b942530a4564": {
-      "created_at": "2026-12-17T15:42:27Z",
+      "created_at": "2026-12-17T15:43:50Z",
       "data": {
-        "description": "GitStateStore and SupabaseStateStore currently retry only detected optimistic-concurrency conflicts, while transient 5xx responses, timeouts, and rate limits fail the mutation immediately. Add explicit bounded retry classification for safe reads and re-read/rerun mutations, with exponential backoff, while failing fast on authentication, malformed-state, and non-retryable client errors.",
-        "expected_result": "Transient 5xx/timeout failures retry up to configured limits without duplicate writes; 401/403/422 and corrupt-state errors fail immediately; tests cover retry and fail-fast paths and pytest passes."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-3-continuous-50091130521"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_81b1b942530a4564",
       "version": 1
     },
@@ -2585,7 +2585,7 @@
       ]
     }
   ],
-  "revision": 376,
+  "revision": 377,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3702,27 +3702,43 @@
       "title": "Bound model-supplied checkpoint payloads in durable state and prompts"
     },
     "task_81b1b942530a4564": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T15:43:50Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-3-continuous-50091130521"
+        },
+        "stage": "claimed",
+        "task_id": "task_81b1b942530a4564",
+        "version": 1
+      },
       "created_at": "2026-12-17T15:42:27Z",
       "description": "GitStateStore and SupabaseStateStore currently retry only detected optimistic-concurrency conflicts, while transient 5xx responses, timeouts, and rate limits fail the mutation immediately. Add explicit bounded retry classification for safe reads and re-read/rerun mutations, with exponential backoff, while failing fast on authentication, malformed-state, and non-retryable client errors.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-3-continuous-50091130521",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T15:43:50Z"
+        }
+      ],
       "expected_result": "Transient 5xx/timeout failures retry up to configured limits without duplicate writes; 401/403/422 and corrupt-state errors fail immediately; tests cover retry and fail-fast paths and pytest passes.",
       "goal_id": "goal-operational",
       "id": "task_81b1b942530a4564",
       "idempotency_key": "plan:b1724796a9d5bb2aee85f957",
       "last_error": null,
-      "last_updated": "2026-12-17T15:42:27Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T15:43:50Z",
+      "lock_expires_at": "2026-12-17T15:58:50Z",
+      "lock_owner": "shift-2026-12-17-3-continuous-50091130521",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "state",
@@ -4324,5 +4340,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T15:43:48Z"
+  "updated_at": "2026-12-17T15:43:50Z"
 }
