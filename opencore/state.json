@@ -1775,6 +1775,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Bound durable memory context injected into planner and task prompts"
+    },
+    {
+      "body": "Bounded durable state growth by trimming per-task execution_history to the most recent 200 entries in TaskService write paths and capping stored state.notifications at 500 in ShiftEngine._notify. Added round-trip tests confirming old entries are dropped while recent entries survive.",
+      "created_at": "2026-12-17T09:09:49Z",
+      "delivered_to": [],
+      "id": "notification_a5676c90b3ed4dba",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound durable state growth for task history and notifications"
     }
   ],
   "reports": [
@@ -2330,7 +2339,7 @@
       ]
     }
   ],
-  "revision": 342,
+  "revision": 343,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3815,5 +3824,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:09:46Z"
+  "updated_at": "2026-12-17T09:09:49Z"
 }
