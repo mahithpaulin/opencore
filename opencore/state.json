@@ -2149,6 +2149,19 @@
       "source": "task:task_9f4913af4d334d8e",
       "updated_at": "2026-12-17T20:30:05Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Repository snapshots can contain nested lists and large repeated text, so a hard budget needs iterative shrinking of structural limits rather than raw string slicing.",
+      "content_hash": "9959da2eecfffb52ad52ad2f6e8643036780383f6f911fce9c3e09df274f8195",
+      "created_at": "2026-12-17T20:30:08Z",
+      "expires_at": "2027-12-17T20:30:08Z",
+      "id": "memory_65c781ef755a4be3",
+      "metadata": {},
+      "source": "task:task_9f4913af4d334d8e",
+      "updated_at": "2026-12-17T20:30:08Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3231,7 +3244,7 @@
       ]
     }
   ],
-  "revision": 461,
+  "revision": 462,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5405,5 +5418,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:30:06Z"
+  "updated_at": "2026-12-17T20:30:09Z"
 }
