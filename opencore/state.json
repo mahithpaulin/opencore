@@ -255,14 +255,14 @@
       "version": 22
     },
     "task_eb88a2a4572c4ca5": {
-      "created_at": "2026-12-17T03:14:35Z",
+      "created_at": "2026-12-17T03:14:38Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-1-continuous-49963471428"
+        "shift_run_id": "shift-2026-12-17-1-continuous-49963471428"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_eb88a2a4572c4ca5",
-      "version": 1
+      "version": 26
     }
   },
   "events": [
@@ -1966,7 +1966,7 @@
       ]
     }
   ],
-  "revision": 292,
+  "revision": 293,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3135,14 +3135,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T03:14:35Z",
+        "created_at": "2026-12-17T03:14:38Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-1-continuous-49963471428"
+          "shift_run_id": "shift-2026-12-17-1-continuous-49963471428"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_eb88a2a4572c4ca5",
-        "version": 1
+        "version": 26
       },
       "created_at": "2026-12-17T02:58:57Z",
       "description": "MemoryService.context selects up to 12 records per category with no character budget, while long-term findings can be thousands of characters each, so prompts can exceed model limits or crowd out task instructions. Add per-record and total character limits that prioritize verified and recent records with deterministic truncation, and add tests for oversized records and identity retention.",
@@ -3159,7 +3159,7 @@
       "id": "task_eb88a2a4572c4ca5",
       "idempotency_key": "plan:8c94e52998df4e52668ef13c",
       "last_error": null,
-      "last_updated": "2026-12-17T03:14:34Z",
+      "last_updated": "2026-12-17T03:14:38Z",
       "lock_expires_at": "2026-12-17T03:29:34Z",
       "lock_owner": "shift-2026-12-17-1-continuous-49963471428",
       "max_attempts": 3,
@@ -3178,5 +3178,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:14:35Z"
+  "updated_at": "2026-12-17T03:14:38Z"
 }
