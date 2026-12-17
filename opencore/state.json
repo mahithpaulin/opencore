@@ -2395,7 +2395,7 @@
       ]
     }
   ],
-  "revision": 353,
+  "revision": 354,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3278,23 +3278,28 @@
           "owner": "shift-2026-12-17-2-continuous-50015944256",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T09:14:08Z"
+        },
+        {
+          "error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)",
+          "status": "FAILED",
+          "timestamp": "2026-12-17T09:18:11Z"
         }
       ],
       "expected_result": "A sourced research note separating verified JSON/error contract findings from hypotheses, with concrete follow-up recommendations for runtime parsing tests.",
       "goal_id": "goal-research",
       "id": "task_746102ef9d084b26",
       "idempotency_key": "plan:1a33ece3e5f0163354306df1",
-      "last_error": null,
-      "last_updated": "2026-12-17T09:14:11Z",
-      "lock_expires_at": "2026-12-17T09:29:08Z",
-      "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
+      "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)",
+      "last_updated": "2026-12-17T09:18:11Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 55,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-17T09:19:11Z",
+      "status": "PENDING",
       "tags": [
         "research",
         "runtime",
@@ -3926,5 +3931,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:14:11Z"
+  "updated_at": "2026-12-17T09:18:11Z"
 }
