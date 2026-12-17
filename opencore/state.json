@@ -1823,6 +1823,19 @@
       "source": "task:task_6cedcc5c76ba47fd",
       "updated_at": "2026-12-17T20:14:26Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "agent/state.py defines RETRYABLE_HTTP_STATUSES ({408,425,429,500,502,503,504}), CONFLICT_HTTP_STATUSES ({409,412}), rate-limit-aware 403 classification, is_retryable_http_status/is_retryable_state_message, compute_backoff_delay, and StateStoreUnavailable(status_code, retryable).",
+      "content_hash": "94c5169396123de011a3f9222206c5bc6da002b49d8aa46601789ebf712d1222",
+      "created_at": "2026-12-17T20:15:48Z",
+      "expires_at": "2027-12-17T20:15:48Z",
+      "id": "memory_3d138a5bab8b4ecd",
+      "metadata": {},
+      "source": "task:task_81b1b942530a4564",
+      "updated_at": "2026-12-17T20:15:48Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2860,7 +2873,7 @@
       ]
     }
   ],
-  "revision": 414,
+  "revision": 415,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4884,5 +4897,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:15:46Z"
+  "updated_at": "2026-12-17T20:15:49Z"
 }
