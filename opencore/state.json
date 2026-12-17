@@ -1075,6 +1075,19 @@
       "source": "task:task_50d0585939574cf4",
       "updated_at": "2026-12-17T03:03:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Pending patches are replayed on every fresh runner until detected as already present in the base workspace, then marked INTEGRATED.",
+      "content_hash": "654e8e84e96c52fd9b227859c26f100b9e9c889a352c78e090176a2561af19da",
+      "created_at": "2026-12-17T03:03:59Z",
+      "expires_at": "2027-12-17T03:03:59Z",
+      "id": "memory_56206dabd994431f",
+      "metadata": {},
+      "source": "task:task_50d0585939574cf4",
+      "updated_at": "2026-12-17T03:03:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1701,7 +1714,7 @@
       ]
     }
   ],
-  "revision": 257,
+  "revision": 258,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2786,5 +2799,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:03:57Z"
+  "updated_at": "2026-12-17T03:04:00Z"
 }
