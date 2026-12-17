@@ -296,14 +296,14 @@
       "version": 22
     },
     "task_e0a19c2db15c48f1": {
-      "created_at": "2026-12-17T09:06:02Z",
+      "created_at": "2026-12-17T09:06:03Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-2-continuous-50015944256"
+        "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_e0a19c2db15c48f1",
-      "version": 1
+      "version": 28
     },
     "task_eb88a2a4572c4ca5": {
       "created_at": "2026-12-17T03:14:38Z",
@@ -2175,7 +2175,7 @@
       ]
     }
   ],
-  "revision": 319,
+  "revision": 320,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3519,14 +3519,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T09:06:02Z",
+        "created_at": "2026-12-17T09:06:03Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-2-continuous-50015944256"
+          "shift_run_id": "shift-2026-12-17-2-continuous-50015944256"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_e0a19c2db15c48f1",
-        "version": 1
+        "version": 28
       },
       "created_at": "2026-12-17T09:04:14Z",
       "description": "Continue unfinished task_eb88a2a4572c4ca5 (previous attempt failed with a no-op edit). MemoryService.context() currently emits up to 12 full records per category with no total character budget, so large identity/memory records can bloat planner and task prompts. Add a bounded context API (e.g., configurable max total characters and per-record truncation with ellipsis, preserving category ordering and non-empty sections), wire the configured bound into engine _planner_prompt and _task_prompt, and add tests proving oversized memory is truncated deterministically and that short context is unchanged.",
@@ -3543,7 +3543,7 @@
       "id": "task_e0a19c2db15c48f1",
       "idempotency_key": "plan:294b15fe79e809c6c3bdacc5",
       "last_error": null,
-      "last_updated": "2026-12-17T09:06:01Z",
+      "last_updated": "2026-12-17T09:06:03Z",
       "lock_expires_at": "2026-12-17T09:21:01Z",
       "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
       "max_attempts": 3,
@@ -3613,5 +3613,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:06:02Z"
+  "updated_at": "2026-12-17T09:06:03Z"
 }
