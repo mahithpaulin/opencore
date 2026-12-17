@@ -3691,9 +3691,122 @@
         "task_ab66897768264b10",
         "task_cc6ea6f9c42243dc"
       ]
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-17T23:52:29Z",
+      "errors": [
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: StatusCode: non 2xx status code (403 GET https://www.npmjs.com/package/@opencode/cli/v/2.5.1)",
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: Web search request failed (HTTP 402)",
+        "Research OpenCode CLI non-interactive JSON output and error contracts: verification failed",
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)"
+      ],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 13,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 13688,
+          "output": 79,
+          "reasoning": 179
+        },
+        "task:task_1649ff02bb5a4e4c": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5835,
+          "output": 96,
+          "reasoning": 97
+        },
+        "task:task_48326457038541bd": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5816,
+          "output": 93,
+          "reasoning": 23
+        },
+        "task:task_746102ef9d084b26": {},
+        "task:task_b5dd47e861af4cbf": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5886,
+          "output": 80,
+          "reasoning": 16
+        },
+        "task:task_bcd0f3e5b4a14c07": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5862,
+          "output": 131,
+          "reasoning": 12
+        },
+        "task:task_f49415b738404242": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5847,
+          "output": 112,
+          "reasoning": 10
+        }
+      },
+      "next_shift_plan": [
+        "Execute the existing pending task task_bcd0f3e5b4a14c07 ('Validate task status updates before durable persistence') first; do not create a duplicate.",
+        "Then execute 'Refresh prompt-seeded identity memory when repository prompts change'.",
+        "Then execute 'Record bounded failure checkpoints for runtime and verification failures'.",
+        "Then execute 'Fence task split with lease ownership and validate subtask payloads'.",
+        "If time remains, resolve the duplicate OpenCode CLI JSON-contract research tasks from a current primary source; do not retry the known 404 raw URL."
+      ],
+      "path": "reports/shift-2026-12-17-4-continuous-50181825756.md",
+      "remaining_tasks": [
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "configured verification failed",
+          "priority": 58,
+          "status": "PENDING",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-17-4-continuous-50181825756",
+      "started_at": "2026-12-17T23:19:39Z",
+      "tasks_attempted": [
+        "task_1649ff02bb5a4e4c",
+        "task_48326457038541bd",
+        "task_746102ef9d084b26",
+        "task_b5dd47e861af4cbf",
+        "task_bcd0f3e5b4a14c07",
+        "task_f49415b738404242"
+      ],
+      "tasks_completed": [
+        "task_1649ff02bb5a4e4c",
+        "task_b5dd47e861af4cbf",
+        "task_bcd0f3e5b4a14c07",
+        "task_f49415b738404242"
+      ]
     }
   ],
-  "revision": 524,
+  "revision": 525,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4029,16 +4142,39 @@
     },
     "shift-2026-12-17-4-continuous-50181825756": {
       "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_1649ff02bb5a4e4c",
+        "task_b5dd47e861af4cbf",
+        "task_bcd0f3e5b4a14c07",
+        "task_f49415b738404242"
+      ],
+      "ended_at": "2026-12-17T23:52:29Z",
+      "errors": [
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: StatusCode: non 2xx status code (403 GET https://www.npmjs.com/package/@opencode/cli/v/2.5.1)",
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: Web search request failed (HTTP 402)",
+        "Research OpenCode CLI non-interactive JSON output and error contracts: verification failed",
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)"
+      ],
       "expected_shift": 4,
       "id": "shift-2026-12-17-4-continuous-50181825756",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Execute the existing pending task task_bcd0f3e5b4a14c07 ('Validate task status updates before durable persistence') first; do not create a duplicate.",
+        "Then execute 'Refresh prompt-seeded identity memory when repository prompts change'.",
+        "Then execute 'Record bounded failure checkpoints for runtime and verification failures'.",
+        "Then execute 'Fence task split with lease ownership and validate subtask payloads'.",
+        "If time remains, resolve the duplicate OpenCode CLI JSON-contract research tasks from a current primary source; do not retry the known 404 raw URL."
+      ],
+      "planned_tasks": [
+        "task_1649ff02bb5a4e4c",
+        "task_48326457038541bd",
+        "task_746102ef9d084b26",
+        "task_b5dd47e861af4cbf",
+        "task_bcd0f3e5b4a14c07",
+        "task_f49415b738404242"
+      ],
       "report_path": null,
       "started_at": "2026-12-17T23:19:39Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -6160,5 +6296,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:52:27Z"
+  "updated_at": "2026-12-17T23:52:31Z"
 }
