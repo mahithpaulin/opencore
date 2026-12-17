@@ -2177,7 +2177,7 @@
       ]
     }
   ],
-  "revision": 321,
+  "revision": 322,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3540,6 +3540,12 @@
           "owner": "shift-2026-12-17-2-continuous-50015944256",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T09:06:01Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added a bounded durable-memory context API with configurable total character budget and per-record truncation using ellipsis, wired the configurable bounds into planner and task prompts, and verified deterministic truncation plus unchanged short context.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T09:07:32Z"
         }
       ],
       "expected_result": "Planner and task prompts receive durable memory context capped at a configured character budget, with deterministic truncation and passing tests.",
@@ -3547,16 +3553,16 @@
       "id": "task_e0a19c2db15c48f1",
       "idempotency_key": "plan:294b15fe79e809c6c3bdacc5",
       "last_error": null,
-      "last_updated": "2026-12-17T09:07:30Z",
-      "lock_expires_at": "2026-12-17T09:21:01Z",
-      "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
+      "last_updated": "2026-12-17T09:07:32Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added a bounded durable-memory context API with configurable total character budget and per-record truncation using ellipsis, wired the configurable bounds into planner and task prompts, and verified deterministic truncation plus unchanged short context.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "prompts",
@@ -3617,5 +3623,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:07:30Z"
+  "updated_at": "2026-12-17T09:07:32Z"
 }
