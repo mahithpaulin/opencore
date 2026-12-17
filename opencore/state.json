@@ -2599,9 +2599,106 @@
         "task_e0a19c2db15c48f1",
         "task_eb88a2a4572c4ca5"
       ]
+    },
+    {
+      "actual_shift": 3,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-17T15:58:45Z",
+      "errors": [
+        "Retry transient durable state failures with bounded backoff: opencode model failure: Found 2 matches for oldString, but expected exactly one. Add more surrounding context to make oldString unique, or set replaceAll to true to replace every occurrence.",
+        "shift failure: StateStoreUnavailable: cannot write GitHub state: unexpected end of JSON input"
+      ],
+      "expected_shift": 3,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 11848,
+          "output": 92,
+          "reasoning": 408
+        },
+        "task:task_5b8fe3583d2045e8": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5843,
+          "output": 102,
+          "reasoning": 6
+        },
+        "task:task_6cedcc5c76ba47fd": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5829,
+          "output": 206,
+          "reasoning": 102
+        },
+        "task:task_81b1b942530a4564": {}
+      },
+      "next_shift_plan": [
+        "Prioritize task mutation retry safety and transient state-store retries, then bound shift-run/report persistence and durable memory writes.",
+        "Resume the OpenCode CLI contract research only through accessible sources and record any unverified details explicitly.",
+        "Run python -m pytest -q after each change, checkpoint verified workspace patches, and preserve unfinished tasks for handoff."
+      ],
+      "path": "reports/shift-2026-12-17-3-continuous-50091130521.md",
+      "remaining_tasks": [
+        {
+          "id": "task_81b1b942530a4564",
+          "last_error": "opencode model failure: Found 2 matches for oldString, but expected exactly one. Add more surrounding context to make oldString unique, or set replaceAll to true to replace every occurrence.",
+          "priority": 78,
+          "status": "PENDING",
+          "title": "Retry transient durable state failures with bounded backoff"
+        },
+        {
+          "id": "task_6cedcc5c76ba47fd",
+          "last_error": null,
+          "priority": 74,
+          "status": "IN_PROGRESS",
+          "title": "Bound persisted shift-run history and report payload sizes"
+        },
+        {
+          "id": "task_cc6ea6f9c42243dc",
+          "last_error": null,
+          "priority": 70,
+          "status": "PENDING",
+          "title": "Enforce size limits on durable memory writes"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": null,
+          "priority": 58,
+          "status": "PENDING",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/cli/cmd/run.ts)",
+          "priority": 55,
+          "status": "PENDING",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-17-3-continuous-50091130521",
+      "started_at": "2026-12-17T15:40:03Z",
+      "tasks_attempted": [
+        "task_5b8fe3583d2045e8",
+        "task_6cedcc5c76ba47fd",
+        "task_81b1b942530a4564"
+      ],
+      "tasks_completed": [
+        "task_5b8fe3583d2045e8"
+      ]
     }
   ],
-  "revision": 383,
+  "revision": 384,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2875,16 +2972,29 @@
     },
     "shift-2026-12-17-3-continuous-50091130521": {
       "actual_shift": 3,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_5b8fe3583d2045e8"
+      ],
+      "ended_at": "2026-12-17T15:58:45Z",
+      "errors": [
+        "Retry transient durable state failures with bounded backoff: opencode model failure: Found 2 matches for oldString, but expected exactly one. Add more surrounding context to make oldString unique, or set replaceAll to true to replace every occurrence.",
+        "shift failure: StateStoreUnavailable: cannot write GitHub state: unexpected end of JSON input"
+      ],
       "expected_shift": 3,
       "id": "shift-2026-12-17-3-continuous-50091130521",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Prioritize task mutation retry safety and transient state-store retries, then bound shift-run/report persistence and durable memory writes.",
+        "Resume the OpenCode CLI contract research only through accessible sources and record any unverified details explicitly.",
+        "Run python -m pytest -q after each change, checkpoint verified workspace patches, and preserve unfinished tasks for handoff."
+      ],
+      "planned_tasks": [
+        "task_5b8fe3583d2045e8",
+        "task_6cedcc5c76ba47fd",
+        "task_81b1b942530a4564"
+      ],
       "report_path": null,
       "started_at": "2026-12-17T15:40:03Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -4383,5 +4493,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T15:58:41Z"
+  "updated_at": "2026-12-17T15:58:46Z"
 }
