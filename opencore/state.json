@@ -39,14 +39,14 @@
       "version": 28
     },
     "task_2507092a1aea4201": {
-      "created_at": "2026-12-17T20:21:17Z",
+      "created_at": "2026-12-17T20:21:19Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-17-4-continuous-50144554084"
+        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_2507092a1aea4201",
-      "version": 1
+      "version": 33
     },
     "task_32f462dfe9fb48c9": {
       "created_at": "2026-12-17T20:21:01Z",
@@ -3038,7 +3038,7 @@
       ]
     }
   ],
-  "revision": 437,
+  "revision": 438,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3476,14 +3476,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:21:17Z",
+        "created_at": "2026-12-17T20:21:19Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-17-4-continuous-50144554084"
+          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_2507092a1aea4201",
-        "version": 1
+        "version": 33
       },
       "created_at": "2026-12-17T20:03:10Z",
       "description": "agent/tasks/service.py allows complete, fail, checkpoint, and append_execution to mutate by task ID without checking lock_owner. A stale runner whose lease expired can overwrite or complete a task after another runner recovered and reclaimed it. Add an owner precondition for execution-time mutations, pass the current shift run owner from ShiftEngine, and reject mismatched or missing ownership before state.mutate while preserving legality for post-completion audit entries and normal owner flows. Test stale-owner rejection, reclaimed-task behavior, and current-owner completion and failure.",
@@ -3500,7 +3500,7 @@
       "id": "task_2507092a1aea4201",
       "idempotency_key": "plan:1dda88963af2d4aa5ee7ed43",
       "last_error": null,
-      "last_updated": "2026-12-17T20:21:17Z",
+      "last_updated": "2026-12-17T20:21:19Z",
       "lock_expires_at": "2026-12-17T20:36:17Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -5130,5 +5130,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:21:17Z"
+  "updated_at": "2026-12-17T20:21:19Z"
 }
