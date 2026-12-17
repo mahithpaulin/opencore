@@ -296,12 +296,12 @@
       "version": 22
     },
     "task_e0a19c2db15c48f1": {
-      "created_at": "2026-12-17T09:04:14Z",
+      "created_at": "2026-12-17T09:06:02Z",
       "data": {
-        "description": "Continue unfinished task_eb88a2a4572c4ca5 (previous attempt failed with a no-op edit). MemoryService.context() currently emits up to 12 full records per category with no total character budget, so large identity/memory records can bloat planner and task prompts. Add a bounded context API (e.g., configurable max total characters and per-record truncation with ellipsis, preserving category ordering and non-empty sections), wire the configured bound into engine _planner_prompt and _task_prompt, and add tests proving oversized memory is truncated deterministically and that short context is unchanged.",
-        "expected_result": "Planner and task prompts receive durable memory context capped at a configured character budget, with deterministic truncation and passing tests."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-2-continuous-50015944256"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_e0a19c2db15c48f1",
       "version": 1
     },
@@ -2175,7 +2175,7 @@
       ]
     }
   ],
-  "revision": 318,
+  "revision": 319,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3516,27 +3516,43 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     },
     "task_e0a19c2db15c48f1": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T09:06:02Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-2-continuous-50015944256"
+        },
+        "stage": "claimed",
+        "task_id": "task_e0a19c2db15c48f1",
+        "version": 1
+      },
       "created_at": "2026-12-17T09:04:14Z",
       "description": "Continue unfinished task_eb88a2a4572c4ca5 (previous attempt failed with a no-op edit). MemoryService.context() currently emits up to 12 full records per category with no total character budget, so large identity/memory records can bloat planner and task prompts. Add a bounded context API (e.g., configurable max total characters and per-record truncation with ellipsis, preserving category ordering and non-empty sections), wire the configured bound into engine _planner_prompt and _task_prompt, and add tests proving oversized memory is truncated deterministically and that short context is unchanged.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-2-continuous-50015944256",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T09:06:01Z"
+        }
+      ],
       "expected_result": "Planner and task prompts receive durable memory context capped at a configured character budget, with deterministic truncation and passing tests.",
       "goal_id": "goal-improvement",
       "id": "task_e0a19c2db15c48f1",
       "idempotency_key": "plan:294b15fe79e809c6c3bdacc5",
       "last_error": null,
-      "last_updated": "2026-12-17T09:04:14Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T09:06:01Z",
+      "lock_expires_at": "2026-12-17T09:21:01Z",
+      "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "prompts",
@@ -3597,5 +3613,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:06:00Z"
+  "updated_at": "2026-12-17T09:06:02Z"
 }
