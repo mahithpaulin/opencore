@@ -2228,7 +2228,7 @@
       ]
     }
   ],
-  "revision": 329,
+  "revision": 330,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3657,23 +3657,29 @@
           "owner": "shift-2026-12-17-2-continuous-50015944256",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T09:07:43Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Bounded durable memory context with configurable per-record and total character limits, confidence-then-recency ordering, deterministic ellipsis truncation, and tests covering oversized records, verified/recent prioritization, identity retention, and prompt budgets.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T09:08:39Z"
         }
       ],
       "expected_result": "Planner and task prompts stay within a configurable context budget while retaining identity and the highest-confidence recent records; truncation is explicit and covered by tests.",
       "goal_id": "goal-improvement",
       "id": "task_eb88a2a4572c4ca5",
       "idempotency_key": "plan:8c94e52998df4e52668ef13c",
-      "last_error": "opencode model failure: No changes to apply: oldString and newString are identical.",
-      "last_updated": "2026-12-17T09:08:36Z",
-      "lock_expires_at": "2026-12-17T09:22:43Z",
-      "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
+      "last_error": null,
+      "last_updated": "2026-12-17T09:08:39Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 72,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Bounded durable memory context with configurable per-record and total character limits, confidence-then-recency ordering, deterministic ellipsis truncation, and tests covering oversized records, verified/recent prioritization, identity retention, and prompt budgets.",
       "retry_at": "2026-12-17T03:18:28Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "memory",
         "prompt-budget",
@@ -3683,5 +3689,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:08:36Z"
+  "updated_at": "2026-12-17T09:08:39Z"
 }
