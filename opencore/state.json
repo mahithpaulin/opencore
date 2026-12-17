@@ -1988,6 +1988,19 @@
       "source": "task:task_32f462dfe9fb48c9",
       "updated_at": "2026-12-17T20:21:10Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService previously mutated tasks by id with no lock_owner check, allowing a stale runner to complete/fail/checkpoint a task reclaimed by another runner.",
+      "content_hash": "b5290db3c1fb08340ec6cbfc01ec69d1769c58d58c63bd06f567256ad8344bdd",
+      "created_at": "2026-12-17T20:23:38Z",
+      "expires_at": "2027-12-17T20:23:38Z",
+      "id": "memory_3d19efa05cb34a3a",
+      "metadata": {},
+      "source": "task:task_2507092a1aea4201",
+      "updated_at": "2026-12-17T20:23:38Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3052,7 +3065,7 @@
       ]
     }
   ],
-  "revision": 440,
+  "revision": 441,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5164,5 +5177,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:23:36Z"
+  "updated_at": "2026-12-17T20:23:39Z"
 }
