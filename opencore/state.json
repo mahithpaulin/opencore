@@ -1201,6 +1201,19 @@
       "source": "task:task_14385bf44cce4304",
       "updated_at": "2026-12-17T03:12:22Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Engine and CLI bind the durable StateStore to NotificationService; external webhook behavior remains opt-in and disabled by default.",
+      "content_hash": "30edf340a628f2d94fa824b0c451ce4cd599f1ee08532803c349141c2c1e43f0",
+      "created_at": "2026-12-17T03:12:25Z",
+      "expires_at": "2027-12-17T03:12:25Z",
+      "id": "memory_e607bac8acf849ce",
+      "metadata": {},
+      "source": "task:task_14385bf44cce4304",
+      "updated_at": "2026-12-17T03:12:25Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -1845,7 +1858,7 @@
       ]
     }
   ],
-  "revision": 278,
+  "revision": 279,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3017,5 +3030,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:12:23Z"
+  "updated_at": "2026-12-17T03:12:26Z"
 }
