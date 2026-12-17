@@ -2101,6 +2101,19 @@
       "source": "task:task_ab66897768264b10",
       "updated_at": "2026-12-17T20:26:30Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Report payloads now include an explicit dry_run flag so local validation reports are self-describing.",
+      "content_hash": "ec1bb6014997b27e2aadb692f6762880d518273bc03fd3fa1704ade96d37c44d",
+      "created_at": "2026-12-17T20:26:32Z",
+      "expires_at": "2027-12-17T20:26:32Z",
+      "id": "memory_e9c512ea5b984396",
+      "metadata": {},
+      "source": "task:task_ab66897768264b10",
+      "updated_at": "2026-12-17T20:26:32Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3174,7 +3187,7 @@
       ]
     }
   ],
-  "revision": 453,
+  "revision": 454,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5317,5 +5330,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:26:31Z"
+  "updated_at": "2026-12-17T20:26:33Z"
 }
