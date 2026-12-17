@@ -27,6 +27,16 @@
       "task_id": "task_14385bf44cce4304",
       "version": 26
     },
+    "task_1649ff02bb5a4e4c": {
+      "created_at": "2026-12-17T23:22:16Z",
+      "data": {
+        "description": "When OpenCode task execution fails or configured verification rejects a COMPLETED result, the engine calls TaskService.fail without persisting a failure checkpoint. The task can be left at the pre-run executing or model-result stage, forcing the next shift to infer what happened from last_error. Add a bounded, redacted checkpoint (for example runtime-failed and verification-failed) before failing the task, including the attempt and relevant command/error evidence. Reuse existing checkpoint size limits and redaction; do not change successful verification semantics.",
+        "expected_result": "Runtime and verification failures leave accurate resumable checkpoints within existing size limits; tests cover both failure paths and redaction; full suite passes."
+      },
+      "stage": "created",
+      "task_id": "task_1649ff02bb5a4e4c",
+      "version": 1
+    },
     "task_1d3d5849c6914a9e": {
       "created_at": "2026-12-17T09:05:50Z",
       "data": {
@@ -3443,7 +3453,7 @@
       ]
     }
   ],
-  "revision": 476,
+  "revision": 477,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3859,6 +3869,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Persist notification deduplication across runner restarts"
+    },
+    "task_1649ff02bb5a4e4c": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T23:22:16Z",
+      "description": "When OpenCode task execution fails or configured verification rejects a COMPLETED result, the engine calls TaskService.fail without persisting a failure checkpoint. The task can be left at the pre-run executing or model-result stage, forcing the next shift to infer what happened from last_error. Add a bounded, redacted checkpoint (for example runtime-failed and verification-failed) before failing the task, including the attempt and relevant command/error evidence. Reuse existing checkpoint size limits and redaction; do not change successful verification semantics.",
+      "execution_history": [],
+      "expected_result": "Runtime and verification failures leave accurate resumable checkpoints within existing size limits; tests cover both failure paths and redaction; full suite passes.",
+      "goal_id": "goal-operational",
+      "id": "task_1649ff02bb5a4e4c",
+      "idempotency_key": "plan:5ffe34949a43417b066f9391",
+      "last_error": null,
+      "last_updated": "2026-12-17T23:22:16Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 60,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "checkpoints",
+        "verification",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Record bounded failure checkpoints for runtime and verification failures"
     },
     "task_1d3d5849c6914a9e": {
       "attempts": 1,
@@ -5683,5 +5723,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T23:22:13Z"
+  "updated_at": "2026-12-17T23:22:16Z"
 }
