@@ -188,6 +188,16 @@
       "task_id": "task_7a6be2168ff04722",
       "version": 28
     },
+    "task_81b1b942530a4564": {
+      "created_at": "2026-12-17T15:42:27Z",
+      "data": {
+        "description": "GitStateStore and SupabaseStateStore currently retry only detected optimistic-concurrency conflicts, while transient 5xx responses, timeouts, and rate limits fail the mutation immediately. Add explicit bounded retry classification for safe reads and re-read/rerun mutations, with exponential backoff, while failing fast on authentication, malformed-state, and non-retryable client errors.",
+        "expected_result": "Transient 5xx/timeout failures retry up to configured limits without duplicate writes; 401/403/422 and corrupt-state errors fail immediately; tests cover retry and fail-fast paths and pytest passes."
+      },
+      "stage": "created",
+      "task_id": "task_81b1b942530a4564",
+      "version": 1
+    },
     "task_9815bc6472ee42f9": {
       "created_at": "2026-12-17T03:14:12Z",
       "data": {
@@ -2549,7 +2559,7 @@
       ]
     }
   ],
-  "revision": 368,
+  "revision": 369,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3616,6 +3626,36 @@
       ],
       "title": "Bound model-supplied checkpoint payloads in durable state and prompts"
     },
+    "task_81b1b942530a4564": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T15:42:27Z",
+      "description": "GitStateStore and SupabaseStateStore currently retry only detected optimistic-concurrency conflicts, while transient 5xx responses, timeouts, and rate limits fail the mutation immediately. Add explicit bounded retry classification for safe reads and re-read/rerun mutations, with exponential backoff, while failing fast on authentication, malformed-state, and non-retryable client errors.",
+      "execution_history": [],
+      "expected_result": "Transient 5xx/timeout failures retry up to configured limits without duplicate writes; 401/403/422 and corrupt-state errors fail immediately; tests cover retry and fail-fast paths and pytest passes.",
+      "goal_id": "goal-operational",
+      "id": "task_81b1b942530a4564",
+      "idempotency_key": "plan:b1724796a9d5bb2aee85f957",
+      "last_error": null,
+      "last_updated": "2026-12-17T15:42:27Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 78,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "state",
+        "storage",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Retry transient durable state failures with bounded backoff"
+    },
     "task_9815bc6472ee42f9": {
       "attempts": 2,
       "branch": null,
@@ -4179,5 +4219,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T15:42:24Z"
+  "updated_at": "2026-12-17T15:42:27Z"
 }
