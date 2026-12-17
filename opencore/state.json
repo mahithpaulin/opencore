@@ -1547,6 +1547,19 @@
       "source": "task:task_3635767f74f24b0b",
       "updated_at": "2026-12-17T09:09:45Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Engine._save_result persisted arbitrary model checkpoint dictionaries without size limits, and planner/task prompts serialized them directly.",
+      "content_hash": "527ee1f6ec3cd1681be0d3b443f0322c6acd804be027303f5d7414694d0da47f",
+      "created_at": "2026-12-17T09:13:59Z",
+      "expires_at": "2027-12-17T09:13:59Z",
+      "id": "memory_7d373c69647745fd",
+      "metadata": {},
+      "source": "task:task_7a6be2168ff04722",
+      "updated_at": "2026-12-17T09:13:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2347,7 +2360,7 @@
       ]
     }
   ],
-  "revision": 347,
+  "revision": 348,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3862,5 +3875,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:13:57Z"
+  "updated_at": "2026-12-17T09:13:59Z"
 }
