@@ -2078,7 +2078,7 @@
       ]
     }
   ],
-  "revision": 304,
+  "revision": 305,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2315,6 +2315,19 @@
       "report_path": null,
       "started_at": "2026-12-17T02:57:05Z",
       "status": "COMPLETED"
+    },
+    "shift-2026-12-17-2-continuous-50015944256": {
+      "actual_shift": 2,
+      "completed_tasks": [],
+      "ended_at": null,
+      "errors": [],
+      "expected_shift": 2,
+      "id": "shift-2026-12-17-2-continuous-50015944256",
+      "next_shift_plan": [],
+      "planned_tasks": [],
+      "report_path": null,
+      "started_at": "2026-12-17T09:01:54Z",
+      "status": "RUNNING"
     }
   },
   "tasks": {
@@ -3314,5 +3327,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:02:05Z"
+  "updated_at": "2026-12-17T09:02:07Z"
 }
