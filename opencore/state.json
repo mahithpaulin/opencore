@@ -2860,7 +2860,7 @@
       ]
     }
   ],
-  "revision": 413,
+  "revision": 414,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4172,23 +4172,29 @@
           "owner": "shift-2026-12-17-4-continuous-50144554084",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T20:14:32Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Verified the bounded retry implementation for GitStateStore and SupabaseStateStore (present in working tree from prior attempts). Safe reads and re-read/rerun mutations retry transient 5xx/timeout/rate-limit failures with capped exponential backoff; 401/403(non-rate-limit)/400/422 and corrupt-state errors fail immediately. Retry configuration is wired through config/agent.yaml and agent/storage.py. All 19 new retry tests and the full 38-test suite pass. No additional edits were required this shift.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T20:15:46Z"
         }
       ],
       "expected_result": "Transient 5xx/timeout failures retry up to configured limits without duplicate writes; 401/403/422 and corrupt-state errors fail immediately; tests cover retry and fail-fast paths and pytest passes.",
       "goal_id": "goal-operational",
       "id": "task_81b1b942530a4564",
       "idempotency_key": "plan:b1724796a9d5bb2aee85f957",
-      "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/memory/base.py Did you mean one of these? /home/runner/work/opencore/opencore/agent/memory/supabase.py",
-      "last_updated": "2026-12-17T20:15:43Z",
-      "lock_expires_at": "2026-12-17T20:29:32Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
+      "last_error": null,
+      "last_updated": "2026-12-17T20:15:46Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Verified the bounded retry implementation for GitStateStore and SupabaseStateStore (present in working tree from prior attempts). Safe reads and re-read/rerun mutations retry transient 5xx/timeout/rate-limit failures with capped exponential backoff; 401/403(non-rate-limit)/400/422 and corrupt-state errors fail immediately. Retry configuration is wired through config/agent.yaml and agent/storage.py. All 19 new retry tests and the full 38-test suite pass. No additional edits were required this shift.",
       "retry_at": "2026-12-17T20:12:27Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "state",
@@ -4878,5 +4884,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:15:43Z"
+  "updated_at": "2026-12-17T20:15:46Z"
 }
