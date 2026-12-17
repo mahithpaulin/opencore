@@ -2347,7 +2347,7 @@
       ]
     }
   ],
-  "revision": 346,
+  "revision": 347,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3268,6 +3268,12 @@
           "owner": "shift-2026-12-17-2-continuous-50015944256",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T09:09:50Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added deterministic bounded normalization for checkpoint payloads, applied it to checkpoint storage (including model results) and prompt embedding, and added tests for oversized checkpoints.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T09:13:57Z"
         }
       ],
       "expected_result": "Checkpoint payloads stored and injected into prompts are bounded and deterministic, verified by tests using oversized model checkpoint data.",
@@ -3275,16 +3281,16 @@
       "id": "task_7a6be2168ff04722",
       "idempotency_key": "plan:1a1b51065c0b434c214ba305",
       "last_error": null,
-      "last_updated": "2026-12-17T09:13:53Z",
-      "lock_expires_at": "2026-12-17T09:24:50Z",
-      "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
+      "last_updated": "2026-12-17T09:13:57Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 62,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added deterministic bounded normalization for checkpoint payloads, applied it to checkpoint storage (including model results) and prompt embedding, and added tests for oversized checkpoints.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "state-size",
@@ -3856,5 +3862,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:13:53Z"
+  "updated_at": "2026-12-17T09:13:57Z"
 }
