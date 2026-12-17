@@ -86,6 +86,16 @@
       "task_id": "task_73e1b3963d284892",
       "version": 22
     },
+    "task_9815bc6472ee42f9": {
+      "created_at": "2026-12-17T02:58:50Z",
+      "data": {
+        "description": "MemoryService.update accepts empty content or invalid confidence, and GoalService.update accepts out-of-range priority or progress, writing state that fails dataclass validation when a fresh runner reloads it. Validate candidate values against domain rules and raise ValueError before mutating, leaving the prior record or goal untouched. Add round-trip tests that reload invalid and valid updates through a fresh LocalStateStore.",
+        "expected_result": "Invalid memory and goal updates raise ValueError without mutating durable state, valid updates reload cleanly in a fresh store, and tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_9815bc6472ee42f9",
+      "version": 1
+    },
     "task_9cbed8e2e7574e6b": {
       "created_at": "2026-12-16T23:00:12Z",
       "data": {
@@ -1640,7 +1650,7 @@
       ]
     }
   ],
-  "revision": 248,
+  "revision": 249,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2268,6 +2278,36 @@
       ],
       "title": "Restore missing permission-denial handling on main"
     },
+    "task_9815bc6472ee42f9": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T02:58:50Z",
+      "description": "MemoryService.update accepts empty content or invalid confidence, and GoalService.update accepts out-of-range priority or progress, writing state that fails dataclass validation when a fresh runner reloads it. Validate candidate values against domain rules and raise ValueError before mutating, leaving the prior record or goal untouched. Add round-trip tests that reload invalid and valid updates through a fresh LocalStateStore.",
+      "execution_history": [],
+      "expected_result": "Invalid memory and goal updates raise ValueError without mutating durable state, valid updates reload cleanly in a fresh store, and tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_9815bc6472ee42f9",
+      "idempotency_key": "plan:16c1498a224ecb2b556c89c1",
+      "last_error": null,
+      "last_updated": "2026-12-17T02:58:50Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 84,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "state-integrity",
+        "validation",
+        "durability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Validate memory and goal updates before durable persistence"
+    },
     "task_9cbed8e2e7574e6b": {
       "attempts": 1,
       "branch": null,
@@ -2608,5 +2648,5 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     }
   },
-  "updated_at": "2026-12-17T02:58:47Z"
+  "updated_at": "2026-12-17T02:58:50Z"
 }
