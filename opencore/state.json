@@ -2936,7 +2936,7 @@
       ]
     }
   ],
-  "revision": 423,
+  "revision": 424,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4832,6 +4832,12 @@
           "owner": "shift-2026-12-17-4-continuous-50144554084",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T20:16:04Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added configurable deterministic size bounds for durable MemoryService writes across remember, remember_once, and update, including content, source, metadata strings/items/depth/serialized payload with truncation markers, validation, and preserved record identity/confidence semantics. Wired limits from config/agent.yaml into ShiftEngine and added passing tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T20:19:29Z"
         }
       ],
       "expected_result": "Durable memory writes enforce configured size bounds with deterministic markers, preserve record identity and confidence semantics, and are covered by passing tests.",
@@ -4839,16 +4845,16 @@
       "id": "task_cc6ea6f9c42243dc",
       "idempotency_key": "plan:ae49bac518b0bcb6f18276d4",
       "last_error": null,
-      "last_updated": "2026-12-17T20:19:26Z",
-      "lock_expires_at": "2026-12-17T20:31:04Z",
-      "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
+      "last_updated": "2026-12-17T20:19:29Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 70,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added configurable deterministic size bounds for durable MemoryService writes across remember, remember_once, and update, including content, source, metadata strings/items/depth/serialized payload with truncation markers, validation, and preserved record identity/confidence semantics. Wired limits from config/agent.yaml into ShiftEngine and added passing tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "memory",
         "state",
@@ -4978,5 +4984,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:19:26Z"
+  "updated_at": "2026-12-17T20:19:29Z"
 }
