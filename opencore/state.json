@@ -2576,7 +2576,7 @@
       ]
     }
   ],
-  "revision": 374,
+  "revision": 375,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3331,6 +3331,12 @@
           "owner": "shift-2026-12-17-3-continuous-50091130521",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T15:42:33Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Task completed",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T15:43:45Z"
         }
       ],
       "expected_result": "Conflict retries return each affected task ID exactly once with idempotent observable behavior; python -m pytest -q passes with regression tests.",
@@ -3338,16 +3344,16 @@
       "id": "task_5b8fe3583d2045e8",
       "idempotency_key": "plan:dd5b7adeb7eb1cb8750f4a2c",
       "last_error": null,
-      "last_updated": "2026-12-17T15:43:42Z",
-      "lock_expires_at": "2026-12-17T15:57:33Z",
-      "lock_owner": "shift-2026-12-17-3-continuous-50091130521",
+      "last_updated": "2026-12-17T15:43:45Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Task completed",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "state",
@@ -4309,5 +4315,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T15:43:42Z"
+  "updated_at": "2026-12-17T15:43:45Z"
 }
