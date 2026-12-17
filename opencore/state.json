@@ -331,12 +331,21 @@
       "version": 1
     },
     "task_ab66897768264b10": {
-      "created_at": "2026-12-17T20:23:57Z",
+      "created_at": "2026-12-17T20:26:18Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+        "created_at": "2026-12-17T20:23:57Z",
+        "data": {
+          "attempt": 1,
+          "dry_run_isolation": true,
+          "durable_store_calls_in_dry_run": 0,
+          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084",
+          "tests": "57 passed"
+        },
+        "stage": "completed",
+        "task_id": "task_ab66897768264b10",
+        "version": 34
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_ab66897768264b10",
       "version": 33
     },
@@ -3126,7 +3135,7 @@
       ]
     }
   ],
-  "revision": 448,
+  "revision": 449,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4702,12 +4711,21 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T20:23:57Z",
+        "created_at": "2026-12-17T20:26:18Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50144554084"
+          "created_at": "2026-12-17T20:23:57Z",
+          "data": {
+            "attempt": 1,
+            "dry_run_isolation": true,
+            "durable_store_calls_in_dry_run": 0,
+            "shift_run_id": "shift-2026-12-17-4-continuous-50144554084",
+            "tests": "57 passed"
+          },
+          "stage": "completed",
+          "task_id": "task_ab66897768264b10",
+          "version": 34
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_ab66897768264b10",
         "version": 33
       },
@@ -4726,7 +4744,7 @@
       "id": "task_ab66897768264b10",
       "idempotency_key": "plan:e9c06077ddd7000b1c404383",
       "last_error": null,
-      "last_updated": "2026-12-17T20:23:57Z",
+      "last_updated": "2026-12-17T20:26:18Z",
       "lock_expires_at": "2026-12-17T20:38:53Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50144554084",
       "max_attempts": 3,
@@ -5254,5 +5272,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:23:57Z"
+  "updated_at": "2026-12-17T20:26:18Z"
 }
