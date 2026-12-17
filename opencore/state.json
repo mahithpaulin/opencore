@@ -1495,6 +1495,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Persist notification deduplication across runner restarts"
+    },
+    {
+      "body": "Validated memory and goal updates before durable persistence. MemoryService.update now rejects empty/non-string content and invalid confidence with ValueError, and GoalService.update rejects out-of-range or non-numeric priority/progress before store.mutate. Invalid updates leave durable state untouched; valid updates reload cleanly through a fresh LocalStateStore. Full test suite passes (34 passed).",
+      "created_at": "2026-12-17T03:14:32Z",
+      "delivered_to": [],
+      "id": "notification_5ee9bea8efa24a00",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Validate memory and goal updates before durable persistence"
     }
   ],
   "reports": [
@@ -1957,7 +1966,7 @@
       ]
     }
   ],
-  "revision": 290,
+  "revision": 291,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3153,5 +3162,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:14:28Z"
+  "updated_at": "2026-12-17T03:14:33Z"
 }
