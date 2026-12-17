@@ -56,6 +56,16 @@
       "task_id": "task_330034ce7087487e",
       "version": 20
     },
+    "task_3635767f74f24b0b": {
+      "created_at": "2026-12-17T09:04:19Z",
+      "data": {
+        "description": "Task execution_history entries and AgentState.notifications are appended without bounds, unlike events (2000) and reports (100), so continuous multi-shift operation grows state.json indefinitely and slows every durable read/mutate. Cap per-task execution_history and stored state.notifications to reasonable recent windows (e.g., last 200 history entries per task and last 500 notifications) in TaskService and engine/domain paths, preserving chronological order and existing task status/checkpoint behavior. Add tests verifying old entries are trimmed while recent entries are retained.",
+        "expected_result": "Task history and notification collections remain bounded after repeated writes, with tests confirming recent entries survive and state growth is capped."
+      },
+      "stage": "created",
+      "task_id": "task_3635767f74f24b0b",
+      "version": 1
+    },
     "task_3dfd7565ddca4d51": {
       "created_at": "2026-12-15T10:33:25Z",
       "data": {},
@@ -2109,7 +2119,7 @@
       ]
     }
   ],
-  "revision": 308,
+  "revision": 309,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2530,6 +2540,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Checkpoint exact permission-denial evidence"
+    },
+    "task_3635767f74f24b0b": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-17T09:04:19Z",
+      "description": "Task execution_history entries and AgentState.notifications are appended without bounds, unlike events (2000) and reports (100), so continuous multi-shift operation grows state.json indefinitely and slows every durable read/mutate. Cap per-task execution_history and stored state.notifications to reasonable recent windows (e.g., last 200 history entries per task and last 500 notifications) in TaskService and engine/domain paths, preserving chronological order and existing task status/checkpoint behavior. Add tests verifying old entries are trimmed while recent entries are retained.",
+      "execution_history": [],
+      "expected_result": "Task history and notification collections remain bounded after repeated writes, with tests confirming recent entries survive and state growth is capped.",
+      "goal_id": "goal-improvement",
+      "id": "task_3635767f74f24b0b",
+      "idempotency_key": "plan:4633a7b0a009a299ca586919",
+      "last_error": null,
+      "last_updated": "2026-12-17T09:04:19Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 70,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "durability",
+        "state-size",
+        "repo:mahithpaulin/opencore",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Bound durable state growth for task history and notifications"
     },
     "task_3dfd7565ddca4d51": {
       "attempts": 1,
@@ -3418,5 +3458,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:04:16Z"
+  "updated_at": "2026-12-17T09:04:19Z"
 }
