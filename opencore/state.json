@@ -1849,6 +1849,19 @@
       "source": "task:task_81b1b942530a4564",
       "updated_at": "2026-12-17T20:15:51Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "SupabaseStateStore (agent/memory/supabase.py) retries reads and re-read/rerun mutations on transient HTTP/timeout errors, preserves optimistic-concurrency conflict retries (409/412 and empty PATCH response), and fails fast on 400/401/403/422 and corrupt snapshots.",
+      "content_hash": "072bcf8a8d462e5bcdd9df16068b9ef258bc9f2092835a2d61219daf98bedfa0",
+      "created_at": "2026-12-17T20:15:53Z",
+      "expires_at": "2027-12-17T20:15:53Z",
+      "id": "memory_e6fb7176bb7644cf",
+      "metadata": {},
+      "source": "task:task_81b1b942530a4564",
+      "updated_at": "2026-12-17T20:15:53Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2886,7 +2899,7 @@
       ]
     }
   ],
-  "revision": 416,
+  "revision": 417,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4910,5 +4923,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:15:51Z"
+  "updated_at": "2026-12-17T20:15:54Z"
 }
