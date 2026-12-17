@@ -432,12 +432,12 @@
       "version": 26
     },
     "task_bcd0f3e5b4a14c07": {
-      "created_at": "2026-12-17T20:03:19Z",
+      "created_at": "2026-12-17T23:22:21Z",
       "data": {
-        "description": "TaskService.update_status writes any normalized status string even though Task validates statuses only at construction time, allowing invalid states that claim and reporting filters silently ignore. Validate status against TASK_STATUSES inside the mutation before modifying the task and reject invalid values with ValueError without changing state; keep block, request_approval, and cancel behavior intact. Add tests that an invalid update leaves the persisted task unchanged and supported statuses still persist.",
-        "expected_result": "Invalid task status updates raise ValueError and leave durable task state unchanged; all supported status paths still persist with tests."
+        "attempt": 1,
+        "owner": "shift-2026-12-17-4-continuous-50181825756"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_bcd0f3e5b4a14c07",
       "version": 1
     },
@@ -3463,7 +3463,7 @@
       ]
     }
   ],
-  "revision": 478,
+  "revision": 479,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5403,27 +5403,43 @@
       "title": "Harden task result parsing against malformed model fields"
     },
     "task_bcd0f3e5b4a14c07": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-17T23:22:21Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50181825756"
+        },
+        "stage": "claimed",
+        "task_id": "task_bcd0f3e5b4a14c07",
+        "version": 1
+      },
       "created_at": "2026-12-17T20:03:19Z",
       "description": "TaskService.update_status writes any normalized status string even though Task validates statuses only at construction time, allowing invalid states that claim and reporting filters silently ignore. Validate status against TASK_STATUSES inside the mutation before modifying the task and reject invalid values with ValueError without changing state; keep block, request_approval, and cancel behavior intact. Add tests that an invalid update leaves the persisted task unchanged and supported statuses still persist.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-17-4-continuous-50181825756",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-17T23:22:20Z"
+        }
+      ],
       "expected_result": "Invalid task status updates raise ValueError and leave durable task state unchanged; all supported status paths still persist with tests.",
       "goal_id": "goal-improvement",
       "id": "task_bcd0f3e5b4a14c07",
       "idempotency_key": "plan:90643370b67db8ec5cd80034",
       "last_error": null,
-      "last_updated": "2026-12-17T20:03:19Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-17T23:22:20Z",
+      "lock_expires_at": "2026-12-17T23:37:20Z",
+      "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 62,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "state",
         "validation",
@@ -5763,5 +5779,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:22:19Z"
+  "updated_at": "2026-12-17T23:22:21Z"
 }
