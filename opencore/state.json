@@ -1903,6 +1903,19 @@
       "source": "task:task_cc6ea6f9c42243dc",
       "updated_at": "2026-12-17T20:19:31Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "remember_once deduplication relies on metadata['key'], so metadata bounding protects that key and preserves idempotent record identity.",
+      "content_hash": "8b4dd56e2c654e1f920eb29c7c0b0044e2d04098b2bd125997b09a1ef3449ec3",
+      "created_at": "2026-12-17T20:19:33Z",
+      "expires_at": "2027-12-17T20:19:33Z",
+      "id": "memory_72b2a717d73d491c",
+      "metadata": {},
+      "source": "task:task_cc6ea6f9c42243dc",
+      "updated_at": "2026-12-17T20:19:33Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -2949,7 +2962,7 @@
       ]
     }
   ],
-  "revision": 425,
+  "revision": 426,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4997,5 +5010,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T20:19:31Z"
+  "updated_at": "2026-12-17T20:19:34Z"
 }
