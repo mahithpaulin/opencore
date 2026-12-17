@@ -28,12 +28,17 @@
       "version": 26
     },
     "task_1649ff02bb5a4e4c": {
-      "created_at": "2026-12-17T23:25:55Z",
+      "created_at": "2026-12-17T23:29:37Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50181825756"
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-17-4-continuous-50181825756",
+          "tests_passed": 23
+        },
+        "stage": "completed",
+        "task_id": "task_1649ff02bb5a4e4c"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_1649ff02bb5a4e4c",
       "version": 35
     },
@@ -3558,7 +3563,7 @@
       ]
     }
   ],
-  "revision": 495,
+  "revision": 496,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -3979,12 +3984,17 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T23:25:55Z",
+        "created_at": "2026-12-17T23:29:37Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50181825756"
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-17-4-continuous-50181825756",
+            "tests_passed": 23
+          },
+          "stage": "completed",
+          "task_id": "task_1649ff02bb5a4e4c"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_1649ff02bb5a4e4c",
         "version": 35
       },
@@ -4003,7 +4013,7 @@
       "id": "task_1649ff02bb5a4e4c",
       "idempotency_key": "plan:5ffe34949a43417b066f9391",
       "last_error": null,
-      "last_updated": "2026-12-17T23:25:55Z",
+      "last_updated": "2026-12-17T23:29:37Z",
       "lock_expires_at": "2026-12-17T23:40:52Z",
       "lock_owner": "shift-2026-12-17-4-continuous-50181825756",
       "max_attempts": 3,
@@ -5930,5 +5940,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:25:55Z"
+  "updated_at": "2026-12-17T23:29:37Z"
 }
