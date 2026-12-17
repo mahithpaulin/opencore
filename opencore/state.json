@@ -2656,6 +2656,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Validate task status updates before durable persistence"
+    },
+    {
+      "body": "Added MemoryService.remember_keyed for keyed upsert/refresh of prompt-seeded memory, switched ShiftEngine._seed_context to use it, and added tests covering content refresh, no-op idempotence, and fresh-runner reload.",
+      "created_at": "2026-12-17T23:25:49Z",
+      "delivered_to": [],
+      "id": "notification_2d624aec2bcf4f74",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Refresh prompt-seeded identity memory when repository prompts change"
     }
   ],
   "reports": [
@@ -3549,7 +3558,7 @@
       ]
     }
   ],
-  "revision": 492,
+  "revision": 493,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5905,5 +5914,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-17T23:25:45Z"
+  "updated_at": "2026-12-17T23:25:50Z"
 }
