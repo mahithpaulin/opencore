@@ -613,6 +613,16 @@
         "shift": 2
       },
       "timestamp": "2026-12-17T09:02:08Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_e7a716bcffe94eaa",
+      "metadata": {
+        "report": "reports/shift-2026-12-17-2-continuous-50015944256.md"
+      },
+      "timestamp": "2026-12-17T09:18:19Z"
     }
   ],
   "goals": {
@@ -2499,7 +2509,7 @@
       ]
     }
   ],
-  "revision": 356,
+  "revision": 357,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4056,5 +4066,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:18:15Z"
+  "updated_at": "2026-12-17T09:18:19Z"
 }
