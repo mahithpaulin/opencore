@@ -1265,6 +1265,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 4 had errors"
+    },
+    {
+      "body": "Added durable workspace patch capture/restore backed by the existing state backend. Verified completed tasks now have their workspace diff captured after controller verification, and pending patches are safely replayed at shift start on fresh runners without pushing or merging main. Conflicts and apply failures are recorded without mutating the workspace.",
+      "created_at": "2026-12-17T03:04:06Z",
+      "delivered_to": [],
+      "id": "notification_50a9cd70ddc6469b",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Persist verified task workspace patches across fresh-runner handoffs"
     }
   ],
   "reports": [
@@ -1727,7 +1736,7 @@
       ]
     }
   ],
-  "revision": 259,
+  "revision": 260,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2812,5 +2821,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T03:04:02Z"
+  "updated_at": "2026-12-17T03:04:06Z"
 }
