@@ -2291,7 +2291,7 @@
       ]
     }
   ],
-  "revision": 338,
+  "revision": 339,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -2759,6 +2759,12 @@
           "owner": "shift-2026-12-17-2-continuous-50015944256",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-17T09:08:51Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Bounded durable state growth by trimming per-task execution_history to the most recent 200 entries in TaskService write paths and capping stored state.notifications at 500 in ShiftEngine._notify. Added round-trip tests confirming old entries are dropped while recent entries survive.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-17T09:09:40Z"
         }
       ],
       "expected_result": "Task history and notification collections remain bounded after repeated writes, with tests confirming recent entries survive and state growth is capped.",
@@ -2766,16 +2772,16 @@
       "id": "task_3635767f74f24b0b",
       "idempotency_key": "plan:4633a7b0a009a299ca586919",
       "last_error": null,
-      "last_updated": "2026-12-17T09:09:36Z",
-      "lock_expires_at": "2026-12-17T09:23:51Z",
-      "lock_owner": "shift-2026-12-17-2-continuous-50015944256",
+      "last_updated": "2026-12-17T09:09:40Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 70,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Bounded durable state growth by trimming per-task execution_history to the most recent 200 entries in TaskService write paths and capping stored state.notifications at 500 in ShiftEngine._notify. Added round-trip tests confirming old entries are dropped while recent entries survive.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "durability",
         "state-size",
@@ -3770,5 +3776,5 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     }
   },
-  "updated_at": "2026-12-17T09:09:36Z"
+  "updated_at": "2026-12-17T09:09:40Z"
 }
