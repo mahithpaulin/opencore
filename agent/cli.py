@@ -20,6 +20,7 @@ from agent.inbox import (
     first_line,
     list_labeled_issues,
     request_from_issue,
+    watch_requests,
 )
 from agent.notifications.service import NotificationService
 from agent.runtime.opencode import DryRunRuntime, OpenCodeRuntime
@@ -48,6 +49,11 @@ def _parser() -> argparse.ArgumentParser:
     request.add_argument("--source", default="cli")
     request.add_argument("--key")
     request.add_argument("--root", default=".")
+    watch = subparsers.add_parser("watch", help="run the always-on request receiver")
+    watch.add_argument("--root", default=".")
+    watch.add_argument("--duration", type=float, default=20700)
+    watch.add_argument("--interval", type=float, default=30)
+    watch.add_argument("--ref", default="main")
     return parser
 
 
@@ -241,6 +247,22 @@ def _request(args: argparse.Namespace) -> int:
     return 0
 
 
+def _watch(args: argparse.Namespace) -> int:
+    config = load_config(Path(args.root))
+    store = build_state_store(config)
+    tasks = TaskService(store)
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    ok = watch_requests(
+        tasks,
+        repo,
+        duration_seconds=float(args.duration),
+        interval_seconds=float(args.interval),
+        ref=args.ref,
+        emit=lambda payload: print(payload, flush=True),
+    )
+    return 0 if ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
@@ -253,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
             return _receive(args)
         if args.command == "request":
             return _request(args)
+        if args.command == "watch":
+            return _watch(args)
     except (ConfigurationError, RuntimeError, OSError, ValueError) as exc:
         print(f"opencore: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2

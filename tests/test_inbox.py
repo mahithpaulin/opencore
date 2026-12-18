@@ -124,3 +124,44 @@ def test_cli_receive_writes_task_and_github_output(tmp_path, monkeypatch):
     assert tasks[0].priority == 90
     assert tasks[0].status == "PENDING"
     assert tasks[0].idempotency_key == "machine-request:dispatch-workflow_dispatch-123"
+
+
+def test_dispatch_continuous_if_idle_and_renew(monkeypatch):
+    import subprocess
+
+    from agent import inbox
+
+    calls = []
+
+    def fake_gh(args, *, timeout=30):
+        calls.append(args)
+        if args[:1] == ["api"]:
+            return subprocess.CompletedProcess(["gh"], 0, "0\n", "")
+        return subprocess.CompletedProcess(["gh"], 0, "", "")
+
+    monkeypatch.setattr(inbox, "_run_gh", fake_gh)
+    assert inbox.dispatch_continuous_if_idle("owner/repo") == "dispatched"
+    assert any("workflow" in call and "continuous.yml" in call for call in calls)
+    assert inbox.renew_receiver("owner/repo") is True
+    assert "-f" in calls[-1] and "watch=true" in calls[-1]
+
+
+def test_poll_requests_polls_issues_and_dedupes(tmp_path, monkeypatch):
+    from agent import inbox
+
+    tasks = _tasks(tmp_path)
+    issue = {
+        "number": 12,
+        "title": "Run checks",
+        "body": "Run the verification suite.",
+        "labels": [{"name": inbox.REQUEST_LABEL}],
+        "author_association": "OWNER",
+    }
+    monkeypatch.setattr(inbox, "list_labeled_issues", lambda repo: [issue])
+    monkeypatch.setattr(inbox, "comment_on_issue", lambda repo, number, body: True)
+    handled: set[str] = set()
+    first = inbox.poll_requests(tasks, "owner/repo", handled)
+    second = inbox.poll_requests(tasks, "owner/repo", handled)
+    assert len(first) == 1 and first[0]["duplicate"] is False
+    assert second == []
+    assert len(tasks.store.load().tasks) == 1

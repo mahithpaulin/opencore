@@ -26,11 +26,12 @@ The controller is deterministic Python; OpenCode is the actual model runtime and
 - `workflow_dispatch` with a `request` input (plus optional `title` and `priority`).
 - A GitHub issue labeled `opencore-request`. Only issues authored by the repository owner, a member, or a collaborator are accepted.
 
-Each request becomes a durable PENDING task with a `machine-request` tag and an idempotency key, so duplicate deliveries are ignored. When a request is newly enqueued and no continuous runner is active, the workflow dispatches `continuous.yml` immediately; otherwise the running runner claims the task. The workflow also runs on a 10-minute schedule to poll labeled issues as a fallback, and the 15-minute supervisor watchdog keeps the runner chain alive. To send a request from the phone:
+Each request becomes a durable PENDING task with a `machine-request` tag and an idempotency key, so duplicate deliveries are ignored. The fast-path `receive` job wakes `continuous.yml` when a request is newly enqueued and no runner is active. A second `watch` job is the always-on light receiver: it polls labeled issues every 30 seconds for up to 345 minutes, dispatches `continuous.yml` when it finds a new request, and dispatches a fresh `request-inbox.yml` run (`watch=true`) before exiting so the receiver renews itself continuously. The 10-minute schedule and 15-minute supervisor remain as backups. To send a request from the phone:
 
 ```bash
 gh workflow run request-inbox.yml --repo mahithpaulin/opencore --ref main -f request="Fix the failing test" -f priority=90
 gh api repos/mahithpaulin/opencore/dispatches -f event_type=opencore-request -f client_payload[request]="Fix the failing test" -f client_payload[id]="phone-1"
+gh workflow run request-inbox.yml --repo mahithpaulin/opencore --ref main -f watch=true  # ensure the always-on receiver is running
 ```
 
 Local enqueue works too: `python -m agent.cli request --text "Fix the failing test"`.

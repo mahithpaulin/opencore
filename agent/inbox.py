@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import time
 from dataclasses import dataclass
 from typing import Any, Iterable
 
@@ -230,3 +231,137 @@ def comment_on_issue(repo: str, number: int, body: str) -> bool:
         ["issue", "comment", str(number), "--repo", repo, "--body", body]
     )
     return result.returncode == 0
+
+
+def dispatch_continuous_if_idle(repo: str, ref: str = "main") -> str:
+    if not repo:
+        return "no-repo"
+    try:
+        runs = _run_gh(
+            [
+                "api",
+                f"repos/{repo}/actions/workflows/continuous.yml/runs?per_page=50",
+                "--jq",
+                '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested")] | length',
+            ]
+        )
+        active = int((runs.stdout or "0").strip() or "0") if runs.returncode == 0 else 0
+    except (OSError, subprocess.SubprocessError, ValueError):
+        active = 0
+    if active > 0:
+        return "active"
+    try:
+        dispatched = _run_gh(
+            ["workflow", "run", "continuous.yml", "--repo", repo, "--ref", ref]
+        )
+    except (OSError, subprocess.SubprocessError):
+        return "dispatch-failed"
+    return "dispatched" if dispatched.returncode == 0 else "dispatch-failed"
+
+
+def renew_receiver(repo: str, ref: str = "main") -> bool:
+    if not repo:
+        return False
+    try:
+        result = _run_gh(
+            [
+                "workflow",
+                "run",
+                "request-inbox.yml",
+                "--repo",
+                repo,
+                "--ref",
+                ref,
+                "-f",
+                "watch=true",
+            ]
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return result.returncode == 0
+
+
+def poll_requests(
+    tasks: TaskService,
+    repo: str,
+    handled: set[str],
+    *,
+    allow_comment: bool = True,
+) -> list[dict[str, Any]]:
+    requests = [
+        request
+        for request in (
+            request_from_issue(issue) for issue in list_labeled_issues(repo)
+        )
+        if request is not None and request.key not in handled
+    ]
+    if not requests:
+        return []
+    results = enqueue_requests(tasks, requests)
+    handled.update(str(item["key"]) for item in results)
+    if allow_comment and repo:
+        for item in results:
+            number = item.get("issue_number")
+            if item.get("duplicate") or not number:
+                continue
+            try:
+                comment_on_issue(
+                    repo,
+                    int(number),
+                    f"Queued as OpenCore task `{item['task_id']}`.",
+                )
+            except (OSError, subprocess.SubprocessError, ValueError):
+                pass
+    return results
+
+
+def watch_requests(
+    tasks: TaskService,
+    repo: str,
+    *,
+    duration_seconds: float,
+    interval_seconds: float,
+    ref: str = "main",
+    emit=None,
+) -> bool:
+    output = emit or print
+
+    def log(payload: dict[str, Any]) -> None:
+        output(json.dumps(payload))
+
+    deadline = time.monotonic() + max(0.0, duration_seconds)
+    interval = max(1.0, interval_seconds)
+    handled: set[str] = set()
+    log(
+        {
+            "event": "watch_started",
+            "repo": repo,
+            "duration_seconds": max(0.0, duration_seconds),
+            "interval_seconds": interval,
+        }
+    )
+    while True:
+        try:
+            results = poll_requests(tasks, repo, handled)
+        except Exception as exc:
+            log({"event": "watch_error", "error": f"{type(exc).__name__}: {exc}"})
+            results = []
+        if results:
+            newly = sum(1 for item in results if not item["duplicate"])
+            outcome = dispatch_continuous_if_idle(repo, ref) if newly else "not-needed"
+            log(
+                {
+                    "event": "watch_requests",
+                    "received": len(results),
+                    "enqueued": newly,
+                    "dispatcher": outcome,
+                    "tasks": results,
+                }
+            )
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        time.sleep(min(interval, remaining))
+    renewed = renew_receiver(repo, ref)
+    log({"event": "watch_renewed", "repo": repo, "renewed": renewed})
+    return renewed or not repo

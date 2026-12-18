@@ -7,7 +7,8 @@ on:
     inputs:
       request:
         description: Request text for OpenCore
-        required: true
+        required: false
+        default: ""
         type: string
       title:
         description: Optional short task title
@@ -19,6 +20,11 @@ on:
         required: false
         default: "85"
         type: string
+      watch:
+        description: Run the always-on light request receiver
+        required: false
+        default: false
+        type: boolean
   issues:
     types: [opened, labeled]
   schedule:
@@ -29,15 +35,18 @@ permissions:
   contents: write
   issues: write
 
-concurrency:
-  group: opencore-request-inbox
-  cancel-in-progress: false
-
 jobs:
   receive:
-    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'opencore-request')
+    if: >-
+      github.event_name != 'schedule' &&
+      !(github.event_name == 'workflow_dispatch' && inputs.watch) &&
+      !(github.event_name == 'workflow_dispatch' && inputs.request == '') &&
+      (github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'opencore-request'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    concurrency:
+      group: opencore-request-inbox
+      cancel-in-progress: false
     env:
       GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}
       GITHUB_TOKEN: ${{ github.token }}
@@ -74,3 +83,34 @@ jobs:
             exit 0
           fi
           gh workflow run continuous.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  watch:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.watch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    concurrency:
+      group: opencore-request-receiver
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+    steps:
+      - name: Check out OpenCore
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Run always-on request receiver
+        run: python -m agent.cli watch --root . --duration 20700 --interval 30 --ref main
