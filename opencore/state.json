@@ -5126,7 +5126,7 @@
       ]
     }
   ],
-  "revision": 716,
+  "revision": 717,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5867,6 +5867,12 @@
           "owner": "shift-2026-12-18-3-continuous-50327128946",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T15:49:10Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Validated TaskService.update_status against TASK_STATUSES before entering the durable mutation, so unknown statuses raise ValueError without incrementing revision or persisting corrupt state. Added regression tests confirming invalid statuses are rejected, the state on disk remains loadable with the original status, and valid transitions still work. Full suite passes (58 passed).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T15:49:51Z"
         }
       ],
       "expected_result": "update_status rejects unknown statuses before persistence and existing valid status workflows remain intact, verified by tests.",
@@ -5874,16 +5880,16 @@
       "id": "task_1e811573a7034708",
       "idempotency_key": "plan:11cea48d67d650cc3b6dce3e",
       "last_error": null,
-      "last_updated": "2026-12-18T15:49:46Z",
-      "lock_expires_at": "2026-12-18T16:04:10Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
+      "last_updated": "2026-12-18T15:49:51Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Validated TaskService.update_status against TASK_STATUSES before entering the durable mutation, so unknown statuses raise ValueError without incrementing revision or persisting corrupt state. Added regression tests confirming invalid statuses are rejected, the state on disk remains loadable with the original status, and valid transitions still work. Full suite passes (58 passed).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore",
         "state",
@@ -8627,5 +8633,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:49:46Z"
+  "updated_at": "2026-12-18T15:49:51Z"
 }
