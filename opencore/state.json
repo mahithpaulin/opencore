@@ -5071,7 +5071,7 @@
       ]
     }
   ],
-  "revision": 708,
+  "revision": 709,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6573,6 +6573,12 @@
           "owner": "shift-2026-12-18-3-continuous-50327128946",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T15:47:30Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Fixed local state backup rotation to only replace backups from valid UTF-8, schema-valid primaries, and corrected Supabase state create/CAS handling so 201 succeeds while 409 and empty/absent PATCH representations retry; added unit tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T15:48:55Z"
         }
       ],
       "expected_result": "Durable state writes preserve valid backups and Supabase create/CAS edge cases retry or succeed correctly under tests.",
@@ -6580,16 +6586,16 @@
       "id": "task_51534c6fee2c4225",
       "idempotency_key": "plan:ff2d92946d4607e3d17696a8",
       "last_error": null,
-      "last_updated": "2026-12-18T15:48:51Z",
-      "lock_expires_at": "2026-12-18T16:02:30Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
+      "last_updated": "2026-12-18T15:48:55Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Fixed local state backup rotation to only replace backups from valid UTF-8, schema-valid primaries, and corrected Supabase state create/CAS handling so 201 succeeds while 409 and empty/absent PATCH representations retry; added unit tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore",
         "state",
@@ -8543,5 +8549,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:48:51Z"
+  "updated_at": "2026-12-18T15:48:55Z"
 }
