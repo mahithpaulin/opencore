@@ -87,6 +87,16 @@
       "task_id": "task_2507092a1aea4201",
       "version": 33
     },
+    "task_2f70cec2d0fe485b": {
+      "created_at": "2026-12-18T13:23:01Z",
+      "data": {
+        "description": "Three current defects can lose or wedge durable state. First, `LocalStateStore._write` copies the current primary into `.bak` unconditionally using UTF-8 `read_text`; if the primary is corrupt or non-UTF-8 the mutation raises UnicodeDecodeError, and if state was recoverable from a valid `.bak`, the next mutation overwrites that valid backup with corrupt bytes. Validate the primary before rotating, preserve the last valid backup, and never replace a valid `.bak` with invalid content. Second, `SupabaseStateStore.mutate` treats a 200 PATCH with an empty representation as a non-retryable failure; PostgREST returns this on a compare-and-swap miss, so retry it as a conflict like 409 or 412. Third, `TaskService.update_status` assigns an arbitrary uppercased status directly, bypassing `Task.__post_init__`; an invalid status persists and makes the next `Task.from_dict` load raise, corrupting state. Validate against TASK_STATUSES before mutation. Add regression tests for each: a corrupt primary with a valid backup survives a mutation, an empty-200 PATCH retries then succeeds, and an invalid status is rejected without changing state. Keep the full suite green. Memory claims tasks c19ce46c, 3570e0ff, and bcd0f3e5 completed, but HEAD lacks these fixes.",
+        "expected_result": "Corrupt-state recovery preserves a valid backup; empty-200 CAS misses retry; invalid task statuses are rejected before persistence; regression tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_2f70cec2d0fe485b",
+      "version": 1
+    },
     "task_32f462dfe9fb48c9": {
       "created_at": "2026-12-17T20:21:01Z",
       "data": {
@@ -4356,7 +4366,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 608,
+  "revision": 609,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5061,6 +5071,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Enforce task lease ownership on execution-time task mutations"
+    },
+    "task_2f70cec2d0fe485b": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-18T13:23:01Z",
+      "description": "Three current defects can lose or wedge durable state. First, `LocalStateStore._write` copies the current primary into `.bak` unconditionally using UTF-8 `read_text`; if the primary is corrupt or non-UTF-8 the mutation raises UnicodeDecodeError, and if state was recoverable from a valid `.bak`, the next mutation overwrites that valid backup with corrupt bytes. Validate the primary before rotating, preserve the last valid backup, and never replace a valid `.bak` with invalid content. Second, `SupabaseStateStore.mutate` treats a 200 PATCH with an empty representation as a non-retryable failure; PostgREST returns this on a compare-and-swap miss, so retry it as a conflict like 409 or 412. Third, `TaskService.update_status` assigns an arbitrary uppercased status directly, bypassing `Task.__post_init__`; an invalid status persists and makes the next `Task.from_dict` load raise, corrupting state. Validate against TASK_STATUSES before mutation. Add regression tests for each: a corrupt primary with a valid backup survives a mutation, an empty-200 PATCH retries then succeeds, and an invalid status is rejected without changing state. Keep the full suite green. Memory claims tasks c19ce46c, 3570e0ff, and bcd0f3e5 completed, but HEAD lacks these fixes.",
+      "execution_history": [],
+      "expected_result": "Corrupt-state recovery preserves a valid backup; empty-200 CAS misses retry; invalid task statuses are rejected before persistence; regression tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_2f70cec2d0fe485b",
+      "idempotency_key": "plan:474a0b7145544d9c31dc59dd",
+      "last_error": null,
+      "last_updated": "2026-12-18T13:23:01Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "state",
+        "durability",
+        "supabase",
+        "validation",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Harden durable state writes against corrupt backups and CAS edge cases"
     },
     "task_32f462dfe9fb48c9": {
       "attempts": 1,
@@ -7306,5 +7347,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:22:58Z"
+  "updated_at": "2026-12-18T13:23:01Z"
 }
