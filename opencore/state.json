@@ -3928,7 +3928,7 @@
       ]
     }
   ],
-  "revision": 550,
+  "revision": 551,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6215,6 +6215,12 @@
           "owner": "shift-2026-12-18-1-continuous-50210401995",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T02:40:51Z"
+        },
+        {
+          "error": null,
+          "result_summary": "LocalStateStore now validates the existing primary before rotating it into the .bak file, so a corrupt (invalid JSON or non-UTF-8) primary is atomically replaced by the recovered/mutated state without clobbering a known-good backup. Added regression tests for corrupt JSON primary, non-UTF-8 primary, backup fallback, valid-primary rotation, and post-recovery mutation.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T02:42:17Z"
         }
       ],
       "expected_result": "Corrupt local state is recovered from backup and rewritten durably without destroying the valid backup; regression tests pass.",
@@ -6222,16 +6228,16 @@
       "id": "task_c19ce46c275f4dec",
       "idempotency_key": "plan:9c121ddd6b2b5fbbb0271555",
       "last_error": null,
-      "last_updated": "2026-12-18T02:42:13Z",
-      "lock_expires_at": "2026-12-18T02:55:51Z",
-      "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
+      "last_updated": "2026-12-18T02:42:17Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "LocalStateStore now validates the existing primary before rotating it into the .bak file, so a corrupt (invalid JSON or non-UTF-8) primary is atomically replaced by the recovered/mutated state without clobbering a known-good backup. Added regression tests for corrupt JSON primary, non-UTF-8 primary, backup fallback, valid-primary rotation, and post-recovery mutation.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "local",
@@ -6626,5 +6632,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:42:13Z"
+  "updated_at": "2026-12-18T02:42:17Z"
 }
