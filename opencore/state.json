@@ -3828,6 +3828,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Restore credential isolation for GitHub, inbox, and verification subprocesses"
+    },
+    {
+      "body": "Fixed local state backup rotation to only replace backups from valid UTF-8, schema-valid primaries, and corrected Supabase state create/CAS handling so 201 succeeds while 409 and empty/absent PATCH representations retry; added unit tests.",
+      "created_at": "2026-12-18T15:49:07Z",
+      "delivered_to": [],
+      "id": "notification_b4d9d28911604400",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Restore durable state backup and Supabase CAS correctness"
     }
   ],
   "reports": [
@@ -5110,7 +5119,7 @@
       ]
     }
   ],
-  "revision": 712,
+  "revision": 713,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8588,5 +8597,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:49:03Z"
+  "updated_at": "2026-12-18T15:49:08Z"
 }
