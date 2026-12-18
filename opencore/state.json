@@ -5513,7 +5513,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 763,
+  "revision": 764,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7875,6 +7875,12 @@
           "owner": "shift-2026-12-18-4-continuous-50408605970",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T23:17:21Z"
+        },
+        {
+          "error": null,
+          "result_summary": "TaskService.recover_expired now treats missing or malformed lock_expires_at values on IN_PROGRESS tasks as expired, applying the existing attempt/max_attempts recovery policy and clearing ownership. Added focused tests for missing and malformed lease timestamps covering PENDING and FAILED outcomes.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T23:18:06Z"
         }
       ],
       "expected_result": "Claimed tasks with missing or malformed lease expiry are deterministically recovered to PENDING or FAILED according to max_attempts, with tests covering both cases and the existing suite still passing.",
@@ -7882,16 +7888,16 @@
       "id": "task_94fe6b31a6b84664",
       "idempotency_key": "plan:d663a1754603dedde18aeeef",
       "last_error": null,
-      "last_updated": "2026-12-18T23:18:02Z",
-      "lock_expires_at": "2026-12-18T23:32:21Z",
-      "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
+      "last_updated": "2026-12-18T23:18:06Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "TaskService.recover_expired now treats missing or malformed lock_expires_at values on IN_PROGRESS tasks as expired, applying the existing attempt/max_attempts recovery policy and clearing ownership. Added focused tests for missing and malformed lease timestamps covering PENDING and FAILED outcomes.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "task-leases",
@@ -9257,5 +9263,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:18:02Z"
+  "updated_at": "2026-12-18T23:18:06Z"
 }
