@@ -4194,6 +4194,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Recover IN_PROGRESS tasks with missing or malformed lease expiry"
+    },
+    {
+      "body": "Hardened ShiftEngine._create_planned_tasks against malformed planner JSON. Priority coercion now safely defaults non-numeric/unrepresentable values to 50 and clamps to 0-100; goal_id must be a string and an existing goal before use; tags must be a list and are filtered to strings, stripped, length-capped, and count-capped; title/description/expected_result/repository are type-checked and bounded. Added a focused test proving malformed proposals are skipped or normalized while valid proposals persist.",
+      "created_at": "2026-12-18T23:19:39Z",
+      "delivered_to": [],
+      "id": "notification_e89a83219e694905",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Validate planner-created task proposals before durable mutation"
     }
   ],
   "reports": [
@@ -5623,7 +5632,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 776,
+  "revision": 777,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9405,5 +9414,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:19:34Z"
+  "updated_at": "2026-12-18T23:19:39Z"
 }
