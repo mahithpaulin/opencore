@@ -3265,6 +3265,19 @@
       "source": "task:task_c6bce5d829614ffb",
       "updated_at": "2026-12-18T15:46:10Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "LocalStateStore._write previously read the primary as UTF-8 without validation, allowing corrupt/non-UTF-8 primaries to raise and overwrite valid backups.",
+      "content_hash": "bd725c38adcb1f36e4c47aa2d149c5754d32ba584ae630560dd5b9202b037cfe",
+      "created_at": "2026-12-18T15:48:57Z",
+      "expires_at": "2027-12-18T15:48:57Z",
+      "id": "memory_729bf0e975094b34",
+      "metadata": {},
+      "source": "task:task_51534c6fee2c4225",
+      "updated_at": "2026-12-18T15:48:57Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5071,7 +5084,7 @@
       ]
     }
   ],
-  "revision": 709,
+  "revision": 710,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8549,5 +8562,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:48:55Z"
+  "updated_at": "2026-12-18T15:48:58Z"
 }
