@@ -2508,6 +2508,19 @@
       "source": "task:task_3570e0ff07c64962",
       "updated_at": "2026-12-18T02:40:41Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "An HTTP 200 PATCH with an empty representation fell through to a non-retryable status-200 StateStoreUnavailable error instead of retrying as a conflict.",
+      "content_hash": "422762ffb730e419d841150bef51f5722581a1f6192c227144181f82a8b571bb",
+      "created_at": "2026-12-18T02:40:44Z",
+      "expires_at": "2027-12-18T02:40:44Z",
+      "id": "memory_325f05a6d62c4efe",
+      "metadata": {},
+      "source": "task:task_3570e0ff07c64962",
+      "updated_at": "2026-12-18T02:40:44Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3903,7 +3916,7 @@
       ]
     }
   ],
-  "revision": 545,
+  "revision": 546,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6582,5 +6595,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:40:42Z"
+  "updated_at": "2026-12-18T02:40:45Z"
 }
