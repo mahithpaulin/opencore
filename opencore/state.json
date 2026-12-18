@@ -3369,6 +3369,19 @@
       "source": "task:task_3148d58e0e7b4f1d",
       "updated_at": "2026-12-18T15:51:30Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The scan now uses lstat and distinguishes FileNotFoundError (missing) from other OSError (cannot access), rejects non-regular files, rejects files larger than 2 MB, rejects non-UTF-8 or unreadable files, and scans decoded text with contains_secret.",
+      "content_hash": "4f1fb73c02f4873452dd32f84a73b2f363c43124ab5278eac8c57b25a301b189",
+      "created_at": "2026-12-18T15:51:35Z",
+      "expires_at": "2027-12-18T15:51:35Z",
+      "id": "memory_e0546ba977844ad1",
+      "metadata": {},
+      "source": "task:task_3148d58e0e7b4f1d",
+      "updated_at": "2026-12-18T15:51:35Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5193,7 +5206,7 @@
       ]
     }
   ],
-  "revision": 726,
+  "revision": 727,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8718,5 +8731,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:51:33Z"
+  "updated_at": "2026-12-18T15:51:36Z"
 }
