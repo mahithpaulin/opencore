@@ -3683,6 +3683,19 @@
       "source": "task:task_9f5ca7f4aa884f36",
       "updated_at": "2026-12-18T23:24:04Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "IncomingRequest could be constructed directly with oversized fields, bypassing payload-derived limits; normalization in __post_init__ ensures all paths are bounded before enqueue.",
+      "content_hash": "407e49341be182daa8a95e9e797a83976e3caf460506422fa2f4ae0dc6c11c4b",
+      "created_at": "2026-12-18T23:24:07Z",
+      "expires_at": "2027-12-18T23:24:07Z",
+      "id": "memory_04d23510daf3425a",
+      "metadata": {},
+      "source": "task:task_9f5ca7f4aa884f36",
+      "updated_at": "2026-12-18T23:24:07Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5708,7 +5721,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 790,
+  "revision": 791,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9549,5 +9562,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:24:05Z"
+  "updated_at": "2026-12-18T23:24:08Z"
 }
