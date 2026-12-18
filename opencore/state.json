@@ -27,6 +27,16 @@
       "task_id": "task_14385bf44cce4304",
       "version": 26
     },
+    "task_15a2191dbb92460a": {
+      "created_at": "2026-12-18T13:22:50Z",
+      "data": {
+        "description": "Current HEAD has no workspace-patch capture or restore: `grep -rn patch agent` finds nothing, and `agent/engine.py` only passes `workspace=config.root` to the runtime. Shifts run on fresh GitHub Actions runners, `auto_pull_requests` is false, and the agent must not push, so verified code changes are discarded at runner teardown. `git log --all` now contains only d8d3cc4, and fixes recorded as completed in memory (for example task_50d0585939574cf4) are absent from HEAD. Implement bounded capture of the working-tree diff, including untracked files, into durable AgentState after each completed task and at shift end, and restore it at shift start after checkout when the tree is clean. Store the patch in a new optional AgentState field that tolerates absence during from_dict. Bound the patch (for example 1 MB), reject patches containing known secrets instead of persisting them, and make restore idempotent by detecting an already-applied or conflicting patch. Add tests using a temporary git repo: modify a tracked file, add an untracked file, capture, reset to HEAD, restore, and assert contents and diff; assert oversized and secret-bearing patches are rejected rather than truncated. Do not push or commit to main. Memory claims this was completed previously, but the code is absent from current HEAD; verify before coding.",
+        "expected_result": "Durable state round-trips a bounded workspace patch; a simulated fresh checkout restores tracked and untracked changes; oversized and secret-bearing patches are rejected; tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_15a2191dbb92460a",
+      "version": 1
+    },
     "task_1649ff02bb5a4e4c": {
       "created_at": "2026-12-17T23:29:37Z",
       "data": {
@@ -4326,7 +4336,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 605,
+  "revision": 606,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4824,6 +4834,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Persist notification deduplication across runner restarts"
+    },
+    "task_15a2191dbb92460a": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-18T13:22:50Z",
+      "description": "Current HEAD has no workspace-patch capture or restore: `grep -rn patch agent` finds nothing, and `agent/engine.py` only passes `workspace=config.root` to the runtime. Shifts run on fresh GitHub Actions runners, `auto_pull_requests` is false, and the agent must not push, so verified code changes are discarded at runner teardown. `git log --all` now contains only d8d3cc4, and fixes recorded as completed in memory (for example task_50d0585939574cf4) are absent from HEAD. Implement bounded capture of the working-tree diff, including untracked files, into durable AgentState after each completed task and at shift end, and restore it at shift start after checkout when the tree is clean. Store the patch in a new optional AgentState field that tolerates absence during from_dict. Bound the patch (for example 1 MB), reject patches containing known secrets instead of persisting them, and make restore idempotent by detecting an already-applied or conflicting patch. Add tests using a temporary git repo: modify a tracked file, add an untracked file, capture, reset to HEAD, restore, and assert contents and diff; assert oversized and secret-bearing patches are rejected rather than truncated. Do not push or commit to main. Memory claims this was completed previously, but the code is absent from current HEAD; verify before coding.",
+      "execution_history": [],
+      "expected_result": "Durable state round-trips a bounded workspace patch; a simulated fresh checkout restores tracked and untracked changes; oversized and secret-bearing patches are rejected; tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_15a2191dbb92460a",
+      "idempotency_key": "plan:8239ca60469973186841ef7c",
+      "last_error": null,
+      "last_updated": "2026-12-18T13:22:50Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 98,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "state",
+        "workspace",
+        "fresh-runner",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Persist workspace changes in durable state so fresh runners can resume"
     },
     "task_1649ff02bb5a4e4c": {
       "attempts": 1,
@@ -7185,5 +7226,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:20:42Z"
+  "updated_at": "2026-12-18T13:22:50Z"
 }
