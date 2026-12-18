@@ -112,6 +112,16 @@
       "task_id": "task_330034ce7087487e",
       "version": 20
     },
+    "task_3570e0ff07c64962": {
+      "created_at": "2026-12-18T02:38:44Z",
+      "data": {
+        "description": "In agent/memory/supabase.py, SupabaseStateStore.mutate treats HTTP 201 from the initial POST as a conflict, causing a retry that re-runs the mutator on already-created state and can duplicate tasks or memory records. Treat successful create responses as success and only retry real conflicts; also distinguish an empty PATCH result from a successful update instead of raising a non-retryable status-200 error. Add deterministic fake-http tests covering first creation, 409 conflict retry, empty PATCH conflict, and successful PATCH without duplicate mutations.",
+        "expected_result": "Supabase first-write and optimistic-update paths return the original mutator result without retries or duplicate state effects; tests pass under python -m pytest -q."
+      },
+      "stage": "created",
+      "task_id": "task_3570e0ff07c64962",
+      "version": 1
+    },
     "task_3635767f74f24b0b": {
       "created_at": "2026-12-17T09:09:36Z",
       "data": {
@@ -3836,7 +3846,7 @@
       ]
     }
   ],
-  "revision": 535,
+  "revision": 536,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4593,6 +4603,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Checkpoint exact permission-denial evidence"
+    },
+    "task_3570e0ff07c64962": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-18T02:38:44Z",
+      "description": "In agent/memory/supabase.py, SupabaseStateStore.mutate treats HTTP 201 from the initial POST as a conflict, causing a retry that re-runs the mutator on already-created state and can duplicate tasks or memory records. Treat successful create responses as success and only retry real conflicts; also distinguish an empty PATCH result from a successful update instead of raising a non-retryable status-200 error. Add deterministic fake-http tests covering first creation, 409 conflict retry, empty PATCH conflict, and successful PATCH without duplicate mutations.",
+      "execution_history": [],
+      "expected_result": "Supabase first-write and optimistic-update paths return the original mutator result without retries or duplicate state effects; tests pass under python -m pytest -q.",
+      "goal_id": "goal-operational",
+      "id": "task_3570e0ff07c64962",
+      "idempotency_key": "plan:1c4148dc01f0c9305a40835b",
+      "last_error": null,
+      "last_updated": "2026-12-18T02:38:44Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 90,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "state",
+        "supabase",
+        "durability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Fix Supabase state creation conflict handling so successful creates are not retried"
     },
     "task_3635767f74f24b0b": {
       "attempts": 1,
@@ -6339,5 +6379,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:35:02Z"
+  "updated_at": "2026-12-18T02:38:44Z"
 }
