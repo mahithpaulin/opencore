@@ -597,14 +597,14 @@
       "version": 22
     },
     "task_b240a32bb28a4fee": {
-      "created_at": "2026-12-18T23:19:42Z",
+      "created_at": "2026-12-18T23:19:44Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-18-4-continuous-50408605970"
+        "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_b240a32bb28a4fee",
-      "version": 1
+      "version": 48
     },
     "task_b572b6d1b0654f0a": {
       "created_at": "2026-12-18T13:34:44Z",
@@ -5632,7 +5632,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 778,
+  "revision": 779,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8463,14 +8463,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T23:19:42Z",
+        "created_at": "2026-12-18T23:19:44Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-18-4-continuous-50408605970"
+          "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_b240a32bb28a4fee",
-        "version": 1
+        "version": 48
       },
       "created_at": "2026-12-18T23:17:13Z",
       "description": "request_from_issue currently accepts issues when author_association is missing or empty and does not reject issue payloads that are actually pull requests. Require an explicit trusted author association (OWNER, MEMBER, or COLLABORATOR), reject pull_request entries, and add tests for missing association, untrusted association, and pull-request payloads.",
@@ -8487,7 +8487,7 @@
       "id": "task_b240a32bb28a4fee",
       "idempotency_key": "plan:69709e5855d8d268c60bbdf5",
       "last_error": null,
-      "last_updated": "2026-12-18T23:19:41Z",
+      "last_updated": "2026-12-18T23:19:44Z",
       "lock_expires_at": "2026-12-18T23:34:41Z",
       "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
       "max_attempts": 3,
@@ -9430,5 +9430,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:19:42Z"
+  "updated_at": "2026-12-18T23:19:44Z"
 }
