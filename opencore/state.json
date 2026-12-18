@@ -166,14 +166,14 @@
       "version": 20
     },
     "task_339d55fcb17c4844": {
-      "created_at": "2026-12-18T15:32:40Z",
+      "created_at": "2026-12-18T15:32:42Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-18-3-continuous-50327128946"
+        "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_339d55fcb17c4844",
-      "version": 1
+      "version": 43
     },
     "task_3570e0ff07c64962": {
       "created_at": "2026-12-18T02:40:36Z",
@@ -4883,7 +4883,7 @@
       ]
     }
   ],
-  "revision": 679,
+  "revision": 680,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5916,14 +5916,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T15:32:40Z",
+        "created_at": "2026-12-18T15:32:42Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-18-3-continuous-50327128946"
+          "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_339d55fcb17c4844",
-        "version": 1
+        "version": 43
       },
       "created_at": "2026-12-18T15:32:24Z",
       "description": "Current HEAD has no workspace patch field in AgentState, no agent/workspace.py, and ShiftEngine does not capture or restore working-tree diffs, so prior uncommitted work vanishes on fresh runners. Implement bounded, binary-safe workspace diff capture and restore (rejecting oversized patches without corrupting state), wire capture after each task and restore at shift start, and add tests for round-trip, size limits, rejected patches, and clean trees. Because the running engine predates this fix, also persist the task's own bounded diff in durable state/memory so the next shift can recover it.",
@@ -5940,7 +5940,7 @@
       "id": "task_339d55fcb17c4844",
       "idempotency_key": "plan:901c6bb39890823242cd18c5",
       "last_error": null,
-      "last_updated": "2026-12-18T15:32:39Z",
+      "last_updated": "2026-12-18T15:32:42Z",
       "lock_expires_at": "2026-12-18T15:47:39Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
       "max_attempts": 3,
@@ -8252,5 +8252,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:32:40Z"
+  "updated_at": "2026-12-18T15:32:42Z"
 }
