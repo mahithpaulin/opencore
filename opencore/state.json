@@ -452,14 +452,14 @@
       "version": 37
     },
     "task_94fe6b31a6b84664": {
-      "created_at": "2026-12-18T23:17:22Z",
+      "created_at": "2026-12-18T23:17:25Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-18-4-continuous-50408605970"
+        "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_94fe6b31a6b84664",
-      "version": 1
+      "version": 48
     },
     "task_9815bc6472ee42f9": {
       "created_at": "2026-12-17T03:14:12Z",
@@ -5508,7 +5508,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 761,
+  "revision": 762,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7848,14 +7848,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T23:17:22Z",
+        "created_at": "2026-12-18T23:17:25Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-18-4-continuous-50408605970"
+          "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_94fe6b31a6b84664",
-        "version": 1
+        "version": 48
       },
       "created_at": "2026-12-18T23:17:07Z",
       "description": "TaskService.recover_expired currently skips IN_PROGRESS tasks when lock_expires_at is absent or unparsable, which can strand a claimed task permanently outside continuous owner recovery. Treat missing or invalid lease timestamps as expired, apply the existing attempt/backoff policy, clear ownership, and add focused tests for both missing and malformed lease values.",
@@ -7872,7 +7872,7 @@
       "id": "task_94fe6b31a6b84664",
       "idempotency_key": "plan:d663a1754603dedde18aeeef",
       "last_error": null,
-      "last_updated": "2026-12-18T23:17:21Z",
+      "last_updated": "2026-12-18T23:17:25Z",
       "lock_expires_at": "2026-12-18T23:32:21Z",
       "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
       "max_attempts": 3,
@@ -9247,5 +9247,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:17:22Z"
+  "updated_at": "2026-12-18T23:17:25Z"
 }
