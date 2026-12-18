@@ -3218,6 +3218,19 @@
       "source": "task:task_c6bce5d829614ffb",
       "updated_at": "2026-12-18T15:46:01Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Verification subprocesses receive only the basic allowlist (no GH_TOKEN, no OPENCODE_API_KEY, no Supabase key).",
+      "content_hash": "ccc6505a476914f09cec501fa36637787c59fa32ff80f11e9282d39dfd137a3e",
+      "created_at": "2026-12-18T15:46:05Z",
+      "expires_at": "2027-12-18T15:46:05Z",
+      "id": "memory_43f8ec27295a478c",
+      "metadata": {},
+      "source": "task:task_c6bce5d829614ffb",
+      "updated_at": "2026-12-18T15:46:05Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5015,7 +5028,7 @@
       ]
     }
   ],
-  "revision": 698,
+  "revision": 699,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8452,5 +8465,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:46:03Z"
+  "updated_at": "2026-12-18T15:46:06Z"
 }
