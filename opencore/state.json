@@ -574,6 +574,16 @@
       "task_id": "task_eb88a2a4572c4ca5",
       "version": 28
     },
+    "task_f3f3be89bfed4dfa": {
+      "created_at": "2026-12-18T02:38:54Z",
+      "data": {
+        "description": "ShiftEngine._verify runs every configured repository's verification commands in config.root even when the task's repo tag identifies another repository, and it returns success when the tag resolves to no configured repository. Resolve the task's declared repository explicitly; run verification only against a workspace corresponding to that repository and fail closed when an authorized repository has no usable local checkout. Keep behavior unchanged for tasks without a repository tag. Add tests for matching workspace, mismatched repository, and unknown repository tags.",
+        "expected_result": "Verification cannot pass by running the wrong repository's checks or by silently skipping an unresolved repository tag; tests cover all cases."
+      },
+      "stage": "created",
+      "task_id": "task_f3f3be89bfed4dfa",
+      "version": 1
+    },
     "task_f49415b738404242": {
       "created_at": "2026-12-17T23:32:45Z",
       "data": {
@@ -3866,7 +3876,7 @@
       ]
     }
   ],
-  "revision": 538,
+  "revision": 539,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6404,6 +6414,36 @@
       ],
       "title": "Bound durable memory context injected into planner and task prompts"
     },
+    "task_f3f3be89bfed4dfa": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-18T02:38:54Z",
+      "description": "ShiftEngine._verify runs every configured repository's verification commands in config.root even when the task's repo tag identifies another repository, and it returns success when the tag resolves to no configured repository. Resolve the task's declared repository explicitly; run verification only against a workspace corresponding to that repository and fail closed when an authorized repository has no usable local checkout. Keep behavior unchanged for tasks without a repository tag. Add tests for matching workspace, mismatched repository, and unknown repository tags.",
+      "execution_history": [],
+      "expected_result": "Verification cannot pass by running the wrong repository's checks or by silently skipping an unresolved repository tag; tests cover all cases.",
+      "goal_id": "goal-improvement",
+      "id": "task_f3f3be89bfed4dfa",
+      "idempotency_key": "plan:31e5500be3e86628eb7b5fad",
+      "last_error": null,
+      "last_updated": "2026-12-18T02:38:54Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 78,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "verification",
+        "reliability",
+        "repository",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Fail closed when verification targets a repository without a local workspace"
+    },
     "task_f49415b738404242": {
       "attempts": 1,
       "branch": null,
@@ -6459,5 +6499,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:38:50Z"
+  "updated_at": "2026-12-18T02:38:54Z"
 }
