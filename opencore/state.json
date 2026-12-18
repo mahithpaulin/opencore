@@ -5802,9 +5802,115 @@
       "started_at": "2026-12-18T19:58:12Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-18T23:26:37Z",
+      "errors": [],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 17,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14123,
+          "output": 102,
+          "reasoning": 148
+        },
+        "task:task_6dbb2a840fd74e07": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5827,
+          "output": 102,
+          "reasoning": 10
+        },
+        "task:task_6ef90bce1cd24749": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5926,
+          "output": 82,
+          "reasoning": 25
+        },
+        "task:task_94fe6b31a6b84664": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5881,
+          "output": 74,
+          "reasoning": 11
+        },
+        "task:task_9f5ca7f4aa884f36": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1101,
+          "output": 102,
+          "reasoning": 8
+        },
+        "task:task_b240a32bb28a4fee": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1133,
+          "output": 77,
+          "reasoning": 12
+        }
+      },
+      "next_shift_plan": [
+        "Start with lease recovery for malformed or missing expiry, then run the full test suite.",
+        "Harden planner proposal parsing before any planner-driven task creation.",
+        "Enforce fail-closed inbox issue authorization and add request size bounds.",
+        "Add goal mutation validation and verify persisted state reloads after rejected updates."
+      ],
+      "path": "reports/shift-2026-12-18-4-continuous-50408605970.md",
+      "remaining_tasks": [
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-18-4-continuous-50408605970",
+      "started_at": "2026-12-18T23:15:08Z",
+      "tasks_attempted": [
+        "task_6dbb2a840fd74e07",
+        "task_6ef90bce1cd24749",
+        "task_94fe6b31a6b84664",
+        "task_9f5ca7f4aa884f36",
+        "task_b240a32bb28a4fee"
+      ],
+      "tasks_completed": [
+        "task_6dbb2a840fd74e07",
+        "task_6ef90bce1cd24749",
+        "task_94fe6b31a6b84664",
+        "task_9f5ca7f4aa884f36",
+        "task_b240a32bb28a4fee"
+      ]
     }
   ],
-  "revision": 803,
+  "revision": 804,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6307,16 +6413,33 @@
     },
     "shift-2026-12-18-4-continuous-50408605970": {
       "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": null,
+      "completed_tasks": [
+        "task_6dbb2a840fd74e07",
+        "task_6ef90bce1cd24749",
+        "task_94fe6b31a6b84664",
+        "task_9f5ca7f4aa884f36",
+        "task_b240a32bb28a4fee"
+      ],
+      "ended_at": "2026-12-18T23:26:37Z",
       "errors": [],
       "expected_shift": 4,
       "id": "shift-2026-12-18-4-continuous-50408605970",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Start with lease recovery for malformed or missing expiry, then run the full test suite.",
+        "Harden planner proposal parsing before any planner-driven task creation.",
+        "Enforce fail-closed inbox issue authorization and add request size bounds.",
+        "Add goal mutation validation and verify persisted state reloads after rejected updates."
+      ],
+      "planned_tasks": [
+        "task_6dbb2a840fd74e07",
+        "task_6ef90bce1cd24749",
+        "task_94fe6b31a6b84664",
+        "task_9f5ca7f4aa884f36",
+        "task_b240a32bb28a4fee"
+      ],
       "report_path": null,
       "started_at": "2026-12-18T23:15:08Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -9667,5 +9790,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:26:36Z"
+  "updated_at": "2026-12-18T23:26:39Z"
 }
