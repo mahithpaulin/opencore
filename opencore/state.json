@@ -4976,7 +4976,7 @@
       ]
     }
   ],
-  "revision": 694,
+  "revision": 695,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7933,6 +7933,12 @@
           "owner": "shift-2026-12-18-3-continuous-50327128946",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T15:43:37Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added a shared minimal-environment allowlist helper (agent/environment.py) and applied it to GitHubService, inbox._run_gh, GitHubContentsAPI (git state store), and ShiftEngine._verify. gh/git calls now receive only process basics plus GH_TOKEN (GITHUB_TOKEN is converted and never forwarded); verification subprocesses receive only process basics. SUPABASE_SERVICE_ROLE_KEY, OPENCODE_API_KEY, and other controller secrets are excluded. Added 8 tests and verified the full suite (47 passed) plus the configured verification command under the minimal environment.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T15:45:54Z"
         }
       ],
       "expected_result": "All gh, git-state, and verification subprocesses run with minimal environments containing only required variables, verified by tests.",
@@ -7940,16 +7946,16 @@
       "id": "task_c6bce5d829614ffb",
       "idempotency_key": "plan:c9c964e49be29d18bb9924cd",
       "last_error": null,
-      "last_updated": "2026-12-18T15:45:49Z",
-      "lock_expires_at": "2026-12-18T15:58:37Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
+      "last_updated": "2026-12-18T15:45:54Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added a shared minimal-environment allowlist helper (agent/environment.py) and applied it to GitHubService, inbox._run_gh, GitHubContentsAPI (git state store), and ShiftEngine._verify. gh/git calls now receive only process basics plus GH_TOKEN (GITHUB_TOKEN is converted and never forwarded); verification subprocesses receive only process basics. SUPABASE_SERVICE_ROLE_KEY, OPENCODE_API_KEY, and other controller secrets are excluded. Added 8 tests and verified the full suite (47 passed) plus the configured verification command under the minimal environment.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore",
         "security",
@@ -8407,5 +8413,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:45:49Z"
+  "updated_at": "2026-12-18T15:45:54Z"
 }
