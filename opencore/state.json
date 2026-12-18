@@ -2578,6 +2578,19 @@
       "source": "task:task_c19ce46c275f4dec",
       "updated_at": "2026-12-18T02:42:26Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Both GitHubService._environment and GitHubContentsAPI._environment copied the full os.environ into gh subprocesses, leaking unrelated variables.",
+      "content_hash": "291e90b299eb3cc1368e2bf754b869dfbe20f728e49124360f4b9c7be39dabc5",
+      "created_at": "2026-12-18T02:43:36Z",
+      "expires_at": "2027-12-18T02:43:36Z",
+      "id": "memory_18bfc737597f423b",
+      "metadata": {},
+      "source": "task:task_8cbef846d4f242ab",
+      "updated_at": "2026-12-18T02:43:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3991,7 +4004,7 @@
       ]
     }
   ],
-  "revision": 560,
+  "revision": 561,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6719,5 +6732,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:43:34Z"
+  "updated_at": "2026-12-18T02:43:37Z"
 }
