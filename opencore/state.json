@@ -597,12 +597,12 @@
       "version": 22
     },
     "task_b240a32bb28a4fee": {
-      "created_at": "2026-12-18T23:17:13Z",
+      "created_at": "2026-12-18T23:19:42Z",
       "data": {
-        "description": "request_from_issue currently accepts issues when author_association is missing or empty and does not reject issue payloads that are actually pull requests. Require an explicit trusted author association (OWNER, MEMBER, or COLLABORATOR), reject pull_request entries, and add tests for missing association, untrusted association, and pull-request payloads.",
-        "expected_result": "Only labeled issues with an explicit trusted author association are enqueued; missing associations and pull requests are rejected, with focused inbox tests and an unchanged full test suite."
+        "attempt": 1,
+        "owner": "shift-2026-12-18-4-continuous-50408605970"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_b240a32bb28a4fee",
       "version": 1
     },
@@ -5632,7 +5632,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 777,
+  "revision": 778,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8460,27 +8460,43 @@
       "title": "Deduplicate planner proposals against active tasks across shifts"
     },
     "task_b240a32bb28a4fee": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-18T23:19:42Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-4-continuous-50408605970"
+        },
+        "stage": "claimed",
+        "task_id": "task_b240a32bb28a4fee",
+        "version": 1
+      },
       "created_at": "2026-12-18T23:17:13Z",
       "description": "request_from_issue currently accepts issues when author_association is missing or empty and does not reject issue payloads that are actually pull requests. Require an explicit trusted author association (OWNER, MEMBER, or COLLABORATOR), reject pull_request entries, and add tests for missing association, untrusted association, and pull-request payloads.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-4-continuous-50408605970",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T23:19:41Z"
+        }
+      ],
       "expected_result": "Only labeled issues with an explicit trusted author association are enqueued; missing associations and pull requests are rejected, with focused inbox tests and an unchanged full test suite.",
       "goal_id": "goal-improvement",
       "id": "task_b240a32bb28a4fee",
       "idempotency_key": "plan:69709e5855d8d268c60bbdf5",
       "last_error": null,
-      "last_updated": "2026-12-18T23:17:13Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T23:19:41Z",
+      "lock_expires_at": "2026-12-18T23:34:41Z",
+      "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "inbox",
         "authorization",
@@ -9414,5 +9430,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:19:39Z"
+  "updated_at": "2026-12-18T23:19:42Z"
 }
