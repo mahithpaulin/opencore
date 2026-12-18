@@ -3,17 +3,30 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
 from agent.config import ConfigurationError, load_config
+from agent.domain import new_id
 from agent.engine import ShiftEngine
 from agent.github.service import GitHubService
+from agent.inbox import (
+    IncomingRequest,
+    clamp_priority,
+    collect_trigger_requests,
+    comment_on_issue,
+    enqueue_requests,
+    first_line,
+    list_labeled_issues,
+    request_from_issue,
+)
 from agent.notifications.service import NotificationService
 from agent.runtime.opencode import DryRunRuntime, OpenCodeRuntime
 from agent.scheduler.service import SchedulerService
 from agent.security import environment_secrets
 from agent.storage import build_state_store
+from agent.tasks.service import TaskService
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -26,6 +39,15 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--root", default=".")
     status = subparsers.add_parser("status", help="show persisted agent status")
     status.add_argument("--root", default=".")
+    receive = subparsers.add_parser("receive", help="enqueue requests from a GitHub event")
+    receive.add_argument("--root", default=".")
+    request = subparsers.add_parser("request", help="enqueue a machine request as a task")
+    request.add_argument("--text", required=True)
+    request.add_argument("--title")
+    request.add_argument("--priority", default=85)
+    request.add_argument("--source", default="cli")
+    request.add_argument("--key")
+    request.add_argument("--root", default=".")
     return parser
 
 
@@ -136,6 +158,89 @@ def _status(args: argparse.Namespace) -> int:
     return 0
 
 
+def _receive(args: argparse.Namespace) -> int:
+    config = load_config(Path(args.root))
+    store = build_state_store(config)
+    tasks = TaskService(store)
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
+    payload: object = {}
+    event_path = os.environ.get("GITHUB_EVENT_PATH", "").strip()
+    if event_path and Path(event_path).exists():
+        try:
+            payload = json.loads(Path(event_path).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            payload = {}
+    if event_name == "schedule":
+        requests = [
+            request
+            for request in (
+                request_from_issue(issue) for issue in list_labeled_issues(repo)
+            )
+            if request is not None
+        ]
+    else:
+        fallback_token = (
+            f"{event_name or 'manual'}-{run_id}"
+            if run_id
+            else f"{event_name or 'manual'}-{new_id('event')}"
+        )
+        requests = collect_trigger_requests(
+            event_name,
+            payload,
+            fallback_token=fallback_token,
+        )
+    results = enqueue_requests(tasks, requests)
+    if repo:
+        for item in results:
+            number = item.get("issue_number")
+            if item.get("duplicate") or not number:
+                continue
+            try:
+                comment_on_issue(
+                    repo,
+                    int(number),
+                    f"Queued as OpenCore task `{item['task_id']}`.",
+                )
+            except (OSError, subprocess.SubprocessError, ValueError):
+                pass
+    summary = {
+        "event": event_name or "manual",
+        "received": len(requests),
+        "enqueued": sum(1 for item in results if not item["duplicate"]),
+        "tasks": results,
+    }
+    print(json.dumps(summary, indent=2))
+    output_path = os.environ.get("GITHUB_OUTPUT", "").strip()
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as handle:
+            handle.write(f"received={summary['received']}\n")
+            handle.write(f"enqueued={summary['enqueued']}\n")
+    return 0
+
+
+def _request(args: argparse.Namespace) -> int:
+    config = load_config(Path(args.root))
+    store = build_state_store(config)
+    tasks = TaskService(store)
+    text = args.text.strip()
+    if not text:
+        raise ValueError("request text cannot be empty")
+    token = (args.key or "").strip() or f"manual-{new_id('req')}"
+    key = token if token.startswith("machine-request:") else f"machine-request:{token}"
+    request = IncomingRequest(
+        key=key,
+        title=(args.title or "").strip()[:200] or first_line(text),
+        text=text,
+        source=args.source,
+        priority=clamp_priority(args.priority),
+    )
+    results = enqueue_requests(tasks, [request])
+    print(json.dumps(results[0], indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
@@ -144,6 +249,10 @@ def main(argv: list[str] | None = None) -> int:
             return _run(args)
         if args.command == "status":
             return _status(args)
+        if args.command == "receive":
+            return _receive(args)
+        if args.command == "request":
+            return _request(args)
     except (ConfigurationError, RuntimeError, OSError, ValueError) as exc:
         print(f"opencore: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2

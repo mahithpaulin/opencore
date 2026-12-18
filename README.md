@@ -18,6 +18,23 @@ The controller is deterministic Python; OpenCode is the actual model runtime and
 
 `.github/workflows/continuous-supervisor.yml` starts two minutes after each runner completes and dispatches the next attempt. A 15-minute watchdog also checks for an active or queued runner, so the chain recovers from failed dispatches or transient GitHub interruptions. All continuous and manual shift workflows share the `opencore-global-shift` concurrency group, preventing overlapping agent executions. The four `shift-1.yml` through `shift-4.yml` wrappers remain available for manual six-hour runs.
 
+## Machine requests (inbox)
+
+`.github/workflows/request-inbox.yml` is the lightweight receiver for requests sent from your machine. It accepts three channels:
+
+- `repository_dispatch` with event type `opencore-request` and a `client_payload` such as `{"request": "Fix the failing test", "id": "phone-1", "priority": 90}`.
+- `workflow_dispatch` with a `request` input (plus optional `title` and `priority`).
+- A GitHub issue labeled `opencore-request`. Only issues authored by the repository owner, a member, or a collaborator are accepted.
+
+Each request becomes a durable PENDING task with a `machine-request` tag and an idempotency key, so duplicate deliveries are ignored. When a request is newly enqueued and no continuous runner is active, the workflow dispatches `continuous.yml` immediately; otherwise the running runner claims the task. The workflow also runs on a 10-minute schedule to poll labeled issues as a fallback, and the 15-minute supervisor watchdog keeps the runner chain alive. To send a request from the phone:
+
+```bash
+gh workflow run request-inbox.yml --repo mahithpaulin/opencore --ref main -f request="Fix the failing test" -f priority=90
+gh api repos/mahithpaulin/opencore/dispatches -f event_type=opencore-request -f client_payload[request]="Fix the failing test" -f client_payload[id]="phone-1"
+```
+
+Local enqueue works too: `python -m agent.cli request --text "Fix the failing test"`.
+
 ## Persistence
 
 `agent/storage.py` selects a provider in this order when `state.backend: auto`:
