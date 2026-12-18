@@ -387,12 +387,18 @@
       "version": 33
     },
     "task_a558646dd88346dc": {
-      "created_at": "2026-12-18T02:47:04Z",
+      "created_at": "2026-12-18T02:48:47Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-18-1-continuous-50210401995"
+        "created_at": "2026-12-18T02:47:04Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-18-1-continuous-50210401995"
+        },
+        "stage": "completed",
+        "task_id": "task_a558646dd88346dc",
+        "version": 38
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_a558646dd88346dc",
       "version": 37
     },
@@ -4076,7 +4082,7 @@
       ]
     }
   ],
-  "revision": 573,
+  "revision": 574,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5982,12 +5988,18 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T02:47:04Z",
+        "created_at": "2026-12-18T02:48:47Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-18-1-continuous-50210401995"
+          "created_at": "2026-12-18T02:47:04Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-18-1-continuous-50210401995"
+          },
+          "stage": "completed",
+          "task_id": "task_a558646dd88346dc",
+          "version": 38
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_a558646dd88346dc",
         "version": 37
       },
@@ -6006,7 +6018,7 @@
       "id": "task_a558646dd88346dc",
       "idempotency_key": "plan:39969fc6b2a6d4b18dc37bb1",
       "last_error": null,
-      "last_updated": "2026-12-18T02:47:04Z",
+      "last_updated": "2026-12-18T02:48:47Z",
       "lock_expires_at": "2026-12-18T03:02:00Z",
       "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
       "max_attempts": 3,
@@ -6844,5 +6856,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:47:04Z"
+  "updated_at": "2026-12-18T02:48:47Z"
 }
