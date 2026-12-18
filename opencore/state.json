@@ -121,14 +121,14 @@
       "version": 41
     },
     "task_3148d58e0e7b4f1d": {
-      "created_at": "2026-12-18T15:46:18Z",
+      "created_at": "2026-12-18T15:46:21Z",
       "data": {
         "attempt": 2,
-        "owner": "shift-2026-12-18-3-continuous-50327128946"
+        "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_3148d58e0e7b4f1d",
-      "version": 1
+      "version": 43
     },
     "task_32f462dfe9fb48c9": {
       "created_at": "2026-12-17T20:21:01Z",
@@ -5063,7 +5063,7 @@
       ]
     }
   ],
-  "revision": 703,
+  "revision": 704,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5938,14 +5938,14 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T15:46:18Z",
+        "created_at": "2026-12-18T15:46:21Z",
         "data": {
           "attempt": 2,
-          "owner": "shift-2026-12-18-3-continuous-50327128946"
+          "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_3148d58e0e7b4f1d",
-        "version": 1
+        "version": 43
       },
       "created_at": "2026-12-18T15:32:27Z",
       "description": "GitHubService._scan_staged_files currently skips staged paths that are missing, non-regular, larger than 2 MB, unreadable, or not UTF-8, and ignores unscannable content, allowing unscannable changes to be committed. Change the scan to fail closed: reject unreadable, undecodable, missing/type-changed, or oversized staged files with a clear GitHubError before commit, while still scanning all normal text files for secrets. Add focused tests using temporary git repositories.",
@@ -5973,7 +5973,7 @@
       "id": "task_3148d58e0e7b4f1d",
       "idempotency_key": "plan:958a981125df1d28b75867e5",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-18T15:46:18Z",
+      "last_updated": "2026-12-18T15:46:21Z",
       "lock_expires_at": "2026-12-18T16:01:18Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
       "max_attempts": 3,
@@ -8506,5 +8506,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:46:18Z"
+  "updated_at": "2026-12-18T15:46:21Z"
 }
