@@ -4028,7 +4028,7 @@
       ]
     }
   ],
-  "revision": 566,
+  "revision": 567,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6694,6 +6694,12 @@
           "owner": "shift-2026-12-18-1-continuous-50210401995",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T02:43:47Z"
+        },
+        {
+          "error": null,
+          "result_summary": "ShiftEngine._verify now resolves repository tags explicitly and verifies only in a local git checkout whose origin matches the authorized repository slug. Unknown, disabled, missing, or mismatched checkouts fail closed; untagged tasks retain the prior behavior.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T02:46:47Z"
         }
       ],
       "expected_result": "Verification cannot pass by running the wrong repository's checks or by silently skipping an unresolved repository tag; tests cover all cases.",
@@ -6701,16 +6707,16 @@
       "id": "task_f3f3be89bfed4dfa",
       "idempotency_key": "plan:31e5500be3e86628eb7b5fad",
       "last_error": null,
-      "last_updated": "2026-12-18T02:46:43Z",
-      "lock_expires_at": "2026-12-18T02:58:47Z",
-      "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
+      "last_updated": "2026-12-18T02:46:47Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "ShiftEngine._verify now resolves repository tags explicitly and verifies only in a local git checkout whose origin matches the authorized repository slug. Unknown, disabled, missing, or mismatched checkouts fail closed; untagged tasks retain the prior behavior.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "verification",
         "reliability",
@@ -6774,5 +6780,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:46:43Z"
+  "updated_at": "2026-12-18T02:46:47Z"
 }
