@@ -3319,6 +3319,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Isolate GitHub and verification subprocesses from controller credentials"
+    },
+    {
+      "body": "Verified and retained the workspace-patch persistence implementation already present as uncommitted working-tree changes (HEAD d8d3cc4 lacks it), and added engine-level regression tests confirming secret-bearing and oversized patches are rejected without being persisted. Durable state now stores an optional bounded workspace patch, restores it at shift start for clean trees, and captures tracked/untracked changes after completed tasks and at shift end. All 38 tests pass.",
+      "created_at": "2026-12-18T13:30:18Z",
+      "delivered_to": [],
+      "id": "notification_c28cd86b7762446f",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Persist workspace changes in durable state so fresh runners can resume"
     }
   ],
   "reports": [
@@ -4479,7 +4488,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 629,
+  "revision": 630,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7548,5 +7557,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:30:13Z"
+  "updated_at": "2026-12-18T13:30:18Z"
 }
