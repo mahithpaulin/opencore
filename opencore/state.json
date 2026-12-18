@@ -4679,9 +4679,131 @@
       "started_at": "2026-12-18T08:47:48Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 3,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-18T13:36:08Z",
+      "errors": [
+        "Persist workspace changes in durable state so fresh runners can resume: opencode model failure: Permission denied: external_directory"
+      ],
+      "expected_shift": 3,
+      "github_changes": [],
+      "memory_updates": 18,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 13788,
+          "output": 118,
+          "reasoning": 238
+        },
+        "task:task_15a2191dbb92460a": {
+          "cache": {
+            "read": 4096,
+            "write": 0
+          },
+          "input": 1989,
+          "output": 240,
+          "reasoning": 45
+        },
+        "task:task_2f70cec2d0fe485b": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 6190,
+          "output": 107,
+          "reasoning": 16
+        },
+        "task:task_6f54dcdfc3df4f5b": {
+          "cache": {
+            "read": 5376,
+            "write": 0
+          },
+          "input": 436,
+          "output": 118,
+          "reasoning": 0
+        },
+        "task:task_b572b6d1b0654f0a": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 6044,
+          "output": 79,
+          "reasoning": 11
+        },
+        "task:task_f27c89af332e47bb": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1239,
+          "output": 93,
+          "reasoning": 0
+        },
+        "task:task_f397b92010c64119": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5969,
+          "output": 110,
+          "reasoning": 52
+        }
+      },
+      "next_shift_plan": [
+        "First verify the regression: `git log --all` contains only d8d3cc4, and HEAD lacks fixes recorded in memory for tasks 8cbef846, a558646, f3f3be89, c19ce46c, 3570e0ff, bcd0f3e5, 1d3d5849, 7a6be216, cc6ea6f9, and 50d05859. Treat memory entries marked verified as claims until the code is inspected.",
+        "Claim the workspace-persistence task first (priority 98). Implement bounded capture and restore, then run its temporary-repository round-trip test before other code work so later changes survive runner teardown.",
+        "Then execute credential isolation, staged-file fail-closed scanning, durable-state hardening, and payload bounds in priority order. Run `python -m pytest -q` after each task; the baseline is 21 passed.",
+        "After each completed task, capture the cumulative workspace patch and write a checkpoint. Do not push, merge, or commit to main.",
+        "Triage the pending 'Inbox smoke test' task (priority 60) after restoration work. If it is only a smoke request, exercise `receive` in a temporary root and cancel or complete it with evidence.",
+        "Do not retry the failed OpenCode CLI documentation research against external URLs; two attempts returned 404s. If resumed, re-scope to local inspection of `agent/runtime/opencode.py` and mark unsourced claims as hypotheses.",
+        "If time remains, follow up with fail-closed verification workspace resolution, task lease ownership fencing on status mutations, inbox missing-author_association fail-closed behavior, and bounding repository observations as valid JSON before planner injection."
+      ],
+      "path": "reports/shift-2026-12-18-3-continuous-50303705337.md",
+      "remaining_tasks": [
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-18-3-continuous-50303705337",
+      "started_at": "2026-12-18T13:20:23Z",
+      "tasks_attempted": [
+        "task_15a2191dbb92460a",
+        "task_2f70cec2d0fe485b",
+        "task_6f54dcdfc3df4f5b",
+        "task_b572b6d1b0654f0a",
+        "task_f27c89af332e47bb",
+        "task_f397b92010c64119"
+      ],
+      "tasks_completed": [
+        "task_15a2191dbb92460a",
+        "task_2f70cec2d0fe485b",
+        "task_6f54dcdfc3df4f5b",
+        "task_b572b6d1b0654f0a",
+        "task_f27c89af332e47bb",
+        "task_f397b92010c64119"
+      ]
     }
   ],
-  "revision": 662,
+  "revision": 663,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5099,16 +5221,40 @@
     },
     "shift-2026-12-18-3-continuous-50303705337": {
       "actual_shift": 3,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_15a2191dbb92460a",
+        "task_2f70cec2d0fe485b",
+        "task_6f54dcdfc3df4f5b",
+        "task_b572b6d1b0654f0a",
+        "task_f27c89af332e47bb",
+        "task_f397b92010c64119"
+      ],
+      "ended_at": "2026-12-18T13:36:08Z",
+      "errors": [
+        "Persist workspace changes in durable state so fresh runners can resume: opencode model failure: Permission denied: external_directory"
+      ],
       "expected_shift": 3,
       "id": "shift-2026-12-18-3-continuous-50303705337",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "First verify the regression: `git log --all` contains only d8d3cc4, and HEAD lacks fixes recorded in memory for tasks 8cbef846, a558646, f3f3be89, c19ce46c, 3570e0ff, bcd0f3e5, 1d3d5849, 7a6be216, cc6ea6f9, and 50d05859. Treat memory entries marked verified as claims until the code is inspected.",
+        "Claim the workspace-persistence task first (priority 98). Implement bounded capture and restore, then run its temporary-repository round-trip test before other code work so later changes survive runner teardown.",
+        "Then execute credential isolation, staged-file fail-closed scanning, durable-state hardening, and payload bounds in priority order. Run `python -m pytest -q` after each task; the baseline is 21 passed.",
+        "After each completed task, capture the cumulative workspace patch and write a checkpoint. Do not push, merge, or commit to main.",
+        "Triage the pending 'Inbox smoke test' task (priority 60) after restoration work. If it is only a smoke request, exercise `receive` in a temporary root and cancel or complete it with evidence.",
+        "Do not retry the failed OpenCode CLI documentation research against external URLs; two attempts returned 404s. If resumed, re-scope to local inspection of `agent/runtime/opencode.py` and mark unsourced claims as hypotheses.",
+        "If time remains, follow up with fail-closed verification workspace resolution, task lease ownership fencing on status mutations, inbox missing-author_association fail-closed behavior, and bounding repository observations as valid JSON before planner injection."
+      ],
+      "planned_tasks": [
+        "task_15a2191dbb92460a",
+        "task_2f70cec2d0fe485b",
+        "task_6f54dcdfc3df4f5b",
+        "task_b572b6d1b0654f0a",
+        "task_f27c89af332e47bb",
+        "task_f397b92010c64119"
+      ],
       "report_path": null,
       "started_at": "2026-12-18T13:20:23Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -7852,5 +7998,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:36:06Z"
+  "updated_at": "2026-12-18T13:36:09Z"
 }
