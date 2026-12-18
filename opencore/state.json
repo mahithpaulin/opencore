@@ -2828,6 +2828,19 @@
       "source": "task:task_15a2191dbb92460a",
       "updated_at": "2026-12-18T13:30:05Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "agent/workspace.py captures tracked and untracked working-tree changes using a temporary git index, enforces a 1 MB limit, rejects known secrets, and restores idempotently with already-applied, dirty-tree, and conflict handling.",
+      "content_hash": "0dbd024f464f52c67865c6fe2e4cb35ec189e231b0eae53a2062bbd53a7de415",
+      "created_at": "2026-12-18T13:30:08Z",
+      "expires_at": "2027-12-18T13:30:08Z",
+      "id": "memory_6c9ebd984ee94fe1",
+      "metadata": {},
+      "source": "task:task_15a2191dbb92460a",
+      "updated_at": "2026-12-18T13:30:08Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4440,7 +4453,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 626,
+  "revision": 627,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7509,5 +7522,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:30:06Z"
+  "updated_at": "2026-12-18T13:30:09Z"
 }
