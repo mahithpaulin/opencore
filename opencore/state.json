@@ -3422,6 +3422,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Harden durable state writes against corrupt backups and CAS edge cases"
+    },
+    {
+      "body": "",
+      "created_at": "2026-12-18T13:34:51Z",
+      "delivered_to": [],
+      "id": "notification_c53d773aa0db4ff0",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound model-supplied result, checkpoint, and memory payloads"
     }
   ],
   "reports": [
@@ -4582,7 +4591,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 649,
+  "revision": 650,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7728,5 +7737,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:34:48Z"
+  "updated_at": "2026-12-18T13:34:52Z"
 }
