@@ -28,12 +28,15 @@
       "version": 26
     },
     "task_15a2191dbb92460a": {
-      "created_at": "2026-12-18T13:27:52Z",
+      "created_at": "2026-12-18T13:29:59Z",
       "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-18-3-continuous-50303705337"
+        "stage": "completed",
+        "task_id": "task_15a2191dbb92460a",
+        "tests_passed": 38,
+        "uncommitted_changes": true,
+        "workspace_patch_persistence": "implemented_and_verified"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_15a2191dbb92460a",
       "version": 41
     },
@@ -4424,7 +4427,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 623,
+  "revision": 624,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4927,12 +4930,15 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T13:27:52Z",
+        "created_at": "2026-12-18T13:29:59Z",
         "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-18-3-continuous-50303705337"
+          "stage": "completed",
+          "task_id": "task_15a2191dbb92460a",
+          "tests_passed": 38,
+          "uncommitted_changes": true,
+          "workspace_patch_persistence": "implemented_and_verified"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_15a2191dbb92460a",
         "version": 41
       },
@@ -4962,7 +4968,7 @@
       "id": "task_15a2191dbb92460a",
       "idempotency_key": "plan:8239ca60469973186841ef7c",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-18T13:27:52Z",
+      "last_updated": "2026-12-18T13:29:59Z",
       "lock_expires_at": "2026-12-18T13:42:49Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
       "max_attempts": 3,
@@ -7484,5 +7490,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:27:52Z"
+  "updated_at": "2026-12-18T13:29:59Z"
 }
