@@ -460,6 +460,16 @@
       "task_id": "task_acfba4371d274a0f",
       "version": 22
     },
+    "task_b572b6d1b0654f0a": {
+      "created_at": "2026-12-18T13:23:04Z",
+      "data": {
+        "description": "Model output is persisted with almost no size limits: `_save_result` truncates summary to 6000 characters but not findings, sources, or verification; it passes `structured['checkpoint']` straight to `TaskService.checkpoint`; and `MemoryService.remember` stores unbounded content. The planner prompt also embeds up to 30 task checkpoints, so one large result can bloat durable state and subsequent prompts. Add explicit deterministic bounds, for example checkpoint JSON at most 16 KB, each finding at most 2 KB with at most 20 findings, sources and verification at most 50 entries, and memory content at most 8 KB. Truncate or reject before persistence, and preserve the existing rule that checkpoint data must be a dict. Add tests that an oversized checkpoint is bounded in stored state, oversized findings and memory are truncated or rejected, and a normal result is unchanged. Memory claims tasks 7a6be216 and cc6ea6f9 completed, but HEAD has no such bounds.",
+        "expected_result": "Oversized model-supplied fields cannot bloat durable state or planner prompts; normal results are unchanged; tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_b572b6d1b0654f0a",
+      "version": 1
+    },
     "task_b5dd47e861af4cbf": {
       "created_at": "2026-12-17T23:25:34Z",
       "data": {
@@ -4366,7 +4376,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 609,
+  "revision": 610,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6585,6 +6595,36 @@
       ],
       "title": "Deduplicate planner proposals against active tasks across shifts"
     },
+    "task_b572b6d1b0654f0a": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-18T13:23:04Z",
+      "description": "Model output is persisted with almost no size limits: `_save_result` truncates summary to 6000 characters but not findings, sources, or verification; it passes `structured['checkpoint']` straight to `TaskService.checkpoint`; and `MemoryService.remember` stores unbounded content. The planner prompt also embeds up to 30 task checkpoints, so one large result can bloat durable state and subsequent prompts. Add explicit deterministic bounds, for example checkpoint JSON at most 16 KB, each finding at most 2 KB with at most 20 findings, sources and verification at most 50 entries, and memory content at most 8 KB. Truncate or reject before persistence, and preserve the existing rule that checkpoint data must be a dict. Add tests that an oversized checkpoint is bounded in stored state, oversized findings and memory are truncated or rejected, and a normal result is unchanged. Memory claims tasks 7a6be216 and cc6ea6f9 completed, but HEAD has no such bounds.",
+      "execution_history": [],
+      "expected_result": "Oversized model-supplied fields cannot bloat durable state or planner prompts; normal results are unchanged; tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_b572b6d1b0654f0a",
+      "idempotency_key": "plan:8741a066f1594b38535099d1",
+      "last_error": null,
+      "last_updated": "2026-12-18T13:23:04Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 82,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "state",
+        "bounds",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Bound model-supplied result, checkpoint, and memory payloads"
+    },
     "task_b5dd47e861af4cbf": {
       "attempts": 1,
       "branch": null,
@@ -7347,5 +7387,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:23:01Z"
+  "updated_at": "2026-12-18T13:23:04Z"
 }
