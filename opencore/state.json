@@ -91,12 +91,12 @@
       "version": 33
     },
     "task_2f70cec2d0fe485b": {
-      "created_at": "2026-12-18T13:23:01Z",
+      "created_at": "2026-12-18T13:31:45Z",
       "data": {
-        "description": "Three current defects can lose or wedge durable state. First, `LocalStateStore._write` copies the current primary into `.bak` unconditionally using UTF-8 `read_text`; if the primary is corrupt or non-UTF-8 the mutation raises UnicodeDecodeError, and if state was recoverable from a valid `.bak`, the next mutation overwrites that valid backup with corrupt bytes. Validate the primary before rotating, preserve the last valid backup, and never replace a valid `.bak` with invalid content. Second, `SupabaseStateStore.mutate` treats a 200 PATCH with an empty representation as a non-retryable failure; PostgREST returns this on a compare-and-swap miss, so retry it as a conflict like 409 or 412. Third, `TaskService.update_status` assigns an arbitrary uppercased status directly, bypassing `Task.__post_init__`; an invalid status persists and makes the next `Task.from_dict` load raise, corrupting state. Validate against TASK_STATUSES before mutation. Add regression tests for each: a corrupt primary with a valid backup survives a mutation, an empty-200 PATCH retries then succeeds, and an invalid status is rejected without changing state. Keep the full suite green. Memory claims tasks c19ce46c, 3570e0ff, and bcd0f3e5 completed, but HEAD lacks these fixes.",
-        "expected_result": "Corrupt-state recovery preserves a valid backup; empty-200 CAS misses retry; invalid task statuses are rejected before persistence; regression tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-18-3-continuous-50303705337"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_2f70cec2d0fe485b",
       "version": 1
     },
@@ -4527,7 +4527,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 637,
+  "revision": 638,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5270,27 +5270,43 @@
       "title": "Enforce task lease ownership on execution-time task mutations"
     },
     "task_2f70cec2d0fe485b": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-18T13:31:45Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50303705337"
+        },
+        "stage": "claimed",
+        "task_id": "task_2f70cec2d0fe485b",
+        "version": 1
+      },
       "created_at": "2026-12-18T13:23:01Z",
       "description": "Three current defects can lose or wedge durable state. First, `LocalStateStore._write` copies the current primary into `.bak` unconditionally using UTF-8 `read_text`; if the primary is corrupt or non-UTF-8 the mutation raises UnicodeDecodeError, and if state was recoverable from a valid `.bak`, the next mutation overwrites that valid backup with corrupt bytes. Validate the primary before rotating, preserve the last valid backup, and never replace a valid `.bak` with invalid content. Second, `SupabaseStateStore.mutate` treats a 200 PATCH with an empty representation as a non-retryable failure; PostgREST returns this on a compare-and-swap miss, so retry it as a conflict like 409 or 412. Third, `TaskService.update_status` assigns an arbitrary uppercased status directly, bypassing `Task.__post_init__`; an invalid status persists and makes the next `Task.from_dict` load raise, corrupting state. Validate against TASK_STATUSES before mutation. Add regression tests for each: a corrupt primary with a valid backup survives a mutation, an empty-200 PATCH retries then succeeds, and an invalid status is rejected without changing state. Keep the full suite green. Memory claims tasks c19ce46c, 3570e0ff, and bcd0f3e5 completed, but HEAD lacks these fixes.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50303705337",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T13:31:45Z"
+        }
+      ],
       "expected_result": "Corrupt-state recovery preserves a valid backup; empty-200 CAS misses retry; invalid task statuses are rejected before persistence; regression tests pass.",
       "goal_id": "goal-operational",
       "id": "task_2f70cec2d0fe485b",
       "idempotency_key": "plan:474a0b7145544d9c31dc59dd",
       "last_error": null,
-      "last_updated": "2026-12-18T13:23:01Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T13:31:45Z",
+      "lock_expires_at": "2026-12-18T13:46:45Z",
+      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "state",
         "durability",
@@ -7622,5 +7638,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:31:43Z"
+  "updated_at": "2026-12-18T13:31:45Z"
 }
