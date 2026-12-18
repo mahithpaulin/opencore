@@ -315,12 +315,12 @@
       "version": 33
     },
     "task_8cbef846d4f242ab": {
-      "created_at": "2026-12-18T02:38:50Z",
+      "created_at": "2026-12-18T02:42:34Z",
       "data": {
-        "description": "Both GitHubService._environment and GitHubContentsAPI._environment copy the entire runner environment into gh subprocesses, exposing unrelated credentials such as OPENCODE_API_KEY and Supabase keys. Replace this with a minimal allowlisted environment containing only process basics and the GitHub token needed by gh, while preserving current gh auth behavior. Add tests that inject marker secrets into the test environment and verify they are absent from runner kwargs for repository snapshots and state writes.",
-        "expected_result": "GitHub CLI child processes receive only the variables needed to operate, no unrelated controller secrets leak into their environment, and tests verify this."
+        "attempt": 1,
+        "owner": "shift-2026-12-18-1-continuous-50210401995"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_8cbef846d4f242ab",
       "version": 1
     },
@@ -3989,7 +3989,7 @@
       ]
     }
   ],
-  "revision": 556,
+  "revision": 557,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5642,27 +5642,43 @@
       "title": "Retry transient durable state failures with bounded backoff"
     },
     "task_8cbef846d4f242ab": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-18T02:42:34Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-1-continuous-50210401995"
+        },
+        "stage": "claimed",
+        "task_id": "task_8cbef846d4f242ab",
+        "version": 1
+      },
       "created_at": "2026-12-18T02:38:50Z",
       "description": "Both GitHubService._environment and GitHubContentsAPI._environment copy the entire runner environment into gh subprocesses, exposing unrelated credentials such as OPENCODE_API_KEY and Supabase keys. Replace this with a minimal allowlisted environment containing only process basics and the GitHub token needed by gh, while preserving current gh auth behavior. Add tests that inject marker secrets into the test environment and verify they are absent from runner kwargs for repository snapshots and state writes.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-1-continuous-50210401995",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T02:42:33Z"
+        }
+      ],
       "expected_result": "GitHub CLI child processes receive only the variables needed to operate, no unrelated controller secrets leak into their environment, and tests verify this.",
       "goal_id": "goal-operational",
       "id": "task_8cbef846d4f242ab",
       "idempotency_key": "plan:5d5a7586bf3cb095faf9b72e",
       "last_error": null,
-      "last_updated": "2026-12-18T02:38:50Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T02:42:33Z",
+      "lock_expires_at": "2026-12-18T02:57:33Z",
+      "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "github",
@@ -6693,5 +6709,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:42:32Z"
+  "updated_at": "2026-12-18T02:42:34Z"
 }
