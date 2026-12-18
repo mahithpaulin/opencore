@@ -4492,7 +4492,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 633,
+  "revision": 634,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7395,6 +7395,12 @@
           "owner": "shift-2026-12-18-3-continuous-50303705337",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T13:30:20Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Updated GitHubService._scan_staged_files to restrict the staged diff to ACMRT entries, inspect staged paths via lstat, and fail closed with GitHubError naming the path when a staged entry is not a regular file, exceeds 2 MB, or is not valid UTF-8. Added tests covering staged symlink, oversized, non-UTF-8, and secret-bearing files, plus a success case; verified no commit is created on scan failure.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T13:31:34Z"
         }
       ],
       "expected_result": "Unscannable staged entries abort the commit with a clear error; regular files are still scanned for secrets; tests pass.",
@@ -7402,16 +7408,16 @@
       "id": "task_f27c89af332e47bb",
       "idempotency_key": "plan:7a360a6e59e2ae5a26300726",
       "last_error": null,
-      "last_updated": "2026-12-18T13:31:30Z",
-      "lock_expires_at": "2026-12-18T13:45:20Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
+      "last_updated": "2026-12-18T13:31:34Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Updated GitHubService._scan_staged_files to restrict the staged diff to ACMRT entries, inspect staged paths via lstat, and fail closed with GitHubError naming the path when a staged entry is not a regular file, exceeds 2 MB, or is not valid UTF-8. Added tests covering staged symlink, oversized, non-UTF-8, and secret-bearing files, plus a success case; verified no commit is created on scan failure.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "git",
@@ -7581,5 +7587,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:31:30Z"
+  "updated_at": "2026-12-18T13:31:34Z"
 }
