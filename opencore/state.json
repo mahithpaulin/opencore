@@ -4376,7 +4376,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 612,
+  "revision": 613,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4896,23 +4896,28 @@
           "owner": "shift-2026-12-18-3-continuous-50303705337",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T13:23:06Z"
+        },
+        {
+          "error": "opencode model failure: Permission denied: external_directory",
+          "status": "FAILED",
+          "timestamp": "2026-12-18T13:26:00Z"
         }
       ],
       "expected_result": "Durable state round-trips a bounded workspace patch; a simulated fresh checkout restores tracked and untracked changes; oversized and secret-bearing patches are rejected; tests pass.",
       "goal_id": "goal-operational",
       "id": "task_15a2191dbb92460a",
       "idempotency_key": "plan:8239ca60469973186841ef7c",
-      "last_error": null,
-      "last_updated": "2026-12-18T13:23:08Z",
-      "lock_expires_at": "2026-12-18T13:38:06Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
+      "last_error": "opencode model failure: Permission denied: external_directory",
+      "last_updated": "2026-12-18T13:26:00Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 98,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-18T13:27:00Z",
+      "status": "PENDING",
       "tags": [
         "reliability",
         "state",
@@ -7403,5 +7408,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:23:08Z"
+  "updated_at": "2026-12-18T13:26:00Z"
 }
