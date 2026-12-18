@@ -245,12 +245,12 @@
       "version": 26
     },
     "task_51534c6fee2c4225": {
-      "created_at": "2026-12-18T15:32:34Z",
+      "created_at": "2026-12-18T15:47:31Z",
       "data": {
-        "description": "Current LocalStateStore._write copies the primary into .bak without validating it, so a corrupt or non-UTF-8 primary can raise or overwrite a valid backup; SupabaseStateStore.mutate treats a successful create (including 201) as a conflict and treats a 200 PATCH with empty representation as fatal instead of a retryable CAS conflict. Fix local backup rotation to preserve valid backups and never replace them with corrupt bytes, fix Supabase create success/conflict handling (201 success, 409 conflict) and empty/absent PATCH representation as retryable CAS conflict, and add unit tests for corrupt primaries, valid backup preservation, create 201, conflict retries, and empty PATCH retries.",
-        "expected_result": "Durable state writes preserve valid backups and Supabase create/CAS edge cases retry or succeed correctly under tests."
+        "attempt": 1,
+        "owner": "shift-2026-12-18-3-continuous-50327128946"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_51534c6fee2c4225",
       "version": 1
     },
@@ -5063,7 +5063,7 @@
       ]
     }
   ],
-  "revision": 705,
+  "revision": 706,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6537,27 +6537,43 @@
       "title": "Persist verified task workspace patches across fresh-runner handoffs"
     },
     "task_51534c6fee2c4225": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-18T15:47:31Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50327128946"
+        },
+        "stage": "claimed",
+        "task_id": "task_51534c6fee2c4225",
+        "version": 1
+      },
       "created_at": "2026-12-18T15:32:34Z",
       "description": "Current LocalStateStore._write copies the primary into .bak without validating it, so a corrupt or non-UTF-8 primary can raise or overwrite a valid backup; SupabaseStateStore.mutate treats a successful create (including 201) as a conflict and treats a 200 PATCH with empty representation as fatal instead of a retryable CAS conflict. Fix local backup rotation to preserve valid backups and never replace them with corrupt bytes, fix Supabase create success/conflict handling (201 success, 409 conflict) and empty/absent PATCH representation as retryable CAS conflict, and add unit tests for corrupt primaries, valid backup preservation, create 201, conflict retries, and empty PATCH retries.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50327128946",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T15:47:30Z"
+        }
+      ],
       "expected_result": "Durable state writes preserve valid backups and Supabase create/CAS edge cases retry or succeed correctly under tests.",
       "goal_id": "goal-operational",
       "id": "task_51534c6fee2c4225",
       "idempotency_key": "plan:ff2d92946d4607e3d17696a8",
       "last_error": null,
-      "last_updated": "2026-12-18T15:32:34Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T15:47:30Z",
+      "lock_expires_at": "2026-12-18T16:02:30Z",
+      "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "repo:mahithpaulin/opencore",
         "state",
@@ -8511,5 +8527,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:47:29Z"
+  "updated_at": "2026-12-18T15:47:31Z"
 }
