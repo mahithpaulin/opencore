@@ -338,12 +338,12 @@
       "version": 33
     },
     "task_6dbb2a840fd74e07": {
-      "created_at": "2026-12-18T23:17:20Z",
+      "created_at": "2026-12-18T23:24:20Z",
       "data": {
-        "description": "GoalService.update assigns allowed fields directly without re-running Goal validation, so invalid priority or progress values can be serialized and later make AgentState loading fail. Validate title, priority, progress, status, and completion_status before mutate commits, reject invalid updates without incrementing state, and add tests for invalid priority/progress and successful valid updates.",
-        "expected_result": "Invalid goal updates raise ValueError before any durable mutation, valid updates persist correctly, and tests verify state remains loadable after rejected updates."
+        "attempt": 1,
+        "owner": "shift-2026-12-18-4-continuous-50408605970"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_6dbb2a840fd74e07",
       "version": 1
     },
@@ -5756,7 +5756,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 794,
+  "revision": 795,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7646,27 +7646,43 @@
       "title": "Bound persisted shift-run history and report payload sizes"
     },
     "task_6dbb2a840fd74e07": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-18T23:24:20Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-4-continuous-50408605970"
+        },
+        "stage": "claimed",
+        "task_id": "task_6dbb2a840fd74e07",
+        "version": 1
+      },
       "created_at": "2026-12-18T23:17:20Z",
       "description": "GoalService.update assigns allowed fields directly without re-running Goal validation, so invalid priority or progress values can be serialized and later make AgentState loading fail. Validate title, priority, progress, status, and completion_status before mutate commits, reject invalid updates without incrementing state, and add tests for invalid priority/progress and successful valid updates.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-4-continuous-50408605970",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T23:24:19Z"
+        }
+      ],
       "expected_result": "Invalid goal updates raise ValueError before any durable mutation, valid updates persist correctly, and tests verify state remains loadable after rejected updates.",
       "goal_id": "goal-operational",
       "id": "task_6dbb2a840fd74e07",
       "idempotency_key": "plan:b7d46a1f2e58f8ee3c5149a5",
       "last_error": null,
-      "last_updated": "2026-12-18T23:17:20Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T23:24:19Z",
+      "lock_expires_at": "2026-12-18T23:39:19Z",
+      "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "goals",
         "state-validation",
@@ -9597,5 +9613,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:24:18Z"
+  "updated_at": "2026-12-18T23:24:20Z"
 }
