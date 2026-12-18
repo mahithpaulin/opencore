@@ -3112,6 +3112,19 @@
       "source": "task:task_339d55fcb17c4844",
       "updated_at": "2026-12-18T15:41:11Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Implemented agent/workspace.py with temporary-index git diff --binary capture including untracked and deleted files, base64 storage, configurable 1 MiB default limit, clean-tree checks, and git apply --check before apply; oversized, malformed, corrupt, and dirty-target restores are rejected before modifying the workspace.",
+      "content_hash": "cac938ada1dd062faaebd31a60cd56746bef339120d5ea814581459420ac0bb6",
+      "created_at": "2026-12-18T15:41:13Z",
+      "expires_at": "2027-12-18T15:41:13Z",
+      "id": "memory_975d3097c8ab4f64",
+      "metadata": {},
+      "source": "task:task_339d55fcb17c4844",
+      "updated_at": "2026-12-18T15:41:13Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4900,7 +4913,7 @@
       ]
     }
   ],
-  "revision": 683,
+  "revision": 684,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8279,5 +8292,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:41:12Z"
+  "updated_at": "2026-12-18T15:41:14Z"
 }
