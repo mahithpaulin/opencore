@@ -2606,6 +2606,19 @@
       "source": "task:task_8cbef846d4f242ab",
       "updated_at": "2026-12-18T02:43:39Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Previously _verify selected the configured repository but ran its commands in config.root regardless of whether that checkout belonged to the repository.",
+      "content_hash": "feeadc59bffed617e80de7d3f1b510192e137ea7966a1294f2706395b4ce4e8d",
+      "created_at": "2026-12-18T02:46:48Z",
+      "expires_at": "2027-12-18T02:46:48Z",
+      "id": "memory_d9fb8c0e01c7480e",
+      "metadata": {},
+      "source": "task:task_f3f3be89bfed4dfa",
+      "updated_at": "2026-12-18T02:46:48Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4028,7 +4041,7 @@
       ]
     }
   ],
-  "revision": 567,
+  "revision": 568,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6780,5 +6793,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:46:47Z"
+  "updated_at": "2026-12-18T02:46:49Z"
 }
