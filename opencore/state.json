@@ -67,12 +67,12 @@
       "version": 28
     },
     "task_1e811573a7034708": {
-      "created_at": "2026-12-18T15:32:37Z",
+      "created_at": "2026-12-18T15:49:11Z",
       "data": {
-        "description": "TaskService.update_status assigns any uppercased string directly, bypassing Task.__post_init__ status validation and allowing invalid statuses to corrupt persisted state so later loads fail. Validate status against TASK_STATUSES before mutating durable state, raise ValueError for invalid values without incrementing state, preserve valid transitions, and add tests confirming invalid statuses are rejected and state remains loadable.",
-        "expected_result": "update_status rejects unknown statuses before persistence and existing valid status workflows remain intact, verified by tests."
+        "attempt": 1,
+        "owner": "shift-2026-12-18-3-continuous-50327128946"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_1e811573a7034708",
       "version": 1
     },
@@ -5119,7 +5119,7 @@
       ]
     }
   ],
-  "revision": 713,
+  "revision": 714,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5833,27 +5833,43 @@
       "title": "Strip credentials from verification subprocess environment"
     },
     "task_1e811573a7034708": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-18T15:49:11Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50327128946"
+        },
+        "stage": "claimed",
+        "task_id": "task_1e811573a7034708",
+        "version": 1
+      },
       "created_at": "2026-12-18T15:32:37Z",
       "description": "TaskService.update_status assigns any uppercased string directly, bypassing Task.__post_init__ status validation and allowing invalid statuses to corrupt persisted state so later loads fail. Validate status against TASK_STATUSES before mutating durable state, raise ValueError for invalid values without incrementing state, preserve valid transitions, and add tests confirming invalid statuses are rejected and state remains loadable.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50327128946",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T15:49:10Z"
+        }
+      ],
       "expected_result": "update_status rejects unknown statuses before persistence and existing valid status workflows remain intact, verified by tests.",
       "goal_id": "goal-operational",
       "id": "task_1e811573a7034708",
       "idempotency_key": "plan:11cea48d67d650cc3b6dce3e",
       "last_error": null,
-      "last_updated": "2026-12-18T15:32:37Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T15:49:10Z",
+      "lock_expires_at": "2026-12-18T16:04:10Z",
+      "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "repo:mahithpaulin/opencore",
         "state",
@@ -8597,5 +8613,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:49:08Z"
+  "updated_at": "2026-12-18T15:49:11Z"
 }
