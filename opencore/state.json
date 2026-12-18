@@ -2972,6 +2972,19 @@
       "source": "task:task_6f54dcdfc3df4f5b",
       "updated_at": "2026-12-18T13:35:51Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "agent.cli receive reads GITHUB_EVENT_NAME/GITHUB_EVENT_PATH and enqueues requests for repository_dispatch, workflow_dispatch, labeled issues (on schedule), writing received/enqueued counts to GITHUB_OUTPUT.",
+      "content_hash": "a31d33ebaa2f951b0d9cb6eb797b946ea75cd7a84f2ed03f641ee41c536639bc",
+      "created_at": "2026-12-18T13:35:53Z",
+      "expires_at": "2027-12-18T13:35:53Z",
+      "id": "memory_056422beb31f4d9c",
+      "metadata": {},
+      "source": "task:task_6f54dcdfc3df4f5b",
+      "updated_at": "2026-12-18T13:35:53Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4620,7 +4633,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 656,
+  "revision": 657,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7791,5 +7804,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:35:51Z"
+  "updated_at": "2026-12-18T13:35:54Z"
 }
