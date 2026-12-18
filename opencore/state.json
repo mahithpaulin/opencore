@@ -28,14 +28,14 @@
       "version": 26
     },
     "task_15a2191dbb92460a": {
-      "created_at": "2026-12-18T13:27:50Z",
+      "created_at": "2026-12-18T13:27:52Z",
       "data": {
         "attempt": 2,
-        "owner": "shift-2026-12-18-3-continuous-50303705337"
+        "shift_run_id": "shift-2026-12-18-3-continuous-50303705337"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_15a2191dbb92460a",
-      "version": 1
+      "version": 41
     },
     "task_1649ff02bb5a4e4c": {
       "created_at": "2026-12-17T23:29:37Z",
@@ -4424,7 +4424,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 622,
+  "revision": 623,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4927,14 +4927,14 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T13:27:50Z",
+        "created_at": "2026-12-18T13:27:52Z",
         "data": {
           "attempt": 2,
-          "owner": "shift-2026-12-18-3-continuous-50303705337"
+          "shift_run_id": "shift-2026-12-18-3-continuous-50303705337"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_15a2191dbb92460a",
-        "version": 1
+        "version": 41
       },
       "created_at": "2026-12-18T13:22:50Z",
       "description": "Current HEAD has no workspace-patch capture or restore: `grep -rn patch agent` finds nothing, and `agent/engine.py` only passes `workspace=config.root` to the runtime. Shifts run on fresh GitHub Actions runners, `auto_pull_requests` is false, and the agent must not push, so verified code changes are discarded at runner teardown. `git log --all` now contains only d8d3cc4, and fixes recorded as completed in memory (for example task_50d0585939574cf4) are absent from HEAD. Implement bounded capture of the working-tree diff, including untracked files, into durable AgentState after each completed task and at shift end, and restore it at shift start after checkout when the tree is clean. Store the patch in a new optional AgentState field that tolerates absence during from_dict. Bound the patch (for example 1 MB), reject patches containing known secrets instead of persisting them, and make restore idempotent by detecting an already-applied or conflicting patch. Add tests using a temporary git repo: modify a tracked file, add an untracked file, capture, reset to HEAD, restore, and assert contents and diff; assert oversized and secret-bearing patches are rejected rather than truncated. Do not push or commit to main. Memory claims this was completed previously, but the code is absent from current HEAD; verify before coding.",
@@ -4962,7 +4962,7 @@
       "id": "task_15a2191dbb92460a",
       "idempotency_key": "plan:8239ca60469973186841ef7c",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-18T13:27:49Z",
+      "last_updated": "2026-12-18T13:27:52Z",
       "lock_expires_at": "2026-12-18T13:42:49Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
       "max_attempts": 3,
@@ -7484,5 +7484,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:27:50Z"
+  "updated_at": "2026-12-18T13:27:52Z"
 }
