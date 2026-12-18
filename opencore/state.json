@@ -3192,6 +3192,19 @@
       "source": "task:task_c6bce5d829614ffb",
       "updated_at": "2026-12-18T15:45:56Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine._verify invoked verification commands with an inherited environment, exposing controller credentials.",
+      "content_hash": "527bd7788dc7bb7536dfe308d936d1369b84d21e9af8a6c091ea844886cf214e",
+      "created_at": "2026-12-18T15:45:59Z",
+      "expires_at": "2027-12-18T15:45:59Z",
+      "id": "memory_4c309aa488c2485e",
+      "metadata": {},
+      "source": "task:task_c6bce5d829614ffb",
+      "updated_at": "2026-12-18T15:45:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4989,7 +5002,7 @@
       ]
     }
   ],
-  "revision": 696,
+  "revision": 697,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8426,5 +8439,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:45:57Z"
+  "updated_at": "2026-12-18T15:46:00Z"
 }
