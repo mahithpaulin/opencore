@@ -3231,6 +3231,19 @@
       "source": "task:task_c6bce5d829614ffb",
       "updated_at": "2026-12-18T15:46:05Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Full test suite: 47 passed, including 8 new environment-isolation tests.",
+      "content_hash": "eed7c57e942064fa4e8aeaeeecbc42122570623d0f228adb9a1fe9b560d1bb99",
+      "created_at": "2026-12-18T15:46:07Z",
+      "expires_at": "2027-12-18T15:46:07Z",
+      "id": "memory_e3c7cdf72a2e41b2",
+      "metadata": {},
+      "source": "task:task_c6bce5d829614ffb",
+      "updated_at": "2026-12-18T15:46:07Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5028,7 +5041,7 @@
       ]
     }
   ],
-  "revision": 699,
+  "revision": 700,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8465,5 +8478,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:46:06Z"
+  "updated_at": "2026-12-18T15:46:08Z"
 }
