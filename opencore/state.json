@@ -1247,6 +1247,16 @@
         "shift": 4
       },
       "timestamp": "2026-12-18T19:58:30Z"
+    },
+    {
+      "action": "planning_failed",
+      "actor": "opencore",
+      "category": "model",
+      "id": "event_99054a32ff6a4f8a",
+      "metadata": {
+        "error": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797623930047,\"sessionID\":\"ses_d7543a74fffe76QxzizCYJvlkD\",\"part\":{\"id\":\"prt_28abc5cbf0015z0CnGcLPaXTvT\",\"sessionID\":\"ses_d7543a74fffe76QxzizCYJvlkD\",\"messageID\":\"msg_28abc5bb20010C2LVPQGm04X62\",\"type\":\"step-start\",\"snapshot\":\"060bdd6f632e3a20ee3e158fbf644102c8ffe..."
+      },
+      "timestamp": "2026-12-18T19:58:50Z"
     }
   ],
   "goals": {
@@ -5380,7 +5390,7 @@
       ]
     }
   ],
-  "revision": 742,
+  "revision": 743,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8938,5 +8948,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T19:58:31Z"
+  "updated_at": "2026-12-18T19:58:50Z"
 }
