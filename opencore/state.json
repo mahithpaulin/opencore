@@ -613,6 +613,16 @@
       "task_id": "task_eb88a2a4572c4ca5",
       "version": 28
     },
+    "task_f397b92010c64119": {
+      "created_at": "2026-12-18T13:22:53Z",
+      "data": {
+        "description": "`GitHubService._environment` and `GitHubContentsAPI._environment` copy the full `os.environ`; `agent/inbox.py::_run_gh` passes no env at all; and `ShiftEngine._verify` runs verification commands with the inherited environment. As a result, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `OPENCODE_API_KEY`, and unrelated tokens reach `gh` and test subprocesses. Add a shared allowlist helper, for example in `agent/security.py`, that keeps only PATH, HOME, LANG/LC_*, TMPDIR, and the selected GH token (GH_TOKEN precedence, remove GITHUB_TOKEN), then use it for all gh calls and verification commands. Preserve the existing token precedence and runtime credential behavior. Add tests asserting a sentinel secret placed in os.environ is absent from the subprocess environment for GitHubService, GitHubContentsAPI, inbox `_run_gh`, and `_verify`; keep the existing 21 tests passing. Memory claims task_8cbef846 and task_1d3d5849 completed, but current HEAD lacks both fixes.",
+        "expected_result": "All gh and verification subprocesses receive only allowlisted variables; sentinel-secret tests pass; the full suite passes."
+      },
+      "stage": "created",
+      "task_id": "task_f397b92010c64119",
+      "version": 1
+    },
     "task_f3f3be89bfed4dfa": {
       "created_at": "2026-12-18T02:46:43Z",
       "data": {
@@ -4336,7 +4346,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 606,
+  "revision": 607,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7117,6 +7127,36 @@
       ],
       "title": "Bound durable memory context injected into planner and task prompts"
     },
+    "task_f397b92010c64119": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-18T13:22:53Z",
+      "description": "`GitHubService._environment` and `GitHubContentsAPI._environment` copy the full `os.environ`; `agent/inbox.py::_run_gh` passes no env at all; and `ShiftEngine._verify` runs verification commands with the inherited environment. As a result, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `OPENCODE_API_KEY`, and unrelated tokens reach `gh` and test subprocesses. Add a shared allowlist helper, for example in `agent/security.py`, that keeps only PATH, HOME, LANG/LC_*, TMPDIR, and the selected GH token (GH_TOKEN precedence, remove GITHUB_TOKEN), then use it for all gh calls and verification commands. Preserve the existing token precedence and runtime credential behavior. Add tests asserting a sentinel secret placed in os.environ is absent from the subprocess environment for GitHubService, GitHubContentsAPI, inbox `_run_gh`, and `_verify`; keep the existing 21 tests passing. Memory claims task_8cbef846 and task_1d3d5849 completed, but current HEAD lacks both fixes.",
+      "execution_history": [],
+      "expected_result": "All gh and verification subprocesses receive only allowlisted variables; sentinel-secret tests pass; the full suite passes.",
+      "goal_id": "goal-improvement",
+      "id": "task_f397b92010c64119",
+      "idempotency_key": "plan:e2d34bb3357ac2aec462bb3d",
+      "last_error": null,
+      "last_updated": "2026-12-18T13:22:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 94,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "security",
+        "subprocess",
+        "credentials",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Isolate GitHub and verification subprocesses from controller credentials"
+    },
     "task_f3f3be89bfed4dfa": {
       "attempts": 1,
       "branch": null,
@@ -7226,5 +7266,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:22:50Z"
+  "updated_at": "2026-12-18T13:22:53Z"
 }
