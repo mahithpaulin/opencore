@@ -5756,7 +5756,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 797,
+  "revision": 798,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7666,6 +7666,12 @@
           "owner": "shift-2026-12-18-4-continuous-50408605970",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T23:24:19Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Goal updates now validate title, priority, progress, status, and completion_status before any durable state mutation. Goal construction validates the same fields, and rejected updates leave stored state, revision, and reloadability intact. Added tests covering invalid updates, valid persisted updates, and in-memory rejection behavior.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T23:26:20Z"
         }
       ],
       "expected_result": "Invalid goal updates raise ValueError before any durable mutation, valid updates persist correctly, and tests verify state remains loadable after rejected updates.",
@@ -7673,16 +7679,16 @@
       "id": "task_6dbb2a840fd74e07",
       "idempotency_key": "plan:b7d46a1f2e58f8ee3c5149a5",
       "last_error": null,
-      "last_updated": "2026-12-18T23:26:16Z",
-      "lock_expires_at": "2026-12-18T23:39:19Z",
-      "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
+      "last_updated": "2026-12-18T23:26:20Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Goal updates now validate title, priority, progress, status, and completion_status before any durable state mutation. Goal construction validates the same fields, and rejected updates leave stored state, revision, and reloadability intact. Added tests covering invalid updates, valid persisted updates, and in-memory rejection behavior.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "goals",
         "state-validation",
@@ -9613,5 +9619,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:26:16Z"
+  "updated_at": "2026-12-18T23:26:20Z"
 }
