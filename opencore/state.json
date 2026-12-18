@@ -597,12 +597,18 @@
       "version": 22
     },
     "task_b240a32bb28a4fee": {
-      "created_at": "2026-12-18T23:19:44Z",
+      "created_at": "2026-12-18T23:20:11Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
+        "created_at": "2026-12-18T23:19:44Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
+        },
+        "stage": "completed",
+        "task_id": "task_b240a32bb28a4fee",
+        "version": 49
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_b240a32bb28a4fee",
       "version": 48
     },
@@ -5632,7 +5638,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 779,
+  "revision": 780,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8463,12 +8469,18 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T23:19:44Z",
+        "created_at": "2026-12-18T23:20:11Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
+          "created_at": "2026-12-18T23:19:44Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
+          },
+          "stage": "completed",
+          "task_id": "task_b240a32bb28a4fee",
+          "version": 49
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_b240a32bb28a4fee",
         "version": 48
       },
@@ -8487,7 +8499,7 @@
       "id": "task_b240a32bb28a4fee",
       "idempotency_key": "plan:69709e5855d8d268c60bbdf5",
       "last_error": null,
-      "last_updated": "2026-12-18T23:19:44Z",
+      "last_updated": "2026-12-18T23:20:11Z",
       "lock_expires_at": "2026-12-18T23:34:41Z",
       "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
       "max_attempts": 3,
@@ -9430,5 +9442,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:19:44Z"
+  "updated_at": "2026-12-18T23:20:11Z"
 }
