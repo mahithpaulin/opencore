@@ -113,14 +113,14 @@
       "version": 20
     },
     "task_3570e0ff07c64962": {
-      "created_at": "2026-12-18T02:39:01Z",
+      "created_at": "2026-12-18T02:39:03Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-18-1-continuous-50210401995"
+        "shift_run_id": "shift-2026-12-18-1-continuous-50210401995"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_3570e0ff07c64962",
-      "version": 1
+      "version": 37
     },
     "task_3635767f74f24b0b": {
       "created_at": "2026-12-17T09:09:36Z",
@@ -3886,7 +3886,7 @@
       ]
     }
   ],
-  "revision": 541,
+  "revision": 542,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4648,14 +4648,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T02:39:01Z",
+        "created_at": "2026-12-18T02:39:03Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-18-1-continuous-50210401995"
+          "shift_run_id": "shift-2026-12-18-1-continuous-50210401995"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_3570e0ff07c64962",
-        "version": 1
+        "version": 37
       },
       "created_at": "2026-12-18T02:38:44Z",
       "description": "In agent/memory/supabase.py, SupabaseStateStore.mutate treats HTTP 201 from the initial POST as a conflict, causing a retry that re-runs the mutator on already-created state and can duplicate tasks or memory records. Treat successful create responses as success and only retry real conflicts; also distinguish an empty PATCH result from a successful update instead of raising a non-retryable status-200 error. Add deterministic fake-http tests covering first creation, 409 conflict retry, empty PATCH conflict, and successful PATCH without duplicate mutations.",
@@ -4672,7 +4672,7 @@
       "id": "task_3570e0ff07c64962",
       "idempotency_key": "plan:1c4148dc01f0c9305a40835b",
       "last_error": null,
-      "last_updated": "2026-12-18T02:38:59Z",
+      "last_updated": "2026-12-18T02:39:03Z",
       "lock_expires_at": "2026-12-18T02:53:59Z",
       "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
       "max_attempts": 3,
@@ -6555,5 +6555,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:39:01Z"
+  "updated_at": "2026-12-18T02:39:03Z"
 }
