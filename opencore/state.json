@@ -3890,7 +3890,7 @@
       ]
     }
   ],
-  "revision": 543,
+  "revision": 544,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4673,6 +4673,12 @@
           "owner": "shift-2026-12-18-1-continuous-50210401995",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T02:38:59Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Fixed SupabaseStateStore.mutate so HTTP 201 creates return success without retrying, creation conflicts retry only on 409, and empty HTTP 200 PATCH results are treated as retryable conflicts rather than status-200 failures. Added deterministic fake-http tests for creation, conflict retry, empty PATCH conflicts, and successful PATCH behavior.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T02:40:39Z"
         }
       ],
       "expected_result": "Supabase first-write and optimistic-update paths return the original mutator result without retries or duplicate state effects; tests pass under python -m pytest -q.",
@@ -4680,16 +4686,16 @@
       "id": "task_3570e0ff07c64962",
       "idempotency_key": "plan:1c4148dc01f0c9305a40835b",
       "last_error": null,
-      "last_updated": "2026-12-18T02:40:36Z",
-      "lock_expires_at": "2026-12-18T02:53:59Z",
-      "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
+      "last_updated": "2026-12-18T02:40:39Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Fixed SupabaseStateStore.mutate so HTTP 201 creates return success without retrying, creation conflicts retry only on 409, and empty HTTP 200 PATCH results are treated as retryable conflicts rather than status-200 failures. Added deterministic fake-http tests for creation, conflict retry, empty PATCH conflicts, and successful PATCH behavior.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "supabase",
@@ -6563,5 +6569,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:40:36Z"
+  "updated_at": "2026-12-18T02:40:39Z"
 }
