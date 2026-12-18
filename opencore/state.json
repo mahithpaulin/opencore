@@ -3102,6 +3102,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Fail closed when verification targets a repository without a local workspace"
+    },
+    {
+      "body": "Made GitHubService._scan_staged_files fail closed on oversized, non-regular, or undecodable staged files before commit and push, reporting only the path. Added regression tests covering normal, oversized, non-regular, secret-text, and binary staged files.",
+      "created_at": "2026-12-18T02:49:00Z",
+      "delivered_to": [],
+      "id": "notification_2fa36aaab1994f7e",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Fail closed when staged changes include unscannable files"
     }
   ],
   "reports": [
@@ -4108,7 +4117,7 @@
       ]
     }
   ],
-  "revision": 577,
+  "revision": 578,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6888,5 +6897,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:48:55Z"
+  "updated_at": "2026-12-18T02:49:01Z"
 }
