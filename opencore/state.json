@@ -2591,6 +2591,19 @@
       "source": "task:task_8cbef846d4f242ab",
       "updated_at": "2026-12-18T02:43:36Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Token precedence was GH_TOKEN before GITHUB_TOKEN, with GITHUB_TOKEN removed and the result exposed as GH_TOKEN; this behavior was preserved.",
+      "content_hash": "f7df9a7f2b21a74cddbf2e25eeb311372d53aac74c1e0c5aad2be78834adc642",
+      "created_at": "2026-12-18T02:43:39Z",
+      "expires_at": "2027-12-18T02:43:39Z",
+      "id": "memory_981fcce6f14c4265",
+      "metadata": {},
+      "source": "task:task_8cbef846d4f242ab",
+      "updated_at": "2026-12-18T02:43:39Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4004,7 +4017,7 @@
       ]
     }
   ],
-  "revision": 561,
+  "revision": 562,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6732,5 +6745,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:43:37Z"
+  "updated_at": "2026-12-18T02:43:40Z"
 }
