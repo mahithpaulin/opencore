@@ -637,12 +637,12 @@
       "version": 28
     },
     "task_f27c89af332e47bb": {
-      "created_at": "2026-12-18T13:22:58Z",
+      "created_at": "2026-12-18T13:30:21Z",
       "data": {
-        "description": "`GitHubService._scan_staged_files` currently lists with `git diff --cached --name-only -z` without `--diff-filter=ACMRT`, uses `Path.is_file()` and `stat()` which follow symlinks, and silently continues for non-regular files, files over 2 MB, and non-UTF-8 content. A staged symlink, binary, or large file can therefore be committed without secret inspection. Change the diff to `--diff-filter=ACMRT`, inspect entries with `lstat`, and raise `GitHubError` naming the path for any staged entry that is not a regular file, exceeds the size limit, or fails UTF-8 decoding. Keep secret detection for regular UTF-8 files. Add tests covering a staged symlink, oversized file, non-UTF-8 file, and a secret-bearing file; assert no commit is created when scanning fails. Memory claims task_a558646dd88346dc completed, but current HEAD still has the old implementation.",
-        "expected_result": "Unscannable staged entries abort the commit with a clear error; regular files are still scanned for secrets; tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-18-3-continuous-50303705337"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_f27c89af332e47bb",
       "version": 1
     },
@@ -4488,7 +4488,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 630,
+  "revision": 631,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7367,27 +7367,43 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     },
     "task_f27c89af332e47bb": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-18T13:30:21Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50303705337"
+        },
+        "stage": "claimed",
+        "task_id": "task_f27c89af332e47bb",
+        "version": 1
+      },
       "created_at": "2026-12-18T13:22:58Z",
       "description": "`GitHubService._scan_staged_files` currently lists with `git diff --cached --name-only -z` without `--diff-filter=ACMRT`, uses `Path.is_file()` and `stat()` which follow symlinks, and silently continues for non-regular files, files over 2 MB, and non-UTF-8 content. A staged symlink, binary, or large file can therefore be committed without secret inspection. Change the diff to `--diff-filter=ACMRT`, inspect entries with `lstat`, and raise `GitHubError` naming the path for any staged entry that is not a regular file, exceeds the size limit, or fails UTF-8 decoding. Keep secret detection for regular UTF-8 files. Add tests covering a staged symlink, oversized file, non-UTF-8 file, and a secret-bearing file; assert no commit is created when scanning fails. Memory claims task_a558646dd88346dc completed, but current HEAD still has the old implementation.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50303705337",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T13:30:20Z"
+        }
+      ],
       "expected_result": "Unscannable staged entries abort the commit with a clear error; regular files are still scanned for secrets; tests pass.",
       "goal_id": "goal-improvement",
       "id": "task_f27c89af332e47bb",
       "idempotency_key": "plan:7a360a6e59e2ae5a26300726",
       "last_error": null,
-      "last_updated": "2026-12-18T13:22:58Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T13:30:20Z",
+      "lock_expires_at": "2026-12-18T13:45:20Z",
+      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "git",
@@ -7557,5 +7573,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:30:18Z"
+  "updated_at": "2026-12-18T13:30:21Z"
 }
