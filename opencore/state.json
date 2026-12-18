@@ -499,12 +499,15 @@
       "version": 35
     },
     "task_c19ce46c275f4dec": {
-      "created_at": "2026-12-18T02:40:54Z",
+      "created_at": "2026-12-18T02:42:13Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-18-1-continuous-50210401995"
+        "shift_run_id": "shift-2026-12-18-1-continuous-50210401995",
+        "stage": "completed",
+        "task_id": "task_c19ce46c275f4dec",
+        "version": 37
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_c19ce46c275f4dec",
       "version": 37
     },
@@ -3925,7 +3928,7 @@
       ]
     }
   ],
-  "revision": 549,
+  "revision": 550,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6192,12 +6195,15 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T02:40:54Z",
+        "created_at": "2026-12-18T02:42:13Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-18-1-continuous-50210401995"
+          "shift_run_id": "shift-2026-12-18-1-continuous-50210401995",
+          "stage": "completed",
+          "task_id": "task_c19ce46c275f4dec",
+          "version": 37
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_c19ce46c275f4dec",
         "version": 37
       },
@@ -6216,7 +6222,7 @@
       "id": "task_c19ce46c275f4dec",
       "idempotency_key": "plan:9c121ddd6b2b5fbbb0271555",
       "last_error": null,
-      "last_updated": "2026-12-18T02:40:54Z",
+      "last_updated": "2026-12-18T02:42:13Z",
       "lock_expires_at": "2026-12-18T02:55:51Z",
       "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
       "max_attempts": 3,
@@ -6620,5 +6626,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:40:54Z"
+  "updated_at": "2026-12-18T02:42:13Z"
 }
