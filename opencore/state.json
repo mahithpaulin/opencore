@@ -2884,6 +2884,19 @@
       "source": "task:task_f27c89af332e47bb",
       "updated_at": "2026-12-18T13:31:35Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Pre-existing uncommitted changes in agent/domain.py, agent/engine.py, agent/github/service.py (subprocess_environment refactor), agent/inbox.py, agent/memory/git.py, agent/security.py, and untracked agent/workspace.py, tests/test_security.py, tests/test_workspace.py were preserved untouched.",
+      "content_hash": "318be47f9dc31e132a1d16e08e73ffd04940057c4048b57d3944d5c35c600811",
+      "created_at": "2026-12-18T13:31:38Z",
+      "expires_at": "2027-12-18T13:31:38Z",
+      "id": "memory_5eb68cc3e51c446e",
+      "metadata": {},
+      "source": "task:task_f27c89af332e47bb",
+      "updated_at": "2026-12-18T13:31:38Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4505,7 +4518,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 635,
+  "revision": 636,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7600,5 +7613,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:31:36Z"
+  "updated_at": "2026-12-18T13:31:39Z"
 }
