@@ -4110,6 +4110,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 4 had errors"
+    },
+    {
+      "body": "TaskService.recover_expired now treats missing or malformed lock_expires_at values on IN_PROGRESS tasks as expired, applying the existing attempt/max_attempts recovery policy and clearing ownership. Added focused tests for missing and malformed lease timestamps covering PENDING and FAILED outcomes.",
+      "created_at": "2026-12-18T23:18:16Z",
+      "delivered_to": [],
+      "id": "notification_82d72830a4c64c37",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Recover IN_PROGRESS tasks with missing or malformed lease expiry"
     }
   ],
   "reports": [
@@ -5539,7 +5548,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 766,
+  "revision": 767,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9289,5 +9298,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:18:11Z"
+  "updated_at": "2026-12-18T23:18:16Z"
 }
