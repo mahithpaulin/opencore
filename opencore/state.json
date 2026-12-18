@@ -3416,6 +3416,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Fail closed on unscannable staged files before committing"
+    },
+    {
+      "body": "Hardened durable state writes against corrupt backups, empty-200 Supabase CAS misses, and invalid task statuses. Added regression tests and verified the full suite passes (47 passed).",
+      "created_at": "2026-12-18T13:33:11Z",
+      "delivered_to": [],
+      "id": "notification_651529ef717b447f",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Harden durable state writes against corrupt backups and CAS edge cases"
     }
   ],
   "reports": [
@@ -4576,7 +4585,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 644,
+  "revision": 645,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7703,5 +7712,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:33:07Z"
+  "updated_at": "2026-12-18T13:33:11Z"
 }
