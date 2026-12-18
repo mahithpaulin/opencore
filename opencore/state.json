@@ -4109,9 +4109,119 @@
         "task_bcd0f3e5b4a14c07",
         "task_f49415b738404242"
       ]
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-18T02:54:35Z",
+      "errors": [
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md"
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 13,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14074,
+          "output": 120,
+          "reasoning": 104
+        },
+        "task:task_3570e0ff07c64962": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5881,
+          "output": 125,
+          "reasoning": 12
+        },
+        "task:task_48326457038541bd": {},
+        "task:task_8cbef846d4f242ab": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1101,
+          "output": 115,
+          "reasoning": 12
+        },
+        "task:task_a558646dd88346dc": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5816,
+          "output": 85,
+          "reasoning": 17
+        },
+        "task:task_c19ce46c275f4dec": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5857,
+          "output": 108,
+          "reasoning": 15
+        },
+        "task:task_f3f3be89bfed4dfa": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5823,
+          "output": 80,
+          "reasoning": 118
+        }
+      },
+      "next_shift_plan": [
+        "First address unfinished research task task_48326457038541bd by verifying OpenCode CLI non-interactive JSON/error behavior from the installed CLI or reliable primary documentation, recording only sources actually observed and preserving the research artifact.",
+        "Execute the Supabase state creation conflict fix and its transport tests before other work because it risks duplicate durable mutations on the first write.",
+        "Then repair LocalStateStore corrupt-backup rotation, sanitize GitHub child-process environments, make verification workspace-aware and fail closed, and harden staged-file scanning.",
+        "Record test commands and results in task checkpoints, and do not mark any task verified unless the configured pytest verification actually passes."
+      ],
+      "path": "reports/shift-2026-12-18-1-continuous-50210401995.md",
+      "remaining_tasks": [
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-18-1-continuous-50210401995",
+      "started_at": "2026-12-18T02:34:44Z",
+      "tasks_attempted": [
+        "task_3570e0ff07c64962",
+        "task_48326457038541bd",
+        "task_8cbef846d4f242ab",
+        "task_a558646dd88346dc",
+        "task_c19ce46c275f4dec",
+        "task_f3f3be89bfed4dfa"
+      ],
+      "tasks_completed": [
+        "task_3570e0ff07c64962",
+        "task_8cbef846d4f242ab",
+        "task_a558646dd88346dc",
+        "task_c19ce46c275f4dec",
+        "task_f3f3be89bfed4dfa"
+      ]
     }
   ],
-  "revision": 582,
+  "revision": 583,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4483,16 +4593,36 @@
     },
     "shift-2026-12-18-1-continuous-50210401995": {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_3570e0ff07c64962",
+        "task_8cbef846d4f242ab",
+        "task_a558646dd88346dc",
+        "task_c19ce46c275f4dec",
+        "task_f3f3be89bfed4dfa"
+      ],
+      "ended_at": "2026-12-18T02:54:35Z",
+      "errors": [
+        "Research OpenCode CLI non-interactive JSON output and error contracts: opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-18-1-continuous-50210401995",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "First address unfinished research task task_48326457038541bd by verifying OpenCode CLI non-interactive JSON/error behavior from the installed CLI or reliable primary documentation, recording only sources actually observed and preserving the research artifact.",
+        "Execute the Supabase state creation conflict fix and its transport tests before other work because it risks duplicate durable mutations on the first write.",
+        "Then repair LocalStateStore corrupt-backup rotation, sanitize GitHub child-process environments, make verification workspace-aware and fail closed, and harden staged-file scanning.",
+        "Record test commands and results in task checkpoints, and do not mark any task verified unless the configured pytest verification actually passes."
+      ],
+      "planned_tasks": [
+        "task_3570e0ff07c64962",
+        "task_48326457038541bd",
+        "task_8cbef846d4f242ab",
+        "task_a558646dd88346dc",
+        "task_c19ce46c275f4dec",
+        "task_f3f3be89bfed4dfa"
+      ],
       "report_path": null,
       "started_at": "2026-12-18T02:34:44Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -6896,5 +7026,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:54:33Z"
+  "updated_at": "2026-12-18T02:54:37Z"
 }
