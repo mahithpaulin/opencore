@@ -3205,6 +3205,19 @@
       "source": "task:task_c6bce5d829614ffb",
       "updated_at": "2026-12-18T15:45:59Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "A shared allowlist helper now preserves only PATH/HOME/LANG/LC_*/TMP*/TZ/PWD/OLDPWD/SHELL/TERM/USER/LOGNAME plus GH_TOKEN for gh/git; GITHUB_TOKEN is converted to GH_TOKEN and not forwarded.",
+      "content_hash": "2f9a13e0f271187215334761ccde199ce0c33706953a3a938ea68f57735244a2",
+      "created_at": "2026-12-18T15:46:01Z",
+      "expires_at": "2027-12-18T15:46:01Z",
+      "id": "memory_9c7e837cc8094bd8",
+      "metadata": {},
+      "source": "task:task_c6bce5d829614ffb",
+      "updated_at": "2026-12-18T15:46:01Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5002,7 +5015,7 @@
       ]
     }
   ],
-  "revision": 697,
+  "revision": 698,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8439,5 +8452,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:46:00Z"
+  "updated_at": "2026-12-18T15:46:03Z"
 }
