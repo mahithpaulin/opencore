@@ -3179,6 +3179,19 @@
       "source": "task:task_339d55fcb17c4844",
       "updated_at": "2026-12-18T15:41:21Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitHubService._environment, inbox._run_gh, and GitHubContentsAPI._environment previously copied the entire process environment, so SUPABASE_SERVICE_ROLE_KEY and OPENCODE_API_KEY leaked to gh/git child processes.",
+      "content_hash": "5995169d68c10944ecf4a33a0ac19873924e63cc422df373c570e3b2c959d113",
+      "created_at": "2026-12-18T15:45:56Z",
+      "expires_at": "2027-12-18T15:45:56Z",
+      "id": "memory_2e7155094a27428c",
+      "metadata": {},
+      "source": "task:task_c6bce5d829614ffb",
+      "updated_at": "2026-12-18T15:45:56Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4976,7 +4989,7 @@
       ]
     }
   ],
-  "revision": 695,
+  "revision": 696,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8413,5 +8426,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:45:54Z"
+  "updated_at": "2026-12-18T15:45:57Z"
 }
