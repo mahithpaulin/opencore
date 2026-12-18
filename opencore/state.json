@@ -3883,6 +3883,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Restore durable state backup and Supabase CAS correctness"
+    },
+    {
+      "body": "Validated TaskService.update_status against TASK_STATUSES before entering the durable mutation, so unknown statuses raise ValueError without incrementing revision or persisting corrupt state. Added regression tests confirming invalid statuses are rejected, the state on disk remains loadable with the original status, and valid transitions still work. Full suite passes (58 passed).",
+      "created_at": "2026-12-18T15:50:02Z",
+      "delivered_to": [],
+      "id": "notification_ecb06f5a91004efa",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Validate task status updates before durable persistence"
     }
   ],
   "reports": [
@@ -5165,7 +5174,7 @@
       ]
     }
   ],
-  "revision": 720,
+  "revision": 721,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8672,5 +8681,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:49:58Z"
+  "updated_at": "2026-12-18T15:50:03Z"
 }
