@@ -474,14 +474,14 @@
       "version": 22
     },
     "task_b572b6d1b0654f0a": {
-      "created_at": "2026-12-18T13:33:13Z",
+      "created_at": "2026-12-18T13:33:16Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-18-3-continuous-50303705337"
+        "shift_run_id": "shift-2026-12-18-3-continuous-50303705337"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_b572b6d1b0654f0a",
-      "version": 1
+      "version": 41
     },
     "task_b5dd47e861af4cbf": {
       "created_at": "2026-12-17T23:25:34Z",
@@ -4585,7 +4585,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 646,
+  "revision": 647,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6876,14 +6876,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T13:33:13Z",
+        "created_at": "2026-12-18T13:33:16Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-18-3-continuous-50303705337"
+          "shift_run_id": "shift-2026-12-18-3-continuous-50303705337"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_b572b6d1b0654f0a",
-        "version": 1
+        "version": 41
       },
       "created_at": "2026-12-18T13:23:04Z",
       "description": "Model output is persisted with almost no size limits: `_save_result` truncates summary to 6000 characters but not findings, sources, or verification; it passes `structured['checkpoint']` straight to `TaskService.checkpoint`; and `MemoryService.remember` stores unbounded content. The planner prompt also embeds up to 30 task checkpoints, so one large result can bloat durable state and subsequent prompts. Add explicit deterministic bounds, for example checkpoint JSON at most 16 KB, each finding at most 2 KB with at most 20 findings, sources and verification at most 50 entries, and memory content at most 8 KB. Truncate or reject before persistence, and preserve the existing rule that checkpoint data must be a dict. Add tests that an oversized checkpoint is bounded in stored state, oversized findings and memory are truncated or rejected, and a normal result is unchanged. Memory claims tasks 7a6be216 and cc6ea6f9 completed, but HEAD has no such bounds.",
@@ -6900,7 +6900,7 @@
       "id": "task_b572b6d1b0654f0a",
       "idempotency_key": "plan:8741a066f1594b38535099d1",
       "last_error": null,
-      "last_updated": "2026-12-18T13:33:13Z",
+      "last_updated": "2026-12-18T13:33:16Z",
       "lock_expires_at": "2026-12-18T13:48:13Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
       "max_attempts": 3,
@@ -7728,5 +7728,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:33:13Z"
+  "updated_at": "2026-12-18T13:33:16Z"
 }
