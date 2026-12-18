@@ -3138,6 +3138,19 @@
       "source": "task:task_339d55fcb17c4844",
       "updated_at": "2026-12-18T15:41:16Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Verified full test suite passes (31 passed) including tests/test_workspace.py, and verified the exact bootstrap patch restores all changed files into a fresh clone of HEAD dc938cd.",
+      "content_hash": "54c7ca5bea0c4e1a0fbd4cee01e08312e67cd3dc7aeb7702d8e991daad31661d",
+      "created_at": "2026-12-18T15:41:18Z",
+      "expires_at": "2027-12-18T15:41:18Z",
+      "id": "memory_bb0ddbda740c44a9",
+      "metadata": {},
+      "source": "task:task_339d55fcb17c4844",
+      "updated_at": "2026-12-18T15:41:18Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4926,7 +4939,7 @@
       ]
     }
   ],
-  "revision": 685,
+  "revision": 686,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8305,5 +8318,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:41:17Z"
+  "updated_at": "2026-12-18T15:41:19Z"
 }
