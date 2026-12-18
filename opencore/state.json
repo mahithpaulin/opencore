@@ -4887,7 +4887,7 @@
       ]
     }
   ],
-  "revision": 681,
+  "revision": 682,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5941,6 +5941,12 @@
           "owner": "shift-2026-12-18-3-continuous-50327128946",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T15:32:39Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Implemented bounded, binary-safe workspace diff persistence. AgentState now stores a nullable base64 workspace_patch; agent/workspace.py captures tracked, untracked, deleted, and binary changes via a temporary git index with size limits, validates patches before applying only to clean trees, and rejects oversized/malformed patches without modifying state or workspace. ShiftEngine restores persisted patches at shift start when clean and captures workspace state after each task and at shift end, logging rejections without overwriting stored patches. Added tests covering round-trip, binary safety, clean trees, size limits, rejected patches, engine restore/capture, and oversized-capture state preservation. The task's compressed bootstrap diff is persisted in findings for next-shift recovery because the running engine predates this fix.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T15:41:09Z"
         }
       ],
       "expected_result": "Workspace changes are captured and restored across fresh runners with bounded size and tests covering round-trip, rejection, and bootstrap recovery.",
@@ -5948,16 +5954,16 @@
       "id": "task_339d55fcb17c4844",
       "idempotency_key": "plan:901c6bb39890823242cd18c5",
       "last_error": null,
-      "last_updated": "2026-12-18T15:41:05Z",
-      "lock_expires_at": "2026-12-18T15:47:39Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
+      "last_updated": "2026-12-18T15:41:09Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 98,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Implemented bounded, binary-safe workspace diff persistence. AgentState now stores a nullable base64 workspace_patch; agent/workspace.py captures tracked, untracked, deleted, and binary changes via a temporary git index with size limits, validates patches before applying only to clean trees, and rejects oversized/malformed patches without modifying state or workspace. ShiftEngine restores persisted patches at shift start when clean and captures workspace state after each task and at shift end, logging rejections without overwriting stored patches. Added tests covering round-trip, binary safety, clean trees, size limits, rejected patches, engine restore/capture, and oversized-capture state preservation. The task's compressed bootstrap diff is persisted in findings for next-shift recovery because the running engine predates this fix.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore",
         "durability",
@@ -8260,5 +8266,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:41:05Z"
+  "updated_at": "2026-12-18T15:41:09Z"
 }
