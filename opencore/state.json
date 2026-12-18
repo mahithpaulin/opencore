@@ -3356,6 +3356,19 @@
       "source": "task:task_1e811573a7034708",
       "updated_at": "2026-12-18T15:49:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitHubService._scan_staged_files previously skipped missing/non-regular/oversized staged paths and ignored OSError/UnicodeError during reads, allowing unscannable changes to be committed.",
+      "content_hash": "5fb4ba6f6b162e5cd8d75f009e992492c25938b424cda2c264b1880dfcb44aa5",
+      "created_at": "2026-12-18T15:51:30Z",
+      "expires_at": "2027-12-18T15:51:30Z",
+      "id": "memory_de90c65345814acd",
+      "metadata": {},
+      "source": "task:task_3148d58e0e7b4f1d",
+      "updated_at": "2026-12-18T15:51:30Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5180,7 +5193,7 @@
       ]
     }
   ],
-  "revision": 725,
+  "revision": 726,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8705,5 +8718,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:51:29Z"
+  "updated_at": "2026-12-18T15:51:33Z"
 }
