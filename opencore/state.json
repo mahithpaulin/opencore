@@ -146,20 +146,14 @@
       "version": 17
     },
     "task_48326457038541bd": {
-      "created_at": "2026-12-17T23:48:30Z",
+      "created_at": "2026-12-18T02:49:03Z",
       "data": {
-        "artifact": "docs/research/opencode-cli-2-5-1-json-contract.md",
-        "attempt": 2,
-        "code_edits": false,
-        "raw_github_fetch_repeated": false,
-        "shift_run_id": "shift-2026-12-17-4-continuous-50181825756",
-        "stage": "completed",
-        "task_id": "task_48326457038541bd",
-        "verified": true
+        "attempt": 3,
+        "owner": "shift-2026-12-18-1-continuous-50210401995"
       },
-      "stage": "model-result",
+      "stage": "claimed",
       "task_id": "task_48326457038541bd",
-      "version": 35
+      "version": 1
     },
     "task_5078056602694397": {
       "created_at": "2026-12-15T10:37:52Z",
@@ -4117,7 +4111,7 @@
       ]
     }
   ],
-  "revision": 578,
+  "revision": 579,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5035,23 +5029,17 @@
       "title": "Diagnose and mitigate external_directory task failures"
     },
     "task_48326457038541bd": {
-      "attempts": 2,
+      "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-17T23:48:30Z",
+        "created_at": "2026-12-18T02:49:03Z",
         "data": {
-          "artifact": "docs/research/opencode-cli-2-5-1-json-contract.md",
-          "attempt": 2,
-          "code_edits": false,
-          "raw_github_fetch_repeated": false,
-          "shift_run_id": "shift-2026-12-17-4-continuous-50181825756",
-          "stage": "completed",
-          "task_id": "task_48326457038541bd",
-          "verified": true
+          "attempt": 3,
+          "owner": "shift-2026-12-18-1-continuous-50210401995"
         },
-        "stage": "model-result",
+        "stage": "claimed",
         "task_id": "task_48326457038541bd",
-        "version": 35
+        "version": 1
       },
       "created_at": "2026-12-17T15:42:21Z",
       "description": "Resume the interrupted CLI contract research without repeating the inaccessible raw.githubusercontent.com fetch. Inspect the pinned @opencode/cli@2.5.1 help/package or other accessible documentation, document the JSON event/output shapes and error/exit behavior relevant to RuntimeOpenCode, and mark anything unverifiable as a hypothesis instead of guessing.",
@@ -5077,6 +5065,12 @@
           "error": "configured verification failed",
           "status": "FAILED",
           "timestamp": "2026-12-17T23:48:34Z"
+        },
+        {
+          "attempt": 3,
+          "owner": "shift-2026-12-18-1-continuous-50210401995",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T02:49:02Z"
         }
       ],
       "expected_result": "A durable research note containing verified CLI flags, JSON output/error semantics, and cited sources, with unresolved points explicitly marked unverified and no speculative code edits.",
@@ -5084,16 +5078,16 @@
       "id": "task_48326457038541bd",
       "idempotency_key": "plan:9a819d00eeffb2a10f688426",
       "last_error": "configured verification failed",
-      "last_updated": "2026-12-17T23:48:34Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T02:49:02Z",
+      "lock_expires_at": "2026-12-18T03:04:02Z",
+      "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 58,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-17T23:50:34Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "research",
         "opencode",
@@ -6897,5 +6891,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:49:01Z"
+  "updated_at": "2026-12-18T02:49:03Z"
 }
