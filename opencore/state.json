@@ -5388,9 +5388,47 @@
         "task_51534c6fee2c4225",
         "task_c6bce5d829614ffb"
       ]
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-18T19:58:54Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797623930047,\"sessionID\":\"ses_d7543a74fffe76QxzizCYJvlkD\",\"part\":{\"id\":\"prt_28abc5cbf0015z0CnGcLPaXTvT\",\"sessionID\":\"ses_d7543a74fffe76QxzizCYJvlkD\",\"messageID\":\"msg_28abc5bb20010C2LVPQGm04X62\",\"type\":\"step-start\",\"snapshot\":\"060bdd6f632e3a20ee3e158fbf644102c8ffe..."
+      ],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-18-4-continuous-50376742944.md",
+      "remaining_tasks": [
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-18-4-continuous-50376742944",
+      "started_at": "2026-12-18T19:58:12Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 744,
+  "revision": 745,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5879,15 +5917,17 @@
     "shift-2026-12-18-4-continuous-50376742944": {
       "actual_shift": 4,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-18T19:58:54Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797623930047,\"sessionID\":\"ses_d7543a74fffe76QxzizCYJvlkD\",\"part\":{\"id\":\"prt_28abc5cbf0015z0CnGcLPaXTvT\",\"sessionID\":\"ses_d7543a74fffe76QxzizCYJvlkD\",\"messageID\":\"msg_28abc5bb20010C2LVPQGm04X62\",\"type\":\"step-start\",\"snapshot\":\"060bdd6f632e3a20ee3e158fbf644102c8ffe..."
+      ],
       "expected_shift": 4,
       "id": "shift-2026-12-18-4-continuous-50376742944",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-18T19:58:12Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -8948,5 +8988,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T19:58:53Z"
+  "updated_at": "2026-12-18T19:58:56Z"
 }
