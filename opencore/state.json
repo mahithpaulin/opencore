@@ -3515,6 +3515,19 @@
       "source": "task:task_3148d58e0e7b4f1d",
       "updated_at": "2026-12-18T15:51:40Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "recover_expired previously skipped IN_PROGRESS tasks whenever _parse(lock_expires_at) returned None (missing or unparsable), stranding them permanently.",
+      "content_hash": "1ca4856914846512026f50f4c4a373ca7bfd5c9b9943ae4928a5ba8a9aea0df3",
+      "created_at": "2026-12-18T23:18:07Z",
+      "expires_at": "2027-12-18T23:18:07Z",
+      "id": "memory_bfd5a379ee564a24",
+      "metadata": {},
+      "source": "task:task_94fe6b31a6b84664",
+      "updated_at": "2026-12-18T23:18:07Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5513,7 +5526,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 764,
+  "revision": 765,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9263,5 +9276,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:18:06Z"
+  "updated_at": "2026-12-18T23:18:08Z"
 }
