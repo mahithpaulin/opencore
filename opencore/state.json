@@ -380,6 +380,16 @@
       "task_id": "task_9f4913af4d334d8e",
       "version": 33
     },
+    "task_a558646dd88346dc": {
+      "created_at": "2026-12-18T02:38:58Z",
+      "data": {
+        "description": "GitHubService._scan_staged_files silently skips staged files larger than 2 MB, non-regular files, and files that fail UTF-8 decoding before committing and optionally pushing. A staged binary or oversized file could therefore carry secrets past the safety scan. Make the scan fail closed for non-inspectable staged content, or scan bytes/streamed chunks safely, and report the path without exposing file contents. Add tests proving normal text passes while oversized or undecodable staged files block commit.",
+        "expected_result": "No staged file can be committed or pushed while uninspected by the secret scan; tests cover normal, oversized, and binary cases."
+      },
+      "stage": "created",
+      "task_id": "task_a558646dd88346dc",
+      "version": 1
+    },
     "task_ab66897768264b10": {
       "created_at": "2026-12-17T20:26:18Z",
       "data": {
@@ -3876,7 +3886,7 @@
       ]
     }
   ],
-  "revision": 539,
+  "revision": 540,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5728,6 +5738,36 @@
       ],
       "title": "Bound repository observations as valid JSON before planner injection"
     },
+    "task_a558646dd88346dc": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-18T02:38:58Z",
+      "description": "GitHubService._scan_staged_files silently skips staged files larger than 2 MB, non-regular files, and files that fail UTF-8 decoding before committing and optionally pushing. A staged binary or oversized file could therefore carry secrets past the safety scan. Make the scan fail closed for non-inspectable staged content, or scan bytes/streamed chunks safely, and report the path without exposing file contents. Add tests proving normal text passes while oversized or undecodable staged files block commit.",
+      "execution_history": [],
+      "expected_result": "No staged file can be committed or pushed while uninspected by the secret scan; tests cover normal, oversized, and binary cases.",
+      "goal_id": "goal-operational",
+      "id": "task_a558646dd88346dc",
+      "idempotency_key": "plan:39969fc6b2a6d4b18dc37bb1",
+      "last_error": null,
+      "last_updated": "2026-12-18T02:38:58Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 74,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "security",
+        "github",
+        "pull-request",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Fail closed when staged changes include unscannable files"
+    },
     "task_ab66897768264b10": {
       "attempts": 1,
       "branch": null,
@@ -6499,5 +6539,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:38:54Z"
+  "updated_at": "2026-12-18T02:38:58Z"
 }
