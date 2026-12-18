@@ -4961,7 +4961,7 @@
       ]
     }
   ],
-  "revision": 690,
+  "revision": 691,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5853,23 +5853,28 @@
           "owner": "shift-2026-12-18-3-continuous-50327128946",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T15:41:28Z"
+        },
+        {
+          "error": "opencode model failure: Permission denied: external_directory",
+          "status": "FAILED",
+          "timestamp": "2026-12-18T15:43:35Z"
         }
       ],
       "expected_result": "prepare_pull_request refuses to commit when any staged file cannot be scanned, with tests demonstrating each fail-closed condition and normal secret detection.",
       "goal_id": "goal-improvement",
       "id": "task_3148d58e0e7b4f1d",
       "idempotency_key": "plan:958a981125df1d28b75867e5",
-      "last_error": null,
-      "last_updated": "2026-12-18T15:41:32Z",
-      "lock_expires_at": "2026-12-18T15:56:28Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
+      "last_error": "opencode model failure: Permission denied: external_directory",
+      "last_updated": "2026-12-18T15:43:35Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 94,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-18T15:44:35Z",
+      "status": "PENDING",
       "tags": [
         "repo:mahithpaulin/opencore",
         "security",
@@ -8356,5 +8361,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:41:32Z"
+  "updated_at": "2026-12-18T15:43:35Z"
 }
