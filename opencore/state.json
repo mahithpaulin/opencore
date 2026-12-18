@@ -637,14 +637,14 @@
       "version": 24
     },
     "task_c6bce5d829614ffb": {
-      "created_at": "2026-12-18T15:43:37Z",
+      "created_at": "2026-12-18T15:43:40Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-18-3-continuous-50327128946"
+        "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_c6bce5d829614ffb",
-      "version": 1
+      "version": 43
     },
     "task_cae4e61f9af94600": {
       "created_at": "2026-12-16T15:52:50Z",
@@ -4961,7 +4961,7 @@
       ]
     }
   ],
-  "revision": 692,
+  "revision": 693,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7886,14 +7886,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T15:43:37Z",
+        "created_at": "2026-12-18T15:43:40Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-18-3-continuous-50327128946"
+          "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_c6bce5d829614ffb",
-        "version": 1
+        "version": 43
       },
       "created_at": "2026-12-18T15:32:31Z",
       "description": "GitHubService._environment, inbox._run_gh, and GitHubContentsAPI._environment copy the entire process environment, and engine verification runs subprocesses with inherited credentials. Add a shared minimal environment allowlist helper that preserves only required process basics plus GH_TOKEN for gh calls and the configured OpenCode credential where needed; apply it to GitHub service, inbox gh calls, git state store gh calls, and verification subprocesses. Ensure known controller secrets such as SUPABASE_SERVICE_ROLE_KEY and OPENCODE_API_KEY are never passed to gh or verification commands. Add tests asserting allowlisted variables are preserved and unrelated secrets are removed.",
@@ -7910,7 +7910,7 @@
       "id": "task_c6bce5d829614ffb",
       "idempotency_key": "plan:c9c964e49be29d18bb9924cd",
       "last_error": null,
-      "last_updated": "2026-12-18T15:43:37Z",
+      "last_updated": "2026-12-18T15:43:40Z",
       "lock_expires_at": "2026-12-18T15:58:37Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
       "max_attempts": 3,
@@ -8377,5 +8377,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:43:37Z"
+  "updated_at": "2026-12-18T15:43:40Z"
 }
