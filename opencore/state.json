@@ -637,12 +637,27 @@
       "version": 24
     },
     "task_c6bce5d829614ffb": {
-      "created_at": "2026-12-18T15:43:40Z",
+      "created_at": "2026-12-18T15:45:49Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
+        "created_at": "2026-12-18T15:45:27Z",
+        "data": {
+          "attempt": 1,
+          "changed_files": [
+            "agent/environment.py",
+            "agent/github/service.py",
+            "agent/inbox.py",
+            "agent/memory/git.py",
+            "agent/engine.py",
+            "tests/test_environment.py"
+          ],
+          "shift_run_id": "shift-2026-12-18-3-continuous-50327128946",
+          "verification": "47 passed; minimal-env verification command passed"
+        },
+        "stage": "completed",
+        "task_id": "task_c6bce5d829614ffb",
+        "version": 44
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_c6bce5d829614ffb",
       "version": 43
     },
@@ -4961,7 +4976,7 @@
       ]
     }
   ],
-  "revision": 693,
+  "revision": 694,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7886,12 +7901,27 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T15:43:40Z",
+        "created_at": "2026-12-18T15:45:49Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
+          "created_at": "2026-12-18T15:45:27Z",
+          "data": {
+            "attempt": 1,
+            "changed_files": [
+              "agent/environment.py",
+              "agent/github/service.py",
+              "agent/inbox.py",
+              "agent/memory/git.py",
+              "agent/engine.py",
+              "tests/test_environment.py"
+            ],
+            "shift_run_id": "shift-2026-12-18-3-continuous-50327128946",
+            "verification": "47 passed; minimal-env verification command passed"
+          },
+          "stage": "completed",
+          "task_id": "task_c6bce5d829614ffb",
+          "version": 44
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_c6bce5d829614ffb",
         "version": 43
       },
@@ -7910,7 +7940,7 @@
       "id": "task_c6bce5d829614ffb",
       "idempotency_key": "plan:c9c964e49be29d18bb9924cd",
       "last_error": null,
-      "last_updated": "2026-12-18T15:43:40Z",
+      "last_updated": "2026-12-18T15:45:49Z",
       "lock_expires_at": "2026-12-18T15:58:37Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
       "max_attempts": 3,
@@ -8377,5 +8407,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:43:40Z"
+  "updated_at": "2026-12-18T15:45:49Z"
 }
