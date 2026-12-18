@@ -3635,6 +3635,19 @@
       "source": "task:task_b240a32bb28a4fee",
       "updated_at": "2026-12-18T23:20:16Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "request_from_issue did not reject issue payloads containing a pull_request key, even though list_labeled_issues filtered them elsewhere.",
+      "content_hash": "80eceee75a846fc678c16fda6411ba45ad8b423ffa96a91692fe3c381f6ae1aa",
+      "created_at": "2026-12-18T23:20:19Z",
+      "expires_at": "2027-12-18T23:20:19Z",
+      "id": "memory_8de56c1081fc4de6",
+      "metadata": {},
+      "source": "task:task_b240a32bb28a4fee",
+      "updated_at": "2026-12-18T23:20:19Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5651,7 +5664,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 782,
+  "revision": 783,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9461,5 +9474,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:20:17Z"
+  "updated_at": "2026-12-18T23:20:20Z"
 }
