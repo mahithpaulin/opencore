@@ -3696,6 +3696,19 @@
       "source": "task:task_9f5ca7f4aa884f36",
       "updated_at": "2026-12-18T23:24:07Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing TITLE_LIMIT behavior and 200-character explicit title cap were preserved while aligning first-line and title sanitization.",
+      "content_hash": "d84ab38c176cd37444da35364364619abe81db0aecfc02333becb3f127fa8532",
+      "created_at": "2026-12-18T23:24:09Z",
+      "expires_at": "2027-12-18T23:24:09Z",
+      "id": "memory_cb70a136355a4a58",
+      "metadata": {},
+      "source": "task:task_9f5ca7f4aa884f36",
+      "updated_at": "2026-12-18T23:24:09Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5721,7 +5734,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 791,
+  "revision": 792,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9562,5 +9575,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:24:08Z"
+  "updated_at": "2026-12-18T23:24:11Z"
 }
