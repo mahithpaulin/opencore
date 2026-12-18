@@ -4537,7 +4537,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 640,
+  "revision": 641,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5310,6 +5310,12 @@
           "owner": "shift-2026-12-18-3-continuous-50303705337",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T13:31:45Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened durable state writes against corrupt backups, empty-200 Supabase CAS misses, and invalid task statuses. Added regression tests and verified the full suite passes (47 passed).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T13:33:01Z"
         }
       ],
       "expected_result": "Corrupt-state recovery preserves a valid backup; empty-200 CAS misses retry; invalid task statuses are rejected before persistence; regression tests pass.",
@@ -5317,16 +5323,16 @@
       "id": "task_2f70cec2d0fe485b",
       "idempotency_key": "plan:474a0b7145544d9c31dc59dd",
       "last_error": null,
-      "last_updated": "2026-12-18T13:32:57Z",
-      "lock_expires_at": "2026-12-18T13:46:45Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
+      "last_updated": "2026-12-18T13:33:01Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened durable state writes against corrupt backups, empty-200 Supabase CAS misses, and invalid task statuses. Added regression tests and verified the full suite passes (47 passed).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "durability",
@@ -7658,5 +7664,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:32:57Z"
+  "updated_at": "2026-12-18T13:33:01Z"
 }
