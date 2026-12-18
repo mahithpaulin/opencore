@@ -3395,6 +3395,19 @@
       "source": "task:task_3148d58e0e7b4f1d",
       "updated_at": "2026-12-18T15:51:38Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Unrelated pre-existing dirty workspace changes from earlier tasks were left untouched.",
+      "content_hash": "bf3d3bacecd0372dd17359f6c7134cb1ed7befed3d7ebfc03a35133ed1095de4",
+      "created_at": "2026-12-18T15:51:40Z",
+      "expires_at": "2027-12-18T15:51:40Z",
+      "id": "memory_ddb3e366111a4233",
+      "metadata": {},
+      "source": "task:task_3148d58e0e7b4f1d",
+      "updated_at": "2026-12-18T15:51:40Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5219,7 +5232,7 @@
       ]
     }
   ],
-  "revision": 728,
+  "revision": 729,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8744,5 +8757,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:51:39Z"
+  "updated_at": "2026-12-18T15:51:41Z"
 }
