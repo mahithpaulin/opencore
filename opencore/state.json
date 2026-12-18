@@ -3125,6 +3125,19 @@
       "source": "task:task_339d55fcb17c4844",
       "updated_at": "2026-12-18T15:41:13Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine restores durable workspace_patch at shift start only when the working tree is clean, and captures after every task completion/failure and at shift end; capture rejections record errors and events without replacing the stored patch.",
+      "content_hash": "87b65b3715288f9dd3e329164bf913fe39bda96110bd0bc9e3c9ed772298ff33",
+      "created_at": "2026-12-18T15:41:16Z",
+      "expires_at": "2027-12-18T15:41:16Z",
+      "id": "memory_1b8c08168ec9473d",
+      "metadata": {},
+      "source": "task:task_339d55fcb17c4844",
+      "updated_at": "2026-12-18T15:41:16Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4913,7 +4926,7 @@
       ]
     }
   ],
-  "revision": 684,
+  "revision": 685,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8292,5 +8305,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:41:14Z"
+  "updated_at": "2026-12-18T15:41:17Z"
 }
