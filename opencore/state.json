@@ -273,12 +273,15 @@
       "version": 33
     },
     "task_6f54dcdfc3df4f5b": {
-      "created_at": "2026-12-18T13:34:56Z",
+      "created_at": "2026-12-18T13:35:44Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-18-3-continuous-50303705337"
+        "created_at": "2026-12-18T13:34:56Z",
+        "shift_run_id": "shift-2026-12-18-3-continuous-50303705337",
+        "stage": "completed",
+        "task_id": "task_6f54dcdfc3df4f5b"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_6f54dcdfc3df4f5b",
       "version": 41
     },
@@ -4591,7 +4594,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 652,
+  "revision": 653,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6148,12 +6151,15 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T13:34:56Z",
+        "created_at": "2026-12-18T13:35:44Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-18-3-continuous-50303705337"
+          "created_at": "2026-12-18T13:34:56Z",
+          "shift_run_id": "shift-2026-12-18-3-continuous-50303705337",
+          "stage": "completed",
+          "task_id": "task_6f54dcdfc3df4f5b"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_6f54dcdfc3df4f5b",
         "version": 41
       },
@@ -6172,7 +6178,7 @@
       "id": "task_6f54dcdfc3df4f5b",
       "idempotency_key": "machine-request:dispatch-workflow_dispatch-50303647086",
       "last_error": null,
-      "last_updated": "2026-12-18T13:34:56Z",
+      "last_updated": "2026-12-18T13:35:44Z",
       "lock_expires_at": "2026-12-18T13:49:54Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
       "max_attempts": 2,
@@ -7753,5 +7759,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:34:56Z"
+  "updated_at": "2026-12-18T13:35:44Z"
 }
