@@ -67,14 +67,14 @@
       "version": 28
     },
     "task_1e811573a7034708": {
-      "created_at": "2026-12-18T15:49:11Z",
+      "created_at": "2026-12-18T15:49:14Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-18-3-continuous-50327128946"
+        "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_1e811573a7034708",
-      "version": 1
+      "version": 43
     },
     "task_2507092a1aea4201": {
       "created_at": "2026-12-17T20:23:33Z",
@@ -5119,7 +5119,7 @@
       ]
     }
   ],
-  "revision": 714,
+  "revision": 715,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5836,14 +5836,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T15:49:11Z",
+        "created_at": "2026-12-18T15:49:14Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-18-3-continuous-50327128946"
+          "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_1e811573a7034708",
-        "version": 1
+        "version": 43
       },
       "created_at": "2026-12-18T15:32:37Z",
       "description": "TaskService.update_status assigns any uppercased string directly, bypassing Task.__post_init__ status validation and allowing invalid statuses to corrupt persisted state so later loads fail. Validate status against TASK_STATUSES before mutating durable state, raise ValueError for invalid values without incrementing state, preserve valid transitions, and add tests confirming invalid statuses are rejected and state remains loadable.",
@@ -5860,7 +5860,7 @@
       "id": "task_1e811573a7034708",
       "idempotency_key": "plan:11cea48d67d650cc3b6dce3e",
       "last_error": null,
-      "last_updated": "2026-12-18T15:49:10Z",
+      "last_updated": "2026-12-18T15:49:14Z",
       "lock_expires_at": "2026-12-18T16:04:10Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
       "max_attempts": 3,
@@ -8613,5 +8613,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:49:11Z"
+  "updated_at": "2026-12-18T15:49:14Z"
 }
