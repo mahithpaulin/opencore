@@ -4376,7 +4376,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 616,
+  "revision": 617,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7290,6 +7290,12 @@
           "owner": "shift-2026-12-18-3-continuous-50303705337",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T13:26:01Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added shared allowlisted subprocess environment helper in agent/security.py and applied it to GitHubService, GitHubContentsAPI, inbox _run_gh, and ShiftEngine._verify so only PATH, HOME, LANG/LC_*, TMPDIR, and the selected GH token reach subprocesses. Preserved GH_TOKEN precedence over GITHUB_TOKEN and removed GITHUB_TOKEN. Added sentinel-secret regression tests; full suite passes (36 passed).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T13:27:37Z"
         }
       ],
       "expected_result": "All gh and verification subprocesses receive only allowlisted variables; sentinel-secret tests pass; the full suite passes.",
@@ -7297,16 +7303,16 @@
       "id": "task_f397b92010c64119",
       "idempotency_key": "plan:e2d34bb3357ac2aec462bb3d",
       "last_error": null,
-      "last_updated": "2026-12-18T13:27:34Z",
-      "lock_expires_at": "2026-12-18T13:41:01Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
+      "last_updated": "2026-12-18T13:27:37Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 94,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added shared allowlisted subprocess environment helper in agent/security.py and applied it to GitHubService, GitHubContentsAPI, inbox _run_gh, and ShiftEngine._verify so only PATH, HOME, LANG/LC_*, TMPDIR, and the selected GH token reach subprocesses. Preserved GH_TOKEN precedence over GITHUB_TOKEN and removed GITHUB_TOKEN. Added sentinel-secret regression tests; full suite passes (36 passed).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "subprocess",
@@ -7424,5 +7430,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:27:34Z"
+  "updated_at": "2026-12-18T13:27:37Z"
 }
