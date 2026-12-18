@@ -3011,6 +3011,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Preserve valid local state backups during corrupt-state recovery"
+    },
+    {
+      "body": "Isolated gh/git child-process environments behind a shared minimal allowlist so unrelated controller credentials are no longer inherited, while preserving GH_TOKEN/GITHUB_TOKEN-to-GH_TOKEN auth behavior. Added regression tests for repository snapshots and GitHub state writes.",
+      "created_at": "2026-12-18T02:43:44Z",
+      "delivered_to": [],
+      "id": "notification_e50bc2d8f0144a5b",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Isolate GitHub CLI subprocesses from controller credentials"
     }
   ],
   "reports": [
@@ -4017,7 +4026,7 @@
       ]
     }
   ],
-  "revision": 562,
+  "revision": 563,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6745,5 +6754,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:43:40Z"
+  "updated_at": "2026-12-18T02:43:45Z"
 }
