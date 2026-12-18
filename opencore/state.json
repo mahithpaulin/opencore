@@ -5558,7 +5558,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 770,
+  "revision": 771,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7508,6 +7508,12 @@
           "owner": "shift-2026-12-18-4-continuous-50408605970",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T23:18:18Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened ShiftEngine._create_planned_tasks against malformed planner JSON. Priority coercion now safely defaults non-numeric/unrepresentable values to 50 and clamps to 0-100; goal_id must be a string and an existing goal before use; tags must be a list and are filtered to strings, stripped, length-capped, and count-capped; title/description/expected_result/repository are type-checked and bounded. Added a focused test proving malformed proposals are skipped or normalized while valid proposals persist.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T23:19:21Z"
         }
       ],
       "expected_result": "Malformed planner proposals are skipped or safely normalized without aborting the shift, valid proposals are still created, and focused tests cover non-numeric priority, invalid goal_id types, non-list tags, and oversized fields.",
@@ -7515,16 +7521,16 @@
       "id": "task_6ef90bce1cd24749",
       "idempotency_key": "plan:6d20efce7efbca97a4d72d1f",
       "last_error": null,
-      "last_updated": "2026-12-18T23:19:17Z",
-      "lock_expires_at": "2026-12-18T23:33:18Z",
-      "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
+      "last_updated": "2026-12-18T23:19:21Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened ShiftEngine._create_planned_tasks against malformed planner JSON. Priority coercion now safely defaults non-numeric/unrepresentable values to 50 and clamps to 0-100; goal_id must be a string and an existing goal before use; tags must be a list and are filtered to strings, stripped, length-capped, and count-capped; title/description/expected_result/repository are type-checked and bounded. Added a focused test proving malformed proposals are skipped or normalized while valid proposals persist.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "planner",
         "untrusted-input",
@@ -9334,5 +9340,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:19:17Z"
+  "updated_at": "2026-12-18T23:19:21Z"
 }
