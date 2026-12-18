@@ -2524,6 +2524,19 @@
       "source": "task:task_3570e0ff07c64962",
       "updated_at": "2026-12-18T02:40:44Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "LocalStateStore._write unconditionally copied the current primary into .bak; _load_unlocked could recover from .bak, but the next mutation overwrote that valid backup with corrupt bytes.",
+      "content_hash": "610e52086e839beb3f5911b10c538ecea78fc281ccae04cf67783ab3b5f5c1e5",
+      "created_at": "2026-12-18T02:42:18Z",
+      "expires_at": "2027-12-18T02:42:18Z",
+      "id": "memory_e13d333198da4777",
+      "metadata": {},
+      "source": "task:task_c19ce46c275f4dec",
+      "updated_at": "2026-12-18T02:42:18Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3928,7 +3941,7 @@
       ]
     }
   ],
-  "revision": 551,
+  "revision": 552,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6632,5 +6645,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:42:17Z"
+  "updated_at": "2026-12-18T02:42:19Z"
 }
