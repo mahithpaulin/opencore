@@ -4249,9 +4249,53 @@
         "task_c19ce46c275f4dec",
         "task_f3f3be89bfed4dfa"
       ]
+    },
+    {
+      "actual_shift": 2,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-18T08:50:12Z",
+      "errors": [],
+      "expected_shift": 2,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 13883,
+          "output": 82,
+          "reasoning": 173
+        }
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-18-2-continuous-50259984249.md",
+      "remaining_tasks": [
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-18-2-continuous-50259984249",
+      "started_at": "2026-12-18T08:47:48Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 594,
+  "revision": 595,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4657,7 +4701,7 @@
     "shift-2026-12-18-2-continuous-50259984249": {
       "actual_shift": 2,
       "completed_tasks": [],
-      "ended_at": null,
+      "ended_at": "2026-12-18T08:50:12Z",
       "errors": [],
       "expected_shift": 2,
       "id": "shift-2026-12-18-2-continuous-50259984249",
@@ -4665,7 +4709,7 @@
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-18T08:47:48Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -7069,5 +7113,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T08:50:11Z"
+  "updated_at": "2026-12-18T08:50:13Z"
 }
