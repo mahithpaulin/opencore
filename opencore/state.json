@@ -67,12 +67,19 @@
       "version": 28
     },
     "task_1e811573a7034708": {
-      "created_at": "2026-12-18T15:49:14Z",
+      "created_at": "2026-12-18T15:49:46Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
+        "created_at": "2026-12-18T15:49:14Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-18-3-continuous-50327128946",
+          "verification": "58 passed"
+        },
+        "stage": "completed",
+        "task_id": "task_1e811573a7034708",
+        "version": 44
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_1e811573a7034708",
       "version": 43
     },
@@ -5119,7 +5126,7 @@
       ]
     }
   ],
-  "revision": 715,
+  "revision": 716,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5836,12 +5843,19 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T15:49:14Z",
+        "created_at": "2026-12-18T15:49:46Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-18-3-continuous-50327128946"
+          "created_at": "2026-12-18T15:49:14Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-18-3-continuous-50327128946",
+            "verification": "58 passed"
+          },
+          "stage": "completed",
+          "task_id": "task_1e811573a7034708",
+          "version": 44
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_1e811573a7034708",
         "version": 43
       },
@@ -5860,7 +5874,7 @@
       "id": "task_1e811573a7034708",
       "idempotency_key": "plan:11cea48d67d650cc3b6dce3e",
       "last_error": null,
-      "last_updated": "2026-12-18T15:49:14Z",
+      "last_updated": "2026-12-18T15:49:46Z",
       "lock_expires_at": "2026-12-18T16:04:10Z",
       "lock_owner": "shift-2026-12-18-3-continuous-50327128946",
       "max_attempts": 3,
@@ -8613,5 +8627,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:49:14Z"
+  "updated_at": "2026-12-18T15:49:46Z"
 }
