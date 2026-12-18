@@ -337,6 +337,16 @@
       "task_id": "task_6cedcc5c76ba47fd",
       "version": 33
     },
+    "task_6ef90bce1cd24749": {
+      "created_at": "2026-12-18T23:17:10Z",
+      "data": {
+        "description": "ShiftEngine._create_planned_tasks trusts untrusted model JSON for priority, goal_id, tags, and repository fields. Non-numeric priority, unhashable goal_id, or a string tags field can raise during task creation and abort the shift. Validate and normalize each proposal defensively, skip malformed entries, clamp bounds, and add tests proving malformed proposals cannot prevent valid proposals from being persisted or crash the shift.",
+        "expected_result": "Malformed planner proposals are skipped or safely normalized without aborting the shift, valid proposals are still created, and focused tests cover non-numeric priority, invalid goal_id types, non-list tags, and oversized fields."
+      },
+      "stage": "created",
+      "task_id": "task_6ef90bce1cd24749",
+      "version": 1
+    },
     "task_6f54dcdfc3df4f5b": {
       "created_at": "2026-12-18T13:35:44Z",
       "data": {
@@ -5468,7 +5478,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 756,
+  "revision": 757,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7357,6 +7367,36 @@
       ],
       "title": "Bound persisted shift-run history and report payload sizes"
     },
+    "task_6ef90bce1cd24749": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-18T23:17:10Z",
+      "description": "ShiftEngine._create_planned_tasks trusts untrusted model JSON for priority, goal_id, tags, and repository fields. Non-numeric priority, unhashable goal_id, or a string tags field can raise during task creation and abort the shift. Validate and normalize each proposal defensively, skip malformed entries, clamp bounds, and add tests proving malformed proposals cannot prevent valid proposals from being persisted or crash the shift.",
+      "execution_history": [],
+      "expected_result": "Malformed planner proposals are skipped or safely normalized without aborting the shift, valid proposals are still created, and focused tests cover non-numeric priority, invalid goal_id types, non-list tags, and oversized fields.",
+      "goal_id": "goal-improvement",
+      "id": "task_6ef90bce1cd24749",
+      "idempotency_key": "plan:6d20efce7efbca97a4d72d1f",
+      "last_error": null,
+      "last_updated": "2026-12-18T23:17:10Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "planner",
+        "untrusted-input",
+        "durability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Validate planner-created task proposals before durable mutation"
+    },
     "task_6f54dcdfc3df4f5b": {
       "attempts": 1,
       "branch": null,
@@ -9071,5 +9111,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:17:07Z"
+  "updated_at": "2026-12-18T23:17:10Z"
 }
