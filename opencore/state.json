@@ -3772,6 +3772,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Restore durable workspace diff persistence and bootstrap capture"
+    },
+    {
+      "body": "Added a shared minimal-environment allowlist helper (agent/environment.py) and applied it to GitHubService, inbox._run_gh, GitHubContentsAPI (git state store), and ShiftEngine._verify. gh/git calls now receive only process basics plus GH_TOKEN (GITHUB_TOKEN is converted and never forwarded); verification subprocesses receive only process basics. SUPABASE_SERVICE_ROLE_KEY, OPENCODE_API_KEY, and other controller secrets are excluded. Added 8 tests and verified the full suite (47 passed) plus the configured verification command under the minimal environment.",
+      "created_at": "2026-12-18T15:46:15Z",
+      "delivered_to": [],
+      "id": "notification_aad2b03211f14dcf",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Restore credential isolation for GitHub, inbox, and verification subprocesses"
     }
   ],
   "reports": [
@@ -5054,7 +5063,7 @@
       ]
     }
   ],
-  "revision": 701,
+  "revision": 702,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8491,5 +8500,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:46:11Z"
+  "updated_at": "2026-12-18T15:46:16Z"
 }
