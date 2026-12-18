@@ -5638,7 +5638,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 780,
+  "revision": 781,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8492,6 +8492,12 @@
           "owner": "shift-2026-12-18-4-continuous-50408605970",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T23:19:41Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened request_from_issue to require an explicit trusted author association and reject pull-request payloads; added focused inbox tests. Full suite passes.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T23:20:15Z"
         }
       ],
       "expected_result": "Only labeled issues with an explicit trusted author association are enqueued; missing associations and pull requests are rejected, with focused inbox tests and an unchanged full test suite.",
@@ -8499,16 +8505,16 @@
       "id": "task_b240a32bb28a4fee",
       "idempotency_key": "plan:69709e5855d8d268c60bbdf5",
       "last_error": null,
-      "last_updated": "2026-12-18T23:20:11Z",
-      "lock_expires_at": "2026-12-18T23:34:41Z",
-      "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
+      "last_updated": "2026-12-18T23:20:15Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened request_from_issue to require an explicit trusted author association and reject pull-request payloads; added focused inbox tests. Full suite passes.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "inbox",
         "authorization",
@@ -9442,5 +9448,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:20:11Z"
+  "updated_at": "2026-12-18T23:20:15Z"
 }
