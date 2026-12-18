@@ -537,12 +537,21 @@
       "version": 33
     },
     "task_9f5ca7f4aa884f36": {
-      "created_at": "2026-12-18T23:20:34Z",
+      "created_at": "2026-12-18T23:23:59Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
+        "changes": [
+          "agent/inbox.py",
+          "agent/cli.py",
+          "README.md",
+          "tests/test_inbox.py"
+        ],
+        "created_at": "2026-12-18T23:20:34Z",
+        "stage": "completed",
+        "status": "COMPLETED",
+        "task_id": "task_9f5ca7f4aa884f36",
+        "verification": "python -m pytest -q: 30 passed"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_9f5ca7f4aa884f36",
       "version": 48
     },
@@ -5686,7 +5695,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 787,
+  "revision": 788,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8311,12 +8320,21 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-18T23:20:34Z",
+        "created_at": "2026-12-18T23:23:59Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-18-4-continuous-50408605970"
+          "changes": [
+            "agent/inbox.py",
+            "agent/cli.py",
+            "README.md",
+            "tests/test_inbox.py"
+          ],
+          "created_at": "2026-12-18T23:20:34Z",
+          "stage": "completed",
+          "status": "COMPLETED",
+          "task_id": "task_9f5ca7f4aa884f36",
+          "verification": "python -m pytest -q: 30 passed"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_9f5ca7f4aa884f36",
         "version": 48
       },
@@ -8335,7 +8353,7 @@
       "id": "task_9f5ca7f4aa884f36",
       "idempotency_key": "plan:f8fbd2d50d3bd67da83dd6ac",
       "last_error": null,
-      "last_updated": "2026-12-18T23:20:34Z",
+      "last_updated": "2026-12-18T23:23:59Z",
       "lock_expires_at": "2026-12-18T23:35:30Z",
       "lock_owner": "shift-2026-12-18-4-continuous-50408605970",
       "max_attempts": 3,
@@ -9512,5 +9530,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:20:34Z"
+  "updated_at": "2026-12-18T23:23:59Z"
 }
