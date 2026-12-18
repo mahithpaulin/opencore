@@ -3577,6 +3577,19 @@
       "source": "task:task_6ef90bce1cd24749",
       "updated_at": "2026-12-18T23:19:25Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "A string tags value was iterated character-by-character, and a non-iterable tags value raised TypeError; tag lengths and counts were unbounded.",
+      "content_hash": "c4b86091cd013012d7030914871243a81b2ad1ba6dfac308c72a6d82c80a37e5",
+      "created_at": "2026-12-18T23:19:28Z",
+      "expires_at": "2027-12-18T23:19:28Z",
+      "id": "memory_bfc43e7fedd54f6d",
+      "metadata": {},
+      "source": "task:task_6ef90bce1cd24749",
+      "updated_at": "2026-12-18T23:19:28Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5584,7 +5597,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 773,
+  "revision": 774,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9366,5 +9379,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T23:19:26Z"
+  "updated_at": "2026-12-18T23:19:29Z"
 }
