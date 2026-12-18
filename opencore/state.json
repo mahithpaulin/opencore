@@ -2495,6 +2495,19 @@
       "source": "task:task_f49415b738404242",
       "updated_at": "2026-12-17T23:32:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "SupabaseStateStore.mutate previously treated status 201 as a creation conflict, causing mutators to run again after successful inserts.",
+      "content_hash": "b7979989fe0d6c2bf2abcc2a7c0d8d84bf4fd7356d65f88ecad1541dbc980d29",
+      "created_at": "2026-12-18T02:40:41Z",
+      "expires_at": "2027-12-18T02:40:41Z",
+      "id": "memory_9853a8b96d234461",
+      "metadata": {},
+      "source": "task:task_3570e0ff07c64962",
+      "updated_at": "2026-12-18T02:40:41Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -3890,7 +3903,7 @@
       ]
     }
   ],
-  "revision": 544,
+  "revision": 545,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6569,5 +6582,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:40:39Z"
+  "updated_at": "2026-12-18T02:40:42Z"
 }
