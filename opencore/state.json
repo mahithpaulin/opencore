@@ -4582,7 +4582,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 648,
+  "revision": 649,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6887,6 +6887,12 @@
           "owner": "shift-2026-12-18-3-continuous-50303705337",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T13:33:13Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Task completed",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T13:34:48Z"
         }
       ],
       "expected_result": "Oversized model-supplied fields cannot bloat durable state or planner prompts; normal results are unchanged; tests pass.",
@@ -6894,16 +6900,16 @@
       "id": "task_b572b6d1b0654f0a",
       "idempotency_key": "plan:8741a066f1594b38535099d1",
       "last_error": null,
-      "last_updated": "2026-12-18T13:34:44Z",
-      "lock_expires_at": "2026-12-18T13:48:13Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
+      "last_updated": "2026-12-18T13:34:48Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Task completed",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "bounds",
@@ -7722,5 +7728,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:34:44Z"
+  "updated_at": "2026-12-18T13:34:48Z"
 }
