@@ -3358,6 +3358,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Persist workspace changes in durable state so fresh runners can resume"
+    },
+    {
+      "body": "Updated GitHubService._scan_staged_files to restrict the staged diff to ACMRT entries, inspect staged paths via lstat, and fail closed with GitHubError naming the path when a staged entry is not a regular file, exceeds 2 MB, or is not valid UTF-8. Added tests covering staged symlink, oversized, non-UTF-8, and secret-bearing files, plus a success case; verified no commit is created on scan failure.",
+      "created_at": "2026-12-18T13:31:43Z",
+      "delivered_to": [],
+      "id": "notification_498d4984761f4e09",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Fail closed on unscannable staged files before committing"
     }
   ],
   "reports": [
@@ -4518,7 +4527,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 636,
+  "revision": 637,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7613,5 +7622,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:31:39Z"
+  "updated_at": "2026-12-18T13:31:43Z"
 }
