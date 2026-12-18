@@ -4427,7 +4427,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 624,
+  "revision": 625,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -4961,23 +4961,29 @@
           "owner": "shift-2026-12-18-3-continuous-50303705337",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T13:27:49Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Verified and retained the workspace-patch persistence implementation already present as uncommitted working-tree changes (HEAD d8d3cc4 lacks it), and added engine-level regression tests confirming secret-bearing and oversized patches are rejected without being persisted. Durable state now stores an optional bounded workspace patch, restores it at shift start for clean trees, and captures tracked/untracked changes after completed tasks and at shift end. All 38 tests pass.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-18T13:30:04Z"
         }
       ],
       "expected_result": "Durable state round-trips a bounded workspace patch; a simulated fresh checkout restores tracked and untracked changes; oversized and secret-bearing patches are rejected; tests pass.",
       "goal_id": "goal-operational",
       "id": "task_15a2191dbb92460a",
       "idempotency_key": "plan:8239ca60469973186841ef7c",
-      "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-18T13:29:59Z",
-      "lock_expires_at": "2026-12-18T13:42:49Z",
-      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
+      "last_error": null,
+      "last_updated": "2026-12-18T13:30:04Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 98,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Verified and retained the workspace-patch persistence implementation already present as uncommitted working-tree changes (HEAD d8d3cc4 lacks it), and added engine-level regression tests confirming secret-bearing and oversized patches are rejected without being persisted. Durable state now stores an optional bounded workspace patch, restores it at shift start for clean trees, and captures tracked/untracked changes after completed tasks and at shift end. All 38 tests pass.",
       "retry_at": "2026-12-18T13:27:00Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "state",
@@ -7490,5 +7496,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:29:59Z"
+  "updated_at": "2026-12-18T13:30:04Z"
 }
