@@ -4111,7 +4111,7 @@
       ]
     }
   ],
-  "revision": 580,
+  "revision": 581,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -5071,23 +5071,28 @@
           "owner": "shift-2026-12-18-1-continuous-50210401995",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-18T02:49:02Z"
+        },
+        {
+          "error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "status": "FAILED",
+          "timestamp": "2026-12-18T02:54:31Z"
         }
       ],
       "expected_result": "A durable research note containing verified CLI flags, JSON output/error semantics, and cited sources, with unresolved points explicitly marked unverified and no speculative code edits.",
       "goal_id": "goal-research",
       "id": "task_48326457038541bd",
       "idempotency_key": "plan:9a819d00eeffb2a10f688426",
-      "last_error": "configured verification failed",
-      "last_updated": "2026-12-18T02:49:06Z",
-      "lock_expires_at": "2026-12-18T03:04:02Z",
-      "lock_owner": "shift-2026-12-18-1-continuous-50210401995",
+      "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+      "last_updated": "2026-12-18T02:54:31Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 58,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-17T23:50:34Z",
-      "status": "IN_PROGRESS",
+      "status": "FAILED",
       "tags": [
         "research",
         "opencode",
@@ -6891,5 +6896,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:49:06Z"
+  "updated_at": "2026-12-18T02:54:31Z"
 }
