@@ -273,12 +273,12 @@
       "version": 33
     },
     "task_6f54dcdfc3df4f5b": {
-      "created_at": "2026-12-18T13:19:55Z",
+      "created_at": "2026-12-18T13:34:54Z",
       "data": {
-        "description": "Inbox smoke test: confirm this machine request was received and queued as a task. Do not modify repository files.",
-        "expected_result": "Complete the requested work, run proportionate verification, and report the evidence."
+        "attempt": 1,
+        "owner": "shift-2026-12-18-3-continuous-50303705337"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_6f54dcdfc3df4f5b",
       "version": 1
     },
@@ -4591,7 +4591,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 650,
+  "revision": 651,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6145,27 +6145,43 @@
       "title": "Bound persisted shift-run history and report payload sizes"
     },
     "task_6f54dcdfc3df4f5b": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-18T13:34:54Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50303705337"
+        },
+        "stage": "claimed",
+        "task_id": "task_6f54dcdfc3df4f5b",
+        "version": 1
+      },
       "created_at": "2026-12-18T13:19:55Z",
       "description": "Inbox smoke test: confirm this machine request was received and queued as a task. Do not modify repository files.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-18-3-continuous-50303705337",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-18T13:34:54Z"
+        }
+      ],
       "expected_result": "Complete the requested work, run proportionate verification, and report the evidence.",
       "goal_id": null,
       "id": "task_6f54dcdfc3df4f5b",
       "idempotency_key": "machine-request:dispatch-workflow_dispatch-50303647086",
       "last_error": null,
-      "last_updated": "2026-12-18T13:19:55Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-18T13:34:54Z",
+      "lock_expires_at": "2026-12-18T13:49:54Z",
+      "lock_owner": "shift-2026-12-18-3-continuous-50303705337",
       "max_attempts": 2,
       "parent_task_id": null,
       "priority": 60,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "machine-request",
         "source:workflow_dispatch"
@@ -7737,5 +7753,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:34:52Z"
+  "updated_at": "2026-12-18T13:34:54Z"
 }
