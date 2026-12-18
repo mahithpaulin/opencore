@@ -3061,6 +3061,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Isolate GitHub CLI subprocesses from controller credentials"
+    },
+    {
+      "body": "ShiftEngine._verify now resolves repository tags explicitly and verifies only in a local git checkout whose origin matches the authorized repository slug. Unknown, disabled, missing, or mismatched checkouts fail closed; untagged tasks retain the prior behavior.",
+      "created_at": "2026-12-18T02:46:58Z",
+      "delivered_to": [],
+      "id": "notification_2bfdeac70b51441a",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Fail closed when verification targets a repository without a local workspace"
     }
   ],
   "reports": [
@@ -4067,7 +4076,7 @@
       ]
     }
   ],
-  "revision": 570,
+  "revision": 571,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6819,5 +6828,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T02:46:54Z"
+  "updated_at": "2026-12-18T02:46:59Z"
 }
