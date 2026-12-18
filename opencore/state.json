@@ -3311,6 +3311,19 @@
       "source": "task:task_51534c6fee2c4225",
       "updated_at": "2026-12-18T15:49:02Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService.update_status assigned status.upper() directly to the Task dataclass, bypassing Task.__post_init__ validation and allowing invalid statuses to be serialized into state.",
+      "content_hash": "a8875b6e951bd87af2d9e2d2e03ddba053bb9ce77762b9c1af91ee187b1d6c37",
+      "created_at": "2026-12-18T15:49:52Z",
+      "expires_at": "2027-12-18T15:49:52Z",
+      "id": "memory_546537cf4d674218",
+      "metadata": {},
+      "source": "task:task_1e811573a7034708",
+      "updated_at": "2026-12-18T15:49:52Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -5126,7 +5139,7 @@
       ]
     }
   ],
-  "revision": 717,
+  "revision": 718,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8633,5 +8646,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T15:49:51Z"
+  "updated_at": "2026-12-18T15:49:53Z"
 }
