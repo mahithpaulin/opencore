@@ -4315,7 +4315,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 599,
+  "revision": 600,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7161,5 +7161,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:20:26Z"
+  "updated_at": "2026-12-18T13:20:29Z"
 }
