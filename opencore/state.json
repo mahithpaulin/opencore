@@ -2841,6 +2841,19 @@
       "source": "task:task_15a2191dbb92460a",
       "updated_at": "2026-12-18T13:30:08Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "AgentState.workspace_patch is optional and from_dict tolerates its absence.",
+      "content_hash": "222f8e691518439dfedeb1a9d4d623832511f68a6322c01be71d94c6fe2341d0",
+      "created_at": "2026-12-18T13:30:10Z",
+      "expires_at": "2027-12-18T13:30:10Z",
+      "id": "memory_1d5477d9500c45fa",
+      "metadata": {},
+      "source": "task:task_15a2191dbb92460a",
+      "updated_at": "2026-12-18T13:30:10Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -4453,7 +4466,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 627,
+  "revision": 628,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7522,5 +7535,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-18T13:30:09Z"
+  "updated_at": "2026-12-18T13:30:11Z"
 }
