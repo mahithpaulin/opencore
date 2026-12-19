@@ -4176,6 +4176,19 @@
       "source": "task:task_ce7ad0a126ed413c",
       "updated_at": "2026-12-19T02:33:21Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitHubContentsAPI.write previously raised the same generic StateStoreUnavailable for all non-zero writes, so create races (422 missing SHA) were not retried by GitStateStore.mutate.",
+      "content_hash": "d9445ae49c46ea09387cef93bafa4a656dc5494e9cb890b42bb955b0b276adfe",
+      "created_at": "2026-12-19T07:55:36Z",
+      "expires_at": "2027-12-19T07:55:36Z",
+      "id": "memory_9ab23b10d72b4417",
+      "metadata": {},
+      "source": "task:task_7f1f752af33d41ec",
+      "updated_at": "2026-12-19T07:55:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6477,7 +6490,7 @@
       ]
     }
   ],
-  "revision": 881,
+  "revision": 882,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10870,5 +10883,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T07:55:34Z"
+  "updated_at": "2026-12-19T07:55:37Z"
 }
