@@ -4579,6 +4579,19 @@
       "source": "task:task_37bdeb05f7bb4b8b",
       "updated_at": "2026-12-19T13:55:31Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing task status/checkpoint APIs already supported WAITING_FOR_APPROVAL, notifications, execution history, and checkpoint evidence, so the guard needed only a new path-snapshot module plus engine wiring.",
+      "content_hash": "8ae86fbb65d8d0f170111092a5f27633f51d912804df02f15f762fda95d5c811",
+      "created_at": "2026-12-19T13:55:33Z",
+      "expires_at": "2027-12-19T13:55:33Z",
+      "id": "memory_228f051894864be9",
+      "metadata": {},
+      "source": "task:task_37bdeb05f7bb4b8b",
+      "updated_at": "2026-12-19T13:55:33Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7051,7 +7064,7 @@
       ]
     }
   ],
-  "revision": 956,
+  "revision": 957,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11826,5 +11839,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:55:31Z"
+  "updated_at": "2026-12-19T13:55:34Z"
 }
