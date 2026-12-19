@@ -8114,7 +8114,7 @@
       ]
     }
   ],
-  "revision": 1088,
+  "revision": 1089,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8908,6 +8908,12 @@
           "owner": "shift-2026-12-19-4-continuous-50554118123",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T23:35:23Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added fail-safe repo-local workspace-patch staging without changing opencode.json permissions. Durable state now preserves workspace_patch; validated patches are staged under state/workspace.patch and exposed to task prompts by path only, while missing, secret-like, oversized, conflicting, or unsafe patches are rejected without leaking raw contents.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T23:42:54Z"
         }
       ],
       "expected_result": "Workspace patch recovery can read a repo-local staged patch without external_directory access or permission changes, so pending recovery work can proceed safely.",
@@ -8915,16 +8921,16 @@
       "id": "task_060f6b1c5d6b42a6",
       "idempotency_key": "plan:9ce1c32ea2491827ba7e91f5",
       "last_error": null,
-      "last_updated": "2026-12-19T23:42:51Z",
-      "lock_expires_at": "2026-12-19T23:50:23Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
+      "last_updated": "2026-12-19T23:42:54Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 99,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added fail-safe repo-local workspace-patch staging without changing opencode.json permissions. Durable state now preserves workspace_patch; validated patches are staged under state/workspace.patch and exposed to task prompts by path only, while missing, secret-like, oversized, conflicting, or unsafe patches are rejected without leaking raw contents.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "workspace",
         "recovery",
@@ -13589,5 +13595,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:42:51Z"
+  "updated_at": "2026-12-19T23:42:54Z"
 }
