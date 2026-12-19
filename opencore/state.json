@@ -7198,9 +7198,126 @@
         "task_7f1f752af33d41ec",
         "task_b8d0ba41e34c4c96"
       ]
+    },
+    {
+      "actual_shift": 3,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-19T14:05:56Z",
+      "errors": [
+        "Finalize orphaned continuous shift runs during runner handoff: opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/retention.py",
+        "Verify OpenCode 2.5.1 JSON event and error contracts locally: opencode model failure: Permission denied: shell"
+      ],
+      "expected_shift": 3,
+      "github_changes": [],
+      "memory_updates": 12,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 13930,
+          "output": 133,
+          "reasoning": 146
+        },
+        "task:task_065fe33a9a1e45c5": {},
+        "task:task_37bdeb05f7bb4b8b": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1142,
+          "output": 99,
+          "reasoning": 17
+        },
+        "task:task_3828755c601a4ac5": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5880,
+          "output": 116,
+          "reasoning": 68
+        },
+        "task:task_7bfa3a61acac4969": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5807,
+          "output": 84,
+          "reasoning": 17
+        },
+        "task:task_7f42abb8062d45a1": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5870,
+          "output": 90,
+          "reasoning": 44
+        },
+        "task:task_cfc770985ead4d0a": {
+          "cache": {
+            "read": 4096,
+            "write": 0
+          },
+          "input": 1781,
+          "output": 95,
+          "reasoning": 15
+        }
+      },
+      "next_shift_plan": [
+        "Do not create another duplicate live OpenCode 2.5.1 CLI research task; retry existing `task_065fe33a9a1e45c5` only with repository-local fixture commands and workspace-contained writes, or mark it BLOCKED with the permission failure evidence if nested CLI access again triggers external_directory.",
+        "Execute the five proposed tasks in priority order, verifying each with `python -m pytest -q` and preserving checkpoints/evidence; avoid overwriting any existing uncommitted work.",
+        "After orphaned-run finalization lands, re-check run retention and task recovery behavior so stale non-terminal runs no longer accumulate or block cleanup."
+      ],
+      "path": "reports/shift-2026-12-19-3-continuous-50494456143.md",
+      "remaining_tasks": [
+        {
+          "id": "task_065fe33a9a1e45c5",
+          "last_error": "opencode model failure: Permission denied: shell",
+          "priority": 62,
+          "status": "PENDING",
+          "title": "Verify OpenCode 2.5.1 JSON event and error contracts locally"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-19-3-continuous-50494456143",
+      "started_at": "2026-12-19T13:42:43Z",
+      "tasks_attempted": [
+        "task_065fe33a9a1e45c5",
+        "task_37bdeb05f7bb4b8b",
+        "task_3828755c601a4ac5",
+        "task_7bfa3a61acac4969",
+        "task_7f42abb8062d45a1",
+        "task_cfc770985ead4d0a"
+      ],
+      "tasks_completed": [
+        "task_37bdeb05f7bb4b8b",
+        "task_3828755c601a4ac5",
+        "task_7bfa3a61acac4969",
+        "task_7f42abb8062d45a1",
+        "task_cfc770985ead4d0a"
+      ]
     }
   ],
-  "revision": 979,
+  "revision": 980,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7797,16 +7914,36 @@
     },
     "shift-2026-12-19-3-continuous-50494456143": {
       "actual_shift": 3,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_37bdeb05f7bb4b8b",
+        "task_3828755c601a4ac5",
+        "task_7bfa3a61acac4969",
+        "task_7f42abb8062d45a1",
+        "task_cfc770985ead4d0a"
+      ],
+      "ended_at": "2026-12-19T14:05:56Z",
+      "errors": [
+        "Finalize orphaned continuous shift runs during runner handoff: opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/retention.py",
+        "Verify OpenCode 2.5.1 JSON event and error contracts locally: opencode model failure: Permission denied: shell"
+      ],
       "expected_shift": 3,
       "id": "shift-2026-12-19-3-continuous-50494456143",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Do not create another duplicate live OpenCode 2.5.1 CLI research task; retry existing `task_065fe33a9a1e45c5` only with repository-local fixture commands and workspace-contained writes, or mark it BLOCKED with the permission failure evidence if nested CLI access again triggers external_directory.",
+        "Execute the five proposed tasks in priority order, verifying each with `python -m pytest -q` and preserving checkpoints/evidence; avoid overwriting any existing uncommitted work.",
+        "After orphaned-run finalization lands, re-check run retention and task recovery behavior so stale non-terminal runs no longer accumulate or block cleanup."
+      ],
+      "planned_tasks": [
+        "task_065fe33a9a1e45c5",
+        "task_37bdeb05f7bb4b8b",
+        "task_3828755c601a4ac5",
+        "task_7bfa3a61acac4969",
+        "task_7f42abb8062d45a1",
+        "task_cfc770985ead4d0a"
+      ],
       "report_path": null,
       "started_at": "2026-12-19T13:42:43Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -12048,5 +12185,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T14:05:54Z"
+  "updated_at": "2026-12-19T14:05:57Z"
 }
