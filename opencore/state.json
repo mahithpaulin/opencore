@@ -5002,6 +5002,36 @@
       "source": "task:task_065fe33a9a1e45c5",
       "updated_at": "2026-12-19T18:11:22Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "assumption",
+      "content": "Created a source-backed local research note documenting OpenCode 2.5.1 CLI/JSON output contracts, observed exit and error behavior, embedded retry classification rules, repository parser implications, and explicit unknowns. Live model-stream behavior remains explicitly blocked because no provider call was made.",
+      "content_hash": "4dc1417cf75efb3e4a5f6005c23d80b1fa1d10d40feca75f14d74b4235a3300e",
+      "created_at": "2026-12-19T18:11:24Z",
+      "expires_at": null,
+      "id": "research_7b499cb5881341d7",
+      "metadata": {
+        "hypotheses": [
+          "A successful live `run --format json` stream containing a retry event followed by a final text event would be misclassified as an error by the current `_extract_error` logic; this was reproduced synthetically from the embedded event shapes but not live-tested.",
+          "Observed real provider responses will map to the embedded retry classifications as documented, but practical provider status/message variants were not exercised locally.",
+          "Mid-stream provider failures may emit an `error` event and exit 1, but their exact JSON error payload and exit behavior were not live-verified."
+        ],
+        "note_metadata": {
+          "hypotheses": [
+            "A successful live `run --format json` stream containing a retry event followed by a final text event would be misclassified as an error by the current `_extract_error` logic; this was reproduced synthetically from the embedded event shapes but not live-tested.",
+            "Observed real provider responses will map to the embedded retry classifications as documented, but practical provider status/message variants were not exercised locally.",
+            "Mid-stream provider failures may emit an `error` event and exit 1, but their exact JSON error payload and exit behavior were not live-verified."
+          ],
+          "sources": [],
+          "task_id": "task_065fe33a9a1e45c5"
+        },
+        "sources": [],
+        "topic": "Verify OpenCode 2.5.1 JSON event and error contracts locally"
+      },
+      "source": "research",
+      "updated_at": "2026-12-19T18:11:24Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7654,7 +7684,7 @@
       ]
     }
   ],
-  "revision": 1029,
+  "revision": 1030,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12732,5 +12762,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:11:22Z"
+  "updated_at": "2026-12-19T18:11:24Z"
 }
