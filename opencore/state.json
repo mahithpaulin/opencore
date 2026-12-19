@@ -401,12 +401,12 @@
       "version": 41
     },
     "task_72953d91be774218": {
-      "created_at": "2026-12-19T07:53:53Z",
+      "created_at": "2026-12-19T07:55:49Z",
       "data": {
-        "description": "state.shift_runs retains every ShiftRun indefinitely, and fields such as errors, planned_tasks, completed_tasks, and next_shift_plan can grow without bound. Add deterministic retention for terminal shift runs while preserving RUNNING or otherwise recoverable runs and referenced checkpoints. Cap stored per-run collections and cover pruning, recovery, and report references with tests.",
-        "expected_result": "Durable state remains bounded across many shifts, active or recoverable runs and checkpoints survive pruning, and targeted plus full tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-2-continuous-50461930005"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_72953d91be774218",
       "version": 1
     },
@@ -6538,7 +6538,7 @@
       ]
     }
   ],
-  "revision": 886,
+  "revision": 887,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8717,27 +8717,43 @@
       "title": "Inbox smoke test"
     },
     "task_72953d91be774218": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T07:55:49Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-2-continuous-50461930005"
+        },
+        "stage": "claimed",
+        "task_id": "task_72953d91be774218",
+        "version": 1
+      },
       "created_at": "2026-12-19T07:53:53Z",
       "description": "state.shift_runs retains every ShiftRun indefinitely, and fields such as errors, planned_tasks, completed_tasks, and next_shift_plan can grow without bound. Add deterministic retention for terminal shift runs while preserving RUNNING or otherwise recoverable runs and referenced checkpoints. Cap stored per-run collections and cover pruning, recovery, and report references with tests.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-2-continuous-50461930005",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T07:55:48Z"
+        }
+      ],
       "expected_result": "Durable state remains bounded across many shifts, active or recoverable runs and checkpoints survive pruning, and targeted plus full tests pass.",
       "goal_id": "goal-operational",
       "id": "task_72953d91be774218",
       "idempotency_key": "plan:97f064abe4a9ea06b3f0de0e",
       "last_error": null,
-      "last_updated": "2026-12-19T07:53:53Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T07:55:48Z",
+      "lock_expires_at": "2026-12-19T08:10:48Z",
+      "lock_owner": "shift-2026-12-19-2-continuous-50461930005",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "state",
         "retention",
@@ -10931,5 +10947,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T07:55:47Z"
+  "updated_at": "2026-12-19T07:55:49Z"
 }
