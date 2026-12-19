@@ -4629,6 +4629,19 @@
       "source": "task:task_cfc770985ead4d0a",
       "updated_at": "2026-12-19T13:59:16Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Verified memory was pooled with unverified and model-derived records in a single trusted context block.",
+      "content_hash": "0073903d15270288ab02e60aeecb946fc66584e681a1750b187e44c41b3f726f",
+      "created_at": "2026-12-19T13:59:19Z",
+      "expires_at": "2027-12-19T13:59:19Z",
+      "id": "memory_5b0b2ed6e6e148fa",
+      "metadata": {},
+      "source": "task:task_cfc770985ead4d0a",
+      "updated_at": "2026-12-19T13:59:19Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7110,7 +7123,7 @@
       ]
     }
   ],
-  "revision": 964,
+  "revision": 965,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11918,5 +11931,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:59:17Z"
+  "updated_at": "2026-12-19T13:59:20Z"
 }
