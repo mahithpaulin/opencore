@@ -7949,9 +7949,103 @@
         "task_cc3cdfeca181471e",
         "task_d20fcb218e994a5b"
       ]
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-19T21:01:18Z",
+      "errors": [
+        "Recover the checkpointed workspace patch onto OpenCore main: opencode model failure: Permission denied: external_directory",
+        "Recover the checkpointed workspace patch onto OpenCore main: opencode model failure: Permission denied: external_directory",
+        "Ignore non-terminal retry errors when a later OpenCode event succeeds: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714050234,\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"part\":{\"id\":\"prt_2901b7cba001DVfVPcNCzp8CSA\",\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"messageID\":\"msg_2901b7bb90015XUsGHShJijn7G\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733...",
+        "Persist report-writer errors and late shift failures in durable state: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714073497,\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"part\":{\"id\":\"prt_2901bd799001zAJigTsJvc8rcV\",\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"messageID\":\"msg_2901bd62d001WTwpyR42kp10Ml\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733..."
+      ],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 6,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14422,
+          "output": 94,
+          "reasoning": 110
+        },
+        "task:task_510556337a434042": {},
+        "task:task_cda7de04e4c74a56": {},
+        "task:task_d22bd6c8b9a84e54": {},
+        "task:task_d48d538c97564774": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 6133,
+          "output": 99,
+          "reasoning": 15
+        }
+      },
+      "next_shift_plan": [
+        "Start with the recovery task: confirm the checkout is dc938cd and locate the BOOTSTRAP_WORKSPACE_PATCH payload before making new edits; if unavailable, record the exact blocker instead of recreating code from summaries.",
+        "Immediately verify or implement automatic workspace diff capture and replay so recovered changes survive the next runner handoff; test with a simulated fresh checkout and durable state backend.",
+        "Then fix retry-event precedence in the OpenCode JSON parser and persist report-writer failures, running targeted tests and the full pytest suite.",
+        "Checkpoint any new workspace diff in durable state and report exact commands, outputs, and remaining blockers."
+      ],
+      "path": "reports/shift-2026-12-19-4-continuous-50537212184.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "PENDING",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714050234,\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"part\":{\"id\":\"prt_2901b7cba001DVfVPcNCzp8CSA\",\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"messageID\":\"msg_2901b7bb90015XUsGHShJijn7G\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733...",
+          "priority": 90,
+          "status": "PENDING",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_d22bd6c8b9a84e54",
+          "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714073497,\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"part\":{\"id\":\"prt_2901bd799001zAJigTsJvc8rcV\",\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"messageID\":\"msg_2901bd62d001WTwpyR42kp10Ml\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733...",
+          "priority": 86,
+          "status": "PENDING",
+          "title": "Persist report-writer errors and late shift failures in durable state"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-19-4-continuous-50537212184",
+      "started_at": "2026-12-19T20:41:44Z",
+      "tasks_attempted": [
+        "task_510556337a434042",
+        "task_cda7de04e4c74a56",
+        "task_d22bd6c8b9a84e54",
+        "task_d48d538c97564774"
+      ],
+      "tasks_completed": [
+        "task_d48d538c97564774"
+      ]
     }
   ],
-  "revision": 1071,
+  "revision": 1072,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8611,16 +8705,33 @@
     },
     "shift-2026-12-19-4-continuous-50537212184": {
       "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_d48d538c97564774"
+      ],
+      "ended_at": "2026-12-19T21:01:18Z",
+      "errors": [
+        "Recover the checkpointed workspace patch onto OpenCore main: opencode model failure: Permission denied: external_directory",
+        "Recover the checkpointed workspace patch onto OpenCore main: opencode model failure: Permission denied: external_directory",
+        "Ignore non-terminal retry errors when a later OpenCode event succeeds: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714050234,\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"part\":{\"id\":\"prt_2901b7cba001DVfVPcNCzp8CSA\",\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"messageID\":\"msg_2901b7bb90015XUsGHShJijn7G\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733...",
+        "Persist report-writer errors and late shift failures in durable state: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714073497,\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"part\":{\"id\":\"prt_2901bd799001zAJigTsJvc8rcV\",\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"messageID\":\"msg_2901bd62d001WTwpyR42kp10Ml\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733..."
+      ],
       "expected_shift": 4,
       "id": "shift-2026-12-19-4-continuous-50537212184",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Start with the recovery task: confirm the checkout is dc938cd and locate the BOOTSTRAP_WORKSPACE_PATCH payload before making new edits; if unavailable, record the exact blocker instead of recreating code from summaries.",
+        "Immediately verify or implement automatic workspace diff capture and replay so recovered changes survive the next runner handoff; test with a simulated fresh checkout and durable state backend.",
+        "Then fix retry-event precedence in the OpenCode JSON parser and persist report-writer failures, running targeted tests and the full pytest suite.",
+        "Checkpoint any new workspace diff in durable state and report exact commands, outputs, and remaining blockers."
+      ],
+      "planned_tasks": [
+        "task_510556337a434042",
+        "task_cda7de04e4c74a56",
+        "task_d22bd6c8b9a84e54",
+        "task_d48d538c97564774"
+      ],
       "report_path": null,
       "started_at": "2026-12-19T20:41:44Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -13279,5 +13390,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T21:01:17Z"
+  "updated_at": "2026-12-19T21:01:20Z"
 }
