@@ -8164,7 +8164,7 @@
       ]
     }
   ],
-  "revision": 1105,
+  "revision": 1106,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10324,23 +10324,28 @@
           "owner": "shift-2026-12-19-4-continuous-50554118123",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T23:55:40Z"
+        },
+        {
+          "error": "configured verification failed",
+          "status": "FAILED",
+          "timestamp": "2026-12-19T23:57:48Z"
         }
       ],
       "expected_result": "Retry-then-success streams complete successfully with the final text or structured result, terminal failures still fail, and targeted plus full tests pass.",
       "goal_id": "goal-improvement",
       "id": "task_510556337a434042",
       "idempotency_key": "plan:3ef055a88370660d42451fbf",
-      "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-19T23:57:45Z",
-      "lock_expires_at": "2026-12-20T00:10:40Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
+      "last_error": "configured verification failed",
+      "last_updated": "2026-12-19T23:57:48Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-19T23:54:37Z",
-      "status": "IN_PROGRESS",
+      "status": "FAILED",
       "tags": [
         "runtime",
         "parser",
@@ -13686,5 +13691,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:57:45Z"
+  "updated_at": "2026-12-19T23:57:48Z"
 }
