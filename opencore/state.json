@@ -1087,12 +1087,16 @@
       "version": 1
     },
     "task_d48d538c97564774": {
-      "created_at": "2026-12-19T20:52:00Z",
+      "created_at": "2026-12-19T20:56:00Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-19-4-continuous-50537212184"
+        "next_shift_note": "Workspace capture/restore is now secret-scanned, bounded, ordered before task completion, conflict-safe, and covered by fresh-runner E2E tests.",
+        "stage": "completed",
+        "task_id": "task_d48d538c97564774",
+        "tests_passed": 37,
+        "uncommitted_changes": true,
+        "workspace_persistence": "implemented_and_verified"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_d48d538c97564774",
       "version": 58
     },
@@ -7860,7 +7864,7 @@
       ]
     }
   ],
-  "revision": 1052,
+  "revision": 1053,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12630,12 +12634,16 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T20:52:00Z",
+        "created_at": "2026-12-19T20:56:00Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-19-4-continuous-50537212184"
+          "next_shift_note": "Workspace capture/restore is now secret-scanned, bounded, ordered before task completion, conflict-safe, and covered by fresh-runner E2E tests.",
+          "stage": "completed",
+          "task_id": "task_d48d538c97564774",
+          "tests_passed": 37,
+          "uncommitted_changes": true,
+          "workspace_persistence": "implemented_and_verified"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_d48d538c97564774",
         "version": 58
       },
@@ -12654,7 +12662,7 @@
       "id": "task_d48d538c97564774",
       "idempotency_key": "plan:d1ef3c569f56cfa1109bec3e",
       "last_error": null,
-      "last_updated": "2026-12-19T20:52:00Z",
+      "last_updated": "2026-12-19T20:56:00Z",
       "lock_expires_at": "2026-12-19T21:06:57Z",
       "lock_owner": "shift-2026-12-19-4-continuous-50537212184",
       "max_attempts": 3,
@@ -13125,5 +13133,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T20:52:00Z"
+  "updated_at": "2026-12-19T20:56:00Z"
 }
