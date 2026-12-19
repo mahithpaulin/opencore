@@ -6477,7 +6477,7 @@
       ]
     }
   ],
-  "revision": 880,
+  "revision": 881,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8909,6 +8909,12 @@
           "owner": "shift-2026-12-19-2-continuous-50461930005",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T07:54:03Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Normalized GitHub Contents API create/stale-SHA conflicts into retryable StateStoreUnavailable errors, while keeping auth, rate-limit, and validation failures fatal. GitStateStore.mutate now retries using the normalized classifier, re-reading and reapplying mutations on each bounded attempt. Added fake-API coverage for concurrent create, stale-SHA update, persistent-conflict exhaustion, and fatal write errors.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T07:55:34Z"
         }
       ],
       "expected_result": "GitHub-backed state writes retry and converge under simulated create/update races, fatal API errors still raise, and targeted plus full tests pass.",
@@ -8916,16 +8922,16 @@
       "id": "task_7f1f752af33d41ec",
       "idempotency_key": "plan:9df512bb618cc4cad90b4f64",
       "last_error": null,
-      "last_updated": "2026-12-19T07:55:31Z",
-      "lock_expires_at": "2026-12-19T08:09:03Z",
-      "lock_owner": "shift-2026-12-19-2-continuous-50461930005",
+      "last_updated": "2026-12-19T07:55:34Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Normalized GitHub Contents API create/stale-SHA conflicts into retryable StateStoreUnavailable errors, while keeping auth, rate-limit, and validation failures fatal. GitStateStore.mutate now retries using the normalized classifier, re-reading and reapplying mutations on each bounded attempt. Added fake-API coverage for concurrent create, stale-SHA update, persistent-conflict exhaustion, and fatal write errors.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "github",
@@ -10864,5 +10870,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T07:55:31Z"
+  "updated_at": "2026-12-19T07:55:34Z"
 }
