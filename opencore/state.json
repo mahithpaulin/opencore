@@ -4768,6 +4768,19 @@
       "source": "task:task_d20fcb218e994a5b",
       "updated_at": "2026-12-19T18:01:56Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService.recover_owners lacked an injectable timestamp, so owner recovery wrote retry_at using wall-clock time instead of the engine's clock.",
+      "content_hash": "670d83b98c94e92333aa7085a054db97a1b766f363718b43108b857a8810895f",
+      "created_at": "2026-12-19T18:01:59Z",
+      "expires_at": "2027-12-19T18:01:59Z",
+      "id": "memory_1f43eddbf3494aeb",
+      "metadata": {},
+      "source": "task:task_d20fcb218e994a5b",
+      "updated_at": "2026-12-19T18:01:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7393,7 +7406,7 @@
       ]
     }
   ],
-  "revision": 998,
+  "revision": 999,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12389,5 +12402,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:01:57Z"
+  "updated_at": "2026-12-19T18:02:00Z"
 }
