@@ -5261,6 +5261,19 @@
       "source": "task:task_060f6b1c5d6b42a6",
       "updated_at": "2026-12-19T23:42:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Task execution blocks fail-safe when staging rejects a patch and records only a generic reason, while missing patches remain a normal no-op.",
+      "content_hash": "6f6f0c69addb5d31ce04b88138032056f0712bafae68325d3eefb5c0bdb286cc",
+      "created_at": "2026-12-19T23:42:59Z",
+      "expires_at": "2027-12-19T23:42:59Z",
+      "id": "memory_434d2e3160b34676",
+      "metadata": {},
+      "source": "task:task_060f6b1c5d6b42a6",
+      "updated_at": "2026-12-19T23:42:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8140,7 +8153,7 @@
       ]
     }
   ],
-  "revision": 1091,
+  "revision": 1092,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13621,5 +13634,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:42:58Z"
+  "updated_at": "2026-12-19T23:43:00Z"
 }
