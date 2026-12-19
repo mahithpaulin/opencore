@@ -1741,6 +1741,16 @@
         "shift": 3
       },
       "timestamp": "2026-12-19T17:56:40Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_8fbe657552dd474c",
+      "metadata": {
+        "report": "reports/shift-2026-12-19-3-continuous-50520247048.md"
+      },
+      "timestamp": "2026-12-19T18:11:37Z"
     }
   ],
   "goals": {
@@ -7790,7 +7800,7 @@
       ]
     }
   ],
-  "revision": 1033,
+  "revision": 1034,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12885,5 +12895,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:11:34Z"
+  "updated_at": "2026-12-19T18:11:38Z"
 }
