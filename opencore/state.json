@@ -3924,6 +3924,19 @@
       "source": "task:task_9685752954dc4198",
       "updated_at": "2026-12-19T02:21:39Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Task.execution_history appended indefinitely across TaskService status, claim, recovery, fail, split, and execution paths.",
+      "content_hash": "329e47e0697b24bce633f283429c11f3c5005133119e8388da0f2401eee4cbec",
+      "created_at": "2026-12-19T02:21:41Z",
+      "expires_at": "2027-12-19T02:21:41Z",
+      "id": "memory_9cccbc93d3a449af",
+      "metadata": {},
+      "source": "task:task_9685752954dc4198",
+      "updated_at": "2026-12-19T02:21:41Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6082,7 +6095,7 @@
       ]
     }
   ],
-  "revision": 833,
+  "revision": 834,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10178,5 +10191,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:21:40Z"
+  "updated_at": "2026-12-19T02:21:42Z"
 }
