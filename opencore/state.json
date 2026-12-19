@@ -959,14 +959,14 @@
       "version": 22
     },
     "task_cc3cdfeca181471e": {
-      "created_at": "2026-12-19T18:02:14Z",
+      "created_at": "2026-12-19T18:02:17Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-3-continuous-50520247048"
+        "shift_run_id": "shift-2026-12-19-3-continuous-50520247048"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_cc3cdfeca181471e",
-      "version": 1
+      "version": 56
     },
     "task_cc6ea6f9c42243dc": {
       "created_at": "2026-12-17T20:19:26Z",
@@ -7428,7 +7428,7 @@
       ]
     }
   ],
-  "revision": 1002,
+  "revision": 1003,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11716,14 +11716,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T18:02:14Z",
+        "created_at": "2026-12-19T18:02:17Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-3-continuous-50520247048"
+          "shift_run_id": "shift-2026-12-19-3-continuous-50520247048"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_cc3cdfeca181471e",
-        "version": 1
+        "version": 56
       },
       "created_at": "2026-12-19T17:59:22Z",
       "description": "ShiftEngine currently treats a successful runtime response without parsed structured JSON as status COMPLETED using raw assistant text as the summary. Change task result handling to fail closed for missing or malformed structured results: retain a bounded raw-response checkpoint and error, do not complete the task, and route through the retry/failure policy. Preserve normal completion for valid structured results and add regression tests.",
@@ -11740,7 +11740,7 @@
       "id": "task_cc3cdfeca181471e",
       "idempotency_key": "plan:cfe340d7533b7895c2ce2e60",
       "last_error": null,
-      "last_updated": "2026-12-19T18:02:12Z",
+      "last_updated": "2026-12-19T18:02:17Z",
       "lock_expires_at": "2026-12-19T18:17:12Z",
       "lock_owner": "shift-2026-12-19-3-continuous-50520247048",
       "max_attempts": 3,
@@ -12440,5 +12440,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:02:14Z"
+  "updated_at": "2026-12-19T18:02:17Z"
 }
