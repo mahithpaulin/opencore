@@ -8162,7 +8162,7 @@
       ]
     }
   ],
-  "revision": 1101,
+  "revision": 1102,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13137,23 +13137,28 @@
           "owner": "shift-2026-12-19-4-continuous-50554118123",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T23:52:38Z"
+        },
+        {
+          "error": "opencode model failure: Permission denied: external_directory",
+          "status": "FAILED",
+          "timestamp": "2026-12-19T23:55:38Z"
         }
       ],
       "expected_result": "Report-write and finalization failures appear in durable state and the returned report while existing successful paths remain unchanged; the full test suite passes.",
       "goal_id": "goal-operational",
       "id": "task_d22bd6c8b9a84e54",
       "idempotency_key": "plan:290928e137edde2124ce59e9",
-      "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714073497,\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"part\":{\"id\":\"prt_2901bd799001zAJigTsJvc8rcV\",\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"messageID\":\"msg_2901bd62d001WTwpyR42kp10Ml\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733...",
-      "last_updated": "2026-12-19T23:52:41Z",
-      "lock_expires_at": "2026-12-20T00:07:38Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
+      "last_error": "opencode model failure: Permission denied: external_directory",
+      "last_updated": "2026-12-19T23:55:38Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": "2026-12-19T21:02:14Z",
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-19T23:57:38Z",
+      "status": "PENDING",
       "tags": [
         "reliability",
         "reporting",
@@ -13671,5 +13676,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:52:41Z"
+  "updated_at": "2026-12-19T23:55:38Z"
 }
