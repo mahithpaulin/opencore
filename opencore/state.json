@@ -5441,6 +5441,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Harden planner and task prompts against untrusted-content delimiter breakout"
+    },
+    {
+      "body": "Released task lease metadata on all non-running transitions: TaskService.update_status now clears lock_owner and lock_expires_at whenever status is not IN_PROGRESS, and TaskService.split clears the parent lease when blocking it. Added regression tests covering PENDING, BLOCKED, WAITING_FOR_APPROVAL, COMPLETED, FAILED, CANCELLED, wrapper helpers, split, and retryable/non-retryable fail while preserving attempts and execution history.",
+      "created_at": "2026-12-19T14:00:29Z",
+      "delivered_to": [],
+      "id": "notification_25753ad597a949a4",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Release task leases on all non-running transitions"
     }
   ],
   "reports": [
@@ -7191,7 +7200,7 @@
       ]
     }
   ],
-  "revision": 974,
+  "revision": 975,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12028,5 +12037,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T14:00:26Z"
+  "updated_at": "2026-12-19T14:00:30Z"
 }
