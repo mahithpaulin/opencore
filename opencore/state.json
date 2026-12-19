@@ -4269,6 +4269,19 @@
       "source": "task:task_72953d91be774218",
       "updated_at": "2026-12-19T08:04:03Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Task identifiers in planned_tasks/completed_tasks and report task lists should be count-capped without char truncation to preserve references.",
+      "content_hash": "d37ce256e87873e8429e65120d27ec8058745679a32aa4a7d51d72e431ae68ba",
+      "created_at": "2026-12-19T08:04:05Z",
+      "expires_at": "2027-12-19T08:04:05Z",
+      "id": "memory_8b9382da9616491a",
+      "metadata": {},
+      "source": "task:task_72953d91be774218",
+      "updated_at": "2026-12-19T08:04:05Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6579,7 +6592,7 @@
       ]
     }
   ],
-  "revision": 893,
+  "revision": 894,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10996,5 +11009,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:04:03Z"
+  "updated_at": "2026-12-19T08:04:05Z"
 }
