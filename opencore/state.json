@@ -4744,6 +4744,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Validate memory record updates before durable mutation"
+    },
+    {
+      "body": "Added strict configuration validation for schedule, runtime, autonomy, and repository settings, with startup re-validation in ShiftEngine.run before any state access or mutation, plus malformed and boundary-value tests.",
+      "created_at": "2026-12-19T02:33:27Z",
+      "delivered_to": [],
+      "id": "notification_95934da1669b4627",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Validate runtime, autonomy, and schedule configuration before starting a shift"
     }
   ],
   "reports": [
@@ -6279,7 +6288,7 @@
       ]
     }
   ],
-  "revision": 860,
+  "revision": 861,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10455,5 +10464,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:33:22Z"
+  "updated_at": "2026-12-19T02:33:27Z"
 }
