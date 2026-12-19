@@ -5110,6 +5110,19 @@
       "source": "task:task_d48d538c97564774",
       "updated_at": "2026-12-19T20:56:05Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Workspace capture and restore now reject secret-like patch content using agent.security.contains_secret, including textual rendering of binary diffs, with a constant error message so secrets are not persisted.",
+      "content_hash": "b9a2cc4d617161577b20f6e83038165a8dbb2450fe0ab7776a54bf27c903f7f0",
+      "created_at": "2026-12-19T20:56:08Z",
+      "expires_at": "2027-12-19T20:56:08Z",
+      "id": "memory_75ccb497e9aa4819",
+      "metadata": {},
+      "source": "task:task_d48d538c97564774",
+      "updated_at": "2026-12-19T20:56:08Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7877,7 +7890,7 @@
       ]
     }
   ],
-  "revision": 1055,
+  "revision": 1056,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13152,5 +13165,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T20:56:06Z"
+  "updated_at": "2026-12-19T20:56:09Z"
 }
