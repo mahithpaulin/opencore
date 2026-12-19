@@ -20,14 +20,14 @@
       "version": 52
     },
     "task_065fe33a9a1e45c5": {
-      "created_at": "2026-12-19T14:00:32Z",
+      "created_at": "2026-12-19T14:00:34Z",
       "data": {
         "attempt": 2,
-        "owner": "shift-2026-12-19-3-continuous-50494456143"
+        "shift_run_id": "shift-2026-12-19-3-continuous-50494456143"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_065fe33a9a1e45c5",
-      "version": 1
+      "version": 54
     },
     "task_14385bf44cce4304": {
       "created_at": "2026-12-17T03:12:12Z",
@@ -7200,7 +7200,7 @@
       ]
     }
   ],
-  "revision": 976,
+  "revision": 977,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7875,14 +7875,14 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T14:00:32Z",
+        "created_at": "2026-12-19T14:00:34Z",
         "data": {
           "attempt": 2,
-          "owner": "shift-2026-12-19-3-continuous-50494456143"
+          "shift_run_id": "shift-2026-12-19-3-continuous-50494456143"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_065fe33a9a1e45c5",
-        "version": 1
+        "version": 54
       },
       "created_at": "2026-12-19T07:54:01Z",
       "description": "Earlier attempts to research OpenCode CLI contracts failed because external documentation URLs were unavailable. Perform a bounded local investigation using the installed or pinned OpenCode 2.5.1 binary, package help, and existing repository fixtures to document JSON event fields, exit-status behavior, transient error signals, and remaining unknowns. Write the note under docs/research with local command evidence and no invented citations; report blocked areas explicitly instead of guessing.",
@@ -7910,7 +7910,7 @@
       "id": "task_065fe33a9a1e45c5",
       "idempotency_key": "plan:deb335570af9402832030d64",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-19T14:00:31Z",
+      "last_updated": "2026-12-19T14:00:34Z",
       "lock_expires_at": "2026-12-19T14:15:31Z",
       "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
       "max_attempts": 3,
@@ -12043,5 +12043,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T14:00:32Z"
+  "updated_at": "2026-12-19T14:00:34Z"
 }
