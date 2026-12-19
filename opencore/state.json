@@ -6240,7 +6240,7 @@
       ]
     }
   ],
-  "revision": 856,
+  "revision": 857,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9933,6 +9933,12 @@
           "owner": "shift-2026-12-19-1-continuous-50429694765",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T02:26:45Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added strict configuration validation for schedule, runtime, autonomy, and repository settings, with startup re-validation in ShiftEngine.run before any state access or mutation, plus malformed and boundary-value tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T02:33:14Z"
         }
       ],
       "expected_result": "Malformed runtime, autonomy, or schedule configuration is rejected at startup with ConfigurationError before state mutation; valid configuration loads unchanged.",
@@ -9940,16 +9946,16 @@
       "id": "task_ce7ad0a126ed413c",
       "idempotency_key": "plan:d72b3418d789961c7ce2df4b",
       "last_error": null,
-      "last_updated": "2026-12-19T02:32:52Z",
-      "lock_expires_at": "2026-12-19T02:41:45Z",
-      "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
+      "last_updated": "2026-12-19T02:33:14Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added strict configuration validation for schedule, runtime, autonomy, and repository settings, with startup re-validation in ShiftEngine.run before any state access or mutation, plus malformed and boundary-value tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "config",
         "reliability",
@@ -10410,5 +10416,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:32:52Z"
+  "updated_at": "2026-12-19T02:33:14Z"
 }
