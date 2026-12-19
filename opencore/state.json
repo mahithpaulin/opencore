@@ -7563,7 +7563,7 @@
       ]
     }
   ],
-  "revision": 1021,
+  "revision": 1022,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8318,23 +8318,29 @@
           "owner": "shift-2026-12-19-3-continuous-50520247048",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T18:07:49Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Created a source-backed local research note documenting OpenCode 2.5.1 CLI/JSON output contracts, observed exit and error behavior, embedded retry classification rules, repository parser implications, and explicit unknowns. Live model-stream behavior remains explicitly blocked because no provider call was made.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T18:11:04Z"
         }
       ],
       "expected_result": "A concise source-backed research note records only locally verified OpenCode 2.5.1 JSON and error behavior plus explicit unknowns, providing evidence for runtime parser and retry decisions.",
       "goal_id": "goal-research",
       "id": "task_065fe33a9a1e45c5",
       "idempotency_key": "plan:deb335570af9402832030d64",
-      "last_error": "opencode model failure: Permission denied: shell",
-      "last_updated": "2026-12-19T18:11:00Z",
-      "lock_expires_at": "2026-12-19T18:22:49Z",
-      "lock_owner": "shift-2026-12-19-3-continuous-50520247048",
+      "last_error": null,
+      "last_updated": "2026-12-19T18:11:04Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 62,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Created a source-backed local research note documenting OpenCode 2.5.1 CLI/JSON output contracts, observed exit and error behavior, embedded retry classification rules, repository parser implications, and explicit unknowns. Live model-stream behavior remains explicitly blocked because no provider call was made.",
       "retry_at": "2026-12-19T14:07:52Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "research",
         "runtime",
@@ -12635,5 +12641,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:11:00Z"
+  "updated_at": "2026-12-19T18:11:04Z"
 }
