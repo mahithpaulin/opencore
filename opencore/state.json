@@ -4675,6 +4675,19 @@
       "source": "task:task_3828755c601a4ac5",
       "updated_at": "2026-12-19T14:00:21Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "split set parent status to BLOCKED directly without clearing lock_owner or lock_expires_at.",
+      "content_hash": "1b16024273e27481d4928e030fe33ae40a1a32486ff68beb6b1d448258b8d917",
+      "created_at": "2026-12-19T14:00:23Z",
+      "expires_at": "2027-12-19T14:00:23Z",
+      "id": "memory_aa95df6bf6ae4811",
+      "metadata": {},
+      "source": "task:task_3828755c601a4ac5",
+      "updated_at": "2026-12-19T14:00:23Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7165,7 +7178,7 @@
       ]
     }
   ],
-  "revision": 972,
+  "revision": 973,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12002,5 +12015,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T14:00:21Z"
+  "updated_at": "2026-12-19T14:00:23Z"
 }
