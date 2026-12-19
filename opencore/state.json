@@ -461,6 +461,16 @@
       "task_id": "task_8cbef846d4f242ab",
       "version": 37
     },
+    "task_90151649fea84de8": {
+      "created_at": "2026-12-19T02:11:41Z",
+      "data": {
+        "description": "MemoryService.update directly assigns content, confidence, metadata, and source onto existing MemoryRecord objects without re-running record validation, allowing empty content or invalid confidence to be persisted and then fail AgentState.from_dict on the next load. Build and validate a candidate record or validate merged fields before mutation, reject invalid updates without changing state or revision, and enforce practical field bounds. Add tests for valid updates reloading from a fresh store and invalid updates leaving durable state unchanged.",
+        "expected_result": "Invalid memory updates raise before mutation and cannot poison durable state; valid updates remain reloadable and revision-safe with regression tests."
+      },
+      "stage": "created",
+      "task_id": "task_90151649fea84de8",
+      "version": 1
+    },
     "task_94fe6b31a6b84664": {
       "created_at": "2026-12-18T23:18:02Z",
       "data": {
@@ -5961,7 +5971,7 @@
       ]
     }
   ],
-  "revision": 816,
+  "revision": 817,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8381,6 +8391,35 @@
       ],
       "title": "Isolate GitHub CLI subprocesses from controller credentials"
     },
+    "task_90151649fea84de8": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T02:11:41Z",
+      "description": "MemoryService.update directly assigns content, confidence, metadata, and source onto existing MemoryRecord objects without re-running record validation, allowing empty content or invalid confidence to be persisted and then fail AgentState.from_dict on the next load. Build and validate a candidate record or validate merged fields before mutation, reject invalid updates without changing state or revision, and enforce practical field bounds. Add tests for valid updates reloading from a fresh store and invalid updates leaving durable state unchanged.",
+      "execution_history": [],
+      "expected_result": "Invalid memory updates raise before mutation and cannot poison durable state; valid updates remain reloadable and revision-safe with regression tests.",
+      "goal_id": "goal-operational",
+      "id": "task_90151649fea84de8",
+      "idempotency_key": "plan:32099894abc507551af364ed",
+      "last_error": null,
+      "last_updated": "2026-12-19T02:11:41Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 84,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "memory",
+        "durability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Validate memory record updates before durable mutation"
+    },
     "task_94fe6b31a6b84664": {
       "attempts": 1,
       "branch": null,
@@ -9941,5 +9980,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:11:37Z"
+  "updated_at": "2026-12-19T02:11:41Z"
 }
