@@ -6703,7 +6703,7 @@
       ]
     }
   ],
-  "revision": 909,
+  "revision": 910,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10278,6 +10278,12 @@
           "owner": "shift-2026-12-19-2-continuous-50461930005",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T08:08:30Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Research persistence now validates, bounds, deduplicates, expires, and cardinality-limits memory records. Added tests covering repeated research updates and all limits.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T08:12:08Z"
         }
       ],
       "expected_result": "Repeated research updates existing memory instead of growing state without bound, research records expire or stay within limits, and targeted plus full tests pass.",
@@ -10285,16 +10291,16 @@
       "id": "task_b8d0ba41e34c4c96",
       "idempotency_key": "plan:6d989fbce76f762ddc0a0745",
       "last_error": null,
-      "last_updated": "2026-12-19T08:12:05Z",
-      "lock_expires_at": "2026-12-19T08:23:30Z",
-      "lock_owner": "shift-2026-12-19-2-continuous-50461930005",
+      "last_updated": "2026-12-19T08:12:08Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Research persistence now validates, bounds, deduplicates, expires, and cardinality-limits memory records. Added tests covering repeated research updates and all limits.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "memory",
         "research",
@@ -11173,5 +11179,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:12:05Z"
+  "updated_at": "2026-12-19T08:12:08Z"
 }
