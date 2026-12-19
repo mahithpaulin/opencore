@@ -19,6 +19,16 @@
       "task_id": "task_05f7c217b6724570",
       "version": 52
     },
+    "task_060f6b1c5d6b42a6": {
+      "created_at": "2026-12-19T23:35:16Z",
+      "data": {
+        "description": "Pending task task_cda7de04e4c74a56 fails with `opencode model failure: Permission denied: external_directory` when trying to access the checkpointed workspace patch outside the repository. Add a minimal controller/state path that keeps the durable workspace patch inside repository-visible storage: preserve the patch field in durable state, secret-scan it, materialize it to a bounded repo-local staging file before task execution, and expose that local path in task prompts. Do not relax opencode.json permissions, do not log raw patch contents, and keep missing, secret-like, oversized, or conflicting patches fail-safe. Add focused tests for staging and rejection cases.",
+        "expected_result": "Workspace patch recovery can read a repo-local staged patch without external_directory access or permission changes, so pending recovery work can proceed safely."
+      },
+      "stage": "created",
+      "task_id": "task_060f6b1c5d6b42a6",
+      "version": 1
+    },
     "task_065fe33a9a1e45c5": {
       "created_at": "2026-12-19T18:11:00Z",
       "data": {
@@ -8075,7 +8085,7 @@
       ]
     }
   ],
-  "revision": 1082,
+  "revision": 1083,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8838,6 +8848,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Bound terminal task retention without losing resume or idempotency safety"
+    },
+    "task_060f6b1c5d6b42a6": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T23:35:16Z",
+      "description": "Pending task task_cda7de04e4c74a56 fails with `opencode model failure: Permission denied: external_directory` when trying to access the checkpointed workspace patch outside the repository. Add a minimal controller/state path that keeps the durable workspace patch inside repository-visible storage: preserve the patch field in durable state, secret-scan it, materialize it to a bounded repo-local staging file before task execution, and expose that local path in task prompts. Do not relax opencode.json permissions, do not log raw patch contents, and keep missing, secret-like, oversized, or conflicting patches fail-safe. Add focused tests for staging and rejection cases.",
+      "execution_history": [],
+      "expected_result": "Workspace patch recovery can read a repo-local staged patch without external_directory access or permission changes, so pending recovery work can proceed safely.",
+      "goal_id": "goal-operational",
+      "id": "task_060f6b1c5d6b42a6",
+      "idempotency_key": "plan:9ce1c32ea2491827ba7e91f5",
+      "last_error": null,
+      "last_updated": "2026-12-19T23:35:16Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 99,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "workspace",
+        "recovery",
+        "durability",
+        "permissions",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Unblock workspace-patch recovery without external_directory access"
     },
     "task_065fe33a9a1e45c5": {
       "attempts": 3,
@@ -13433,5 +13474,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:32:06Z"
+  "updated_at": "2026-12-19T23:35:16Z"
 }
