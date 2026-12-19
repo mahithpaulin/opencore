@@ -7380,7 +7380,7 @@
       ]
     }
   ],
-  "revision": 996,
+  "revision": 997,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11892,6 +11892,12 @@
           "owner": "shift-2026-12-19-3-continuous-50520247048",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T17:59:28Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Refactored ShiftEngine to use a single injectable clock for scheduler context, task deadlines, task claiming, recovery, and report timestamps. Updated the boundary-sensitive resume test to a fixed time inside shift 2 and added regression coverage for expired deadlines, recovery grace periods, injected-clock lease/owner recovery, and fixed report timestamps.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T18:01:54Z"
         }
       ],
       "expected_result": "The full pytest suite passes regardless of the runner's UTC time, with regression tests covering injected-clock task selection, deadline checks, recovery, and report timestamps.",
@@ -11899,16 +11905,16 @@
       "id": "task_d20fcb218e994a5b",
       "idempotency_key": "plan:4ea205f414fddf44375f5384",
       "last_error": null,
-      "last_updated": "2026-12-19T18:01:49Z",
-      "lock_expires_at": "2026-12-19T18:14:28Z",
-      "lock_owner": "shift-2026-12-19-3-continuous-50520247048",
+      "last_updated": "2026-12-19T18:01:54Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 93,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Refactored ShiftEngine to use a single injectable clock for scheduler context, task deadlines, task claiming, recovery, and report timestamps. Updated the boundary-sensitive resume test to a fixed time inside shift 2 and added regression coverage for expired deadlines, recovery grace periods, injected-clock lease/owner recovery, and fixed report timestamps.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "runtime",
@@ -12370,5 +12376,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:01:49Z"
+  "updated_at": "2026-12-19T18:01:54Z"
 }
