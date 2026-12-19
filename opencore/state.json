@@ -3911,6 +3911,19 @@
       "source": "task:task_d9813bbd85d044a7",
       "updated_at": "2026-12-19T02:16:59Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "AgentState.notifications appended indefinitely via ShiftEngine._notify.",
+      "content_hash": "5e50c386aa78151bd3a7f7bb9d91f4ca07b02589058d738da3a7e33b0fb14aae",
+      "created_at": "2026-12-19T02:21:39Z",
+      "expires_at": "2027-12-19T02:21:39Z",
+      "id": "memory_12fe5832643f499f",
+      "metadata": {},
+      "source": "task:task_9685752954dc4198",
+      "updated_at": "2026-12-19T02:21:39Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6069,7 +6082,7 @@
       ]
     }
   ],
-  "revision": 832,
+  "revision": 833,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10165,5 +10178,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:21:37Z"
+  "updated_at": "2026-12-19T02:21:40Z"
 }
