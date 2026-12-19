@@ -5552,6 +5552,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 3 had errors"
+    },
+    {
+      "body": "Refactored ShiftEngine to use a single injectable clock for scheduler context, task deadlines, task claiming, recovery, and report timestamps. Updated the boundary-sensitive resume test to a fixed time inside shift 2 and added regression coverage for expired deadlines, recovery grace periods, injected-clock lease/owner recovery, and fixed report timestamps.",
+      "created_at": "2026-12-19T18:02:09Z",
+      "delivered_to": [],
+      "id": "notification_1dc33ed2419f49d1",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Make ShiftEngine deadlines and reports use one deterministic clock"
     }
   ],
   "reports": [
@@ -7419,7 +7428,7 @@
       ]
     }
   ],
-  "revision": 1000,
+  "revision": 1001,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12415,5 +12424,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:02:03Z"
+  "updated_at": "2026-12-19T18:02:10Z"
 }
