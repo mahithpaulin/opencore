@@ -4950,6 +4950,19 @@
       "source": "task:task_065fe33a9a1e45c5",
       "updated_at": "2026-12-19T18:11:11Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The embedded `run --format json` renderer emits event types `step_start`, `step_finish`, `text`, `reasoning`, `tool_use`, `retry`, `background_wait`, and `error` with a common `{type,timestamp,sessionID,...}` envelope; these are distinct from lower-level API events such as `message.part.updated`.",
+      "content_hash": "781c1776eb51f251e3c17b583ac0191cfe277739ce4df8e7b69798177adcc7fc",
+      "created_at": "2026-12-19T18:11:13Z",
+      "expires_at": "2027-12-19T18:11:13Z",
+      "id": "memory_85a541083d7c47e7",
+      "metadata": {},
+      "source": "task:task_065fe33a9a1e45c5",
+      "updated_at": "2026-12-19T18:11:13Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7602,7 +7615,7 @@
       ]
     }
   ],
-  "revision": 1025,
+  "revision": 1026,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12680,5 +12693,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:11:11Z"
+  "updated_at": "2026-12-19T18:11:14Z"
 }
