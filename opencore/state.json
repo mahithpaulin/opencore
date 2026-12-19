@@ -7016,7 +7016,7 @@
       ]
     }
   ],
-  "revision": 949,
+  "revision": 950,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9736,23 +9736,29 @@
           "owner": "shift-2026-12-19-3-continuous-50494456143",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T13:51:55Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Task completed",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T13:53:20Z"
         }
       ],
       "expected_result": "Orphaned continuous shift runs are finalized instead of remaining RUNNING, their tasks are safely requeued or failed, and tests verify handoff without affecting completed or current runs.",
       "goal_id": "goal-operational",
       "id": "task_7f42abb8062d45a1",
       "idempotency_key": "plan:d263e30c968c368d0f165e9d",
-      "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/retention.py",
-      "last_updated": "2026-12-19T13:53:16Z",
-      "lock_expires_at": "2026-12-19T14:06:55Z",
-      "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
+      "last_error": null,
+      "last_updated": "2026-12-19T13:53:20Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Task completed",
       "retry_at": "2026-12-19T13:49:29Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "state",
@@ -11750,5 +11756,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:53:16Z"
+  "updated_at": "2026-12-19T13:53:20Z"
 }
