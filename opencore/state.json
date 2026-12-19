@@ -7691,9 +7691,106 @@
         "task_7f42abb8062d45a1",
         "task_cfc770985ead4d0a"
       ]
+    },
+    {
+      "actual_shift": 3,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-19T18:11:33Z",
+      "errors": [
+        "research note remains assumption: Verify OpenCode 2.5.1 JSON event and error contracts locally"
+      ],
+      "expected_shift": 3,
+      "github_changes": [],
+      "memory_updates": 18,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14049,
+          "output": 80,
+          "reasoning": 199
+        },
+        "task:task_065fe33a9a1e45c5": {
+          "cache": {
+            "read": 4224,
+            "write": 0
+          },
+          "input": 1608,
+          "output": 182,
+          "reasoning": 33
+        },
+        "task:task_a1fe90d747fc4ff8": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5866,
+          "output": 101,
+          "reasoning": 14
+        },
+        "task:task_cc3cdfeca181471e": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1096,
+          "output": 146,
+          "reasoning": 13
+        },
+        "task:task_d20fcb218e994a5b": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5842,
+          "output": 132,
+          "reasoning": 17
+        }
+      },
+      "next_shift_plan": [
+        "Start with the deterministic-clock fix because the suite currently fails when the runner's UTC time is past a shift deadline.",
+        "Implement fail-closed structured-result handling and non-retryable failure classification with focused tests, then run python -m pytest -q.",
+        "Preserve existing checkpoints and avoid duplicating completed durable work such as prompt hardening, lease release, approval gating, retention bounds, and state-store recovery.",
+        "For existing pending task_065fe33a9a1e45c5, retry only with repository-contained evidence or mark it BLOCKED or WAITING_FOR_APPROVAL with the shell and external_directory permission-denial evidence rather than creating another CLI contract research task."
+      ],
+      "path": "reports/shift-2026-12-19-3-continuous-50520247048.md",
+      "remaining_tasks": [
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 1,
+      "shift_run_id": "shift-2026-12-19-3-continuous-50520247048",
+      "started_at": "2026-12-19T17:56:19Z",
+      "tasks_attempted": [
+        "task_065fe33a9a1e45c5",
+        "task_a1fe90d747fc4ff8",
+        "task_cc3cdfeca181471e",
+        "task_d20fcb218e994a5b"
+      ],
+      "tasks_completed": [
+        "task_065fe33a9a1e45c5",
+        "task_a1fe90d747fc4ff8",
+        "task_cc3cdfeca181471e",
+        "task_d20fcb218e994a5b"
+      ]
     }
   ],
-  "revision": 1032,
+  "revision": 1033,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8323,16 +8420,33 @@
     },
     "shift-2026-12-19-3-continuous-50520247048": {
       "actual_shift": 3,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_065fe33a9a1e45c5",
+        "task_a1fe90d747fc4ff8",
+        "task_cc3cdfeca181471e",
+        "task_d20fcb218e994a5b"
+      ],
+      "ended_at": "2026-12-19T18:11:33Z",
+      "errors": [
+        "research note remains assumption: Verify OpenCode 2.5.1 JSON event and error contracts locally"
+      ],
       "expected_shift": 3,
       "id": "shift-2026-12-19-3-continuous-50520247048",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Start with the deterministic-clock fix because the suite currently fails when the runner's UTC time is past a shift deadline.",
+        "Implement fail-closed structured-result handling and non-retryable failure classification with focused tests, then run python -m pytest -q.",
+        "Preserve existing checkpoints and avoid duplicating completed durable work such as prompt hardening, lease release, approval gating, retention bounds, and state-store recovery.",
+        "For existing pending task_065fe33a9a1e45c5, retry only with repository-contained evidence or mark it BLOCKED or WAITING_FOR_APPROVAL with the shell and external_directory permission-denial evidence rather than creating another CLI contract research task."
+      ],
+      "planned_tasks": [
+        "task_065fe33a9a1e45c5",
+        "task_a1fe90d747fc4ff8",
+        "task_cc3cdfeca181471e",
+        "task_d20fcb218e994a5b"
+      ],
       "report_path": null,
       "started_at": "2026-12-19T17:56:19Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -12771,5 +12885,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:11:31Z"
+  "updated_at": "2026-12-19T18:11:34Z"
 }
