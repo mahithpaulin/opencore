@@ -4963,6 +4963,19 @@
       "source": "task:task_065fe33a9a1e45c5",
       "updated_at": "2026-12-19T18:11:13Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Embedded 2.5.1 retryability logic honors `x-should-retry` response headers and treats RateLimit, ProviderInternal, and UnknownProvider as retryable by default, while Authentication, QuotaExceeded, ContentPolicy, InvalidRequest, UnsupportedOperation, Timeout, AnswerCutOff, and JobIncomplete are not retryable.",
+      "content_hash": "2c364e6a83120dfb836a4eed389c0986e967202fd22429a995622ae26cb7cab0",
+      "created_at": "2026-12-19T18:11:15Z",
+      "expires_at": "2027-12-19T18:11:15Z",
+      "id": "memory_941d679fbb1441c9",
+      "metadata": {},
+      "source": "task:task_065fe33a9a1e45c5",
+      "updated_at": "2026-12-19T18:11:15Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7615,7 +7628,7 @@
       ]
     }
   ],
-  "revision": 1026,
+  "revision": 1027,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12693,5 +12706,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:11:14Z"
+  "updated_at": "2026-12-19T18:11:18Z"
 }
