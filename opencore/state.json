@@ -3937,6 +3937,19 @@
       "source": "task:task_9685752954dc4198",
       "updated_at": "2026-12-19T02:21:41Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Stored reports retained unbounded remaining_tasks lists even though reports themselves were capped at 100.",
+      "content_hash": "6d054cae40672d0944a301867ed8d8cc6433031bd069dad508bbebb557409b2a",
+      "created_at": "2026-12-19T02:21:44Z",
+      "expires_at": "2027-12-19T02:21:44Z",
+      "id": "memory_5f6e3f62443b4e72",
+      "metadata": {},
+      "source": "task:task_9685752954dc4198",
+      "updated_at": "2026-12-19T02:21:44Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6095,7 +6108,7 @@
       ]
     }
   ],
-  "revision": 834,
+  "revision": 835,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10191,5 +10204,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:21:42Z"
+  "updated_at": "2026-12-19T02:21:45Z"
 }
