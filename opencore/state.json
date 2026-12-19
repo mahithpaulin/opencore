@@ -6286,9 +6286,116 @@
         "task_9f5ca7f4aa884f36",
         "task_b240a32bb28a4fee"
       ]
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-19T02:33:32Z",
+      "errors": [],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 18,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14031,
+          "output": 255,
+          "reasoning": 166
+        },
+        "task:task_90151649fea84de8": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1019,
+          "output": 84,
+          "reasoning": 16
+        },
+        "task:task_9685752954dc4198": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5799,
+          "output": 65,
+          "reasoning": 11
+        },
+        "task:task_ce7ad0a126ed413c": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1072,
+          "output": 54,
+          "reasoning": 14
+        },
+        "task:task_d9813bbd85d044a7": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5903,
+          "output": 89,
+          "reasoning": 16
+        },
+        "task:task_e1e93faac01a4a88": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5746,
+          "output": 99,
+          "reasoning": 14
+        }
+      },
+      "next_shift_plan": [
+        "Confirm the restored workspace and durable state are consistent with completed history, then execute tasks in priority order with focused regression tests followed by python -m pytest -q.",
+        "Start with credential redaction across persisted errors, reports, task errors, and notifications, proving secret patterns cannot enter durable state.",
+        "Next bound notifications, execution history, and report summaries while retaining latest evidence.",
+        "Separate controller-run verification from model-reported claims so verified confidence requires real verification evidence.",
+        "Validate MemoryService.update candidates and configuration loading, recording checkpoints and test evidence for each completed task."
+      ],
+      "path": "reports/shift-2026-12-19-1-continuous-50429694765.md",
+      "remaining_tasks": [
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-19-1-continuous-50429694765",
+      "started_at": "2026-12-19T02:08:44Z",
+      "tasks_attempted": [
+        "task_90151649fea84de8",
+        "task_9685752954dc4198",
+        "task_ce7ad0a126ed413c",
+        "task_d9813bbd85d044a7",
+        "task_e1e93faac01a4a88"
+      ],
+      "tasks_completed": [
+        "task_90151649fea84de8",
+        "task_9685752954dc4198",
+        "task_ce7ad0a126ed413c",
+        "task_d9813bbd85d044a7",
+        "task_e1e93faac01a4a88"
+      ]
     }
   ],
-  "revision": 862,
+  "revision": 863,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -6821,16 +6928,34 @@
     },
     "shift-2026-12-19-1-continuous-50429694765": {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": null,
+      "completed_tasks": [
+        "task_90151649fea84de8",
+        "task_9685752954dc4198",
+        "task_ce7ad0a126ed413c",
+        "task_d9813bbd85d044a7",
+        "task_e1e93faac01a4a88"
+      ],
+      "ended_at": "2026-12-19T02:33:32Z",
       "errors": [],
       "expected_shift": 1,
       "id": "shift-2026-12-19-1-continuous-50429694765",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Confirm the restored workspace and durable state are consistent with completed history, then execute tasks in priority order with focused regression tests followed by python -m pytest -q.",
+        "Start with credential redaction across persisted errors, reports, task errors, and notifications, proving secret patterns cannot enter durable state.",
+        "Next bound notifications, execution history, and report summaries while retaining latest evidence.",
+        "Separate controller-run verification from model-reported claims so verified confidence requires real verification evidence.",
+        "Validate MemoryService.update candidates and configuration loading, recording checkpoints and test evidence for each completed task."
+      ],
+      "planned_tasks": [
+        "task_90151649fea84de8",
+        "task_9685752954dc4198",
+        "task_ce7ad0a126ed413c",
+        "task_d9813bbd85d044a7",
+        "task_e1e93faac01a4a88"
+      ],
       "report_path": null,
       "started_at": "2026-12-19T02:08:44Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -10464,5 +10589,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:33:30Z"
+  "updated_at": "2026-12-19T02:33:34Z"
 }
