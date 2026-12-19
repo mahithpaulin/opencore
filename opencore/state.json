@@ -7038,7 +7038,7 @@
       ]
     }
   ],
-  "revision": 954,
+  "revision": 955,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8599,6 +8599,12 @@
           "owner": "shift-2026-12-19-3-continuous-50494456143",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T13:53:27Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added a controller-side ProtectedPathGuard that snapshots opencode.json, .opencode/agents/**, .github/workflows/**, and scripts/install-opencode.sh before each task runtime call, detects unauthorized additions/modifications/deletions afterward, restores exact snapshot bytes, retains attempted paths in task checkpoint/execution history/events, marks the task WAITING_FOR_APPROVAL, emits an important notification, and skips result saving and PR preparation. Normal edits continue to complete and prepare PRs as before.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T13:55:29Z"
         }
       ],
       "expected_result": "Unauthorized edits to permission and workflow control files cannot auto-complete or be committed; the controller preserves evidence and requires approval, verified by tests.",
@@ -8606,16 +8612,16 @@
       "id": "task_37bdeb05f7bb4b8b",
       "idempotency_key": "plan:e1fc164c081a7bd1c8889549",
       "last_error": null,
-      "last_updated": "2026-12-19T13:55:25Z",
-      "lock_expires_at": "2026-12-19T14:08:27Z",
-      "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
+      "last_updated": "2026-12-19T13:55:29Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added a controller-side ProtectedPathGuard that snapshots opencode.json, .opencode/agents/**, .github/workflows/**, and scripts/install-opencode.sh before each task runtime call, detects unauthorized additions/modifications/deletions afterward, restores exact snapshot bytes, retains attempted paths in task checkpoint/execution history/events, marks the task WAITING_FOR_APPROVAL, emits an important notification, and skips result saving and PR preparation. Normal edits continue to complete and prepare PRs as before.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "autonomy",
@@ -11807,5 +11813,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:55:25Z"
+  "updated_at": "2026-12-19T13:55:29Z"
 }
