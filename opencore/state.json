@@ -4523,6 +4523,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Validate goal updates before mutating durable state"
+    },
+    {
+      "body": "Added a bounded redaction path across controller errors, reports, durable task errors, GitHub service failures, and notifications, with regression tests proving injected credentials and secret patterns never reach state, report JSON/Markdown, or notification files while diagnostic context remains.",
+      "created_at": "2026-12-19T02:17:03Z",
+      "delivered_to": [],
+      "id": "notification_dd4b00596da340de",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Redact credentials from persisted controller errors, reports, and notifications"
     }
   ],
   "reports": [
@@ -6058,7 +6067,7 @@
       ]
     }
   ],
-  "revision": 827,
+  "revision": 828,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10130,5 +10139,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:17:00Z"
+  "updated_at": "2026-12-19T02:17:04Z"
 }
