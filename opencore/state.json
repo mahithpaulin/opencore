@@ -4976,6 +4976,19 @@
       "source": "task:task_065fe33a9a1e45c5",
       "updated_at": "2026-12-19T18:11:15Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "HTTP classification distinguishes quota/billing 402 responses from rate-limit 429 responses and exposes `retryAfterMs` for RateLimit, QuotaExceeded, and ProviderInternal.",
+      "content_hash": "5414b9e950c50326f8041a54b4d5be27148cc2725a32ede885826f4beffe69ac",
+      "created_at": "2026-12-19T18:11:19Z",
+      "expires_at": "2027-12-19T18:11:19Z",
+      "id": "memory_d3e23fa6d2d94af9",
+      "metadata": {},
+      "source": "task:task_065fe33a9a1e45c5",
+      "updated_at": "2026-12-19T18:11:19Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7628,7 +7641,7 @@
       ]
     }
   ],
-  "revision": 1027,
+  "revision": 1028,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12706,5 +12719,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:11:18Z"
+  "updated_at": "2026-12-19T18:11:20Z"
 }
