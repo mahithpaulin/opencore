@@ -4690,6 +4690,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Distinguish controller-run verification from model-reported verification claims"
+    },
+    {
+      "body": "Hardened MemoryService.update so invalid updates are validated against a candidate record before any durable mutation, and added regression tests covering valid reloads and rejected updates.",
+      "created_at": "2026-12-19T02:26:43Z",
+      "delivered_to": [],
+      "id": "notification_bf9d0bb268ca43c4",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Validate memory record updates before durable mutation"
     }
   ],
   "reports": [
@@ -6225,7 +6234,7 @@
       ]
     }
   ],
-  "revision": 852,
+  "revision": 853,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10373,5 +10382,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:26:40Z"
+  "updated_at": "2026-12-19T02:26:44Z"
 }
