@@ -517,14 +517,14 @@
       "version": 52
     },
     "task_7f42abb8062d45a1": {
-      "created_at": "2026-12-19T13:46:37Z",
+      "created_at": "2026-12-19T13:46:39Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-3-continuous-50494456143"
+        "shift_run_id": "shift-2026-12-19-3-continuous-50494456143"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_7f42abb8062d45a1",
-      "version": 1
+      "version": 54
     },
     "task_81b1b942530a4564": {
       "created_at": "2026-12-17T20:15:43Z",
@@ -6965,7 +6965,7 @@
       ]
     }
   ],
-  "revision": 936,
+  "revision": 937,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9632,14 +9632,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T13:46:37Z",
+        "created_at": "2026-12-19T13:46:39Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-3-continuous-50494456143"
+          "shift_run_id": "shift-2026-12-19-3-continuous-50494456143"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_7f42abb8062d45a1",
-        "version": 1
+        "version": 54
       },
       "created_at": "2026-12-19T13:46:21Z",
       "description": "`ShiftEngine.run` recovers tasks owned by earlier continuous runner IDs but leaves those prior `ShiftRun` records in `RUNNING` status after crashes or cancellations, so status and retention treat them as active forever. Before creating the new run, transition stale continuous `RUNNING` runs from earlier owner IDs to a terminal/recovered state with `ended_at`, error evidence, and linked task recovery; preserve current-run and completed/manual run behavior. Add focused tests in `tests/test_core.py` covering an orphaned run with an IN_PROGRESS task and a normal handoff.",
@@ -9656,7 +9656,7 @@
       "id": "task_7f42abb8062d45a1",
       "idempotency_key": "plan:d263e30c968c368d0f165e9d",
       "last_error": null,
-      "last_updated": "2026-12-19T13:46:36Z",
+      "last_updated": "2026-12-19T13:46:39Z",
       "lock_expires_at": "2026-12-19T14:01:36Z",
       "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
       "max_attempts": 3,
@@ -11663,5 +11663,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:46:37Z"
+  "updated_at": "2026-12-19T13:46:39Z"
 }
