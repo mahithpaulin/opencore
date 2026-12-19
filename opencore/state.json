@@ -8162,7 +8162,7 @@
       ]
     }
   ],
-  "revision": 1095,
+  "revision": 1096,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12889,6 +12889,11 @@
           "owner": "shift-2026-12-19-4-continuous-50554118123",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T23:43:06Z"
+        },
+        {
+          "error": "opencode model failure: Permission denied: external_directory",
+          "status": "FAILED",
+          "timestamp": "2026-12-19T23:51:02Z"
         }
       ],
       "expected_result": "Either the verified patch is applied to dc938cd with full tests passing and evidence recorded, or the exact missing or invalid payload is documented as BLOCKED without inventing code.",
@@ -12896,16 +12901,16 @@
       "id": "task_cda7de04e4c74a56",
       "idempotency_key": "plan:df4642cd88905fee031fd4a0",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-19T23:43:08Z",
-      "lock_expires_at": "2026-12-19T23:58:06Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
+      "last_updated": "2026-12-19T23:51:02Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 98,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-19T21:02:22Z",
-      "status": "IN_PROGRESS",
+      "status": "FAILED",
       "tags": [
         "recovery",
         "durability",
@@ -13649,5 +13654,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:43:08Z"
+  "updated_at": "2026-12-19T23:51:02Z"
 }
