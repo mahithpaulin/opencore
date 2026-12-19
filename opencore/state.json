@@ -772,12 +772,12 @@
       "version": 26
     },
     "task_b8d0ba41e34c4c96": {
-      "created_at": "2026-12-19T07:53:58Z",
+      "created_at": "2026-12-19T08:08:31Z",
       "data": {
-        "description": "ResearchService.record_note directly appends a raw MemoryRecord to state.memory with no deduplication, expiry, or cardinality bound, so repeated research can grow durable state forever. Route research persistence through a validated bounded path that deduplicates by task/topic/source identity, updates existing records instead of appending duplicates, applies retention or cardinality limits, and bounds findings, sources, and hypotheses. Reuse existing validation and size helpers where available and add tests for repeated research, pruning, and limits.",
-        "expected_result": "Repeated research updates existing memory instead of growing state without bound, research records expire or stay within limits, and targeted plus full tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-2-continuous-50461930005"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_b8d0ba41e34c4c96",
       "version": 1
     },
@@ -6696,7 +6696,7 @@
       ]
     }
   ],
-  "revision": 906,
+  "revision": 907,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10244,27 +10244,43 @@
       "title": "Harden task result parsing against malformed model fields"
     },
     "task_b8d0ba41e34c4c96": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T08:08:31Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-2-continuous-50461930005"
+        },
+        "stage": "claimed",
+        "task_id": "task_b8d0ba41e34c4c96",
+        "version": 1
+      },
       "created_at": "2026-12-19T07:53:58Z",
       "description": "ResearchService.record_note directly appends a raw MemoryRecord to state.memory with no deduplication, expiry, or cardinality bound, so repeated research can grow durable state forever. Route research persistence through a validated bounded path that deduplicates by task/topic/source identity, updates existing records instead of appending duplicates, applies retention or cardinality limits, and bounds findings, sources, and hypotheses. Reuse existing validation and size helpers where available and add tests for repeated research, pruning, and limits.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-2-continuous-50461930005",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T08:08:30Z"
+        }
+      ],
       "expected_result": "Repeated research updates existing memory instead of growing state without bound, research records expire or stay within limits, and targeted plus full tests pass.",
       "goal_id": "goal-operational",
       "id": "task_b8d0ba41e34c4c96",
       "idempotency_key": "plan:6d989fbce76f762ddc0a0745",
       "last_error": null,
-      "last_updated": "2026-12-19T07:53:58Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T08:08:30Z",
+      "lock_expires_at": "2026-12-19T08:23:30Z",
+      "lock_owner": "shift-2026-12-19-2-continuous-50461930005",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "memory",
         "research",
@@ -11143,5 +11159,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:08:29Z"
+  "updated_at": "2026-12-19T08:08:31Z"
 }
