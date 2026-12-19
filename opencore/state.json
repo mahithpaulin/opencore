@@ -6069,7 +6069,7 @@
       ]
     }
   ],
-  "revision": 831,
+  "revision": 832,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8598,6 +8598,12 @@
           "owner": "shift-2026-12-19-1-continuous-50429694765",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T02:17:06Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added deterministic bounded retention for durable notifications, task execution histories, and stored report remaining-task summaries while retaining the latest operational evidence and all task checkpoints, with tests covering many steps and shifts.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T02:21:37Z"
         }
       ],
       "expected_result": "Durable snapshots remain bounded across repeated shifts and tasks; tests confirm caps for notifications, execution history, and stored report remaining-task lists without losing recent evidence.",
@@ -8605,16 +8611,16 @@
       "id": "task_9685752954dc4198",
       "idempotency_key": "plan:c967828ce39990551d467489",
       "last_error": null,
-      "last_updated": "2026-12-19T02:21:17Z",
-      "lock_expires_at": "2026-12-19T02:32:06Z",
-      "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
+      "last_updated": "2026-12-19T02:21:37Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added deterministic bounded retention for durable notifications, task execution histories, and stored report remaining-task summaries while retaining the latest operational evidence and all task checkpoints, with tests covering many steps and shifts.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "durability",
         "state",
@@ -10159,5 +10165,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:21:17Z"
+  "updated_at": "2026-12-19T02:21:37Z"
 }
