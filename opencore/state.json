@@ -6186,7 +6186,7 @@
       ]
     }
   ],
-  "revision": 848,
+  "revision": 849,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8633,6 +8633,12 @@
           "owner": "shift-2026-12-19-1-continuous-50429694765",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T02:24:14Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened MemoryService.update so invalid updates are validated against a candidate record before any durable mutation, and added regression tests covering valid reloads and rejected updates.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T02:26:33Z"
         }
       ],
       "expected_result": "Invalid memory updates raise before mutation and cannot poison durable state; valid updates remain reloadable and revision-safe with regression tests.",
@@ -8640,16 +8646,16 @@
       "id": "task_90151649fea84de8",
       "idempotency_key": "plan:32099894abc507551af364ed",
       "last_error": null,
-      "last_updated": "2026-12-19T02:26:12Z",
-      "lock_expires_at": "2026-12-19T02:39:14Z",
-      "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
+      "last_updated": "2026-12-19T02:26:33Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened MemoryService.update so invalid updates are validated against a candidate record before any durable mutation, and added regression tests covering valid reloads and rejected updates.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "memory",
         "durability",
@@ -10328,5 +10334,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:26:12Z"
+  "updated_at": "2026-12-19T02:26:33Z"
 }
