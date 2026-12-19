@@ -6095,6 +6095,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 4 had errors"
+    },
+    {
+      "body": "Added fail-safe repo-local workspace-patch staging without changing opencode.json permissions. Durable state now preserves workspace_patch; validated patches are staged under state/workspace.patch and exposed to task prompts by path only, while missing, secret-like, oversized, conflicting, or unsafe patches are rejected without leaking raw contents.",
+      "created_at": "2026-12-19T23:43:03Z",
+      "delivered_to": [],
+      "id": "notification_5adcb22b2935409a",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Unblock workspace-patch recovery without external_directory access"
     }
   ],
   "reports": [
@@ -8153,7 +8162,7 @@
       ]
     }
   ],
-  "revision": 1092,
+  "revision": 1093,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13634,5 +13643,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:43:00Z"
+  "updated_at": "2026-12-19T23:43:04Z"
 }
