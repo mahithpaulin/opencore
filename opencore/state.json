@@ -943,6 +943,16 @@
       "task_id": "task_ce7ad0a126ed413c",
       "version": 50
     },
+    "task_cfc770985ead4d0a": {
+      "created_at": "2026-12-19T13:46:31Z",
+      "data": {
+        "description": "Planner observations, machine-request/task descriptions, and unverified memory are interpolated into prompt blocks with fixed XML-like tags, so untrusted issue or file text can contain closing tags or fake trusted sections. Encode or escape untrusted payloads with collision-resistant nonce delimiters, distinguish verified memory from unverified/model-derived records, and add tests proving injected closing tags remain inert data in both planner and task prompts while keeping prompt sizes bounded.",
+        "expected_result": "Prompts isolate untrusted payloads with unambiguous boundaries and tests demonstrate delimiter injection cannot create fake trusted sections."
+      },
+      "stage": "created",
+      "task_id": "task_cfc770985ead4d0a",
+      "version": 1
+    },
     "task_d9813bbd85d044a7": {
       "created_at": "2026-12-19T02:16:48Z",
       "data": {
@@ -6945,7 +6955,7 @@
       ]
     }
   ],
-  "revision": 933,
+  "revision": 934,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11114,6 +11124,36 @@
       ],
       "title": "Validate runtime, autonomy, and schedule configuration before starting a shift"
     },
+    "task_cfc770985ead4d0a": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T13:46:31Z",
+      "description": "Planner observations, machine-request/task descriptions, and unverified memory are interpolated into prompt blocks with fixed XML-like tags, so untrusted issue or file text can contain closing tags or fake trusted sections. Encode or escape untrusted payloads with collision-resistant nonce delimiters, distinguish verified memory from unverified/model-derived records, and add tests proving injected closing tags remain inert data in both planner and task prompts while keeping prompt sizes bounded.",
+      "execution_history": [],
+      "expected_result": "Prompts isolate untrusted payloads with unambiguous boundaries and tests demonstrate delimiter injection cannot create fake trusted sections.",
+      "goal_id": "goal-operational",
+      "id": "task_cfc770985ead4d0a",
+      "idempotency_key": "plan:d1a4f6ddca576b2c2913a6bc",
+      "last_error": null,
+      "last_updated": "2026-12-19T13:46:31Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 84,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "security",
+        "prompting",
+        "robustness",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Harden planner and task prompts against untrusted-content delimiter breakout"
+    },
     "task_d9813bbd85d044a7": {
       "attempts": 1,
       "branch": null,
@@ -11567,5 +11607,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:46:27Z"
+  "updated_at": "2026-12-19T13:46:31Z"
 }
