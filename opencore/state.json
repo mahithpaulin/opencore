@@ -4055,6 +4055,19 @@
       "source": "task:task_90151649fea84de8",
       "updated_at": "2026-12-19T02:26:40Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "load_schedule and load_config previously accepted invalid types/bounds and raised unguarded KeyError/ValueError instead of ConfigurationError.",
+      "content_hash": "5802bdcf44b9f4e311eeb5958574f6f125715862874f34e7bb83d17a6ea44bf5",
+      "created_at": "2026-12-19T02:33:16Z",
+      "expires_at": "2027-12-19T02:33:16Z",
+      "id": "memory_333ddeb4698e41f7",
+      "metadata": {},
+      "source": "task:task_ce7ad0a126ed413c",
+      "updated_at": "2026-12-19T02:33:16Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6240,7 +6253,7 @@
       ]
     }
   ],
-  "revision": 857,
+  "revision": 858,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10416,5 +10429,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:33:14Z"
+  "updated_at": "2026-12-19T02:33:17Z"
 }
