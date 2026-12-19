@@ -822,12 +822,12 @@
       "version": 1
     },
     "task_d9813bbd85d044a7": {
-      "created_at": "2026-12-19T02:11:30Z",
+      "created_at": "2026-12-19T02:11:46Z",
       "data": {
-        "description": "ShiftEngine persists raw exception text into errors, reports, task last_error, and notifications, while GitHubService can surface raw gh/git stderr. Add a bounded redaction path using agent/security.py known secrets and secret patterns for all controller-visible errors and notifications before durable state, report JSON/Markdown, or notification file writes. Add tests injecting credentials and secret patterns through service failures and verify they never appear in durable outputs while diagnostic context remains.",
-        "expected_result": "Persisted errors, reports, and notifications are redacted and length-bounded; regression tests prove injected secrets are absent from durable state and reports."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-1-continuous-50429694765"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_d9813bbd85d044a7",
       "version": 1
     },
@@ -5981,7 +5981,7 @@
       ]
     }
   ],
-  "revision": 818,
+  "revision": 819,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9625,27 +9625,43 @@
       "title": "Validate runtime, autonomy, and schedule configuration before starting a shift"
     },
     "task_d9813bbd85d044a7": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T02:11:46Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-1-continuous-50429694765"
+        },
+        "stage": "claimed",
+        "task_id": "task_d9813bbd85d044a7",
+        "version": 1
+      },
       "created_at": "2026-12-19T02:11:30Z",
       "description": "ShiftEngine persists raw exception text into errors, reports, task last_error, and notifications, while GitHubService can surface raw gh/git stderr. Add a bounded redaction path using agent/security.py known secrets and secret patterns for all controller-visible errors and notifications before durable state, report JSON/Markdown, or notification file writes. Add tests injecting credentials and secret patterns through service failures and verify they never appear in durable outputs while diagnostic context remains.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-1-continuous-50429694765",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T02:11:45Z"
+        }
+      ],
       "expected_result": "Persisted errors, reports, and notifications are redacted and length-bounded; regression tests prove injected secrets are absent from durable state and reports.",
       "goal_id": "goal-operational",
       "id": "task_d9813bbd85d044a7",
       "idempotency_key": "plan:cf967a01970daa7d23b52977",
       "last_error": null,
-      "last_updated": "2026-12-19T02:11:30Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T02:11:45Z",
+      "lock_expires_at": "2026-12-19T02:26:45Z",
+      "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "durability",
@@ -10019,5 +10035,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:11:44Z"
+  "updated_at": "2026-12-19T02:11:46Z"
 }
