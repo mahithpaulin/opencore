@@ -4688,6 +4688,19 @@
       "source": "task:task_3828755c601a4ac5",
       "updated_at": "2026-12-19T14:00:23Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService.fail already cleared lease fields in both retryable and terminal branches; regression tests now confirm it preserves attempt history.",
+      "content_hash": "d3918c0dcf0b54d9f35511cea0a44940c808d385ab5b6b8e0b1b9a718317fe42",
+      "created_at": "2026-12-19T14:00:25Z",
+      "expires_at": "2027-12-19T14:00:25Z",
+      "id": "memory_48473a2e20ed4358",
+      "metadata": {},
+      "source": "task:task_3828755c601a4ac5",
+      "updated_at": "2026-12-19T14:00:25Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7178,7 +7191,7 @@
       ]
     }
   ],
-  "revision": 973,
+  "revision": 974,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12015,5 +12028,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T14:00:23Z"
+  "updated_at": "2026-12-19T14:00:26Z"
 }
