@@ -7152,7 +7152,7 @@
       ]
     }
   ],
-  "revision": 970,
+  "revision": 971,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8773,6 +8773,12 @@
           "owner": "shift-2026-12-19-3-continuous-50494456143",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T13:59:29Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Released task lease metadata on all non-running transitions: TaskService.update_status now clears lock_owner and lock_expires_at whenever status is not IN_PROGRESS, and TaskService.split clears the parent lease when blocking it. Added regression tests covering PENDING, BLOCKED, WAITING_FOR_APPROVAL, COMPLETED, FAILED, CANCELLED, wrapper helpers, split, and retryable/non-retryable fail while preserving attempts and execution history.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T14:00:19Z"
         }
       ],
       "expected_result": "No BLOCKED, WAITING_FOR_APPROVAL, or terminal task retains lock ownership or expiry; tests cover block, approval, split, and terminal transitions.",
@@ -8780,16 +8786,16 @@
       "id": "task_3828755c601a4ac5",
       "idempotency_key": "plan:bc05d3aa454ccd7d7f882a8e",
       "last_error": null,
-      "last_updated": "2026-12-19T14:00:16Z",
-      "lock_expires_at": "2026-12-19T14:14:29Z",
-      "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
+      "last_updated": "2026-12-19T14:00:19Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Released task lease metadata on all non-running transitions: TaskService.update_status now clears lock_owner and lock_expires_at whenever status is not IN_PROGRESS, and TaskService.split clears the parent lease when blocking it. Added regression tests covering PENDING, BLOCKED, WAITING_FOR_APPROVAL, COMPLETED, FAILED, CANCELLED, wrapper helpers, split, and retryable/non-retryable fail while preserving attempts and execution history.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "tasks",
         "state",
@@ -11983,5 +11989,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T14:00:16Z"
+  "updated_at": "2026-12-19T14:00:19Z"
 }
