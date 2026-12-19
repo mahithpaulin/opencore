@@ -487,12 +487,12 @@
       "version": 48
     },
     "task_9685752954dc4198": {
-      "created_at": "2026-12-19T02:11:34Z",
+      "created_at": "2026-12-19T02:17:06Z",
       "data": {
-        "description": "state.notifications and task.execution_history append without limits, and retained reports include unbounded remaining_tasks lists. Add deterministic bounded retention for notifications, execution history, and stored report remaining-task summaries while preserving the most recent operational evidence and task checkpoints. Add tests that generate many steps and shifts and assert durable snapshots stay bounded with latest entries retained.",
-        "expected_result": "Durable snapshots remain bounded across repeated shifts and tasks; tests confirm caps for notifications, execution history, and stored report remaining-task lists without losing recent evidence."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-1-continuous-50429694765"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_9685752954dc4198",
       "version": 1
     },
@@ -6067,7 +6067,7 @@
       ]
     }
   ],
-  "revision": 828,
+  "revision": 829,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8574,27 +8574,43 @@
       "title": "Recover IN_PROGRESS tasks with missing or malformed lease expiry"
     },
     "task_9685752954dc4198": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T02:17:06Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-1-continuous-50429694765"
+        },
+        "stage": "claimed",
+        "task_id": "task_9685752954dc4198",
+        "version": 1
+      },
       "created_at": "2026-12-19T02:11:34Z",
       "description": "state.notifications and task.execution_history append without limits, and retained reports include unbounded remaining_tasks lists. Add deterministic bounded retention for notifications, execution history, and stored report remaining-task summaries while preserving the most recent operational evidence and task checkpoints. Add tests that generate many steps and shifts and assert durable snapshots stay bounded with latest entries retained.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-1-continuous-50429694765",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T02:17:06Z"
+        }
+      ],
       "expected_result": "Durable snapshots remain bounded across repeated shifts and tasks; tests confirm caps for notifications, execution history, and stored report remaining-task lists without losing recent evidence.",
       "goal_id": "goal-operational",
       "id": "task_9685752954dc4198",
       "idempotency_key": "plan:c967828ce39990551d467489",
       "last_error": null,
-      "last_updated": "2026-12-19T02:11:34Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T02:17:06Z",
+      "lock_expires_at": "2026-12-19T02:32:06Z",
+      "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "durability",
         "state",
@@ -10139,5 +10155,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:17:04Z"
+  "updated_at": "2026-12-19T02:17:06Z"
 }
