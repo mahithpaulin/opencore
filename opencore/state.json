@@ -5162,6 +5162,19 @@
       "source": "task:task_d48d538c97564774",
       "updated_at": "2026-12-19T20:56:15Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Added an end-to-end fresh-store/fresh-checkout runner handoff test with auto_pull_requests disabled, plus ordering, secret, conflict, idempotency, and oversized-capture tests.",
+      "content_hash": "f1e0f7d1d970651fee2ff752c83e9d22965b461f54121279a548f1411908f9cf",
+      "created_at": "2026-12-19T20:56:18Z",
+      "expires_at": "2027-12-19T20:56:18Z",
+      "id": "memory_d18defd218f644b1",
+      "metadata": {},
+      "source": "task:task_d48d538c97564774",
+      "updated_at": "2026-12-19T20:56:18Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7929,7 +7942,7 @@
       ]
     }
   ],
-  "revision": 1059,
+  "revision": 1060,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13204,5 +13217,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T20:56:16Z"
+  "updated_at": "2026-12-19T20:56:19Z"
 }
