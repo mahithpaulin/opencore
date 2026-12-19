@@ -4887,6 +4887,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Validate runtime, autonomy, and schedule configuration before starting a shift"
+    },
+    {
+      "body": "Normalized GitHub Contents API create/stale-SHA conflicts into retryable StateStoreUnavailable errors, while keeping auth, rate-limit, and validation failures fatal. GitStateStore.mutate now retries using the normalized classifier, re-reading and reapplying mutations on each bounded attempt. Added fake-API coverage for concurrent create, stale-SHA update, persistent-conflict exhaustion, and fatal write errors.",
+      "created_at": "2026-12-19T07:55:46Z",
+      "delivered_to": [],
+      "id": "notification_31a75b3b0c334721",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Retry GitHub state creation and stale-SHA conflicts safely"
     }
   ],
   "reports": [
@@ -6529,7 +6538,7 @@
       ]
     }
   ],
-  "revision": 885,
+  "revision": 886,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10922,5 +10931,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T07:55:43Z"
+  "updated_at": "2026-12-19T07:55:47Z"
 }
