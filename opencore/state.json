@@ -1018,12 +1018,15 @@
       "version": 54
     },
     "task_d20fcb218e994a5b": {
-      "created_at": "2026-12-19T17:59:33Z",
+      "created_at": "2026-12-19T18:01:49Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-19-3-continuous-50520247048"
+        "notes": "All 27 tests pass; changes limited to engine clock wiring, TaskService.recover_owners optional timestamp, and deterministic boundary tests.",
+        "shift_run_id": "shift-2026-12-19-3-continuous-50520247048",
+        "stage": "completed",
+        "task_id": "task_d20fcb218e994a5b"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_d20fcb218e994a5b",
       "version": 56
     },
@@ -7377,7 +7380,7 @@
       ]
     }
   ],
-  "revision": 995,
+  "revision": 996,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11869,12 +11872,15 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T17:59:33Z",
+        "created_at": "2026-12-19T18:01:49Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-19-3-continuous-50520247048"
+          "notes": "All 27 tests pass; changes limited to engine clock wiring, TaskService.recover_owners optional timestamp, and deterministic boundary tests.",
+          "shift_run_id": "shift-2026-12-19-3-continuous-50520247048",
+          "stage": "completed",
+          "task_id": "task_d20fcb218e994a5b"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_d20fcb218e994a5b",
         "version": 56
       },
@@ -11893,7 +11899,7 @@
       "id": "task_d20fcb218e994a5b",
       "idempotency_key": "plan:4ea205f414fddf44375f5384",
       "last_error": null,
-      "last_updated": "2026-12-19T17:59:33Z",
+      "last_updated": "2026-12-19T18:01:49Z",
       "lock_expires_at": "2026-12-19T18:14:28Z",
       "lock_owner": "shift-2026-12-19-3-continuous-50520247048",
       "max_attempts": 3,
@@ -12364,5 +12370,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T17:59:33Z"
+  "updated_at": "2026-12-19T18:01:49Z"
 }
