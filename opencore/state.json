@@ -5248,6 +5248,19 @@
       "source": "task:task_060f6b1c5d6b42a6",
       "updated_at": "2026-12-19T23:42:55Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Staged patches are idempotent for identical content and reject conflicting existing files, symlinks, conflict markers, unsafe paths, and secret-like content.",
+      "content_hash": "9d80893ab2d5415d5048e257fe5d0199452136449e952e1ce80b79c64839de9f",
+      "created_at": "2026-12-19T23:42:57Z",
+      "expires_at": "2027-12-19T23:42:57Z",
+      "id": "memory_d5bffdb9417e446c",
+      "metadata": {},
+      "source": "task:task_060f6b1c5d6b42a6",
+      "updated_at": "2026-12-19T23:42:57Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8127,7 +8140,7 @@
       ]
     }
   ],
-  "revision": 1090,
+  "revision": 1091,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13608,5 +13621,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:42:56Z"
+  "updated_at": "2026-12-19T23:42:58Z"
 }
