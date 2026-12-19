@@ -462,14 +462,14 @@
       "version": 37
     },
     "task_90151649fea84de8": {
-      "created_at": "2026-12-19T02:24:15Z",
+      "created_at": "2026-12-19T02:24:18Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-1-continuous-50429694765"
+        "shift_run_id": "shift-2026-12-19-1-continuous-50429694765"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_90151649fea84de8",
-      "version": 1
+      "version": 50
     },
     "task_94fe6b31a6b84664": {
       "created_at": "2026-12-18T23:18:02Z",
@@ -6180,7 +6180,7 @@
       ]
     }
   ],
-  "revision": 846,
+  "revision": 847,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8604,14 +8604,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T02:24:15Z",
+        "created_at": "2026-12-19T02:24:18Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-1-continuous-50429694765"
+          "shift_run_id": "shift-2026-12-19-1-continuous-50429694765"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_90151649fea84de8",
-        "version": 1
+        "version": 50
       },
       "created_at": "2026-12-19T02:11:41Z",
       "description": "MemoryService.update directly assigns content, confidence, metadata, and source onto existing MemoryRecord objects without re-running record validation, allowing empty content or invalid confidence to be persisted and then fail AgentState.from_dict on the next load. Build and validate a candidate record or validate merged fields before mutation, reject invalid updates without changing state or revision, and enforce practical field bounds. Add tests for valid updates reloading from a fresh store and invalid updates leaving durable state unchanged.",
@@ -8628,7 +8628,7 @@
       "id": "task_90151649fea84de8",
       "idempotency_key": "plan:32099894abc507551af364ed",
       "last_error": null,
-      "last_updated": "2026-12-19T02:24:14Z",
+      "last_updated": "2026-12-19T02:24:18Z",
       "lock_expires_at": "2026-12-19T02:39:14Z",
       "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
       "max_attempts": 3,
@@ -10316,5 +10316,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:24:15Z"
+  "updated_at": "2026-12-19T02:24:18Z"
 }
