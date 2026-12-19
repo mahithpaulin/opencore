@@ -517,12 +517,12 @@
       "version": 52
     },
     "task_7f42abb8062d45a1": {
-      "created_at": "2026-12-19T13:46:21Z",
+      "created_at": "2026-12-19T13:46:37Z",
       "data": {
-        "description": "`ShiftEngine.run` recovers tasks owned by earlier continuous runner IDs but leaves those prior `ShiftRun` records in `RUNNING` status after crashes or cancellations, so status and retention treat them as active forever. Before creating the new run, transition stale continuous `RUNNING` runs from earlier owner IDs to a terminal/recovered state with `ended_at`, error evidence, and linked task recovery; preserve current-run and completed/manual run behavior. Add focused tests in `tests/test_core.py` covering an orphaned run with an IN_PROGRESS task and a normal handoff.",
-        "expected_result": "Orphaned continuous shift runs are finalized instead of remaining RUNNING, their tasks are safely requeued or failed, and tests verify handoff without affecting completed or current runs."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-3-continuous-50494456143"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_7f42abb8062d45a1",
       "version": 1
     },
@@ -6965,7 +6965,7 @@
       ]
     }
   ],
-  "revision": 935,
+  "revision": 936,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9629,27 +9629,43 @@
       "title": "Retry GitHub state creation and stale-SHA conflicts safely"
     },
     "task_7f42abb8062d45a1": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T13:46:37Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-3-continuous-50494456143"
+        },
+        "stage": "claimed",
+        "task_id": "task_7f42abb8062d45a1",
+        "version": 1
+      },
       "created_at": "2026-12-19T13:46:21Z",
       "description": "`ShiftEngine.run` recovers tasks owned by earlier continuous runner IDs but leaves those prior `ShiftRun` records in `RUNNING` status after crashes or cancellations, so status and retention treat them as active forever. Before creating the new run, transition stale continuous `RUNNING` runs from earlier owner IDs to a terminal/recovered state with `ended_at`, error evidence, and linked task recovery; preserve current-run and completed/manual run behavior. Add focused tests in `tests/test_core.py` covering an orphaned run with an IN_PROGRESS task and a normal handoff.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-3-continuous-50494456143",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T13:46:36Z"
+        }
+      ],
       "expected_result": "Orphaned continuous shift runs are finalized instead of remaining RUNNING, their tasks are safely requeued or failed, and tests verify handoff without affecting completed or current runs.",
       "goal_id": "goal-operational",
       "id": "task_7f42abb8062d45a1",
       "idempotency_key": "plan:d263e30c968c368d0f165e9d",
       "last_error": null,
-      "last_updated": "2026-12-19T13:46:21Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T13:46:36Z",
+      "lock_expires_at": "2026-12-19T14:01:36Z",
+      "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "state",
@@ -11647,5 +11663,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:46:34Z"
+  "updated_at": "2026-12-19T13:46:37Z"
 }
