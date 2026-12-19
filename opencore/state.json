@@ -247,12 +247,12 @@
       "version": 28
     },
     "task_37bdeb05f7bb4b8b": {
-      "created_at": "2026-12-19T13:46:27Z",
+      "created_at": "2026-12-19T13:53:28Z",
       "data": {
-        "description": "Tasks run with workspace edit access, so a model can change `opencode.json`, `.opencode/agents/**`, `.github/workflows/**`, or `scripts/install-opencode.sh`\u2014including permission scopes\u2014and still be marked COMPLETED. Add a controller-side pre/post-task guard that snapshots these protected paths, detects changes, restores them, records attempted paths in task state/checkpoint, marks the task WAITING_FOR_APPROVAL or BLOCKED, and sends an important notification instead of auto-completing or preparing a PR. Add tests showing normal edits proceed while protected-file edits are rejected with audit evidence retained.",
-        "expected_result": "Unauthorized edits to permission and workflow control files cannot auto-complete or be committed; the controller preserves evidence and requires approval, verified by tests."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-3-continuous-50494456143"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_37bdeb05f7bb4b8b",
       "version": 1
     },
@@ -7025,7 +7025,7 @@
       ]
     }
   ],
-  "revision": 951,
+  "revision": 952,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8553,27 +8553,43 @@
       "title": "Bound durable state growth for task history and notifications"
     },
     "task_37bdeb05f7bb4b8b": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T13:53:28Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-3-continuous-50494456143"
+        },
+        "stage": "claimed",
+        "task_id": "task_37bdeb05f7bb4b8b",
+        "version": 1
+      },
       "created_at": "2026-12-19T13:46:27Z",
       "description": "Tasks run with workspace edit access, so a model can change `opencode.json`, `.opencode/agents/**`, `.github/workflows/**`, or `scripts/install-opencode.sh`\u2014including permission scopes\u2014and still be marked COMPLETED. Add a controller-side pre/post-task guard that snapshots these protected paths, detects changes, restores them, records attempted paths in task state/checkpoint, marks the task WAITING_FOR_APPROVAL or BLOCKED, and sends an important notification instead of auto-completing or preparing a PR. Add tests showing normal edits proceed while protected-file edits are rejected with audit evidence retained.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-3-continuous-50494456143",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T13:53:27Z"
+        }
+      ],
       "expected_result": "Unauthorized edits to permission and workflow control files cannot auto-complete or be committed; the controller preserves evidence and requires approval, verified by tests.",
       "goal_id": "goal-operational",
       "id": "task_37bdeb05f7bb4b8b",
       "idempotency_key": "plan:e1fc164c081a7bd1c8889549",
       "last_error": null,
-      "last_updated": "2026-12-19T13:46:27Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T13:53:27Z",
+      "lock_expires_at": "2026-12-19T14:08:27Z",
+      "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "autonomy",
@@ -11765,5 +11781,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:53:25Z"
+  "updated_at": "2026-12-19T13:53:28Z"
 }
