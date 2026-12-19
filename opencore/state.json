@@ -487,14 +487,14 @@
       "version": 48
     },
     "task_9685752954dc4198": {
-      "created_at": "2026-12-19T02:17:06Z",
+      "created_at": "2026-12-19T02:17:08Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-1-continuous-50429694765"
+        "shift_run_id": "shift-2026-12-19-1-continuous-50429694765"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_9685752954dc4198",
-      "version": 1
+      "version": 50
     },
     "task_9815bc6472ee42f9": {
       "created_at": "2026-12-17T03:14:12Z",
@@ -6067,7 +6067,7 @@
       ]
     }
   ],
-  "revision": 829,
+  "revision": 830,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8577,14 +8577,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T02:17:06Z",
+        "created_at": "2026-12-19T02:17:08Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-1-continuous-50429694765"
+          "shift_run_id": "shift-2026-12-19-1-continuous-50429694765"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_9685752954dc4198",
-        "version": 1
+        "version": 50
       },
       "created_at": "2026-12-19T02:11:34Z",
       "description": "state.notifications and task.execution_history append without limits, and retained reports include unbounded remaining_tasks lists. Add deterministic bounded retention for notifications, execution history, and stored report remaining-task summaries while preserving the most recent operational evidence and task checkpoints. Add tests that generate many steps and shifts and assert durable snapshots stay bounded with latest entries retained.",
@@ -8601,7 +8601,7 @@
       "id": "task_9685752954dc4198",
       "idempotency_key": "plan:c967828ce39990551d467489",
       "last_error": null,
-      "last_updated": "2026-12-19T02:17:06Z",
+      "last_updated": "2026-12-19T02:17:08Z",
       "lock_expires_at": "2026-12-19T02:32:06Z",
       "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
       "max_attempts": 3,
@@ -10155,5 +10155,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:17:06Z"
+  "updated_at": "2026-12-19T02:17:08Z"
 }
