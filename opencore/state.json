@@ -1018,14 +1018,14 @@
       "version": 54
     },
     "task_d20fcb218e994a5b": {
-      "created_at": "2026-12-19T17:59:30Z",
+      "created_at": "2026-12-19T17:59:33Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-3-continuous-50520247048"
+        "shift_run_id": "shift-2026-12-19-3-continuous-50520247048"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_d20fcb218e994a5b",
-      "version": 1
+      "version": 56
     },
     "task_d9813bbd85d044a7": {
       "created_at": "2026-12-19T02:16:48Z",
@@ -7377,7 +7377,7 @@
       ]
     }
   ],
-  "revision": 994,
+  "revision": 995,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11869,14 +11869,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T17:59:30Z",
+        "created_at": "2026-12-19T17:59:33Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-3-continuous-50520247048"
+          "shift_run_id": "shift-2026-12-19-3-continuous-50520247048"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_d20fcb218e994a5b",
-        "version": 1
+        "version": 56
       },
       "created_at": "2026-12-19T17:59:17Z",
       "description": "The full suite currently fails in tests/test_core.py::test_next_shift_resumes_unfinished_task near shift boundaries because ShiftEngine mixes the moment used for scheduler context with datetime.now(timezone.utc) in its task loop, recovery paths, and report timestamps. Refactor ShiftEngine to use one injectable clock consistently, update the test to run at a fixed time inside shift 2, and add boundary coverage for expired and grace-period deadlines so tests pass at any UTC time.",
@@ -11893,7 +11893,7 @@
       "id": "task_d20fcb218e994a5b",
       "idempotency_key": "plan:4ea205f414fddf44375f5384",
       "last_error": null,
-      "last_updated": "2026-12-19T17:59:28Z",
+      "last_updated": "2026-12-19T17:59:33Z",
       "lock_expires_at": "2026-12-19T18:14:28Z",
       "lock_owner": "shift-2026-12-19-3-continuous-50520247048",
       "max_attempts": 3,
@@ -12364,5 +12364,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T17:59:30Z"
+  "updated_at": "2026-12-19T17:59:33Z"
 }
