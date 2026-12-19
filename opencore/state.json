@@ -380,6 +380,16 @@
       "task_id": "task_6f54dcdfc3df4f5b",
       "version": 41
     },
+    "task_72953d91be774218": {
+      "created_at": "2026-12-19T07:53:53Z",
+      "data": {
+        "description": "state.shift_runs retains every ShiftRun indefinitely, and fields such as errors, planned_tasks, completed_tasks, and next_shift_plan can grow without bound. Add deterministic retention for terminal shift runs while preserving RUNNING or otherwise recoverable runs and referenced checkpoints. Cap stored per-run collections and cover pruning, recovery, and report references with tests.",
+        "expected_result": "Durable state remains bounded across many shifts, active or recoverable runs and checkpoints survive pruning, and targeted plus full tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_72953d91be774218",
+      "version": 1
+    },
     "task_73e1b3963d284892": {
       "created_at": "2026-12-16T15:51:47Z",
       "data": {
@@ -6426,7 +6436,7 @@
       ]
     }
   ],
-  "revision": 873,
+  "revision": 874,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8542,6 +8552,36 @@
         "source:workflow_dispatch"
       ],
       "title": "Inbox smoke test"
+    },
+    "task_72953d91be774218": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T07:53:53Z",
+      "description": "state.shift_runs retains every ShiftRun indefinitely, and fields such as errors, planned_tasks, completed_tasks, and next_shift_plan can grow without bound. Add deterministic retention for terminal shift runs while preserving RUNNING or otherwise recoverable runs and referenced checkpoints. Cap stored per-run collections and cover pruning, recovery, and report references with tests.",
+      "execution_history": [],
+      "expected_result": "Durable state remains bounded across many shifts, active or recoverable runs and checkpoints survive pruning, and targeted plus full tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_72953d91be774218",
+      "idempotency_key": "plan:97f064abe4a9ea06b3f0de0e",
+      "last_error": null,
+      "last_updated": "2026-12-19T07:53:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "state",
+        "retention",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Bound shift-run retention and per-run payloads"
     },
     "task_73e1b3963d284892": {
       "attempts": 1,
@@ -10664,5 +10704,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T07:53:50Z"
+  "updated_at": "2026-12-19T07:53:53Z"
 }
