@@ -3896,6 +3896,19 @@
       "source": "task:task_d9813bbd85d044a7",
       "updated_at": "2026-12-19T02:16:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Applying key-based redaction to the whole report would have redacted token-usage keys such as prompt_tokens, so report sanitization redacts string values while preserving keys.",
+      "content_hash": "e3f10929073d18e7a55fdb870f3c3954cb04af99c7aae1edcd14bffb152eef7a",
+      "created_at": "2026-12-19T02:16:59Z",
+      "expires_at": "2027-12-19T02:16:59Z",
+      "id": "memory_195d946d27bf44d6",
+      "metadata": {},
+      "source": "task:task_d9813bbd85d044a7",
+      "updated_at": "2026-12-19T02:16:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6045,7 +6058,7 @@
       ]
     }
   ],
-  "revision": 826,
+  "revision": 827,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10117,5 +10130,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:16:58Z"
+  "updated_at": "2026-12-19T02:17:00Z"
 }
