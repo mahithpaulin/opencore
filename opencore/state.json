@@ -20,12 +20,12 @@
       "version": 52
     },
     "task_065fe33a9a1e45c5": {
-      "created_at": "2026-12-19T07:54:01Z",
+      "created_at": "2026-12-19T08:12:23Z",
       "data": {
-        "description": "Earlier attempts to research OpenCode CLI contracts failed because external documentation URLs were unavailable. Perform a bounded local investigation using the installed or pinned OpenCode 2.5.1 binary, package help, and existing repository fixtures to document JSON event fields, exit-status behavior, transient error signals, and remaining unknowns. Write the note under docs/research with local command evidence and no invented citations; report blocked areas explicitly instead of guessing.",
-        "expected_result": "A concise source-backed research note records only locally verified OpenCode 2.5.1 JSON and error behavior plus explicit unknowns, providing evidence for runtime parser and retry decisions."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-2-continuous-50461930005"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_065fe33a9a1e45c5",
       "version": 1
     },
@@ -6777,7 +6777,7 @@
       ]
     }
   ],
-  "revision": 915,
+  "revision": 916,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7416,27 +7416,43 @@
       "title": "Bound terminal task retention without losing resume or idempotency safety"
     },
     "task_065fe33a9a1e45c5": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T08:12:23Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-2-continuous-50461930005"
+        },
+        "stage": "claimed",
+        "task_id": "task_065fe33a9a1e45c5",
+        "version": 1
+      },
       "created_at": "2026-12-19T07:54:01Z",
       "description": "Earlier attempts to research OpenCode CLI contracts failed because external documentation URLs were unavailable. Perform a bounded local investigation using the installed or pinned OpenCode 2.5.1 binary, package help, and existing repository fixtures to document JSON event fields, exit-status behavior, transient error signals, and remaining unknowns. Write the note under docs/research with local command evidence and no invented citations; report blocked areas explicitly instead of guessing.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-2-continuous-50461930005",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T08:12:22Z"
+        }
+      ],
       "expected_result": "A concise source-backed research note records only locally verified OpenCode 2.5.1 JSON and error behavior plus explicit unknowns, providing evidence for runtime parser and retry decisions.",
       "goal_id": "goal-research",
       "id": "task_065fe33a9a1e45c5",
       "idempotency_key": "plan:deb335570af9402832030d64",
       "last_error": null,
-      "last_updated": "2026-12-19T07:54:01Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T08:12:22Z",
+      "lock_expires_at": "2026-12-19T08:27:22Z",
+      "lock_owner": "shift-2026-12-19-2-continuous-50461930005",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 62,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "research",
         "runtime",
@@ -11253,5 +11269,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:12:21Z"
+  "updated_at": "2026-12-19T08:12:23Z"
 }
