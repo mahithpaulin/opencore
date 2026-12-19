@@ -256,6 +256,16 @@
       "task_id": "task_37bdeb05f7bb4b8b",
       "version": 1
     },
+    "task_3828755c601a4ac5": {
+      "created_at": "2026-12-19T13:46:34Z",
+      "data": {
+        "description": "`TaskService.update_status` clears `lock_owner` and `lock_expires_at` only for COMPLETED/FAILED/CANCELLED, and `split` blocks the parent without clearing its lease. BLOCKED and WAITING_FOR_APPROVAL tasks therefore retain stale ownership metadata. Clear lease fields consistently whenever a task leaves IN_PROGRESS (including block, approval request, split, fail, cancel, and complete) while preserving attempt history, and add regression tests for each transition.",
+        "expected_result": "No BLOCKED, WAITING_FOR_APPROVAL, or terminal task retains lock ownership or expiry; tests cover block, approval, split, and terminal transitions."
+      },
+      "stage": "created",
+      "task_id": "task_3828755c601a4ac5",
+      "version": 1
+    },
     "task_3dfd7565ddca4d51": {
       "created_at": "2026-12-15T10:33:25Z",
       "data": {},
@@ -6955,7 +6965,7 @@
       ]
     }
   ],
-  "revision": 934,
+  "revision": 935,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8512,6 +8522,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Enforce approval gate for runtime permission and workflow edits"
+    },
+    "task_3828755c601a4ac5": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T13:46:34Z",
+      "description": "`TaskService.update_status` clears `lock_owner` and `lock_expires_at` only for COMPLETED/FAILED/CANCELLED, and `split` blocks the parent without clearing its lease. BLOCKED and WAITING_FOR_APPROVAL tasks therefore retain stale ownership metadata. Clear lease fields consistently whenever a task leaves IN_PROGRESS (including block, approval request, split, fail, cancel, and complete) while preserving attempt history, and add regression tests for each transition.",
+      "execution_history": [],
+      "expected_result": "No BLOCKED, WAITING_FOR_APPROVAL, or terminal task retains lock ownership or expiry; tests cover block, approval, split, and terminal transitions.",
+      "goal_id": "goal-operational",
+      "id": "task_3828755c601a4ac5",
+      "idempotency_key": "plan:bc05d3aa454ccd7d7f882a8e",
+      "last_error": null,
+      "last_updated": "2026-12-19T13:46:34Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 82,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "tasks",
+        "state",
+        "correctness",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Release task leases on all non-running transitions"
     },
     "task_3dfd7565ddca4d51": {
       "attempts": 1,
@@ -11607,5 +11647,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:46:31Z"
+  "updated_at": "2026-12-19T13:46:34Z"
 }
