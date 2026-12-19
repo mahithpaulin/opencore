@@ -5386,6 +5386,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Enforce approval gate for runtime permission and workflow edits"
+    },
+    {
+      "body": "Hardened planner and task prompts with escaped payloads, collision-resistant nonce-tagged boundaries, explicit separation of verified memory from unverified/model-derived memory, and bounded prompt block sizes; added 6 tests covering delimiter injection and size limits.",
+      "created_at": "2026-12-19T13:59:27Z",
+      "delivered_to": [],
+      "id": "notification_2ad714b9fcdb4e62",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Harden planner and task prompts against untrusted-content delimiter breakout"
     }
   ],
   "reports": [
@@ -7136,7 +7145,7 @@
       ]
     }
   ],
-  "revision": 966,
+  "revision": 967,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11944,5 +11953,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:59:22Z"
+  "updated_at": "2026-12-19T13:59:27Z"
 }
