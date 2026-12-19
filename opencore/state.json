@@ -334,12 +334,12 @@
       "version": 26
     },
     "task_510556337a434042": {
-      "created_at": "2026-12-19T20:44:19Z",
+      "created_at": "2026-12-19T21:00:25Z",
       "data": {
-        "description": "A verified finding from task_065fe33a9a1e45c5 showed that `_parse_output` in `agent/runtime/opencode.py` scans every event for `error`, so an OpenCode `retry` event's transient error can set `parsed.error` even when a later attempt succeeds and returns the final result. Refine parsing so retry diagnostics are not treated as terminal failures unless the stream ends in an error or has no successful response, while preserving final error propagation and session/usage extraction. Add regression tests for retry-then-success, retry-then-terminal-error, multiple retries, and genuine error events.",
-        "expected_result": "Retry-then-success streams complete successfully with the final text or structured result, terminal failures still fail, and targeted plus full tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-4-continuous-50537212184"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_510556337a434042",
       "version": 1
     },
@@ -7951,7 +7951,7 @@
       ]
     }
   ],
-  "revision": 1064,
+  "revision": 1065,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9945,27 +9945,43 @@
       "title": "Persist verified task workspace patches across fresh-runner handoffs"
     },
     "task_510556337a434042": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T21:00:25Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-4-continuous-50537212184"
+        },
+        "stage": "claimed",
+        "task_id": "task_510556337a434042",
+        "version": 1
+      },
       "created_at": "2026-12-19T20:44:19Z",
       "description": "A verified finding from task_065fe33a9a1e45c5 showed that `_parse_output` in `agent/runtime/opencode.py` scans every event for `error`, so an OpenCode `retry` event's transient error can set `parsed.error` even when a later attempt succeeds and returns the final result. Refine parsing so retry diagnostics are not treated as terminal failures unless the stream ends in an error or has no successful response, while preserving final error propagation and session/usage extraction. Add regression tests for retry-then-success, retry-then-terminal-error, multiple retries, and genuine error events.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-4-continuous-50537212184",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T21:00:24Z"
+        }
+      ],
       "expected_result": "Retry-then-success streams complete successfully with the final text or structured result, terminal failures still fail, and targeted plus full tests pass.",
       "goal_id": "goal-improvement",
       "id": "task_510556337a434042",
       "idempotency_key": "plan:3ef055a88370660d42451fbf",
       "last_error": null,
-      "last_updated": "2026-12-19T20:44:19Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T21:00:24Z",
+      "lock_expires_at": "2026-12-19T21:15:24Z",
+      "lock_owner": "shift-2026-12-19-4-continuous-50537212184",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "runtime",
         "parser",
@@ -13237,5 +13253,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T21:00:22Z"
+  "updated_at": "2026-12-19T21:00:25Z"
 }
