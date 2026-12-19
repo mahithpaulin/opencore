@@ -707,6 +707,16 @@
       "task_id": "task_9f5ca7f4aa884f36",
       "version": 48
     },
+    "task_a1fe90d747fc4ff8": {
+      "created_at": "2026-12-19T17:59:26Z",
+      "data": {
+        "description": "ShiftEngine always calls TaskService.fail(..., retryable=True) when OpenCode runtime execution fails, so deterministic errors such as Permission denied consume remaining task attempts. Introduce an explicit retryable versus terminal classification from RuntimeResult or a bounded error classifier: retry transient timeout, network, and rate-limit failures with backoff, but fail or block permission/configuration failures immediately with recorded evidence. Add regression tests for both classes.",
+        "expected_result": "Transient runtime failures remain retryable, while deterministic permission and configuration failures stop consuming attempts and are not re-claimed; tests verify task status, error history, and checkpoints."
+      },
+      "stage": "created",
+      "task_id": "task_a1fe90d747fc4ff8",
+      "version": 1
+    },
     "task_a558646dd88346dc": {
       "created_at": "2026-12-18T02:48:47Z",
       "data": {
@@ -7367,7 +7377,7 @@
       ]
     }
   ],
-  "revision": 992,
+  "revision": 993,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10793,6 +10803,36 @@
       ],
       "title": "Bound and sanitize machine request payloads before durable enqueue"
     },
+    "task_a1fe90d747fc4ff8": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T17:59:26Z",
+      "description": "ShiftEngine always calls TaskService.fail(..., retryable=True) when OpenCode runtime execution fails, so deterministic errors such as Permission denied consume remaining task attempts. Introduce an explicit retryable versus terminal classification from RuntimeResult or a bounded error classifier: retry transient timeout, network, and rate-limit failures with backoff, but fail or block permission/configuration failures immediately with recorded evidence. Add regression tests for both classes.",
+      "execution_history": [],
+      "expected_result": "Transient runtime failures remain retryable, while deterministic permission and configuration failures stop consuming attempts and are not re-claimed; tests verify task status, error history, and checkpoints.",
+      "goal_id": "goal-operational",
+      "id": "task_a1fe90d747fc4ff8",
+      "idempotency_key": "plan:ad31649f32bc13ed5e630e4c",
+      "last_error": null,
+      "last_updated": "2026-12-19T17:59:26Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 84,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "runtime",
+        "recovery",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Avoid task-level retries for deterministic runtime permission and configuration failures"
+    },
     "task_a558646dd88346dc": {
       "attempts": 1,
       "branch": null,
@@ -12308,5 +12348,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T17:59:22Z"
+  "updated_at": "2026-12-19T17:59:26Z"
 }
