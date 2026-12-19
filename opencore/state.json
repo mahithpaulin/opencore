@@ -4890,6 +4890,19 @@
       "source": "task:task_a1fe90d747fc4ff8",
       "updated_at": "2026-12-19T18:07:37Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing uncommitted clock-injection and result-validation work was preserved and extended rather than reverted.",
+      "content_hash": "9e0783c5ba8b7de330b255d1cededea474cc7ec57a71a3124cfa02cd98d0d4dd",
+      "created_at": "2026-12-19T18:07:40Z",
+      "expires_at": "2027-12-19T18:07:40Z",
+      "id": "memory_fe73ad6f03374af4",
+      "metadata": {},
+      "source": "task:task_a1fe90d747fc4ff8",
+      "updated_at": "2026-12-19T18:07:40Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7533,7 +7546,7 @@
       ]
     }
   ],
-  "revision": 1016,
+  "revision": 1017,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12591,5 +12604,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:07:38Z"
+  "updated_at": "2026-12-19T18:07:41Z"
 }
