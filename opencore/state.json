@@ -4864,6 +4864,19 @@
       "source": "task:task_a1fe90d747fc4ff8",
       "updated_at": "2026-12-19T18:07:32Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "OpenCodeRuntime treated every non-zero exit and startup OSError as retryable and did not expose failure classification on RuntimeResult.",
+      "content_hash": "af9c4eed892fbe2842cc17c5fd8b06ffa393362c17333f9e52f64b668219afab",
+      "created_at": "2026-12-19T18:07:34Z",
+      "expires_at": "2027-12-19T18:07:34Z",
+      "id": "memory_2db167a5ee2145ed",
+      "metadata": {},
+      "source": "task:task_a1fe90d747fc4ff8",
+      "updated_at": "2026-12-19T18:07:34Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7507,7 +7520,7 @@
       ]
     }
   ],
-  "revision": 1014,
+  "revision": 1015,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12565,5 +12578,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:07:33Z"
+  "updated_at": "2026-12-19T18:07:35Z"
 }
