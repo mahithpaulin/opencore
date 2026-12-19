@@ -1056,14 +1056,14 @@
       "version": 33
     },
     "task_cda7de04e4c74a56": {
-      "created_at": "2026-12-19T23:43:06Z",
+      "created_at": "2026-12-19T23:43:08Z",
       "data": {
         "attempt": 3,
-        "owner": "shift-2026-12-19-4-continuous-50554118123"
+        "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_cda7de04e4c74a56",
-      "version": 1
+      "version": 60
     },
     "task_ce7ad0a126ed413c": {
       "created_at": "2026-12-19T02:32:52Z",
@@ -8162,7 +8162,7 @@
       ]
     }
   ],
-  "revision": 1094,
+  "revision": 1095,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12850,14 +12850,14 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T23:43:06Z",
+        "created_at": "2026-12-19T23:43:08Z",
         "data": {
           "attempt": 3,
-          "owner": "shift-2026-12-19-4-continuous-50554118123"
+          "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_cda7de04e4c74a56",
-        "version": 1
+        "version": 60
       },
       "created_at": "2026-12-19T20:44:13Z",
       "description": "Current main (dc938cd) lacks the code changes reported completed in recent shifts even though durable checkpoints record them as done. The task_339d55 checkpoint references a 25,634-byte zlib+base64 `BOOTSTRAP_WORKSPACE_PATCH` finding for a clean checkout of dc938cd with sha256 35adf6b2b7750e5687004cc76212685b6a7aa621de60f657b2183bac1ba195c8. Locate the payload in durable memory/state, decode it, verify the SHA-256 and scope, scan for secrets, apply it with `git apply --binary`, inspect every change, and run the full test suite. Do not reconstruct missing patch contents. Because runner-local edits can still vanish after handoff, include the verified resulting diff or recovery artifact in the task checkpoint.",
@@ -12896,7 +12896,7 @@
       "id": "task_cda7de04e4c74a56",
       "idempotency_key": "plan:df4642cd88905fee031fd4a0",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-19T23:43:06Z",
+      "last_updated": "2026-12-19T23:43:08Z",
       "lock_expires_at": "2026-12-19T23:58:06Z",
       "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
       "max_attempts": 3,
@@ -13649,5 +13649,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:43:06Z"
+  "updated_at": "2026-12-19T23:43:08Z"
 }
