@@ -1118,14 +1118,14 @@
       "version": 56
     },
     "task_d22bd6c8b9a84e54": {
-      "created_at": "2026-12-19T23:52:41Z",
+      "created_at": "2026-12-19T23:57:52Z",
       "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
+        "attempt": 3,
+        "owner": "shift-2026-12-19-4-continuous-50554118123"
       },
-      "stage": "executing",
+      "stage": "claimed",
       "task_id": "task_d22bd6c8b9a84e54",
-      "version": 60
+      "version": 1
     },
     "task_d48d538c97564774": {
       "created_at": "2026-12-19T20:56:00Z",
@@ -8164,7 +8164,7 @@
       ]
     }
   ],
-  "revision": 1106,
+  "revision": 1107,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13121,17 +13121,17 @@
       "title": "Make ShiftEngine deadlines and reports use one deterministic clock"
     },
     "task_d22bd6c8b9a84e54": {
-      "attempts": 2,
+      "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T23:52:41Z",
+        "created_at": "2026-12-19T23:57:52Z",
         "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
+          "attempt": 3,
+          "owner": "shift-2026-12-19-4-continuous-50554118123"
         },
-        "stage": "executing",
+        "stage": "claimed",
         "task_id": "task_d22bd6c8b9a84e54",
-        "version": 60
+        "version": 1
       },
       "created_at": "2026-12-19T20:44:22Z",
       "description": "`ShiftEngine._write_report` mutates durable state before calling `store.write_report`; an exception is appended to `self.errors` only after the report and shift run are already saved, so the error can be lost on runner replacement. Add bounded handling that records durable report-write failures and finalization errors into persisted report and shift-run state without losing the report or masking the original shift outcome. Add tests using a writer that returns failure and one that raises, verifying persisted visibility for the next shift.",
@@ -13157,6 +13157,12 @@
           "error": "opencode model failure: Permission denied: external_directory",
           "status": "FAILED",
           "timestamp": "2026-12-19T23:55:38Z"
+        },
+        {
+          "attempt": 3,
+          "owner": "shift-2026-12-19-4-continuous-50554118123",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T23:57:51Z"
         }
       ],
       "expected_result": "Report-write and finalization failures appear in durable state and the returned report while existing successful paths remain unchanged; the full test suite passes.",
@@ -13164,16 +13170,16 @@
       "id": "task_d22bd6c8b9a84e54",
       "idempotency_key": "plan:290928e137edde2124ce59e9",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-19T23:55:38Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T23:57:51Z",
+      "lock_expires_at": "2026-12-20T00:12:51Z",
+      "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-19T23:57:38Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "reporting",
@@ -13691,5 +13697,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:57:48Z"
+  "updated_at": "2026-12-19T23:57:52Z"
 }
