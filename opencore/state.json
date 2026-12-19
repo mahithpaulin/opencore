@@ -4189,6 +4189,19 @@
       "source": "task:task_7f1f752af33d41ec",
       "updated_at": "2026-12-19T07:55:36Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitStateStore.mutate previously retried only errors containing 409 or 'already exists'; each attempt already re-read state and reapplied the mutator.",
+      "content_hash": "640a8d406cf0f88ab8377460fb3a1f5291280eb1eab829869ac925c39e29460b",
+      "created_at": "2026-12-19T07:55:38Z",
+      "expires_at": "2027-12-19T07:55:38Z",
+      "id": "memory_6355bc8aefc74279",
+      "metadata": {},
+      "source": "task:task_7f1f752af33d41ec",
+      "updated_at": "2026-12-19T07:55:38Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6490,7 +6503,7 @@
       ]
     }
   ],
-  "revision": 882,
+  "revision": 883,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10883,5 +10896,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T07:55:37Z"
+  "updated_at": "2026-12-19T07:55:39Z"
 }
