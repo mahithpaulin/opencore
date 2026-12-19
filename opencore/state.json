@@ -4414,6 +4414,32 @@
       "source": "task:task_b8d0ba41e34c4c96",
       "updated_at": "2026-12-19T08:12:14Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "assumption",
+      "content": "Research persistence now validates, bounds, deduplicates, expires, and cardinality-limits memory records. Added tests covering repeated research updates and all limits.",
+      "content_hash": "8502de3a23b2eaa56e14179b50ddf11d5fb36a44410918ae00ed34e4c3a5d6c4",
+      "created_at": "2026-12-19T08:12:16Z",
+      "expires_at": null,
+      "id": "research_9c248155c1e14c82",
+      "metadata": {
+        "hypotheses": [
+          "Composite task/topic/source identity prevents repeated research tasks from growing durable memory while allowing distinct research notes."
+        ],
+        "note_metadata": {
+          "hypotheses": [
+            "Composite task/topic/source identity prevents repeated research tasks from growing durable memory while allowing distinct research notes."
+          ],
+          "sources": [],
+          "task_id": "task_b8d0ba41e34c4c96"
+        },
+        "sources": [],
+        "topic": "Deduplicate and expire research-backed memory records"
+      },
+      "source": "research",
+      "updated_at": "2026-12-19T08:12:16Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6742,7 +6768,7 @@
       ]
     }
   ],
-  "revision": 913,
+  "revision": 914,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11218,5 +11244,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:12:15Z"
+  "updated_at": "2026-12-19T08:12:17Z"
 }
