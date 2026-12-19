@@ -7864,7 +7864,7 @@
       ]
     }
   ],
-  "revision": 1053,
+  "revision": 1054,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12655,6 +12655,12 @@
           "owner": "shift-2026-12-19-4-continuous-50537212184",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T20:51:57Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Completed and verified automatic workspace persistence across fresh runners. Durable state captures a bounded, binary-safe, secret-scanned base64 diff before any task terminal status transition and at shift end; a fresh-store/fresh-checkout handoff replays the verified edit at shift start when auto_pull_requests is false. Restore is idempotent for already-applied patches, conflict and rejected restores fail closed by blocking the shift and preserving the last checkpointed diff, and secret/oversized captures keep the task incomplete without overwriting stored state.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T20:56:03Z"
         }
       ],
       "expected_result": "A simulated runner handoff retains a verified code edit; conflict, secret, and oversized-patch cases fail safely; the full test suite passes.",
@@ -12662,16 +12668,16 @@
       "id": "task_d48d538c97564774",
       "idempotency_key": "plan:d1ef3c569f56cfa1109bec3e",
       "last_error": null,
-      "last_updated": "2026-12-19T20:56:00Z",
-      "lock_expires_at": "2026-12-19T21:06:57Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50537212184",
+      "last_updated": "2026-12-19T20:56:03Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 94,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Completed and verified automatic workspace persistence across fresh runners. Durable state captures a bounded, binary-safe, secret-scanned base64 diff before any task terminal status transition and at shift end; a fresh-store/fresh-checkout handoff replays the verified edit at shift start when auto_pull_requests is false. Restore is idempotent for already-applied patches, conflict and rejected restores fail closed by blocking the shift and preserving the last checkpointed diff, and secret/oversized captures keep the task incomplete without overwriting stored state.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "durability",
         "reliability",
@@ -13133,5 +13139,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T20:56:00Z"
+  "updated_at": "2026-12-19T20:56:03Z"
 }
