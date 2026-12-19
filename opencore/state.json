@@ -5993,7 +5993,7 @@
       ]
     }
   ],
-  "revision": 821,
+  "revision": 822,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9669,6 +9669,12 @@
           "owner": "shift-2026-12-19-1-continuous-50429694765",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T02:11:45Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added a bounded redaction path across controller errors, reports, durable task errors, GitHub service failures, and notifications, with regression tests proving injected credentials and secret patterns never reach state, report JSON/Markdown, or notification files while diagnostic context remains.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T02:16:50Z"
         }
       ],
       "expected_result": "Persisted errors, reports, and notifications are redacted and length-bounded; regression tests prove injected secrets are absent from durable state and reports.",
@@ -9676,16 +9682,16 @@
       "id": "task_d9813bbd85d044a7",
       "idempotency_key": "plan:cf967a01970daa7d23b52977",
       "last_error": null,
-      "last_updated": "2026-12-19T02:16:48Z",
-      "lock_expires_at": "2026-12-19T02:26:45Z",
-      "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
+      "last_updated": "2026-12-19T02:16:50Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added a bounded redaction path across controller errors, reports, durable task errors, GitHub service failures, and notifications, with regression tests proving injected credentials and secret patterns never reach state, report JSON/Markdown, or notification files while diagnostic context remains.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "durability",
@@ -10059,5 +10065,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:16:48Z"
+  "updated_at": "2026-12-19T02:16:50Z"
 }
