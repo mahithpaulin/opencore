@@ -858,14 +858,14 @@
       "version": 28
     },
     "task_e1e93faac01a4a88": {
-      "created_at": "2026-12-19T02:21:53Z",
+      "created_at": "2026-12-19T02:21:55Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-1-continuous-50429694765"
+        "shift_run_id": "shift-2026-12-19-1-continuous-50429694765"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_e1e93faac01a4a88",
-      "version": 1
+      "version": 50
     },
     "task_eb88a2a4572c4ca5": {
       "created_at": "2026-12-17T09:08:36Z",
@@ -6130,7 +6130,7 @@
       ]
     }
   ],
-  "revision": 838,
+  "revision": 839,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9918,14 +9918,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T02:21:53Z",
+        "created_at": "2026-12-19T02:21:55Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-1-continuous-50429694765"
+          "shift_run_id": "shift-2026-12-19-1-continuous-50429694765"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_e1e93faac01a4a88",
-        "version": 1
+        "version": 50
       },
       "created_at": "2026-12-19T02:11:37Z",
       "description": "ShiftEngine._save_result merges model-supplied verification entries with controller verification output, so any non-empty list marks findings and research notes verified even when no configured verification command ran. Track controller command execution separately: findings become verified only from successfully run configured verification, and research notes only through validated independent sources rather than model self-report. Preserve model claims as unverified evidence. Add tests for model-only claims, passing and failing configured commands, and source-backed research.",
@@ -9942,7 +9942,7 @@
       "id": "task_e1e93faac01a4a88",
       "idempotency_key": "plan:dedc362014f9cb0e9a259c03",
       "last_error": null,
-      "last_updated": "2026-12-19T02:21:53Z",
+      "last_updated": "2026-12-19T02:21:55Z",
       "lock_expires_at": "2026-12-19T02:36:53Z",
       "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
       "max_attempts": 3,
@@ -10242,5 +10242,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:21:53Z"
+  "updated_at": "2026-12-19T02:21:55Z"
 }
