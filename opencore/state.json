@@ -822,12 +822,24 @@
       "version": 1
     },
     "task_d9813bbd85d044a7": {
-      "created_at": "2026-12-19T02:11:49Z",
+      "created_at": "2026-12-19T02:16:48Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-19-1-continuous-50429694765"
+        "files_changed": [
+          "agent/cli.py",
+          "agent/engine.py",
+          "agent/github/service.py",
+          "agent/notifications/service.py",
+          "agent/security.py",
+          "agent/tasks/service.py",
+          "tests/test_core.py"
+        ],
+        "stage": "completed",
+        "summary": "Bounded redaction implemented and verified across durable controller outputs.",
+        "task_id": "task_d9813bbd85d044a7",
+        "verification": "27 passed with pytest -q"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_d9813bbd85d044a7",
       "version": 50
     },
@@ -5981,7 +5993,7 @@
       ]
     }
   ],
-  "revision": 820,
+  "revision": 821,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9628,12 +9640,24 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T02:11:49Z",
+        "created_at": "2026-12-19T02:16:48Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-19-1-continuous-50429694765"
+          "files_changed": [
+            "agent/cli.py",
+            "agent/engine.py",
+            "agent/github/service.py",
+            "agent/notifications/service.py",
+            "agent/security.py",
+            "agent/tasks/service.py",
+            "tests/test_core.py"
+          ],
+          "stage": "completed",
+          "summary": "Bounded redaction implemented and verified across durable controller outputs.",
+          "task_id": "task_d9813bbd85d044a7",
+          "verification": "27 passed with pytest -q"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_d9813bbd85d044a7",
         "version": 50
       },
@@ -9652,7 +9676,7 @@
       "id": "task_d9813bbd85d044a7",
       "idempotency_key": "plan:cf967a01970daa7d23b52977",
       "last_error": null,
-      "last_updated": "2026-12-19T02:11:49Z",
+      "last_updated": "2026-12-19T02:16:48Z",
       "lock_expires_at": "2026-12-19T02:26:45Z",
       "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
       "max_attempts": 3,
@@ -10035,5 +10059,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:11:49Z"
+  "updated_at": "2026-12-19T02:16:48Z"
 }
