@@ -456,14 +456,14 @@
       "version": 28
     },
     "task_7f1f752af33d41ec": {
-      "created_at": "2026-12-19T07:54:03Z",
+      "created_at": "2026-12-19T07:54:05Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-2-continuous-50461930005"
+        "shift_run_id": "shift-2026-12-19-2-continuous-50461930005"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_7f1f752af33d41ec",
-      "version": 1
+      "version": 52
     },
     "task_81b1b942530a4564": {
       "created_at": "2026-12-17T20:15:43Z",
@@ -6466,7 +6466,7 @@
       ]
     }
   ],
-  "revision": 878,
+  "revision": 879,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8870,14 +8870,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T07:54:03Z",
+        "created_at": "2026-12-19T07:54:05Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-2-continuous-50461930005"
+          "shift_run_id": "shift-2026-12-19-2-continuous-50461930005"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_7f1f752af33d41ec",
-        "version": 1
+        "version": 52
       },
       "created_at": "2026-12-19T07:53:50Z",
       "description": "GitStateStore.mutate and GitHubContentsAPI.write currently retry only errors containing 409 or 'already exists', so GitHub Contents API create races (for example 422 responses when a file appears without a supplied SHA) and other conflict forms can fail durable writes. Normalize create/stale-SHA conflicts into retryable StateStoreUnavailable errors while preserving fail-closed behavior for auth, validation, and rate-limit failures. Ensure each retry re-reads state, reapplies the mutation, and remains bounded. Add fake-API tests for concurrent create, concurrent update, and fatal errors.",
@@ -8894,7 +8894,7 @@
       "id": "task_7f1f752af33d41ec",
       "idempotency_key": "plan:9df512bb618cc4cad90b4f64",
       "last_error": null,
-      "last_updated": "2026-12-19T07:54:03Z",
+      "last_updated": "2026-12-19T07:54:05Z",
       "lock_expires_at": "2026-12-19T08:09:03Z",
       "lock_owner": "shift-2026-12-19-2-continuous-50461930005",
       "max_attempts": 3,
@@ -10842,5 +10842,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T07:54:03Z"
+  "updated_at": "2026-12-19T07:54:05Z"
 }
