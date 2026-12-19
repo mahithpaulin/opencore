@@ -1118,14 +1118,14 @@
       "version": 56
     },
     "task_d22bd6c8b9a84e54": {
-      "created_at": "2026-12-19T23:57:52Z",
+      "created_at": "2026-12-19T23:57:54Z",
       "data": {
         "attempt": 3,
-        "owner": "shift-2026-12-19-4-continuous-50554118123"
+        "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_d22bd6c8b9a84e54",
-      "version": 1
+      "version": 60
     },
     "task_d48d538c97564774": {
       "created_at": "2026-12-19T20:56:00Z",
@@ -8164,7 +8164,7 @@
       ]
     }
   ],
-  "revision": 1107,
+  "revision": 1108,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13124,14 +13124,14 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T23:57:52Z",
+        "created_at": "2026-12-19T23:57:54Z",
         "data": {
           "attempt": 3,
-          "owner": "shift-2026-12-19-4-continuous-50554118123"
+          "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_d22bd6c8b9a84e54",
-        "version": 1
+        "version": 60
       },
       "created_at": "2026-12-19T20:44:22Z",
       "description": "`ShiftEngine._write_report` mutates durable state before calling `store.write_report`; an exception is appended to `self.errors` only after the report and shift run are already saved, so the error can be lost on runner replacement. Add bounded handling that records durable report-write failures and finalization errors into persisted report and shift-run state without losing the report or masking the original shift outcome. Add tests using a writer that returns failure and one that raises, verifying persisted visibility for the next shift.",
@@ -13170,7 +13170,7 @@
       "id": "task_d22bd6c8b9a84e54",
       "idempotency_key": "plan:290928e137edde2124ce59e9",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-19T23:57:51Z",
+      "last_updated": "2026-12-19T23:57:54Z",
       "lock_expires_at": "2026-12-20T00:12:51Z",
       "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
       "max_attempts": 3,
@@ -13697,5 +13697,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:57:52Z"
+  "updated_at": "2026-12-19T23:57:54Z"
 }
