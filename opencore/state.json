@@ -4303,6 +4303,19 @@
       "source": "task:task_72953d91be774218",
       "updated_at": "2026-12-19T08:04:07Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "state.tasks/checkpoints previously had no retention path, and TaskService.create dedupes only against retained task records.",
+      "content_hash": "30670dbb794501ff878b1ffce6941cbd40e3a2a1d650c8fbd5b32e315ca87daa",
+      "created_at": "2026-12-19T08:08:16Z",
+      "expires_at": "2027-12-19T08:08:16Z",
+      "id": "memory_0ef989b30e4e42eb",
+      "metadata": {},
+      "source": "task:task_05f7c217b6724570",
+      "updated_at": "2026-12-19T08:08:16Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6622,7 +6635,7 @@
       ]
     }
   ],
-  "revision": 900,
+  "revision": 901,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11069,5 +11082,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:08:15Z"
+  "updated_at": "2026-12-19T08:08:17Z"
 }
