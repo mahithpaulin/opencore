@@ -6971,7 +6971,7 @@
       ]
     }
   ],
-  "revision": 941,
+  "revision": 942,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9567,6 +9567,12 @@
           "owner": "shift-2026-12-19-3-continuous-50494456143",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T13:48:31Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added a Git Blob API fallback in GitHubContentsAPI.read for large state files that GitHub returns with encoding \"none\" and no inline content. The fallback preserves the original blob SHA used by GitStateStore for optimistic CAS writes, enforces a configurable content-size bound, and keeps existing conflict retry behavior intact. Added tests covering direct large non-inline reads, state load/mutation with content preservation, CAS conflict retries, inline reads, and oversized-content rejection.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T13:51:40Z"
         }
       ],
       "expected_result": "Large durable state files remain readable and updatable through GitHub with CAS intact, covered by tests for the non-inline response path.",
@@ -9574,16 +9580,16 @@
       "id": "task_7bfa3a61acac4969",
       "idempotency_key": "plan:0b450f01c871e5b22f224210",
       "last_error": null,
-      "last_updated": "2026-12-19T13:51:36Z",
-      "lock_expires_at": "2026-12-19T14:03:31Z",
-      "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
+      "last_updated": "2026-12-19T13:51:40Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added a Git Blob API fallback in GitHubContentsAPI.read for large state files that GitHub returns with encoding \"none\" and no inline content. The fallback preserves the original blob SHA used by GitStateStore for optimistic CAS writes, enforces a configurable content-size bound, and keeps existing conflict retry behavior intact. Added tests covering direct large non-inline reads, state load/mutation with content preservation, CAS conflict retries, inline reads, and oversized-content rejection.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "github",
@@ -11696,5 +11702,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:51:36Z"
+  "updated_at": "2026-12-19T13:51:40Z"
 }
