@@ -4586,6 +4586,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Redact credentials from persisted controller errors, reports, and notifications"
+    },
+    {
+      "body": "Added deterministic bounded retention for durable notifications, task execution histories, and stored report remaining-task summaries while retaining the latest operational evidence and all task checkpoints, with tests covering many steps and shifts.",
+      "created_at": "2026-12-19T02:21:51Z",
+      "delivered_to": [],
+      "id": "notification_173a1075d26947f9",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound durable notification, execution-history, and report growth"
     }
   ],
   "reports": [
@@ -6121,7 +6130,7 @@
       ]
     }
   ],
-  "revision": 836,
+  "revision": 837,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10217,5 +10226,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:21:48Z"
+  "updated_at": "2026-12-19T02:21:52Z"
 }
