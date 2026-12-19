@@ -970,12 +970,23 @@
       "version": 50
     },
     "task_cfc770985ead4d0a": {
-      "created_at": "2026-12-19T13:55:47Z",
+      "created_at": "2026-12-19T13:59:11Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-19-3-continuous-50494456143"
+        "files_changed": [
+          "agent/prompt_safety.py",
+          "agent/memory/service.py",
+          "agent/engine.py",
+          "tests/test_prompt_safety.py"
+        ],
+        "pre_existing_uncommitted_work_preserved": true,
+        "status": "COMPLETED",
+        "task_id": "task_cfc770985ead4d0a",
+        "tests": [
+          "python -m pytest -q tests/test_prompt_safety.py",
+          "python -m pytest -q"
+        ]
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_cfc770985ead4d0a",
       "version": 54
     },
@@ -7086,7 +7097,7 @@
       ]
     }
   ],
-  "revision": 961,
+  "revision": 962,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11382,12 +11393,23 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T13:55:47Z",
+        "created_at": "2026-12-19T13:59:11Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-19-3-continuous-50494456143"
+          "files_changed": [
+            "agent/prompt_safety.py",
+            "agent/memory/service.py",
+            "agent/engine.py",
+            "tests/test_prompt_safety.py"
+          ],
+          "pre_existing_uncommitted_work_preserved": true,
+          "status": "COMPLETED",
+          "task_id": "task_cfc770985ead4d0a",
+          "tests": [
+            "python -m pytest -q tests/test_prompt_safety.py",
+            "python -m pytest -q"
+          ]
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_cfc770985ead4d0a",
         "version": 54
       },
@@ -11406,7 +11428,7 @@
       "id": "task_cfc770985ead4d0a",
       "idempotency_key": "plan:d1a4f6ddca576b2c2913a6bc",
       "last_error": null,
-      "last_updated": "2026-12-19T13:55:47Z",
+      "last_updated": "2026-12-19T13:59:11Z",
       "lock_expires_at": "2026-12-19T14:10:43Z",
       "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
       "max_attempts": 3,
@@ -11877,5 +11899,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:55:47Z"
+  "updated_at": "2026-12-19T13:59:11Z"
 }
