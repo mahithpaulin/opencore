@@ -20,12 +20,20 @@
       "version": 52
     },
     "task_065fe33a9a1e45c5": {
-      "created_at": "2026-12-19T18:07:53Z",
+      "created_at": "2026-12-19T18:11:00Z",
       "data": {
-        "attempt": 3,
-        "shift_run_id": "shift-2026-12-19-3-continuous-50520247048"
+        "created_at": "2026-12-19T18:10:48Z",
+        "data": {
+          "artifact": "docs/research/opencode-2.5.1-json-error-contracts.md",
+          "attempt": 3,
+          "shift_run_id": "shift-2026-12-19-3-continuous-50520247048",
+          "status": "COMPLETED"
+        },
+        "stage": "completed",
+        "task_id": "task_065fe33a9a1e45c5",
+        "version": 57
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_065fe33a9a1e45c5",
       "version": 56
     },
@@ -7555,7 +7563,7 @@
       ]
     }
   ],
-  "revision": 1020,
+  "revision": 1021,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8263,12 +8271,20 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T18:07:53Z",
+        "created_at": "2026-12-19T18:11:00Z",
         "data": {
-          "attempt": 3,
-          "shift_run_id": "shift-2026-12-19-3-continuous-50520247048"
+          "created_at": "2026-12-19T18:10:48Z",
+          "data": {
+            "artifact": "docs/research/opencode-2.5.1-json-error-contracts.md",
+            "attempt": 3,
+            "shift_run_id": "shift-2026-12-19-3-continuous-50520247048",
+            "status": "COMPLETED"
+          },
+          "stage": "completed",
+          "task_id": "task_065fe33a9a1e45c5",
+          "version": 57
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_065fe33a9a1e45c5",
         "version": 56
       },
@@ -8309,7 +8325,7 @@
       "id": "task_065fe33a9a1e45c5",
       "idempotency_key": "plan:deb335570af9402832030d64",
       "last_error": "opencode model failure: Permission denied: shell",
-      "last_updated": "2026-12-19T18:07:53Z",
+      "last_updated": "2026-12-19T18:11:00Z",
       "lock_expires_at": "2026-12-19T18:22:49Z",
       "lock_owner": "shift-2026-12-19-3-continuous-50520247048",
       "max_attempts": 3,
@@ -12619,5 +12635,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:07:53Z"
+  "updated_at": "2026-12-19T18:11:00Z"
 }
