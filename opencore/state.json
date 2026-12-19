@@ -4355,6 +4355,19 @@
       "source": "task:task_05f7c217b6724570",
       "updated_at": "2026-12-19T08:08:23Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Checkpoint pruning is coupled to task pruning, with orphan checkpoint cleanup, keeping state.checkpoints bounded alongside state.tasks.",
+      "content_hash": "75a240fd61a3951479688801f820f7c768b8b93b2ad86b0d00b4d3083bad32b0",
+      "created_at": "2026-12-19T08:08:25Z",
+      "expires_at": "2027-12-19T08:08:25Z",
+      "id": "memory_a116b5ab14d04cf3",
+      "metadata": {},
+      "source": "task:task_05f7c217b6724570",
+      "updated_at": "2026-12-19T08:08:25Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6674,7 +6687,7 @@
       ]
     }
   ],
-  "revision": 904,
+  "revision": 905,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11121,5 +11134,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:08:23Z"
+  "updated_at": "2026-12-19T08:08:25Z"
 }
