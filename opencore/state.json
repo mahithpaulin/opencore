@@ -6622,7 +6622,7 @@
       ]
     }
   ],
-  "revision": 899,
+  "revision": 900,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -7228,6 +7228,12 @@
           "owner": "shift-2026-12-19-2-continuous-50461930005",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T08:04:14Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added bounded terminal-task and checkpoint retention with dependency-safe pruning, recent idempotency-key preservation, and engine integration at report completion. Verified active work, lease recovery, repeated-shift bounds, report output, task lookup, and duplicate machine-request deduplication with tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T08:08:15Z"
         }
       ],
       "expected_result": "Terminal tasks and checkpoints stay bounded over repeated shifts while active work, resume safety, and recent machine-request deduplication are preserved and tested.",
@@ -7235,16 +7241,16 @@
       "id": "task_05f7c217b6724570",
       "idempotency_key": "plan:7861d82ab6645a4cf9b7c95e",
       "last_error": null,
-      "last_updated": "2026-12-19T08:08:12Z",
-      "lock_expires_at": "2026-12-19T08:19:14Z",
-      "lock_owner": "shift-2026-12-19-2-continuous-50461930005",
+      "last_updated": "2026-12-19T08:08:15Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added bounded terminal-task and checkpoint retention with dependency-safe pruning, recent idempotency-key preservation, and engine integration at report completion. Verified active work, lease recovery, repeated-shift bounds, report output, task lookup, and duplicate machine-request deduplication with tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "tasks",
@@ -11063,5 +11069,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:08:12Z"
+  "updated_at": "2026-12-19T08:08:15Z"
 }
