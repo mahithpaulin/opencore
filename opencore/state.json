@@ -1006,6 +1006,16 @@
       "task_id": "task_cc6ea6f9c42243dc",
       "version": 33
     },
+    "task_cda7de04e4c74a56": {
+      "created_at": "2026-12-19T20:44:13Z",
+      "data": {
+        "description": "Current main (dc938cd) lacks the code changes reported completed in recent shifts even though durable checkpoints record them as done. The task_339d55 checkpoint references a 25,634-byte zlib+base64 `BOOTSTRAP_WORKSPACE_PATCH` finding for a clean checkout of dc938cd with sha256 35adf6b2b7750e5687004cc76212685b6a7aa621de60f657b2183bac1ba195c8. Locate the payload in durable memory/state, decode it, verify the SHA-256 and scope, scan for secrets, apply it with `git apply --binary`, inspect every change, and run the full test suite. Do not reconstruct missing patch contents. Because runner-local edits can still vanish after handoff, include the verified resulting diff or recovery artifact in the task checkpoint.",
+        "expected_result": "Either the verified patch is applied to dc938cd with full tests passing and evidence recorded, or the exact missing or invalid payload is documented as BLOCKED without inventing code."
+      },
+      "stage": "created",
+      "task_id": "task_cda7de04e4c74a56",
+      "version": 1
+    },
     "task_ce7ad0a126ed413c": {
       "created_at": "2026-12-19T02:32:52Z",
       "data": {
@@ -7820,7 +7830,7 @@
       ]
     }
   ],
-  "revision": 1043,
+  "revision": 1044,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12300,6 +12310,36 @@
       ],
       "title": "Enforce size limits on durable memory writes"
     },
+    "task_cda7de04e4c74a56": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T20:44:13Z",
+      "description": "Current main (dc938cd) lacks the code changes reported completed in recent shifts even though durable checkpoints record them as done. The task_339d55 checkpoint references a 25,634-byte zlib+base64 `BOOTSTRAP_WORKSPACE_PATCH` finding for a clean checkout of dc938cd with sha256 35adf6b2b7750e5687004cc76212685b6a7aa621de60f657b2183bac1ba195c8. Locate the payload in durable memory/state, decode it, verify the SHA-256 and scope, scan for secrets, apply it with `git apply --binary`, inspect every change, and run the full test suite. Do not reconstruct missing patch contents. Because runner-local edits can still vanish after handoff, include the verified resulting diff or recovery artifact in the task checkpoint.",
+      "execution_history": [],
+      "expected_result": "Either the verified patch is applied to dc938cd with full tests passing and evidence recorded, or the exact missing or invalid payload is documented as BLOCKED without inventing code.",
+      "goal_id": "goal-operational",
+      "id": "task_cda7de04e4c74a56",
+      "idempotency_key": "plan:df4642cd88905fee031fd4a0",
+      "last_error": null,
+      "last_updated": "2026-12-19T20:44:13Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 98,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "recovery",
+        "durability",
+        "state",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Recover the checkpointed workspace patch onto OpenCore main"
+    },
     "task_ce7ad0a126ed413c": {
       "attempts": 1,
       "branch": null,
@@ -12928,5 +12968,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T20:42:04Z"
+  "updated_at": "2026-12-19T20:44:13Z"
 }
