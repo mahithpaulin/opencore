@@ -959,12 +959,12 @@
       "version": 22
     },
     "task_cc3cdfeca181471e": {
-      "created_at": "2026-12-19T17:59:22Z",
+      "created_at": "2026-12-19T18:02:14Z",
       "data": {
-        "description": "ShiftEngine currently treats a successful runtime response without parsed structured JSON as status COMPLETED using raw assistant text as the summary. Change task result handling to fail closed for missing or malformed structured results: retain a bounded raw-response checkpoint and error, do not complete the task, and route through the retry/failure policy. Preserve normal completion for valid structured results and add regression tests.",
-        "expected_result": "No task is marked COMPLETED without a valid structured result object; missing or malformed responses are checkpointed and reported, and focused tests plus the full suite pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-3-continuous-50520247048"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_cc3cdfeca181471e",
       "version": 1
     },
@@ -7428,7 +7428,7 @@
       ]
     }
   ],
-  "revision": 1001,
+  "revision": 1002,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11713,27 +11713,43 @@
       "title": "Make task prompts explicitly prohibit external-directory access"
     },
     "task_cc3cdfeca181471e": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T18:02:14Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-3-continuous-50520247048"
+        },
+        "stage": "claimed",
+        "task_id": "task_cc3cdfeca181471e",
+        "version": 1
+      },
       "created_at": "2026-12-19T17:59:22Z",
       "description": "ShiftEngine currently treats a successful runtime response without parsed structured JSON as status COMPLETED using raw assistant text as the summary. Change task result handling to fail closed for missing or malformed structured results: retain a bounded raw-response checkpoint and error, do not complete the task, and route through the retry/failure policy. Preserve normal completion for valid structured results and add regression tests.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-3-continuous-50520247048",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T18:02:12Z"
+        }
+      ],
       "expected_result": "No task is marked COMPLETED without a valid structured result object; missing or malformed responses are checkpointed and reported, and focused tests plus the full suite pass.",
       "goal_id": "goal-operational",
       "id": "task_cc3cdfeca181471e",
       "idempotency_key": "plan:cfe340d7533b7895c2ce2e60",
       "last_error": null,
-      "last_updated": "2026-12-19T17:59:22Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T18:02:12Z",
+      "lock_expires_at": "2026-12-19T18:17:12Z",
+      "lock_owner": "shift-2026-12-19-3-continuous-50520247048",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "runtime",
@@ -12424,5 +12440,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T18:02:10Z"
+  "updated_at": "2026-12-19T18:02:14Z"
 }
