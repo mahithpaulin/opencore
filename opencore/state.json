@@ -948,6 +948,16 @@
       "task_id": "task_cae4e61f9af94600",
       "version": 22
     },
+    "task_cc3cdfeca181471e": {
+      "created_at": "2026-12-19T17:59:22Z",
+      "data": {
+        "description": "ShiftEngine currently treats a successful runtime response without parsed structured JSON as status COMPLETED using raw assistant text as the summary. Change task result handling to fail closed for missing or malformed structured results: retain a bounded raw-response checkpoint and error, do not complete the task, and route through the retry/failure policy. Preserve normal completion for valid structured results and add regression tests.",
+        "expected_result": "No task is marked COMPLETED without a valid structured result object; missing or malformed responses are checkpointed and reported, and focused tests plus the full suite pass."
+      },
+      "stage": "created",
+      "task_id": "task_cc3cdfeca181471e",
+      "version": 1
+    },
     "task_cc6ea6f9c42243dc": {
       "created_at": "2026-12-17T20:19:26Z",
       "data": {
@@ -7357,7 +7367,7 @@
       ]
     }
   ],
-  "revision": 991,
+  "revision": 992,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11611,6 +11621,36 @@
       ],
       "title": "Make task prompts explicitly prohibit external-directory access"
     },
+    "task_cc3cdfeca181471e": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T17:59:22Z",
+      "description": "ShiftEngine currently treats a successful runtime response without parsed structured JSON as status COMPLETED using raw assistant text as the summary. Change task result handling to fail closed for missing or malformed structured results: retain a bounded raw-response checkpoint and error, do not complete the task, and route through the retry/failure policy. Preserve normal completion for valid structured results and add regression tests.",
+      "execution_history": [],
+      "expected_result": "No task is marked COMPLETED without a valid structured result object; missing or malformed responses are checkpointed and reported, and focused tests plus the full suite pass.",
+      "goal_id": "goal-operational",
+      "id": "task_cc3cdfeca181471e",
+      "idempotency_key": "plan:cfe340d7533b7895c2ce2e60",
+      "last_error": null,
+      "last_updated": "2026-12-19T17:59:22Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "runtime",
+        "validation",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Fail closed when task runtime omits the structured result contract"
+    },
     "task_cc6ea6f9c42243dc": {
       "attempts": 1,
       "branch": null,
@@ -12268,5 +12308,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T17:59:17Z"
+  "updated_at": "2026-12-19T17:59:22Z"
 }
