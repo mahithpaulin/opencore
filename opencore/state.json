@@ -270,12 +270,12 @@
       "version": 54
     },
     "task_3828755c601a4ac5": {
-      "created_at": "2026-12-19T13:46:34Z",
+      "created_at": "2026-12-19T13:59:30Z",
       "data": {
-        "description": "`TaskService.update_status` clears `lock_owner` and `lock_expires_at` only for COMPLETED/FAILED/CANCELLED, and `split` blocks the parent without clearing its lease. BLOCKED and WAITING_FOR_APPROVAL tasks therefore retain stale ownership metadata. Clear lease fields consistently whenever a task leaves IN_PROGRESS (including block, approval request, split, fail, cancel, and complete) while preserving attempt history, and add regression tests for each transition.",
-        "expected_result": "No BLOCKED, WAITING_FOR_APPROVAL, or terminal task retains lock ownership or expiry; tests cover block, approval, split, and terminal transitions."
+        "attempt": 1,
+        "owner": "shift-2026-12-19-3-continuous-50494456143"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_3828755c601a4ac5",
       "version": 1
     },
@@ -7145,7 +7145,7 @@
       ]
     }
   ],
-  "revision": 967,
+  "revision": 968,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8739,27 +8739,43 @@
       "title": "Enforce approval gate for runtime permission and workflow edits"
     },
     "task_3828755c601a4ac5": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-19T13:59:30Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-3-continuous-50494456143"
+        },
+        "stage": "claimed",
+        "task_id": "task_3828755c601a4ac5",
+        "version": 1
+      },
       "created_at": "2026-12-19T13:46:34Z",
       "description": "`TaskService.update_status` clears `lock_owner` and `lock_expires_at` only for COMPLETED/FAILED/CANCELLED, and `split` blocks the parent without clearing its lease. BLOCKED and WAITING_FOR_APPROVAL tasks therefore retain stale ownership metadata. Clear lease fields consistently whenever a task leaves IN_PROGRESS (including block, approval request, split, fail, cancel, and complete) while preserving attempt history, and add regression tests for each transition.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-19-3-continuous-50494456143",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-19T13:59:29Z"
+        }
+      ],
       "expected_result": "No BLOCKED, WAITING_FOR_APPROVAL, or terminal task retains lock ownership or expiry; tests cover block, approval, split, and terminal transitions.",
       "goal_id": "goal-operational",
       "id": "task_3828755c601a4ac5",
       "idempotency_key": "plan:bc05d3aa454ccd7d7f882a8e",
       "last_error": null,
-      "last_updated": "2026-12-19T13:46:34Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-19T13:59:29Z",
+      "lock_expires_at": "2026-12-19T14:14:29Z",
+      "lock_owner": "shift-2026-12-19-3-continuous-50494456143",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "tasks",
         "state",
@@ -11953,5 +11969,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:59:27Z"
+  "updated_at": "2026-12-19T13:59:30Z"
 }
