@@ -4530,6 +4530,19 @@
       "source": "task:task_7bfa3a61acac4969",
       "updated_at": "2026-12-19T13:51:41Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Fetching repos/{owner}/{repo}/git/blobs/{sha} returns JSON with base64-encoded content and preserves the same SHA needed for Contents API CAS updates.",
+      "content_hash": "eee816f20030a61ed4cb2b0d5ee661747cae01c5c26b813d0415993915a7cdfd",
+      "created_at": "2026-12-19T13:51:44Z",
+      "expires_at": "2027-12-19T13:51:44Z",
+      "id": "memory_43dcb3e0850e46df",
+      "metadata": {},
+      "source": "task:task_7bfa3a61acac4969",
+      "updated_at": "2026-12-19T13:51:44Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -6984,7 +6997,7 @@
       ]
     }
   ],
-  "revision": 943,
+  "revision": 944,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11715,5 +11728,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:51:42Z"
+  "updated_at": "2026-12-19T13:51:45Z"
 }
