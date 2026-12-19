@@ -6540,7 +6540,7 @@
       ]
     }
   ],
-  "revision": 889,
+  "revision": 890,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -8741,6 +8741,12 @@
           "owner": "shift-2026-12-19-2-continuous-50461930005",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T07:55:48Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added deterministic retention and payload caps for durable shift-run state. Terminal shift runs are pruned to a bounded history while preserving non-terminal/recoverable runs, explicitly protected runs, and runs referenced by checkpoints. Per-run collections and report payloads are bounded, and reports referencing pruned runs are removed. Wired pruning into shift start, duplicate-shift, and report-save paths with configurable limits and added pruning/recovery/report-reference tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T08:03:57Z"
         }
       ],
       "expected_result": "Durable state remains bounded across many shifts, active or recoverable runs and checkpoints survive pruning, and targeted plus full tests pass.",
@@ -8748,16 +8754,16 @@
       "id": "task_72953d91be774218",
       "idempotency_key": "plan:97f064abe4a9ea06b3f0de0e",
       "last_error": null,
-      "last_updated": "2026-12-19T08:03:54Z",
-      "lock_expires_at": "2026-12-19T08:10:48Z",
-      "lock_owner": "shift-2026-12-19-2-continuous-50461930005",
+      "last_updated": "2026-12-19T08:03:57Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added deterministic retention and payload caps for durable shift-run state. Terminal shift runs are pruned to a bounded history while preserving non-terminal/recoverable runs, explicitly protected runs, and runs referenced by checkpoints. Per-run collections and report payloads are bounded, and reports referencing pruned runs are removed. Wired pruning into shift start, duplicate-shift, and report-save paths with configurable limits and added pruning/recovery/report-reference tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "retention",
@@ -10951,5 +10957,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T08:03:54Z"
+  "updated_at": "2026-12-19T08:03:57Z"
 }
