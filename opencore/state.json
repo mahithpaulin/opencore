@@ -6132,7 +6132,7 @@
       ]
     }
   ],
-  "revision": 840,
+  "revision": 841,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9939,6 +9939,12 @@
           "owner": "shift-2026-12-19-1-continuous-50429694765",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T02:21:53Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Separated controller-run verification from model self-reported verification in ShiftEngine. Findings now become verified only from successfully executed configured verification commands; model claims are preserved as unverified evidence in task execution history. Research notes are verified only through validated independent sources via ResearchService.independently_checkable. Added four tests covering model-only claims, passing/failing configured commands, and source-backed research; full suite passes (34 tests).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-19T02:23:59Z"
         }
       ],
       "expected_result": "Model self-reported verification never grants verified confidence; controller-run commands and validated research sources are distinguished, with tests covering each path.",
@@ -9946,16 +9952,16 @@
       "id": "task_e1e93faac01a4a88",
       "idempotency_key": "plan:dedc362014f9cb0e9a259c03",
       "last_error": null,
-      "last_updated": "2026-12-19T02:23:38Z",
-      "lock_expires_at": "2026-12-19T02:36:53Z",
-      "lock_owner": "shift-2026-12-19-1-continuous-50429694765",
+      "last_updated": "2026-12-19T02:23:59Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Separated controller-run verification from model self-reported verification in ShiftEngine. Findings now become verified only from successfully executed configured verification commands; model claims are preserved as unverified evidence in task execution history. Research notes are verified only through validated independent sources via ResearchService.independently_checkable. Added four tests covering model-only claims, passing/failing configured commands, and source-backed research; full suite passes (34 tests).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "verification",
         "integrity",
@@ -10246,5 +10252,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T02:23:38Z"
+  "updated_at": "2026-12-19T02:23:59Z"
 }
