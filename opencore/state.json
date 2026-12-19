@@ -304,6 +304,16 @@
       "task_id": "task_3828755c601a4ac5",
       "version": 54
     },
+    "task_3881954990a34ecb": {
+      "created_at": "2026-12-19T23:35:21Z",
+      "data": {
+        "description": "The planner receives recent pending tasks, but ShiftEngine._create_planned_tasks creates a new task for every proposal even when an active PENDING or IN_PROGRESS task with the same normalized title already exists, producing duplicate work across shifts. Skip proposals matching active task titles (case- and whitespace-insensitive), record skipped titles in shift events/reports without treating them as failures, and consider showing active task titles more explicitly in the planner prompt. Add tests covering exact, normalized, and non-duplicate titles.",
+        "expected_result": "Repeated shift plans do not create duplicate active tasks, while genuinely new proposals still persist normally."
+      },
+      "stage": "created",
+      "task_id": "task_3881954990a34ecb",
+      "version": 1
+    },
     "task_3dfd7565ddca4d51": {
       "created_at": "2026-12-15T10:33:25Z",
       "data": {},
@@ -8095,7 +8105,7 @@
       ]
     }
   ],
-  "revision": 1084,
+  "revision": 1085,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9901,6 +9911,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Release task leases on all non-running transitions"
+    },
+    "task_3881954990a34ecb": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-19T23:35:21Z",
+      "description": "The planner receives recent pending tasks, but ShiftEngine._create_planned_tasks creates a new task for every proposal even when an active PENDING or IN_PROGRESS task with the same normalized title already exists, producing duplicate work across shifts. Skip proposals matching active task titles (case- and whitespace-insensitive), record skipped titles in shift events/reports without treating them as failures, and consider showing active task titles more explicitly in the planner prompt. Add tests covering exact, normalized, and non-duplicate titles.",
+      "execution_history": [],
+      "expected_result": "Repeated shift plans do not create duplicate active tasks, while genuinely new proposals still persist normally.",
+      "goal_id": "goal-improvement",
+      "id": "task_3881954990a34ecb",
+      "idempotency_key": "plan:5b9aa3a61ec0c380dd808ad7",
+      "last_error": null,
+      "last_updated": "2026-12-19T23:35:21Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 80,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "planning",
+        "tasks",
+        "dedupe",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Deduplicate planner proposals against active unfinished tasks"
     },
     "task_3dfd7565ddca4d51": {
       "attempts": 1,
@@ -13515,5 +13555,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:35:19Z"
+  "updated_at": "2026-12-19T23:35:21Z"
 }
