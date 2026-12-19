@@ -7951,7 +7951,7 @@
       ]
     }
   ],
-  "revision": 1066,
+  "revision": 1067,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9965,23 +9965,28 @@
           "owner": "shift-2026-12-19-4-continuous-50537212184",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T21:00:24Z"
+        },
+        {
+          "error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714050234,\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"part\":{\"id\":\"prt_2901b7cba001DVfVPcNCzp8CSA\",\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"messageID\":\"msg_2901b7bb90015XUsGHShJijn7G\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733...",
+          "status": "FAILED",
+          "timestamp": "2026-12-19T21:00:51Z"
         }
       ],
       "expected_result": "Retry-then-success streams complete successfully with the final text or structured result, terminal failures still fail, and targeted plus full tests pass.",
       "goal_id": "goal-improvement",
       "id": "task_510556337a434042",
       "idempotency_key": "plan:3ef055a88370660d42451fbf",
-      "last_error": null,
-      "last_updated": "2026-12-19T21:00:28Z",
-      "lock_expires_at": "2026-12-19T21:15:24Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50537212184",
+      "last_error": "opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714050234,\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"part\":{\"id\":\"prt_2901b7cba001DVfVPcNCzp8CSA\",\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"messageID\":\"msg_2901b7bb90015XUsGHShJijn7G\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733...",
+      "last_updated": "2026-12-19T21:00:51Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-19T21:01:51Z",
+      "status": "PENDING",
       "tags": [
         "runtime",
         "parser",
@@ -13253,5 +13258,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T21:00:28Z"
+  "updated_at": "2026-12-19T21:00:51Z"
 }
