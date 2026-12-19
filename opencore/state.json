@@ -5260,6 +5260,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 2 had errors"
+    },
+    {
+      "body": "Added a Git Blob API fallback in GitHubContentsAPI.read for large state files that GitHub returns with encoding \"none\" and no inline content. The fallback preserves the original blob SHA used by GitStateStore for optimistic CAS writes, enforces a configurable content-size bound, and keeps existing conflict retry behavior intact. Added tests covering direct large non-inline reads, state load/mutation with content preservation, CAS conflict retries, inline reads, and oversized-content rejection.",
+      "created_at": "2026-12-19T13:51:52Z",
+      "delivered_to": [],
+      "id": "notification_6f9f88ced0544c2c",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Read durable GitHub state beyond the Contents API inline-size limit"
     }
   ],
   "reports": [
@@ -7010,7 +7019,7 @@
       ]
     }
   ],
-  "revision": 945,
+  "revision": 946,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11741,5 +11750,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T13:51:48Z"
+  "updated_at": "2026-12-19T13:51:53Z"
 }
