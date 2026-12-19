@@ -5460,6 +5460,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Release task leases on all non-running transitions"
+    },
+    {
+      "body": "Finalize orphaned continuous shift runs during runner handoff: opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/retention.py\nVerify OpenCode 2.5.1 JSON event and error contracts locally: opencode model failure: Permission denied: shell",
+      "created_at": "2026-12-19T14:06:03Z",
+      "delivered_to": [],
+      "id": "notification_5823c5e643de4b74",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 3 had errors"
     }
   ],
   "reports": [
@@ -7327,7 +7336,7 @@
       ]
     }
   ],
-  "revision": 981,
+  "revision": 982,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12195,5 +12204,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T14:06:02Z"
+  "updated_at": "2026-12-19T14:06:04Z"
 }
