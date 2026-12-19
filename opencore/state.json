@@ -4662,6 +4662,19 @@
       "source": "task:task_cfc770985ead4d0a",
       "updated_at": "2026-12-19T13:59:21Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "update_status previously cleared lease fields only for COMPLETED/FAILED/CANCELLED, leaving stale ownership on BLOCKED, WAITING_FOR_APPROVAL, and PENDING transitions.",
+      "content_hash": "f7e77b2a5a3ce7ee78300a2a61fa538e998f0dae8dadb3c5214c1a67fe7aad97",
+      "created_at": "2026-12-19T14:00:21Z",
+      "expires_at": "2027-12-19T14:00:21Z",
+      "id": "memory_d3dcc7885a03463b",
+      "metadata": {},
+      "source": "task:task_3828755c601a4ac5",
+      "updated_at": "2026-12-19T14:00:21Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -7152,7 +7165,7 @@
       ]
     }
   ],
-  "revision": 971,
+  "revision": 972,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11989,5 +12002,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T14:00:19Z"
+  "updated_at": "2026-12-19T14:00:21Z"
 }
