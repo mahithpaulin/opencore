@@ -5890,6 +5890,19 @@
       "source": "task:task_de0fb46d678546e9",
       "updated_at": "2026-12-20T08:14:38Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitHubService._environment, GitHubContentsAPI._environment, and inbox._run_gh previously inherited the full controller environment or omitted env entirely, exposing unrelated credentials.",
+      "content_hash": "cf17bf0f7ed30dd5e6c80e70adbbe4f362541161d85f80df669fa5c9efb3db70",
+      "created_at": "2026-12-20T08:15:52Z",
+      "expires_at": "2027-12-20T08:15:52Z",
+      "id": "memory_879d566b9384460e",
+      "metadata": {},
+      "source": "task:task_d920c4181cde4793",
+      "updated_at": "2026-12-20T08:15:52Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9116,7 +9129,7 @@
       ]
     }
   ],
-  "revision": 1225,
+  "revision": 1226,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15281,5 +15294,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:15:50Z"
+  "updated_at": "2026-12-20T08:15:53Z"
 }
