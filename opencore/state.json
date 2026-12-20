@@ -5918,6 +5918,19 @@
       "source": "task:task_d920c4181cde4793",
       "updated_at": "2026-12-20T08:15:55Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "agent/runtime/opencode.py previously retained every event error via `error = _extract_error(event) or error`, so transient retry diagnostics could not be superseded by later successful output.",
+      "content_hash": "cea333b32e5325751038f408345aa5b75e0b88cb71c8b1436e663a386bd1574c",
+      "created_at": "2026-12-20T08:18:36Z",
+      "expires_at": "2027-12-20T08:18:36Z",
+      "id": "memory_25b67a621d924cb9",
+      "metadata": {},
+      "source": "task:task_d5f20fe8ca0c41b0",
+      "updated_at": "2026-12-20T08:18:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9153,7 +9166,7 @@
       ]
     }
   ],
-  "revision": 1232,
+  "revision": 1233,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15342,5 +15355,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:18:35Z"
+  "updated_at": "2026-12-20T08:18:37Z"
 }
