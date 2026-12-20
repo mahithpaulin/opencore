@@ -8171,7 +8171,7 @@
       ]
     }
   ],
-  "revision": 1109,
+  "revision": 1110,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13177,23 +13177,29 @@
           "owner": "shift-2026-12-19-4-continuous-50554118123",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-19T23:57:51Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Completed durable handling for report-writer and late finalization failures. `_write_report` now records writer exceptions and returned failure results via `_record_finalization_error`, which updates the returned report, local report JSON, the stored report entry, and the shift-run errors without masking the shift outcome. Also ensured a fallback report is persisted if `_write_report` itself fails before saving. Added a regression test for report-construction failure fallback and verified the writer-success, writer-returned-failure, writer-exception, finalization-notification, and fallback paths.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T00:00:24Z"
         }
       ],
       "expected_result": "Report-write and finalization failures appear in durable state and the returned report while existing successful paths remain unchanged; the full test suite passes.",
       "goal_id": "goal-operational",
       "id": "task_d22bd6c8b9a84e54",
       "idempotency_key": "plan:290928e137edde2124ce59e9",
-      "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-20T00:00:20Z",
-      "lock_expires_at": "2026-12-20T00:12:51Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
+      "last_error": null,
+      "last_updated": "2026-12-20T00:00:24Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Completed durable handling for report-writer and late finalization failures. `_write_report` now records writer exceptions and returned failure results via `_record_finalization_error`, which updates the returned report, local report JSON, the stored report entry, and the shift-run errors without masking the shift outcome. Also ensured a fallback report is persisted if `_write_report` itself fails before saving. Added a regression test for report-construction failure fallback and verified the writer-success, writer-returned-failure, writer-exception, finalization-notification, and fallback paths.",
       "retry_at": "2026-12-19T23:57:38Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "reporting",
@@ -13711,5 +13717,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:00:20Z"
+  "updated_at": "2026-12-20T00:00:24Z"
 }
