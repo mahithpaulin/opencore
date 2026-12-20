@@ -1089,6 +1089,16 @@
       "task_id": "task_c6bce5d829614ffb",
       "version": 43
     },
+    "task_c7dc893aa274486a": {
+      "created_at": "2026-12-20T08:04:26Z",
+      "data": {
+        "description": "In ShiftEngine._save_result, model-supplied `verification` strings are merged with controller verification output, and findings/research notes are marked confidence 'verified' whenever that combined list is non-empty or when no repository/commands are configured. Track controller verification results separately from model self-reports: only mark findings/research verified when the controller actually ran configured verification commands and they passed; keep model claims as unverified self-report metadata. Add tests for model-claimed verification with no configured commands and for controller pass/fail paths.",
+        "expected_result": "Only controller-run passing verification produces verified confidence; model claims are recorded separately; tests cover pass, fail, and unconfigured-repository cases."
+      },
+      "stage": "created",
+      "task_id": "task_c7dc893aa274486a",
+      "version": 1
+    },
     "task_cae4e61f9af94600": {
       "created_at": "2026-12-16T15:52:50Z",
       "data": {
@@ -8979,7 +8989,7 @@
       ]
     }
   ],
-  "revision": 1203,
+  "revision": 1204,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13875,6 +13885,36 @@
       ],
       "title": "Restore credential isolation for GitHub, inbox, and verification subprocesses"
     },
+    "task_c7dc893aa274486a": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-20T08:04:26Z",
+      "description": "In ShiftEngine._save_result, model-supplied `verification` strings are merged with controller verification output, and findings/research notes are marked confidence 'verified' whenever that combined list is non-empty or when no repository/commands are configured. Track controller verification results separately from model self-reports: only mark findings/research verified when the controller actually ran configured verification commands and they passed; keep model claims as unverified self-report metadata. Add tests for model-claimed verification with no configured commands and for controller pass/fail paths.",
+      "execution_history": [],
+      "expected_result": "Only controller-run passing verification produces verified confidence; model claims are recorded separately; tests cover pass, fail, and unconfigured-repository cases.",
+      "goal_id": "goal-improvement",
+      "id": "task_c7dc893aa274486a",
+      "idempotency_key": "plan:678fea6018afca6396526ead",
+      "last_error": null,
+      "last_updated": "2026-12-20T08:04:26Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "repo:mahithpaulin/opencore",
+        "verification",
+        "trust",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Distinguish controller verification from model-reported verification claims"
+    },
     "task_cae4e61f9af94600": {
       "attempts": 1,
       "branch": null,
@@ -15030,5 +15070,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:04:22Z"
+  "updated_at": "2026-12-20T08:04:26Z"
 }
