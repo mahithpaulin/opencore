@@ -8323,9 +8323,135 @@
       "tasks_completed": [
         "task_d48d538c97564774"
       ]
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-20T00:04:34Z",
+      "errors": [
+        "Recover the checkpointed workspace patch onto OpenCore main: opencode model failure: Permission denied: external_directory",
+        "Ignore non-terminal retry errors when a later OpenCode event succeeds: opencode model failure: Permission denied: external_directory",
+        "Persist report-writer errors and late shift failures in durable state: opencode model failure: Permission denied: external_directory",
+        "Ignore non-terminal retry errors when a later OpenCode event succeeds: verification failed"
+      ],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 12,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14499,
+          "output": 182,
+          "reasoning": 2305
+        },
+        "task:task_060f6b1c5d6b42a6": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 6101,
+          "output": 80,
+          "reasoning": 36
+        },
+        "task:task_3881954990a34ecb": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5871,
+          "output": 84,
+          "reasoning": 7
+        },
+        "task:task_510556337a434042": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5987,
+          "output": 96,
+          "reasoning": 10
+        },
+        "task:task_9cd267cb47d44318": {
+          "cache": {
+            "read": 1152,
+            "write": 0
+          },
+          "input": 4717,
+          "output": 84,
+          "reasoning": 16
+        },
+        "task:task_cda7de04e4c74a56": {},
+        "task:task_d22bd6c8b9a84e54": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5971,
+          "output": 88,
+          "reasoning": 11
+        }
+      },
+      "next_shift_plan": [
+        "Retry pending tasks in priority order without creating duplicate copies: task_cda7de04e4c74a56 (workspace patch recovery), task_510556337a434042 (ignore non-terminal retry errors), and task_d22bd6c8b9a84e54 (persist report-writer errors).",
+        "Run the external_directory unblocker first because task_cda7de04e4c74a56 failed deterministically on permission denial; if recovery still cannot read a repo-local staged patch, stop and record the exact blocked path/action.",
+        "After the workspace patch is recovered, run python -m pytest -q and verify the recovered parser and report-persistence work against the existing pending task checkpoints.",
+        "Preserve uncommitted work through durable workspace capture before ending the shift; do not re-propose already-pending tasks under new titles."
+      ],
+      "path": "reports/shift-2026-12-19-4-continuous-50554118123.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-19-4-continuous-50554118123",
+      "started_at": "2026-12-19T23:31:49Z",
+      "tasks_attempted": [
+        "task_060f6b1c5d6b42a6",
+        "task_3881954990a34ecb",
+        "task_510556337a434042",
+        "task_9cd267cb47d44318",
+        "task_cda7de04e4c74a56",
+        "task_d22bd6c8b9a84e54"
+      ],
+      "tasks_completed": [
+        "task_060f6b1c5d6b42a6",
+        "task_3881954990a34ecb",
+        "task_9cd267cb47d44318",
+        "task_d22bd6c8b9a84e54"
+      ]
     }
   ],
-  "revision": 1130,
+  "revision": 1131,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9015,16 +9141,38 @@
     },
     "shift-2026-12-19-4-continuous-50554118123": {
       "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_060f6b1c5d6b42a6",
+        "task_3881954990a34ecb",
+        "task_9cd267cb47d44318",
+        "task_d22bd6c8b9a84e54"
+      ],
+      "ended_at": "2026-12-20T00:04:34Z",
+      "errors": [
+        "Recover the checkpointed workspace patch onto OpenCore main: opencode model failure: Permission denied: external_directory",
+        "Ignore non-terminal retry errors when a later OpenCode event succeeds: opencode model failure: Permission denied: external_directory",
+        "Persist report-writer errors and late shift failures in durable state: opencode model failure: Permission denied: external_directory",
+        "Ignore non-terminal retry errors when a later OpenCode event succeeds: verification failed"
+      ],
       "expected_shift": 4,
       "id": "shift-2026-12-19-4-continuous-50554118123",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Retry pending tasks in priority order without creating duplicate copies: task_cda7de04e4c74a56 (workspace patch recovery), task_510556337a434042 (ignore non-terminal retry errors), and task_d22bd6c8b9a84e54 (persist report-writer errors).",
+        "Run the external_directory unblocker first because task_cda7de04e4c74a56 failed deterministically on permission denial; if recovery still cannot read a repo-local staged patch, stop and record the exact blocked path/action.",
+        "After the workspace patch is recovered, run python -m pytest -q and verify the recovered parser and report-persistence work against the existing pending task checkpoints.",
+        "Preserve uncommitted work through durable workspace capture before ending the shift; do not re-propose already-pending tasks under new titles."
+      ],
+      "planned_tasks": [
+        "task_060f6b1c5d6b42a6",
+        "task_3881954990a34ecb",
+        "task_510556337a434042",
+        "task_9cd267cb47d44318",
+        "task_cda7de04e4c74a56",
+        "task_d22bd6c8b9a84e54"
+      ],
       "report_path": null,
       "started_at": "2026-12-19T23:31:49Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -13925,5 +14073,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:04:32Z"
+  "updated_at": "2026-12-20T00:04:35Z"
 }
