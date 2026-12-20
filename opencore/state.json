@@ -1118,12 +1118,19 @@
       "version": 56
     },
     "task_d22bd6c8b9a84e54": {
-      "created_at": "2026-12-19T23:57:54Z",
+      "created_at": "2026-12-20T00:00:20Z",
       "data": {
         "attempt": 3,
-        "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
+        "created_at": "2026-12-20T00:00:08Z",
+        "data": {
+          "full_suite": "42 passed",
+          "notes": "Report writer and finalization failures are persisted in returned report, stored report state, and shift-run state."
+        },
+        "shift_run_id": "shift-2026-12-19-4-continuous-50554118123",
+        "stage": "completed",
+        "task_id": "task_d22bd6c8b9a84e54"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_d22bd6c8b9a84e54",
       "version": 60
     },
@@ -8164,7 +8171,7 @@
       ]
     }
   ],
-  "revision": 1108,
+  "revision": 1109,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13124,12 +13131,19 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-19T23:57:54Z",
+        "created_at": "2026-12-20T00:00:20Z",
         "data": {
           "attempt": 3,
-          "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
+          "created_at": "2026-12-20T00:00:08Z",
+          "data": {
+            "full_suite": "42 passed",
+            "notes": "Report writer and finalization failures are persisted in returned report, stored report state, and shift-run state."
+          },
+          "shift_run_id": "shift-2026-12-19-4-continuous-50554118123",
+          "stage": "completed",
+          "task_id": "task_d22bd6c8b9a84e54"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_d22bd6c8b9a84e54",
         "version": 60
       },
@@ -13170,7 +13184,7 @@
       "id": "task_d22bd6c8b9a84e54",
       "idempotency_key": "plan:290928e137edde2124ce59e9",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-19T23:57:54Z",
+      "last_updated": "2026-12-20T00:00:20Z",
       "lock_expires_at": "2026-12-20T00:12:51Z",
       "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
       "max_attempts": 3,
@@ -13697,5 +13711,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-19T23:57:54Z"
+  "updated_at": "2026-12-20T00:00:20Z"
 }
