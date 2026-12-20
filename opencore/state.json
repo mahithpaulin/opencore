@@ -6603,6 +6603,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Persist bounded, redacted verification failure evidence"
+    },
+    {
+      "body": "Restricted GitHub CLI subprocess environments to required basic locale/temp/XDG variables plus a single selected GH_TOKEN, and added sentinel-based regression tests for both GitHubService and GitHubContentsAPI.",
+      "created_at": "2026-12-20T02:31:32Z",
+      "delivered_to": [],
+      "id": "notification_0ca896fd5dd14d08",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Restrict GitHub CLI subprocess environments to required credentials"
     }
   ],
   "reports": [
@@ -8787,7 +8796,7 @@
       ]
     }
   ],
-  "revision": 1186,
+  "revision": 1187,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14687,5 +14696,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:31:28Z"
+  "updated_at": "2026-12-20T02:31:33Z"
 }
