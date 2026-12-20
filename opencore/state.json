@@ -6553,6 +6553,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Allow a later successful OpenCode event to supersede non-terminal retry errors"
+    },
+    {
+      "body": "Verification failures now persist bounded, secret-redacted command/exit/output excerpts in task error, checkpoint state, and shift reports (JSON and Markdown), with tests covering diagnostics, redaction (including report Markdown), and length limits. Pre-existing unrelated uncommitted changes were left untouched.",
+      "created_at": "2026-12-20T02:29:32Z",
+      "delivered_to": [],
+      "id": "notification_a09f2a9573944cd4",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Persist bounded, redacted verification failure evidence"
     }
   ],
   "reports": [
@@ -8737,7 +8746,7 @@
       ]
     }
   ],
-  "revision": 1178,
+  "revision": 1179,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14613,5 +14622,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:29:28Z"
+  "updated_at": "2026-12-20T02:29:33Z"
 }
