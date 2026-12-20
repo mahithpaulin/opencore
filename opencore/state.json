@@ -5875,6 +5875,19 @@
       "source": "task:task_de0fb46d678546e9",
       "updated_at": "2026-12-20T08:14:36Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "No existing tests covered GitHubContentsAPI or GitStateStore behavior.",
+      "content_hash": "4e2982407b292a885082c1b21e2aabefd3e7c408ce31143bb4ce7f173eaf43df",
+      "created_at": "2026-12-20T08:14:38Z",
+      "expires_at": "2027-12-20T08:14:38Z",
+      "id": "memory_714f0bad890e4115",
+      "metadata": {},
+      "source": "task:task_de0fb46d678546e9",
+      "updated_at": "2026-12-20T08:14:38Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9092,7 +9105,7 @@
       ]
     }
   ],
-  "revision": 1219,
+  "revision": 1220,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15233,5 +15246,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:14:36Z"
+  "updated_at": "2026-12-20T08:14:39Z"
 }
