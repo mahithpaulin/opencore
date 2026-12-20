@@ -8609,7 +8609,7 @@
       ]
     }
   ],
-  "revision": 1160,
+  "revision": 1161,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11952,23 +11952,28 @@
           "owner": "shift-2026-12-20-1-continuous-50568911163",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T02:23:11Z"
+        },
+        {
+          "error": "opencode model failure: Could not find oldString in /home/runner/work/opencore/opencore/agent/engine.py. It must match exactly, including whitespace and indentation. The closest lines in the file: 697: markdown.extend(f\"- {value}\" for value in self.errors or [\"None\"]) 698: markdown.extend([\"\", \"## GitHub changes\"])",
+          "status": "FAILED",
+          "timestamp": "2026-12-20T02:26:08Z"
         }
       ],
       "expected_result": "Verification failures retain a bounded, redacted command/exit/output excerpt in durable task state and reports, secrets are not leaked, and the full test suite passes.",
       "goal_id": "goal-operational",
       "id": "task_848d6d3a197d42a6",
       "idempotency_key": "plan:86c7a0ce9cd2716a5961d727",
-      "last_error": null,
-      "last_updated": "2026-12-20T02:23:15Z",
-      "lock_expires_at": "2026-12-20T02:38:11Z",
-      "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
+      "last_error": "opencode model failure: Could not find oldString in /home/runner/work/opencore/opencore/agent/engine.py. It must match exactly, including whitespace and indentation. The closest lines in the file: 697: markdown.extend(f\"- {value}\" for value in self.errors or [\"None\"]) 698: markdown.extend([\"\", \"## GitHub changes\"])",
+      "last_updated": "2026-12-20T02:26:08Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-20T02:27:08Z",
+      "status": "PENDING",
       "tags": [
         "verification",
         "observability",
@@ -14441,5 +14446,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:23:15Z"
+  "updated_at": "2026-12-20T02:26:08Z"
 }
