@@ -6502,6 +6502,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Recover staged workspace changes onto main without external-directory access"
+    },
+    {
+      "body": "Completed the OpenCode runtime output parser fix so later valid assistant responses supersede non-terminal retry diagnostics, while error-only and terminal-failure runs fail closed. Strengthened regression coverage and verified targeted plus full test suites pass.",
+      "created_at": "2026-12-20T02:28:02Z",
+      "delivered_to": [],
+      "id": "notification_8a7f8f196e504d12",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Allow a later successful OpenCode event to supersede non-terminal retry errors"
     }
   ],
   "reports": [
@@ -8686,7 +8695,7 @@
       ]
     }
   ],
-  "revision": 1170,
+  "revision": 1171,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14547,5 +14556,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:27:59Z"
+  "updated_at": "2026-12-20T02:28:03Z"
 }
