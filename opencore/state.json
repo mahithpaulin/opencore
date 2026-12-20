@@ -5283,6 +5283,19 @@
       "source": "task:task_060f6b1c5d6b42a6",
       "updated_at": "2026-12-19T23:42:59Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The existing implementation already handled writer exception/returned failures and finalization errors, but `_record_finalization_error` did not persist a fallback report when no matching stored report existed.",
+      "content_hash": "097cdb9178cba8b4e0e45462b5aa068a1dde028374893536bd86459e2af8db58",
+      "created_at": "2026-12-20T00:00:26Z",
+      "expires_at": "2027-12-20T00:00:26Z",
+      "id": "memory_d85415e4910d4b4a",
+      "metadata": {},
+      "source": "task:task_d22bd6c8b9a84e54",
+      "updated_at": "2026-12-20T00:00:26Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8171,7 +8184,7 @@
       ]
     }
   ],
-  "revision": 1110,
+  "revision": 1111,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13717,5 +13730,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:00:24Z"
+  "updated_at": "2026-12-20T00:00:26Z"
 }
