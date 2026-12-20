@@ -8748,7 +8748,7 @@
       ]
     }
   ],
-  "revision": 1182,
+  "revision": 1183,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14615,6 +14615,12 @@
           "owner": "shift-2026-12-20-1-continuous-50568911163",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T02:29:35Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Restricted GitHub CLI subprocess environments to required basic locale/temp/XDG variables plus a single selected GH_TOKEN, and added sentinel-based regression tests for both GitHubService and GitHubContentsAPI.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T02:31:21Z"
         }
       ],
       "expected_result": "GitHub CLI subprocesses receive only required environment variables and a single GitHub token; sentinel unrelated credentials are absent; existing GitHub and state tests pass.",
@@ -14622,16 +14628,16 @@
       "id": "task_ff14431d2cad458d",
       "idempotency_key": "plan:cf58ab7f1974c22d2c73b3c4",
       "last_error": null,
-      "last_updated": "2026-12-20T02:31:17Z",
-      "lock_expires_at": "2026-12-20T02:44:35Z",
-      "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
+      "last_updated": "2026-12-20T02:31:21Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Restricted GitHub CLI subprocess environments to required basic locale/temp/XDG variables plus a single selected GH_TOKEN, and added sentinel-based regression tests for both GitHubService and GitHubContentsAPI.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "least-privilege",
@@ -14642,5 +14648,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:31:17Z"
+  "updated_at": "2026-12-20T02:31:21Z"
 }
