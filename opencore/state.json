@@ -1259,12 +1259,14 @@
       "version": 1
     },
     "task_d920c4181cde4793": {
-      "created_at": "2026-12-20T08:14:49Z",
+      "created_at": "2026-12-20T08:15:46Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
+        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351",
+        "stage": "completed",
+        "task_id": "task_d920c4181cde4793"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_d920c4181cde4793",
       "version": 64
     },
@@ -9114,7 +9116,7 @@
       ]
     }
   ],
-  "revision": 1223,
+  "revision": 1224,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14665,12 +14667,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T08:14:49Z",
+        "created_at": "2026-12-20T08:15:46Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
+          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351",
+          "stage": "completed",
+          "task_id": "task_d920c4181cde4793"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_d920c4181cde4793",
         "version": 64
       },
@@ -14689,7 +14693,7 @@
       "id": "task_d920c4181cde4793",
       "idempotency_key": "plan:2794cc358f165cfe1e42d935",
       "last_error": null,
-      "last_updated": "2026-12-20T08:14:49Z",
+      "last_updated": "2026-12-20T08:15:46Z",
       "lock_expires_at": "2026-12-20T08:29:46Z",
       "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
@@ -15271,5 +15275,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:14:49Z"
+  "updated_at": "2026-12-20T08:15:46Z"
 }
