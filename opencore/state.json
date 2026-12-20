@@ -8794,9 +8794,122 @@
         "task_9cd267cb47d44318",
         "task_d22bd6c8b9a84e54"
       ]
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-20T02:31:37Z",
+      "errors": [
+        "Allow a later successful OpenCode event to supersede non-terminal retry errors: opencode model failure: File not found: /home/runner/work/opencore/opencore/pytest.ini Did you mean one of these? /home/runner/work/opencore/opencore/.pytest_cache",
+        "Persist bounded, redacted verification failure evidence: opencode model failure: Could not find oldString in /home/runner/work/opencore/opencore/agent/engine.py. It must match exactly, including whitespace and indentation. The closest lines in the file: 697: markdown.extend(f\"- {value}\" for value in self.errors or [\"None\"]) 698: markdown.extend([\"\", \"## GitHub changes\"])"
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 16,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14039,
+          "output": 149,
+          "reasoning": 213
+        },
+        "task:task_1cd8e5b93ce64c13": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5848,
+          "output": 83,
+          "reasoning": 15
+        },
+        "task:task_848d6d3a197d42a6": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5738,
+          "output": 112,
+          "reasoning": 17
+        },
+        "task:task_ad68797764fa46d4": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5832,
+          "output": 110,
+          "reasoning": 69
+        },
+        "task:task_ff14431d2cad458d": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1016,
+          "output": 95,
+          "reasoning": 19
+        }
+      },
+      "next_shift_plan": [
+        "Inspect durable state and restore the pending workspace changes in-repo without using external directories or weakening permissions.",
+        "Fix OpenCode non-terminal retry-error handling and verify with targeted tests plus `python -m pytest -q`.",
+        "Persist bounded, redacted verification failure output and verify with tests.",
+        "If time remains, restrict GitHub CLI subprocess environments and run the full suite.",
+        "If workspace recovery remains blocked, record the exact failing path/permission in the checkpoint and leave a precise fallback plan for reapplying the missing changes."
+      ],
+      "path": "reports/shift-2026-12-20-1-continuous-50568911163.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-20-1-continuous-50568911163",
+      "started_at": "2026-12-20T02:11:16Z",
+      "tasks_attempted": [
+        "task_1cd8e5b93ce64c13",
+        "task_848d6d3a197d42a6",
+        "task_ad68797764fa46d4",
+        "task_ff14431d2cad458d"
+      ],
+      "tasks_completed": [
+        "task_1cd8e5b93ce64c13",
+        "task_848d6d3a197d42a6",
+        "task_ad68797764fa46d4",
+        "task_ff14431d2cad458d"
+      ]
     }
   ],
-  "revision": 1188,
+  "revision": 1189,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9521,16 +9634,35 @@
     },
     "shift-2026-12-20-1-continuous-50568911163": {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_1cd8e5b93ce64c13",
+        "task_848d6d3a197d42a6",
+        "task_ad68797764fa46d4",
+        "task_ff14431d2cad458d"
+      ],
+      "ended_at": "2026-12-20T02:31:37Z",
+      "errors": [
+        "Allow a later successful OpenCode event to supersede non-terminal retry errors: opencode model failure: File not found: /home/runner/work/opencore/opencore/pytest.ini Did you mean one of these? /home/runner/work/opencore/opencore/.pytest_cache",
+        "Persist bounded, redacted verification failure evidence: opencode model failure: Could not find oldString in /home/runner/work/opencore/opencore/agent/engine.py. It must match exactly, including whitespace and indentation. The closest lines in the file: 697: markdown.extend(f\"- {value}\" for value in self.errors or [\"None\"]) 698: markdown.extend([\"\", \"## GitHub changes\"])"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-20-1-continuous-50568911163",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Inspect durable state and restore the pending workspace changes in-repo without using external directories or weakening permissions.",
+        "Fix OpenCode non-terminal retry-error handling and verify with targeted tests plus `python -m pytest -q`.",
+        "Persist bounded, redacted verification failure output and verify with tests.",
+        "If time remains, restrict GitHub CLI subprocess environments and run the full suite.",
+        "If workspace recovery remains blocked, record the exact failing path/permission in the checkpoint and leave a precise fallback plan for reapplying the missing changes."
+      ],
+      "planned_tasks": [
+        "task_1cd8e5b93ce64c13",
+        "task_848d6d3a197d42a6",
+        "task_ad68797764fa46d4",
+        "task_ff14431d2cad458d"
+      ],
       "report_path": null,
       "started_at": "2026-12-20T02:11:16Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -14696,5 +14828,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:31:36Z"
+  "updated_at": "2026-12-20T02:31:39Z"
 }
