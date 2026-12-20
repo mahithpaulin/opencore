@@ -1249,14 +1249,14 @@
       "version": 58
     },
     "task_d5f20fe8ca0c41b0": {
-      "created_at": "2026-12-20T08:16:04Z",
+      "created_at": "2026-12-20T08:16:07Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-20-2-continuous-50599382351"
+        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_d5f20fe8ca0c41b0",
-      "version": 1
+      "version": 64
     },
     "task_d920c4181cde4793": {
       "created_at": "2026-12-20T08:15:46Z",
@@ -9151,7 +9151,7 @@
       ]
     }
   ],
-  "revision": 1229,
+  "revision": 1230,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14672,14 +14672,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T08:16:04Z",
+        "created_at": "2026-12-20T08:16:07Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-20-2-continuous-50599382351"
+          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_d5f20fe8ca0c41b0",
-        "version": 1
+        "version": 64
       },
       "created_at": "2026-12-20T08:04:22Z",
       "description": "_parse_output keeps any event error forever via `error = _extract_error(event) or error`, so a transient retry diagnostic emitted before a valid assistant response causes the whole run to fail. Track terminal versus transient/retry errors separately, clear retry errors when a later non-empty assistant event or structured response arrives, keep terminal errors persistent, and fail closed when an error remains. Add targeted parser tests for transient-then-success, terminal error, and error-with-no-output cases.",
@@ -14696,7 +14696,7 @@
       "id": "task_d5f20fe8ca0c41b0",
       "idempotency_key": "plan:4079eadc239bdecfa66a829c",
       "last_error": null,
-      "last_updated": "2026-12-20T08:16:03Z",
+      "last_updated": "2026-12-20T08:16:07Z",
       "lock_expires_at": "2026-12-20T08:31:03Z",
       "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
@@ -15332,5 +15332,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:16:04Z"
+  "updated_at": "2026-12-20T08:16:07Z"
 }
