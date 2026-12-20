@@ -553,6 +553,16 @@
       "task_id": "task_73e1b3963d284892",
       "version": 22
     },
+    "task_73fccdfc9bf24383": {
+      "created_at": "2026-12-20T08:04:13Z",
+      "data": {
+        "description": "Completed tasks edit the working tree, but nothing commits, pushes, or snapshots those edits before the runner ends (auto_pull_requests is false), so verified work is lost between shifts. Implement durable capture of uncommitted workspace changes after a successful task and before marking it COMPLETED: scan staged content for secrets, bound the captured size, commit to a dedicated opencore/ feature branch (never main) or a bounded state artifact, and restore or reapply the captured changes at the next shift start. Record the branch/commit or artifact in the task checkpoint and report. Include tests that simulate a runner teardown and a fresh workspace restore, plus conflict and secret-detection cases.",
+        "expected_result": "Task edits survive runner teardown and are available to the next shift; tests cover capture, secret rejection, restore, and report/checkpoint evidence; nothing is merged or pushed to main."
+      },
+      "stage": "created",
+      "task_id": "task_73fccdfc9bf24383",
+      "version": 1
+    },
     "task_746102ef9d084b26": {
       "created_at": "2026-12-17T23:48:40Z",
       "data": {
@@ -8939,7 +8949,7 @@
       ]
     }
   ],
-  "revision": 1199,
+  "revision": 1200,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11888,6 +11898,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Restore missing permission-denial handling on main"
+    },
+    "task_73fccdfc9bf24383": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-20T08:04:13Z",
+      "description": "Completed tasks edit the working tree, but nothing commits, pushes, or snapshots those edits before the runner ends (auto_pull_requests is false), so verified work is lost between shifts. Implement durable capture of uncommitted workspace changes after a successful task and before marking it COMPLETED: scan staged content for secrets, bound the captured size, commit to a dedicated opencore/ feature branch (never main) or a bounded state artifact, and restore or reapply the captured changes at the next shift start. Record the branch/commit or artifact in the task checkpoint and report. Include tests that simulate a runner teardown and a fresh workspace restore, plus conflict and secret-detection cases.",
+      "execution_history": [],
+      "expected_result": "Task edits survive runner teardown and are available to the next shift; tests cover capture, secret rejection, restore, and report/checkpoint evidence; nothing is merged or pushed to main.",
+      "goal_id": "goal-operational",
+      "id": "task_73fccdfc9bf24383",
+      "idempotency_key": "plan:1dc8fcd5f707cc934374b96d",
+      "last_error": null,
+      "last_updated": "2026-12-20T08:04:13Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 98,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "repo:mahithpaulin/opencore",
+        "reliability",
+        "workspace",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Persist completed task workspace changes across fresh runners"
     },
     "task_746102ef9d084b26": {
       "attempts": 3,
@@ -14871,5 +14911,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:02:06Z"
+  "updated_at": "2026-12-20T08:04:13Z"
 }
