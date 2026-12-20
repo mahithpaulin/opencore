@@ -6755,6 +6755,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 1 had errors"
+    },
+    {
+      "body": "Implemented durable workspace capture and restore across fresh runners. Completed tasks now stage uncommitted edits after verification and before COMPLETED, scan staged content/diffs for secrets, enforce file/byte bounds, commit to an opencore/ feature branch (never main), optionally push that branch, and store a bounded patch artifact in durable state. The task checkpoint, execution history, and shift report record the branch, commit, artifact, and files. Pending captures are reapplied at the next shift start, with already-applied and conflict cases handled explicitly.",
+      "created_at": "2026-12-20T08:13:07Z",
+      "delivered_to": [],
+      "id": "notification_7fd73ede261b47e7",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Persist completed task workspace changes across fresh runners"
     }
   ],
   "reports": [
@@ -9052,7 +9061,7 @@
       ]
     }
   ],
-  "revision": 1212,
+  "revision": 1213,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15166,5 +15175,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:13:03Z"
+  "updated_at": "2026-12-20T08:13:08Z"
 }
