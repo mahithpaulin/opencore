@@ -1259,12 +1259,12 @@
       "version": 1
     },
     "task_d920c4181cde4793": {
-      "created_at": "2026-12-20T08:04:19Z",
+      "created_at": "2026-12-20T08:14:46Z",
       "data": {
-        "description": "GitHubService._environment, GitHubContentsAPI._environment, and inbox._run_gh copy the full controller environment into gh child processes, exposing OPENCODE_API_KEY, Supabase keys, and other variables. Introduce a shared minimal environment builder that forwards only basic runtime variables plus the GitHub token (GH_TOKEN preferred, GITHUB_TOKEN promoted and not forwarded) and use it in all three places. Add tests asserting unrelated secrets are absent and token precedence is preserved.",
-        "expected_result": "All gh subprocesses receive only required variables; tests verify secret exclusion and GH_TOKEN/GITHUB_TOKEN handling."
+        "attempt": 1,
+        "owner": "shift-2026-12-20-2-continuous-50599382351"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_d920c4181cde4793",
       "version": 1
     },
@@ -9114,7 +9114,7 @@
       ]
     }
   ],
-  "revision": 1221,
+  "revision": 1222,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14662,27 +14662,43 @@
       "title": "Supersede non-terminal OpenCode parser errors on later successful output"
     },
     "task_d920c4181cde4793": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-20T08:14:46Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-2-continuous-50599382351"
+        },
+        "stage": "claimed",
+        "task_id": "task_d920c4181cde4793",
+        "version": 1
+      },
       "created_at": "2026-12-20T08:04:19Z",
       "description": "GitHubService._environment, GitHubContentsAPI._environment, and inbox._run_gh copy the full controller environment into gh child processes, exposing OPENCODE_API_KEY, Supabase keys, and other variables. Introduce a shared minimal environment builder that forwards only basic runtime variables plus the GitHub token (GH_TOKEN preferred, GITHUB_TOKEN promoted and not forwarded) and use it in all three places. Add tests asserting unrelated secrets are absent and token precedence is preserved.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-2-continuous-50599382351",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-20T08:14:46Z"
+        }
+      ],
       "expected_result": "All gh subprocesses receive only required variables; tests verify secret exclusion and GH_TOKEN/GITHUB_TOKEN handling.",
       "goal_id": "goal-operational",
       "id": "task_d920c4181cde4793",
       "idempotency_key": "plan:2794cc358f165cfe1e42d935",
       "last_error": null,
-      "last_updated": "2026-12-20T08:04:19Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-20T08:14:46Z",
+      "lock_expires_at": "2026-12-20T08:29:46Z",
+      "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "repo:mahithpaulin/opencore",
         "security",
@@ -15255,5 +15271,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:14:44Z"
+  "updated_at": "2026-12-20T08:14:46Z"
 }
