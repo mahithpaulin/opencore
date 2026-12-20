@@ -111,12 +111,26 @@
       "version": 35
     },
     "task_1cd8e5b93ce64c13": {
-      "created_at": "2026-12-20T02:13:24Z",
+      "created_at": "2026-12-20T02:20:14Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-20-1-continuous-50568911163"
+        "created_at": "2026-12-20T02:13:24Z",
+        "data": {
+          "applied_files": [
+            "agent/workspace_patch.py",
+            "agent/engine.py",
+            "agent/domain.py",
+            "agent/cli.py",
+            "tests/test_workspace_patch.py"
+          ],
+          "attempt": 2,
+          "shift_run_id": "shift-2026-12-20-1-continuous-50568911163",
+          "tests": "36 passed"
+        },
+        "stage": "completed",
+        "task_id": "task_1cd8e5b93ce64c13",
+        "version": 62
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_1cd8e5b93ce64c13",
       "version": 62
     },
@@ -8521,7 +8535,7 @@
       ]
     }
   ],
-  "revision": 1147,
+  "revision": 1148,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9660,12 +9674,26 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T02:13:24Z",
+        "created_at": "2026-12-20T02:20:14Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-20-1-continuous-50568911163"
+          "created_at": "2026-12-20T02:13:24Z",
+          "data": {
+            "applied_files": [
+              "agent/workspace_patch.py",
+              "agent/engine.py",
+              "agent/domain.py",
+              "agent/cli.py",
+              "tests/test_workspace_patch.py"
+            ],
+            "attempt": 2,
+            "shift_run_id": "shift-2026-12-20-1-continuous-50568911163",
+            "tests": "36 passed"
+          },
+          "stage": "completed",
+          "task_id": "task_1cd8e5b93ce64c13",
+          "version": 62
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_1cd8e5b93ce64c13",
         "version": 62
       },
@@ -9684,7 +9712,7 @@
       "id": "task_1cd8e5b93ce64c13",
       "idempotency_key": "plan:2edf0acc32d9d05de6c9a635",
       "last_error": null,
-      "last_updated": "2026-12-20T02:13:24Z",
+      "last_updated": "2026-12-20T02:20:14Z",
       "lock_expires_at": "2026-12-20T02:28:20Z",
       "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
       "max_attempts": 3,
@@ -14296,5 +14324,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:13:24Z"
+  "updated_at": "2026-12-20T02:20:14Z"
 }
