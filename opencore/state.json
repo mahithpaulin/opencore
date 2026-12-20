@@ -6207,6 +6207,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Persist report-writer errors and late shift failures in durable state"
+    },
+    {
+      "body": "AgentState now preserves unrecognized top-level JSON-safe fields across load, in-memory mutation, and durable LocalStateStore writes, with bounded field count, serialized size, and nesting depth; malformed values are dropped safely and reserved schema keys cannot be shadowed or emitted as extras. Added focused round-trip, override-prevention, malformed-value, limit, and store-mutation tests.",
+      "created_at": "2026-12-20T00:01:49Z",
+      "delivered_to": [],
+      "id": "notification_09960ef9656a4f4c",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Preserve unknown durable state fields across load and mutate"
     }
   ],
   "reports": [
@@ -8265,7 +8274,7 @@
       ]
     }
   ],
-  "revision": 1121,
+  "revision": 1122,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13840,5 +13849,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:01:46Z"
+  "updated_at": "2026-12-20T00:01:50Z"
 }
