@@ -5562,6 +5562,19 @@
       "source": "task:task_1cd8e5b93ce64c13",
       "updated_at": "2026-12-20T02:20:27Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "`_parse_output` previously kept any event error forever, causing transient retry diagnostics to fail valid later responses.",
+      "content_hash": "a37e84bfee59146c3bdc97a1270df20108ac502d7760668f1a0d39b03f61503a",
+      "created_at": "2026-12-20T02:27:51Z",
+      "expires_at": "2027-12-20T02:27:51Z",
+      "id": "memory_351c0e1a6dc04f32",
+      "metadata": {},
+      "source": "task:task_ad68797764fa46d4",
+      "updated_at": "2026-12-20T02:27:51Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8621,7 +8634,7 @@
       ]
     }
   ],
-  "revision": 1165,
+  "revision": 1166,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14482,5 +14495,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:27:49Z"
+  "updated_at": "2026-12-20T02:27:51Z"
 }
