@@ -5849,6 +5849,19 @@
       "source": "task:task_73fccdfc9bf24383",
       "updated_at": "2026-12-20T08:13:02Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitHubContentsAPI.read previously raised CorruptStateError whenever the Contents API payload lacked a base64 content string.",
+      "content_hash": "a379bc20f90e25609dae8db97c97d3cfc84fdbebb45af4bedd2c7dd25ed82aa6",
+      "created_at": "2026-12-20T08:14:33Z",
+      "expires_at": "2027-12-20T08:14:33Z",
+      "id": "memory_6d4a046fd30c4700",
+      "metadata": {},
+      "source": "task:task_de0fb46d678546e9",
+      "updated_at": "2026-12-20T08:14:33Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9066,7 +9079,7 @@
       ]
     }
   ],
-  "revision": 1217,
+  "revision": 1218,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15207,5 +15220,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:14:31Z"
+  "updated_at": "2026-12-20T08:14:34Z"
 }
