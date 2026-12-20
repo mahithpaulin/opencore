@@ -8277,7 +8277,7 @@
       ]
     }
   ],
-  "revision": 1125,
+  "revision": 1126,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10139,6 +10139,12 @@
           "owner": "shift-2026-12-19-4-continuous-50554118123",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T00:01:51Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Planner now skips proposals whose titles match existing PENDING or IN_PROGRESS tasks using case- and whitespace-insensitive normalization, records skipped titles in shift events/reports without adding errors, and lists active task titles explicitly in the planner prompt. Added focused tests for exact, normalized, completed/non-duplicate, prompt, and report behavior.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T00:04:22Z"
         }
       ],
       "expected_result": "Repeated shift plans do not create duplicate active tasks, while genuinely new proposals still persist normally.",
@@ -10146,16 +10152,16 @@
       "id": "task_3881954990a34ecb",
       "idempotency_key": "plan:5b9aa3a61ec0c380dd808ad7",
       "last_error": null,
-      "last_updated": "2026-12-20T00:04:19Z",
-      "lock_expires_at": "2026-12-20T00:16:51Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
+      "last_updated": "2026-12-20T00:04:22Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Planner now skips proposals whose titles match existing PENDING or IN_PROGRESS tasks using case- and whitespace-insensitive normalization, records skipped titles in shift events/reports without adding errors, and lists active task titles explicitly in the planner prompt. Added focused tests for exact, normalized, completed/non-duplicate, prompt, and report behavior.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "planning",
         "tasks",
@@ -13871,5 +13877,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:04:19Z"
+  "updated_at": "2026-12-20T00:04:22Z"
 }
