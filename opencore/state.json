@@ -1249,12 +1249,14 @@
       "version": 58
     },
     "task_d5f20fe8ca0c41b0": {
-      "created_at": "2026-12-20T08:16:07Z",
+      "created_at": "2026-12-20T08:18:31Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
+        "created_at": "2026-12-20T08:18:25Z",
+        "stage": "completed",
+        "summary": "Parser now distinguishes terminal and transient errors; targeted and full tests pass.",
+        "task_id": "task_d5f20fe8ca0c41b0"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_d5f20fe8ca0c41b0",
       "version": 64
     },
@@ -9151,7 +9153,7 @@
       ]
     }
   ],
-  "revision": 1230,
+  "revision": 1231,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14672,12 +14674,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T08:16:07Z",
+        "created_at": "2026-12-20T08:18:31Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
+          "created_at": "2026-12-20T08:18:25Z",
+          "stage": "completed",
+          "summary": "Parser now distinguishes terminal and transient errors; targeted and full tests pass.",
+          "task_id": "task_d5f20fe8ca0c41b0"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_d5f20fe8ca0c41b0",
         "version": 64
       },
@@ -14696,7 +14700,7 @@
       "id": "task_d5f20fe8ca0c41b0",
       "idempotency_key": "plan:4079eadc239bdecfa66a829c",
       "last_error": null,
-      "last_updated": "2026-12-20T08:16:07Z",
+      "last_updated": "2026-12-20T08:18:31Z",
       "lock_expires_at": "2026-12-20T08:31:03Z",
       "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
@@ -15332,5 +15336,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:16:07Z"
+  "updated_at": "2026-12-20T08:18:31Z"
 }
