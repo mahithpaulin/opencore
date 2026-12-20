@@ -5384,6 +5384,19 @@
       "source": "task:task_3881954990a34ecb",
       "updated_at": "2026-12-20T00:04:24Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing planner prompt included recent task state but did not explicitly separate active task titles.",
+      "content_hash": "87d305f663dfb41ed0da913e25bb4ac01f35b403dab978294d42fdaf574572b4",
+      "created_at": "2026-12-20T00:04:26Z",
+      "expires_at": "2027-12-20T00:04:26Z",
+      "id": "memory_7511b52dbc054e91",
+      "metadata": {},
+      "source": "task:task_3881954990a34ecb",
+      "updated_at": "2026-12-20T00:04:26Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8290,7 +8303,7 @@
       ]
     }
   ],
-  "revision": 1127,
+  "revision": 1128,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13890,5 +13903,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:04:24Z"
+  "updated_at": "2026-12-20T00:04:26Z"
 }
