@@ -6152,6 +6152,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Unblock workspace-patch recovery without external_directory access"
+    },
+    {
+      "body": "Completed durable handling for report-writer and late finalization failures. `_write_report` now records writer exceptions and returned failure results via `_record_finalization_error`, which updates the returned report, local report JSON, the stored report entry, and the shift-run errors without masking the shift outcome. Also ensured a fallback report is persisted if `_write_report` itself fails before saving. Added a regression test for report-construction failure fallback and verified the writer-success, writer-returned-failure, writer-exception, finalization-notification, and fallback paths.",
+      "created_at": "2026-12-20T00:00:34Z",
+      "delivered_to": [],
+      "id": "notification_2f6c71f9bd0c4409",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Persist report-writer errors and late shift failures in durable state"
     }
   ],
   "reports": [
@@ -8210,7 +8219,7 @@
       ]
     }
   ],
-  "revision": 1113,
+  "revision": 1114,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13756,5 +13765,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:00:31Z"
+  "updated_at": "2026-12-20T00:00:34Z"
 }
