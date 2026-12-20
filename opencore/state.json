@@ -9498,9 +9498,61 @@
       "started_at": "2026-12-20T14:11:53Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-20T18:24:07Z",
+      "errors": [
+        "planning failed: opencode model failure: Permission denied: shell"
+      ],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-20-4-continuous-50662459925.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-20-4-continuous-50662459925",
+      "started_at": "2026-12-20T18:21:25Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 1270,
+  "revision": 1271,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10304,15 +10356,17 @@
     "shift-2026-12-20-4-continuous-50662459925": {
       "actual_shift": 4,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-20T18:24:07Z",
+      "errors": [
+        "planning failed: opencode model failure: Permission denied: shell"
+      ],
       "expected_shift": 4,
       "id": "shift-2026-12-20-4-continuous-50662459925",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-20T18:21:25Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -15764,5 +15818,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T18:24:06Z"
+  "updated_at": "2026-12-20T18:24:09Z"
 }
