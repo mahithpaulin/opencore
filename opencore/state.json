@@ -5818,6 +5818,19 @@
       "source": "task:task_73fccdfc9bf24383",
       "updated_at": "2026-12-20T08:12:58Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Workspace restore detects conflicts without overwriting local edits and records restore status/errors in state and reports.",
+      "content_hash": "29225b81eaaff4b120f426afb614da79e816f33e554ecdd35422198fe0450a1a",
+      "created_at": "2026-12-20T08:13:00Z",
+      "expires_at": "2027-12-20T08:13:00Z",
+      "id": "memory_60099fd072544ee0",
+      "metadata": {},
+      "source": "task:task_73fccdfc9bf24383",
+      "updated_at": "2026-12-20T08:13:00Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9026,7 +9039,7 @@
       ]
     }
   ],
-  "revision": 1210,
+  "revision": 1211,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15140,5 +15153,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:12:59Z"
+  "updated_at": "2026-12-20T08:13:01Z"
 }
