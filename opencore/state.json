@@ -719,14 +719,14 @@
       "version": 24
     },
     "task_9cd267cb47d44318": {
-      "created_at": "2026-12-20T00:00:36Z",
+      "created_at": "2026-12-20T00:00:38Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-4-continuous-50554118123"
+        "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_9cd267cb47d44318",
-      "version": 1
+      "version": 60
     },
     "task_9f4913af4d334d8e": {
       "created_at": "2026-12-17T20:30:00Z",
@@ -8219,7 +8219,7 @@
       ]
     }
   ],
-  "revision": 1115,
+  "revision": 1116,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11775,14 +11775,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T00:00:36Z",
+        "created_at": "2026-12-20T00:00:38Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-4-continuous-50554118123"
+          "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_9cd267cb47d44318",
-        "version": 1
+        "version": 60
       },
       "created_at": "2026-12-19T23:35:19Z",
       "description": "AgentState.from_dict/to_dict currently round-trip only known fields, so unknown top-level fields in the durable opencore-state snapshot (such as workspace recovery metadata written by newer runners) are silently dropped on the next state mutation. Preserve unrecognized top-level JSON-safe fields with bounded validation, ensure they do not override schema-controlled fields, and add round-trip tests including malformed values. This prevents schema drift from destroying recovery data.",
@@ -11799,7 +11799,7 @@
       "id": "task_9cd267cb47d44318",
       "idempotency_key": "plan:36d6192160addfb57dac2e2e",
       "last_error": null,
-      "last_updated": "2026-12-20T00:00:36Z",
+      "last_updated": "2026-12-20T00:00:38Z",
       "lock_expires_at": "2026-12-20T00:15:36Z",
       "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
       "max_attempts": 3,
@@ -13781,5 +13781,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:00:36Z"
+  "updated_at": "2026-12-20T00:00:38Z"
 }
