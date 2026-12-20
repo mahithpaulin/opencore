@@ -1291,12 +1291,12 @@
       "version": 50
     },
     "task_de0fb46d678546e9": {
-      "created_at": "2026-12-20T08:04:16Z",
+      "created_at": "2026-12-20T08:13:11Z",
       "data": {
-        "description": "The durable state snapshot is already ~712 KB and approaching GitHub's ~1 MB inline Contents API limit. GitHubContentsAPI.read currently raises CorruptStateError when the response has no inline base64 content (large files return an empty/absent content field plus a download_url or blob sha). Add a fallback that fetches the file via the git blob API or download_url when content is missing or encoding is 'none', decode UTF-8, and cover it with fake-runner tests for both normal inline responses and truncated/large responses.",
-        "expected_result": "GitStateStore can load state files larger than the inline limit; tests cover inline, missing-content, and malformed responses."
+        "attempt": 1,
+        "owner": "shift-2026-12-20-2-continuous-50599382351"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_de0fb46d678546e9",
       "version": 1
     },
@@ -9061,7 +9061,7 @@
       ]
     }
   ],
-  "revision": 1213,
+  "revision": 1214,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14701,27 +14701,43 @@
       "title": "Redact credentials from persisted controller errors, reports, and notifications"
     },
     "task_de0fb46d678546e9": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-20T08:13:11Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-2-continuous-50599382351"
+        },
+        "stage": "claimed",
+        "task_id": "task_de0fb46d678546e9",
+        "version": 1
+      },
       "created_at": "2026-12-20T08:04:16Z",
       "description": "The durable state snapshot is already ~712 KB and approaching GitHub's ~1 MB inline Contents API limit. GitHubContentsAPI.read currently raises CorruptStateError when the response has no inline base64 content (large files return an empty/absent content field plus a download_url or blob sha). Add a fallback that fetches the file via the git blob API or download_url when content is missing or encoding is 'none', decode UTF-8, and cover it with fake-runner tests for both normal inline responses and truncated/large responses.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-2-continuous-50599382351",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-20T08:13:09Z"
+        }
+      ],
       "expected_result": "GitStateStore can load state files larger than the inline limit; tests cover inline, missing-content, and malformed responses.",
       "goal_id": "goal-operational",
       "id": "task_de0fb46d678546e9",
       "idempotency_key": "plan:34857982ea361bac86b97c83",
       "last_error": null,
-      "last_updated": "2026-12-20T08:04:16Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-20T08:13:09Z",
+      "lock_expires_at": "2026-12-20T08:28:09Z",
+      "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 94,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "repo:mahithpaulin/opencore",
         "durable-state",
@@ -15175,5 +15191,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:13:08Z"
+  "updated_at": "2026-12-20T08:13:11Z"
 }
