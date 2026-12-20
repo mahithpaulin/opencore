@@ -6258,6 +6258,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Preserve unknown durable state fields across load and mutate"
+    },
+    {
+      "body": "Planner now skips proposals whose titles match existing PENDING or IN_PROGRESS tasks using case- and whitespace-insensitive normalization, records skipped titles in shift events/reports without adding errors, and lists active task titles explicitly in the planner prompt. Added focused tests for exact, normalized, completed/non-duplicate, prompt, and report behavior.",
+      "created_at": "2026-12-20T00:04:32Z",
+      "delivered_to": [],
+      "id": "notification_a1320c8edd504d00",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Deduplicate planner proposals against active unfinished tasks"
     }
   ],
   "reports": [
@@ -8316,7 +8325,7 @@
       ]
     }
   ],
-  "revision": 1129,
+  "revision": 1130,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13916,5 +13925,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:04:29Z"
+  "updated_at": "2026-12-20T00:04:32Z"
 }
