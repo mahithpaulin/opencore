@@ -5862,6 +5862,19 @@
       "source": "task:task_de0fb46d678546e9",
       "updated_at": "2026-12-20T08:14:33Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The Contents API omits inline content for large files and may report encoding 'none' with sha/download_url fallbacks.",
+      "content_hash": "c68e978ace79b7019750c7af178ac618e43b522c44304d389fadeb64fdf3494a",
+      "created_at": "2026-12-20T08:14:36Z",
+      "expires_at": "2027-12-20T08:14:36Z",
+      "id": "memory_9f4b8e8541524db3",
+      "metadata": {},
+      "source": "task:task_de0fb46d678546e9",
+      "updated_at": "2026-12-20T08:14:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9079,7 +9092,7 @@
       ]
     }
   ],
-  "revision": 1218,
+  "revision": 1219,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15220,5 +15233,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:14:34Z"
+  "updated_at": "2026-12-20T08:14:36Z"
 }
