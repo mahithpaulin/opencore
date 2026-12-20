@@ -9479,7 +9479,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1260,
+  "revision": 1261,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15730,5 +15730,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T14:14:59Z"
+  "updated_at": "2026-12-20T18:21:26Z"
 }
