@@ -5630,6 +5630,19 @@
       "source": "task:task_ad68797764fa46d4",
       "updated_at": "2026-12-20T02:27:59Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine._save_result already captured verification failure details into task last_error, verification_failed checkpoint data, report verification_failures (JSON and Markdown), and execution errors from the prior attempt.",
+      "content_hash": "e4af8dc96a9426694d4b053fe3c2450316b601385677420f003e8904566a7015",
+      "created_at": "2026-12-20T02:29:22Z",
+      "expires_at": "2027-12-20T02:29:22Z",
+      "id": "memory_7f79567b077e4408",
+      "metadata": {},
+      "source": "task:task_848d6d3a197d42a6",
+      "updated_at": "2026-12-20T02:29:22Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8698,7 +8711,7 @@
       ]
     }
   ],
-  "revision": 1175,
+  "revision": 1176,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14574,5 +14587,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:29:20Z"
+  "updated_at": "2026-12-20T02:29:23Z"
 }
