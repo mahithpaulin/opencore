@@ -881,14 +881,14 @@
       "version": 22
     },
     "task_ad68797764fa46d4": {
-      "created_at": "2026-12-20T02:26:11Z",
+      "created_at": "2026-12-20T02:26:13Z",
       "data": {
         "attempt": 2,
-        "owner": "shift-2026-12-20-1-continuous-50568911163"
+        "shift_run_id": "shift-2026-12-20-1-continuous-50568911163"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_ad68797764fa46d4",
-      "version": 1
+      "version": 62
     },
     "task_b240a32bb28a4fee": {
       "created_at": "2026-12-18T23:20:11Z",
@@ -8609,7 +8609,7 @@
       ]
     }
   ],
-  "revision": 1162,
+  "revision": 1163,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12763,14 +12763,14 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T02:26:11Z",
+        "created_at": "2026-12-20T02:26:13Z",
         "data": {
           "attempt": 2,
-          "owner": "shift-2026-12-20-1-continuous-50568911163"
+          "shift_run_id": "shift-2026-12-20-1-continuous-50568911163"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_ad68797764fa46d4",
-        "version": 1
+        "version": 62
       },
       "created_at": "2026-12-20T02:13:12Z",
       "description": "Complete the failed runtime parsing task. In `agent/runtime/opencode.py`, `_parse_output` retains an error from any event even when a later assistant response succeeds, so transient or retry diagnostics can fail an otherwise valid run. Distinguish non-terminal retry errors from terminal failures, keep error-only and terminal-failure runs failing closed, and add regression tests for error-then-success, success-then-terminal-error, and multi-event streams.",
@@ -12798,7 +12798,7 @@
       "id": "task_ad68797764fa46d4",
       "idempotency_key": "plan:5cb379754969f2900ed92688",
       "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/pytest.ini Did you mean one of these? /home/runner/work/opencore/opencore/.pytest_cache",
-      "last_updated": "2026-12-20T02:26:10Z",
+      "last_updated": "2026-12-20T02:26:13Z",
       "lock_expires_at": "2026-12-20T02:41:10Z",
       "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
       "max_attempts": 3,
@@ -14452,5 +14452,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:26:11Z"
+  "updated_at": "2026-12-20T02:26:13Z"
 }
