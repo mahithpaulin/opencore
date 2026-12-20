@@ -1259,14 +1259,14 @@
       "version": 1
     },
     "task_d920c4181cde4793": {
-      "created_at": "2026-12-20T08:14:46Z",
+      "created_at": "2026-12-20T08:14:49Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-20-2-continuous-50599382351"
+        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_d920c4181cde4793",
-      "version": 1
+      "version": 64
     },
     "task_d9813bbd85d044a7": {
       "created_at": "2026-12-19T02:16:48Z",
@@ -9114,7 +9114,7 @@
       ]
     }
   ],
-  "revision": 1222,
+  "revision": 1223,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14665,14 +14665,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T08:14:46Z",
+        "created_at": "2026-12-20T08:14:49Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-20-2-continuous-50599382351"
+          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_d920c4181cde4793",
-        "version": 1
+        "version": 64
       },
       "created_at": "2026-12-20T08:04:19Z",
       "description": "GitHubService._environment, GitHubContentsAPI._environment, and inbox._run_gh copy the full controller environment into gh child processes, exposing OPENCODE_API_KEY, Supabase keys, and other variables. Introduce a shared minimal environment builder that forwards only basic runtime variables plus the GitHub token (GH_TOKEN preferred, GITHUB_TOKEN promoted and not forwarded) and use it in all three places. Add tests asserting unrelated secrets are absent and token precedence is preserved.",
@@ -14689,7 +14689,7 @@
       "id": "task_d920c4181cde4793",
       "idempotency_key": "plan:2794cc358f165cfe1e42d935",
       "last_error": null,
-      "last_updated": "2026-12-20T08:14:46Z",
+      "last_updated": "2026-12-20T08:14:49Z",
       "lock_expires_at": "2026-12-20T08:29:46Z",
       "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
@@ -15271,5 +15271,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:14:46Z"
+  "updated_at": "2026-12-20T08:14:49Z"
 }
