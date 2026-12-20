@@ -881,12 +881,24 @@
       "version": 22
     },
     "task_ad68797764fa46d4": {
-      "created_at": "2026-12-20T02:26:13Z",
+      "created_at": "2026-12-20T02:27:46Z",
       "data": {
         "attempt": 2,
-        "shift_run_id": "shift-2026-12-20-1-continuous-50568911163"
+        "data": {
+          "files_changed": [
+            "agent/runtime/opencode.py",
+            "tests/test_core.py"
+          ],
+          "full_tests": "46 passed",
+          "targeted_tests": "8 passed"
+        },
+        "shift_run_id": "shift-2026-12-20-1-continuous-50568911163",
+        "stage": "completed",
+        "task_id": "task_ad68797764fa46d4",
+        "verification": "46 passed",
+        "version": 63
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_ad68797764fa46d4",
       "version": 62
     },
@@ -8609,7 +8621,7 @@
       ]
     }
   ],
-  "revision": 1163,
+  "revision": 1164,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12763,12 +12775,24 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T02:26:13Z",
+        "created_at": "2026-12-20T02:27:46Z",
         "data": {
           "attempt": 2,
-          "shift_run_id": "shift-2026-12-20-1-continuous-50568911163"
+          "data": {
+            "files_changed": [
+              "agent/runtime/opencode.py",
+              "tests/test_core.py"
+            ],
+            "full_tests": "46 passed",
+            "targeted_tests": "8 passed"
+          },
+          "shift_run_id": "shift-2026-12-20-1-continuous-50568911163",
+          "stage": "completed",
+          "task_id": "task_ad68797764fa46d4",
+          "verification": "46 passed",
+          "version": 63
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_ad68797764fa46d4",
         "version": 62
       },
@@ -12798,7 +12822,7 @@
       "id": "task_ad68797764fa46d4",
       "idempotency_key": "plan:5cb379754969f2900ed92688",
       "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/pytest.ini Did you mean one of these? /home/runner/work/opencore/opencore/.pytest_cache",
-      "last_updated": "2026-12-20T02:26:13Z",
+      "last_updated": "2026-12-20T02:27:46Z",
       "lock_expires_at": "2026-12-20T02:41:10Z",
       "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
       "max_attempts": 3,
@@ -14452,5 +14476,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:26:13Z"
+  "updated_at": "2026-12-20T02:27:46Z"
 }
