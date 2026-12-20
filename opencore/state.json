@@ -6895,6 +6895,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Restrict gh subprocess environments to required credentials"
+    },
+    {
+      "body": "Updated _parse_output to track transient/retry errors separately from terminal errors. Transient errors are cleared only when a later non-empty assistant event arrives, terminal errors persist, and any remaining error still fails closed. Added targeted parser tests for transient-then-success, terminal error after output, and transient error without real output; all 47 tests pass.",
+      "created_at": "2026-12-20T08:18:46Z",
+      "delivered_to": [],
+      "id": "notification_c229cb2dfa3a46d4",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Supersede non-terminal OpenCode parser errors on later successful output"
     }
   ],
   "reports": [
@@ -9192,7 +9201,7 @@
       ]
     }
   ],
-  "revision": 1235,
+  "revision": 1236,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15381,5 +15390,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:18:42Z"
+  "updated_at": "2026-12-20T08:18:47Z"
 }
