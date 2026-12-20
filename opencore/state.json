@@ -5371,6 +5371,19 @@
       "source": "task:task_9cd267cb47d44318",
       "updated_at": "2026-12-20T00:01:46Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine._create_planned_tasks previously created new tasks for every planner proposal regardless of active titles.",
+      "content_hash": "4f57b5e042c18c8e8642613f5b31c06ecf7fa4c319cf94b286301213345537de",
+      "created_at": "2026-12-20T00:04:24Z",
+      "expires_at": "2027-12-20T00:04:24Z",
+      "id": "memory_a69a00f4f4734529",
+      "metadata": {},
+      "source": "task:task_3881954990a34ecb",
+      "updated_at": "2026-12-20T00:04:24Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8277,7 +8290,7 @@
       ]
     }
   ],
-  "revision": 1126,
+  "revision": 1127,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13877,5 +13890,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:04:22Z"
+  "updated_at": "2026-12-20T00:04:24Z"
 }
