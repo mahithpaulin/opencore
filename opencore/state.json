@@ -554,12 +554,23 @@
       "version": 22
     },
     "task_73fccdfc9bf24383": {
-      "created_at": "2026-12-20T08:04:31Z",
+      "created_at": "2026-12-20T08:12:50Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
+        "evidence": {
+          "key_files": [
+            "agent/workspace.py",
+            "agent/engine.py",
+            "tests/test_workspace.py"
+          ],
+          "tests": "32 passed"
+        },
+        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351",
+        "stage": "completed",
+        "task_id": "task_73fccdfc9bf24383",
+        "version": 65
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_73fccdfc9bf24383",
       "version": 64
     },
@@ -8989,7 +9000,7 @@
       ]
     }
   ],
-  "revision": 1206,
+  "revision": 1207,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11943,12 +11954,23 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T08:04:31Z",
+        "created_at": "2026-12-20T08:12:50Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
+          "evidence": {
+            "key_files": [
+              "agent/workspace.py",
+              "agent/engine.py",
+              "tests/test_workspace.py"
+            ],
+            "tests": "32 passed"
+          },
+          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351",
+          "stage": "completed",
+          "task_id": "task_73fccdfc9bf24383",
+          "version": 65
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_73fccdfc9bf24383",
         "version": 64
       },
@@ -11967,7 +11989,7 @@
       "id": "task_73fccdfc9bf24383",
       "idempotency_key": "plan:1dc8fcd5f707cc934374b96d",
       "last_error": null,
-      "last_updated": "2026-12-20T08:04:31Z",
+      "last_updated": "2026-12-20T08:12:50Z",
       "lock_expires_at": "2026-12-20T08:19:28Z",
       "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
@@ -15086,5 +15108,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:04:31Z"
+  "updated_at": "2026-12-20T08:12:50Z"
 }
