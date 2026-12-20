@@ -635,6 +635,16 @@
       "task_id": "task_81b1b942530a4564",
       "version": 33
     },
+    "task_848d6d3a197d42a6": {
+      "created_at": "2026-12-20T02:13:15Z",
+      "data": {
+        "description": "In `ShiftEngine._save_result`, controller verification output is discarded when a task fails verification, leaving only the generic `configured verification failed` message in task state and reports. Persist a bounded, secret-redacted excerpt of the failing command and output in task error/checkpoint state and the shift report so failures are diagnosable without exposing credentials. Add tests for command failure output, sanitization, and length limits.",
+        "expected_result": "Verification failures retain a bounded, redacted command/exit/output excerpt in durable task state and reports, secrets are not leaked, and the full test suite passes."
+      },
+      "stage": "created",
+      "task_id": "task_848d6d3a197d42a6",
+      "version": 1
+    },
     "task_8cbef846d4f242ab": {
       "created_at": "2026-12-18T02:43:31Z",
       "data": {
@@ -8501,7 +8511,7 @@
       ]
     }
   ],
-  "revision": 1143,
+  "revision": 1144,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11787,6 +11797,37 @@
       ],
       "title": "Retry transient durable state failures with bounded backoff"
     },
+    "task_848d6d3a197d42a6": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-20T02:13:15Z",
+      "description": "In `ShiftEngine._save_result`, controller verification output is discarded when a task fails verification, leaving only the generic `configured verification failed` message in task state and reports. Persist a bounded, secret-redacted excerpt of the failing command and output in task error/checkpoint state and the shift report so failures are diagnosable without exposing credentials. Add tests for command failure output, sanitization, and length limits.",
+      "execution_history": [],
+      "expected_result": "Verification failures retain a bounded, redacted command/exit/output excerpt in durable task state and reports, secrets are not leaked, and the full test suite passes.",
+      "goal_id": "goal-operational",
+      "id": "task_848d6d3a197d42a6",
+      "idempotency_key": "plan:86c7a0ce9cd2716a5961d727",
+      "last_error": null,
+      "last_updated": "2026-12-20T02:13:15Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "verification",
+        "observability",
+        "security",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Persist bounded, redacted verification failure evidence"
+    },
     "task_8cbef846d4f242ab": {
       "attempts": 1,
       "branch": null,
@@ -14198,5 +14239,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T02:13:12Z"
+  "updated_at": "2026-12-20T02:13:15Z"
 }
