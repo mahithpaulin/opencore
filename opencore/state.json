@@ -8226,7 +8226,7 @@
       ]
     }
   ],
-  "revision": 1117,
+  "revision": 1118,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11806,6 +11806,12 @@
           "owner": "shift-2026-12-19-4-continuous-50554118123",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T00:00:36Z"
+        },
+        {
+          "error": null,
+          "result_summary": "AgentState now preserves unrecognized top-level JSON-safe fields across load, in-memory mutation, and durable LocalStateStore writes, with bounded field count, serialized size, and nesting depth; malformed values are dropped safely and reserved schema keys cannot be shadowed or emitted as extras. Added focused round-trip, override-prevention, malformed-value, limit, and store-mutation tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T00:01:40Z"
         }
       ],
       "expected_result": "Loading and mutating durable state preserves unrecognized top-level fields within safe size and type limits.",
@@ -11813,16 +11819,16 @@
       "id": "task_9cd267cb47d44318",
       "idempotency_key": "plan:36d6192160addfb57dac2e2e",
       "last_error": null,
-      "last_updated": "2026-12-20T00:01:36Z",
-      "lock_expires_at": "2026-12-20T00:15:36Z",
-      "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
+      "last_updated": "2026-12-20T00:01:40Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 85,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "AgentState now preserves unrecognized top-level JSON-safe fields across load, in-memory mutation, and durable LocalStateStore writes, with bounded field count, serialized size, and nesting depth; malformed values are dropped safely and reserved schema keys cannot be shadowed or emitted as extras. Added focused round-trip, override-prevention, malformed-value, limit, and store-mutation tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "durability",
@@ -13795,5 +13801,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:01:36Z"
+  "updated_at": "2026-12-20T00:01:40Z"
 }
