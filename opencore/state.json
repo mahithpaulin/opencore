@@ -9153,7 +9153,7 @@
       ]
     }
   ],
-  "revision": 1231,
+  "revision": 1232,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14693,6 +14693,12 @@
           "owner": "shift-2026-12-20-2-continuous-50599382351",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T08:16:03Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Updated _parse_output to track transient/retry errors separately from terminal errors. Transient errors are cleared only when a later non-empty assistant event arrives, terminal errors persist, and any remaining error still fails closed. Added targeted parser tests for transient-then-success, terminal error after output, and transient error without real output; all 47 tests pass.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T08:18:35Z"
         }
       ],
       "expected_result": "Valid later assistant output succeeds despite earlier transient errors; terminal errors still fail closed; targeted tests and the full suite pass.",
@@ -14700,16 +14706,16 @@
       "id": "task_d5f20fe8ca0c41b0",
       "idempotency_key": "plan:4079eadc239bdecfa66a829c",
       "last_error": null,
-      "last_updated": "2026-12-20T08:18:31Z",
-      "lock_expires_at": "2026-12-20T08:31:03Z",
-      "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
+      "last_updated": "2026-12-20T08:18:35Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Updated _parse_output to track transient/retry errors separately from terminal errors. Transient errors are cleared only when a later non-empty assistant event arrives, terminal errors persist, and any remaining error still fails closed. Added targeted parser tests for transient-then-success, terminal error after output, and transient error without real output; all 47 tests pass.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore",
         "runtime",
@@ -15336,5 +15342,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:18:31Z"
+  "updated_at": "2026-12-20T08:18:35Z"
 }
