@@ -314,14 +314,14 @@
       "version": 54
     },
     "task_3881954990a34ecb": {
-      "created_at": "2026-12-20T00:01:52Z",
+      "created_at": "2026-12-20T00:01:54Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-19-4-continuous-50554118123"
+        "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_3881954990a34ecb",
-      "version": 1
+      "version": 60
     },
     "task_3dfd7565ddca4d51": {
       "created_at": "2026-12-15T10:33:25Z",
@@ -8274,7 +8274,7 @@
       ]
     }
   ],
-  "revision": 1123,
+  "revision": 1124,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10116,14 +10116,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T00:01:52Z",
+        "created_at": "2026-12-20T00:01:54Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-19-4-continuous-50554118123"
+          "shift_run_id": "shift-2026-12-19-4-continuous-50554118123"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_3881954990a34ecb",
-        "version": 1
+        "version": 60
       },
       "created_at": "2026-12-19T23:35:21Z",
       "description": "The planner receives recent pending tasks, but ShiftEngine._create_planned_tasks creates a new task for every proposal even when an active PENDING or IN_PROGRESS task with the same normalized title already exists, producing duplicate work across shifts. Skip proposals matching active task titles (case- and whitespace-insensitive), record skipped titles in shift events/reports without treating them as failures, and consider showing active task titles more explicitly in the planner prompt. Add tests covering exact, normalized, and non-duplicate titles.",
@@ -10140,7 +10140,7 @@
       "id": "task_3881954990a34ecb",
       "idempotency_key": "plan:5b9aa3a61ec0c380dd808ad7",
       "last_error": null,
-      "last_updated": "2026-12-20T00:01:51Z",
+      "last_updated": "2026-12-20T00:01:54Z",
       "lock_expires_at": "2026-12-20T00:16:51Z",
       "lock_owner": "shift-2026-12-19-4-continuous-50554118123",
       "max_attempts": 3,
@@ -13865,5 +13865,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:01:52Z"
+  "updated_at": "2026-12-20T00:01:54Z"
 }
