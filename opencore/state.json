@@ -7040,6 +7040,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 3 had errors"
+    },
+    {
+      "body": "planning failed: opencode model failure: Permission denied: shell",
+      "created_at": "2026-12-20T18:24:14Z",
+      "delivered_to": [],
+      "id": "notification_9367dab2007149a7",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 4 had errors"
     }
   ],
   "reports": [
@@ -9562,7 +9571,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1272,
+  "revision": 1273,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15828,5 +15837,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T18:24:13Z"
+  "updated_at": "2026-12-20T18:24:15Z"
 }
