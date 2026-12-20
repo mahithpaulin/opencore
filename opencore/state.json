@@ -110,6 +110,16 @@
       "task_id": "task_1649ff02bb5a4e4c",
       "version": 35
     },
+    "task_1cd8e5b93ce64c13": {
+      "created_at": "2026-12-20T02:13:09Z",
+      "data": {
+        "description": "A previous recovery task failed with `Permission denied: external_directory`, and the current fresh checkout lacks changes recorded by recent completed tasks. Diagnose the pending workspace-patch recovery path using only files inside the repository and the workspace; do not relax `opencode.json` permissions or read secrets. Restore only validated, conflict-free changes onto the current checkout while preserving unrelated files, and record the exact applied changes.",
+        "expected_result": "Pending durable workspace changes are restored onto a clean main checkout using only in-workspace access, no external-directory permission is required, the applied change set is recorded, and `python -m pytest -q` passes."
+      },
+      "stage": "created",
+      "task_id": "task_1cd8e5b93ce64c13",
+      "version": 1
+    },
     "task_1d3d5849c6914a9e": {
       "created_at": "2026-12-17T09:05:50Z",
       "data": {
@@ -8481,7 +8491,7 @@
       ]
     }
   ],
-  "revision": 1141,
+  "revision": 1142,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9615,6 +9625,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Record bounded failure checkpoints for runtime and verification failures"
+    },
+    "task_1cd8e5b93ce64c13": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-20T02:13:09Z",
+      "description": "A previous recovery task failed with `Permission denied: external_directory`, and the current fresh checkout lacks changes recorded by recent completed tasks. Diagnose the pending workspace-patch recovery path using only files inside the repository and the workspace; do not relax `opencode.json` permissions or read secrets. Restore only validated, conflict-free changes onto the current checkout while preserving unrelated files, and record the exact applied changes.",
+      "execution_history": [],
+      "expected_result": "Pending durable workspace changes are restored onto a clean main checkout using only in-workspace access, no external-directory permission is required, the applied change set is recorded, and `python -m pytest -q` passes.",
+      "goal_id": "goal-operational",
+      "id": "task_1cd8e5b93ce64c13",
+      "idempotency_key": "plan:2edf0acc32d9d05de6c9a635",
+      "last_error": null,
+      "last_updated": "2026-12-20T02:13:09Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 99,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "recovery",
+        "workspace-persistence",
+        "github-actions",
+        "security",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Recover staged workspace changes onto main without external-directory access"
     },
     "task_1d3d5849c6914a9e": {
       "attempts": 1,
@@ -14116,5 +14157,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T02:11:37Z"
+  "updated_at": "2026-12-20T02:13:09Z"
 }
