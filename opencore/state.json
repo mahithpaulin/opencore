@@ -5831,6 +5831,19 @@
       "source": "task:task_73fccdfc9bf24383",
       "updated_at": "2026-12-20T08:13:00Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing GitHub PR preparation still works when workspace capture has already committed changes on an opencore/ branch.",
+      "content_hash": "7e7fd23e5a4d788b6095047ddcaaf89ca0039a49d5c90bee85092337510d6963",
+      "created_at": "2026-12-20T08:13:02Z",
+      "expires_at": "2027-12-20T08:13:02Z",
+      "id": "memory_23c55a67924b43f9",
+      "metadata": {},
+      "source": "task:task_73fccdfc9bf24383",
+      "updated_at": "2026-12-20T08:13:02Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9039,7 +9052,7 @@
       ]
     }
   ],
-  "revision": 1211,
+  "revision": 1212,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15153,5 +15166,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:13:01Z"
+  "updated_at": "2026-12-20T08:13:03Z"
 }
