@@ -1325,12 +1325,12 @@
       "version": 35
     },
     "task_ff14431d2cad458d": {
-      "created_at": "2026-12-20T02:13:19Z",
+      "created_at": "2026-12-20T02:29:36Z",
       "data": {
-        "description": "`GitHubService._environment` and `GitHubContentsAPI._environment` currently copy the full controller environment into `gh` subprocesses, exposing model, Supabase, and unrelated credentials despite the runtime's least-privilege environment policy. Filter subprocess environments to required basic variables such as `PATH`, `HOME`, and locale/temp settings plus the selected GitHub token, preserving authentication and existing behavior. Add regression tests using sentinel environment variables.",
-        "expected_result": "GitHub CLI subprocesses receive only required environment variables and a single GitHub token; sentinel unrelated credentials are absent; existing GitHub and state tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-20-1-continuous-50568911163"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_ff14431d2cad458d",
       "version": 1
     }
@@ -8746,7 +8746,7 @@
       ]
     }
   ],
-  "revision": 1179,
+  "revision": 1180,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14591,27 +14591,43 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     },
     "task_ff14431d2cad458d": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-20T02:29:36Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-1-continuous-50568911163"
+        },
+        "stage": "claimed",
+        "task_id": "task_ff14431d2cad458d",
+        "version": 1
+      },
       "created_at": "2026-12-20T02:13:19Z",
       "description": "`GitHubService._environment` and `GitHubContentsAPI._environment` currently copy the full controller environment into `gh` subprocesses, exposing model, Supabase, and unrelated credentials despite the runtime's least-privilege environment policy. Filter subprocess environments to required basic variables such as `PATH`, `HOME`, and locale/temp settings plus the selected GitHub token, preserving authentication and existing behavior. Add regression tests using sentinel environment variables.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-1-continuous-50568911163",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-20T02:29:35Z"
+        }
+      ],
       "expected_result": "GitHub CLI subprocesses receive only required environment variables and a single GitHub token; sentinel unrelated credentials are absent; existing GitHub and state tests pass.",
       "goal_id": "goal-improvement",
       "id": "task_ff14431d2cad458d",
       "idempotency_key": "plan:cf58ab7f1974c22d2c73b3c4",
       "last_error": null,
-      "last_updated": "2026-12-20T02:13:19Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-20T02:29:35Z",
+      "lock_expires_at": "2026-12-20T02:44:35Z",
+      "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "least-privilege",
@@ -14622,5 +14638,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:29:33Z"
+  "updated_at": "2026-12-20T02:29:36Z"
 }
