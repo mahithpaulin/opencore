@@ -5792,6 +5792,19 @@
       "source": "task:task_ff14431d2cad458d",
       "updated_at": "2026-12-20T02:31:27Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Verified task edits can now survive runner teardown through both an opencore/ feature branch and bounded durable state patch artifacts.",
+      "content_hash": "a763b12c121844332450d4f92830c794e08eadb78d11d529b72b56afd498f751",
+      "created_at": "2026-12-20T08:12:55Z",
+      "expires_at": "2027-12-20T08:12:55Z",
+      "id": "memory_ddb08ff5b5da4767",
+      "metadata": {},
+      "source": "task:task_73fccdfc9bf24383",
+      "updated_at": "2026-12-20T08:12:55Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9000,7 +9013,7 @@
       ]
     }
   ],
-  "revision": 1208,
+  "revision": 1209,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15114,5 +15127,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:12:54Z"
+  "updated_at": "2026-12-20T08:12:56Z"
 }
