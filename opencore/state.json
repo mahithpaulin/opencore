@@ -5805,6 +5805,19 @@
       "source": "task:task_73fccdfc9bf24383",
       "updated_at": "2026-12-20T08:12:55Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Secret-bearing staged content or diffs are rejected before any branch or commit is created, and the engine fails the task before marking it COMPLETED.",
+      "content_hash": "0a39d0d65fa5e45bab55ea54c6e44d4d5882f0cb6aae5cf8c5c8af91db2cdf6f",
+      "created_at": "2026-12-20T08:12:58Z",
+      "expires_at": "2027-12-20T08:12:58Z",
+      "id": "memory_48837c30e0aa44dd",
+      "metadata": {},
+      "source": "task:task_73fccdfc9bf24383",
+      "updated_at": "2026-12-20T08:12:58Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9013,7 +9026,7 @@
       ]
     }
   ],
-  "revision": 1209,
+  "revision": 1210,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15127,5 +15140,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:12:56Z"
+  "updated_at": "2026-12-20T08:12:59Z"
 }
