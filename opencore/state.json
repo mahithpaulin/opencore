@@ -6845,6 +6845,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Read GitHub state files when Contents API omits inline content"
+    },
+    {
+      "body": "Added a shared minimal gh subprocess environment builder in agent/security.py and wired GitHubService, GitHubContentsAPI, and inbox._run_gh to use it. The builder forwards only basic runtime variables plus GH_TOKEN, preferring GH_TOKEN and promoting GITHUB_TOKEN without forwarding it. Added tests verifying secret exclusion at all three gh call sites and token precedence.",
+      "created_at": "2026-12-20T08:16:01Z",
+      "delivered_to": [],
+      "id": "notification_6be26627f5c64f0f",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Restrict gh subprocess environments to required credentials"
     }
   ],
   "reports": [
@@ -9142,7 +9151,7 @@
       ]
     }
   ],
-  "revision": 1227,
+  "revision": 1228,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15307,5 +15316,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:15:56Z"
+  "updated_at": "2026-12-20T08:16:02Z"
 }
