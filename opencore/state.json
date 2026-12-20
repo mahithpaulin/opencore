@@ -8609,7 +8609,7 @@
       ]
     }
   ],
-  "revision": 1157,
+  "revision": 1158,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12759,23 +12759,28 @@
           "owner": "shift-2026-12-20-1-continuous-50568911163",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T02:20:33Z"
+        },
+        {
+          "error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/pytest.ini Did you mean one of these? /home/runner/work/opencore/opencore/.pytest_cache",
+          "status": "FAILED",
+          "timestamp": "2026-12-20T02:23:10Z"
         }
       ],
       "expected_result": "Runs with a non-terminal retry error followed by a valid assistant response succeed, terminal error cases still fail closed, and targeted plus full configured tests pass.",
       "goal_id": "goal-operational",
       "id": "task_ad68797764fa46d4",
       "idempotency_key": "plan:5cb379754969f2900ed92688",
-      "last_error": null,
-      "last_updated": "2026-12-20T02:20:36Z",
-      "lock_expires_at": "2026-12-20T02:35:33Z",
-      "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
+      "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/pytest.ini Did you mean one of these? /home/runner/work/opencore/opencore/.pytest_cache",
+      "last_updated": "2026-12-20T02:23:10Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-20T02:24:10Z",
+      "status": "PENDING",
       "tags": [
         "runtime",
         "opencode",
@@ -14420,5 +14425,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:20:36Z"
+  "updated_at": "2026-12-20T02:23:10Z"
 }
