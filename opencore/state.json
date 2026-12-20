@@ -5397,6 +5397,19 @@
       "source": "task:task_3881954990a34ecb",
       "updated_at": "2026-12-20T00:04:26Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Skipped duplicate titles can be recorded via the existing ExecutionEvent mechanism and report schema without touching task status or errors.",
+      "content_hash": "d76bd75dcea0a858954202172e18ec670ba6580b1634fce7187057bca255e02c",
+      "created_at": "2026-12-20T00:04:28Z",
+      "expires_at": "2027-12-20T00:04:28Z",
+      "id": "memory_4b4a8201e0564504",
+      "metadata": {},
+      "source": "task:task_3881954990a34ecb",
+      "updated_at": "2026-12-20T00:04:28Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8303,7 +8316,7 @@
       ]
     }
   ],
-  "revision": 1128,
+  "revision": 1129,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13903,5 +13916,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:04:26Z"
+  "updated_at": "2026-12-20T00:04:29Z"
 }
