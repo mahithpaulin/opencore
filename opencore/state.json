@@ -856,6 +856,16 @@
       "task_id": "task_acfba4371d274a0f",
       "version": 22
     },
+    "task_ad68797764fa46d4": {
+      "created_at": "2026-12-20T02:13:12Z",
+      "data": {
+        "description": "Complete the failed runtime parsing task. In `agent/runtime/opencode.py`, `_parse_output` retains an error from any event even when a later assistant response succeeds, so transient or retry diagnostics can fail an otherwise valid run. Distinguish non-terminal retry errors from terminal failures, keep error-only and terminal-failure runs failing closed, and add regression tests for error-then-success, success-then-terminal-error, and multi-event streams.",
+        "expected_result": "Runs with a non-terminal retry error followed by a valid assistant response succeed, terminal error cases still fail closed, and targeted plus full configured tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_ad68797764fa46d4",
+      "version": 1
+    },
     "task_b240a32bb28a4fee": {
       "created_at": "2026-12-18T23:20:11Z",
       "data": {
@@ -8491,7 +8501,7 @@
       ]
     }
   ],
-  "revision": 1142,
+  "revision": 1143,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12553,6 +12563,37 @@
       ],
       "title": "Deduplicate planner proposals against active tasks across shifts"
     },
+    "task_ad68797764fa46d4": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-20T02:13:12Z",
+      "description": "Complete the failed runtime parsing task. In `agent/runtime/opencode.py`, `_parse_output` retains an error from any event even when a later assistant response succeeds, so transient or retry diagnostics can fail an otherwise valid run. Distinguish non-terminal retry errors from terminal failures, keep error-only and terminal-failure runs failing closed, and add regression tests for error-then-success, success-then-terminal-error, and multi-event streams.",
+      "execution_history": [],
+      "expected_result": "Runs with a non-terminal retry error followed by a valid assistant response succeed, terminal error cases still fail closed, and targeted plus full configured tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_ad68797764fa46d4",
+      "idempotency_key": "plan:5cb379754969f2900ed92688",
+      "last_error": null,
+      "last_updated": "2026-12-20T02:13:12Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 92,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "runtime",
+        "opencode",
+        "error-handling",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Allow a later successful OpenCode event to supersede non-terminal retry errors"
+    },
     "task_b240a32bb28a4fee": {
       "attempts": 1,
       "branch": null,
@@ -14157,5 +14198,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T02:13:09Z"
+  "updated_at": "2026-12-20T02:13:12Z"
 }
