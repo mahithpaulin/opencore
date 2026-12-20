@@ -9066,7 +9066,7 @@
       ]
     }
   ],
-  "revision": 1216,
+  "revision": 1217,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14731,6 +14731,12 @@
           "owner": "shift-2026-12-20-2-continuous-50599382351",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T08:13:09Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added fallback reads for GitHub state files whose Contents API response omits inline content or reports encoding 'none'. GitHubContentsAPI now fetches via the git blob API (or raw download_url fallback), decodes base64/UTF-8 content, and raises CorruptStateError for malformed responses. Added fake-runner tests covering inline state, large/missing-content blob fetches, download_url fallback, malformed payloads, and GitStateStore loading a large snapshot.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T08:14:31Z"
         }
       ],
       "expected_result": "GitStateStore can load state files larger than the inline limit; tests cover inline, missing-content, and malformed responses.",
@@ -14738,16 +14744,16 @@
       "id": "task_de0fb46d678546e9",
       "idempotency_key": "plan:34857982ea361bac86b97c83",
       "last_error": null,
-      "last_updated": "2026-12-20T08:14:27Z",
-      "lock_expires_at": "2026-12-20T08:28:09Z",
-      "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
+      "last_updated": "2026-12-20T08:14:31Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 94,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added fallback reads for GitHub state files whose Contents API response omits inline content or reports encoding 'none'. GitHubContentsAPI now fetches via the git blob API (or raw download_url fallback), decodes base64/UTF-8 content, and raises CorruptStateError for malformed responses. Added fake-runner tests covering inline state, large/missing-content blob fetches, download_url fallback, malformed payloads, and GitStateStore loading a large snapshot.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore",
         "durable-state",
@@ -15201,5 +15207,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:14:27Z"
+  "updated_at": "2026-12-20T08:14:31Z"
 }
