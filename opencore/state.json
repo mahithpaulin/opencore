@@ -650,12 +650,12 @@
       "version": 33
     },
     "task_848d6d3a197d42a6": {
-      "created_at": "2026-12-20T02:13:15Z",
+      "created_at": "2026-12-20T02:23:12Z",
       "data": {
-        "description": "In `ShiftEngine._save_result`, controller verification output is discarded when a task fails verification, leaving only the generic `configured verification failed` message in task state and reports. Persist a bounded, secret-redacted excerpt of the failing command and output in task error/checkpoint state and the shift report so failures are diagnosable without exposing credentials. Add tests for command failure output, sanitization, and length limits.",
-        "expected_result": "Verification failures retain a bounded, redacted command/exit/output excerpt in durable task state and reports, secrets are not leaked, and the full test suite passes."
+        "attempt": 1,
+        "owner": "shift-2026-12-20-1-continuous-50568911163"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_848d6d3a197d42a6",
       "version": 1
     },
@@ -8609,7 +8609,7 @@
       ]
     }
   ],
-  "revision": 1158,
+  "revision": 1159,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11932,27 +11932,43 @@
       "title": "Retry transient durable state failures with bounded backoff"
     },
     "task_848d6d3a197d42a6": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-20T02:23:12Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-1-continuous-50568911163"
+        },
+        "stage": "claimed",
+        "task_id": "task_848d6d3a197d42a6",
+        "version": 1
+      },
       "created_at": "2026-12-20T02:13:15Z",
       "description": "In `ShiftEngine._save_result`, controller verification output is discarded when a task fails verification, leaving only the generic `configured verification failed` message in task state and reports. Persist a bounded, secret-redacted excerpt of the failing command and output in task error/checkpoint state and the shift report so failures are diagnosable without exposing credentials. Add tests for command failure output, sanitization, and length limits.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-1-continuous-50568911163",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-20T02:23:11Z"
+        }
+      ],
       "expected_result": "Verification failures retain a bounded, redacted command/exit/output excerpt in durable task state and reports, secrets are not leaked, and the full test suite passes.",
       "goal_id": "goal-operational",
       "id": "task_848d6d3a197d42a6",
       "idempotency_key": "plan:86c7a0ce9cd2716a5961d727",
       "last_error": null,
-      "last_updated": "2026-12-20T02:13:15Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-20T02:23:11Z",
+      "lock_expires_at": "2026-12-20T02:38:11Z",
+      "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "verification",
         "observability",
@@ -14425,5 +14441,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:23:10Z"
+  "updated_at": "2026-12-20T02:23:12Z"
 }
