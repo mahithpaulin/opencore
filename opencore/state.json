@@ -881,12 +881,12 @@
       "version": 22
     },
     "task_ad68797764fa46d4": {
-      "created_at": "2026-12-20T02:13:12Z",
+      "created_at": "2026-12-20T02:20:33Z",
       "data": {
-        "description": "Complete the failed runtime parsing task. In `agent/runtime/opencode.py`, `_parse_output` retains an error from any event even when a later assistant response succeeds, so transient or retry diagnostics can fail an otherwise valid run. Distinguish non-terminal retry errors from terminal failures, keep error-only and terminal-failure runs failing closed, and add regression tests for error-then-success, success-then-terminal-error, and multi-event streams.",
-        "expected_result": "Runs with a non-terminal retry error followed by a valid assistant response succeed, terminal error cases still fail closed, and targeted plus full configured tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-20-1-continuous-50568911163"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_ad68797764fa46d4",
       "version": 1
     },
@@ -8609,7 +8609,7 @@
       ]
     }
   ],
-  "revision": 1155,
+  "revision": 1156,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12739,27 +12739,43 @@
       "title": "Deduplicate planner proposals against active tasks across shifts"
     },
     "task_ad68797764fa46d4": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-20T02:20:33Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-1-continuous-50568911163"
+        },
+        "stage": "claimed",
+        "task_id": "task_ad68797764fa46d4",
+        "version": 1
+      },
       "created_at": "2026-12-20T02:13:12Z",
       "description": "Complete the failed runtime parsing task. In `agent/runtime/opencode.py`, `_parse_output` retains an error from any event even when a later assistant response succeeds, so transient or retry diagnostics can fail an otherwise valid run. Distinguish non-terminal retry errors from terminal failures, keep error-only and terminal-failure runs failing closed, and add regression tests for error-then-success, success-then-terminal-error, and multi-event streams.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-1-continuous-50568911163",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-20T02:20:33Z"
+        }
+      ],
       "expected_result": "Runs with a non-terminal retry error followed by a valid assistant response succeed, terminal error cases still fail closed, and targeted plus full configured tests pass.",
       "goal_id": "goal-operational",
       "id": "task_ad68797764fa46d4",
       "idempotency_key": "plan:5cb379754969f2900ed92688",
       "last_error": null,
-      "last_updated": "2026-12-20T02:13:12Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-20T02:20:33Z",
+      "lock_expires_at": "2026-12-20T02:35:33Z",
+      "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "runtime",
         "opencode",
@@ -14404,5 +14420,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:20:31Z"
+  "updated_at": "2026-12-20T02:20:33Z"
 }
