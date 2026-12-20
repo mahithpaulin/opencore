@@ -5977,6 +5977,19 @@
       "source": "task:task_c7dc893aa274486a",
       "updated_at": "2026-12-20T08:20:47Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Configured verification commands are now resolved via _task_verification_commands and blank commands are ignored; controller_ran tracks whether commands were actually configured/run and controller_verified tracks controller_ran and passing results.",
+      "content_hash": "fcb99e0c9ce75ed76162ab81daac88a1eecaa6ca3ab7f739ec5ab69b165cd503",
+      "created_at": "2026-12-20T08:20:50Z",
+      "expires_at": "2027-12-20T08:20:50Z",
+      "id": "memory_a2cd8f7397ce4b58",
+      "metadata": {},
+      "source": "task:task_c7dc893aa274486a",
+      "updated_at": "2026-12-20T08:20:50Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9221,7 +9234,7 @@
       ]
     }
   ],
-  "revision": 1241,
+  "revision": 1242,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15439,5 +15452,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:20:48Z"
+  "updated_at": "2026-12-20T08:20:51Z"
 }
