@@ -5342,6 +5342,19 @@
       "source": "task:task_9cd267cb47d44318",
       "updated_at": "2026-12-20T00:01:41Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Adding bounded `extra_fields` to AgentState and merging sanitized extras in to_dict preserves unknown fields without letting them override schema-controlled keys.",
+      "content_hash": "a687481fde4b6f03a0442d697b1746c73d8bba949e0fc7856b0ebd828cae3234",
+      "created_at": "2026-12-20T00:01:43Z",
+      "expires_at": "2027-12-20T00:01:43Z",
+      "id": "memory_0f636a9f456f4be3",
+      "metadata": {},
+      "source": "task:task_9cd267cb47d44318",
+      "updated_at": "2026-12-20T00:01:43Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8239,7 +8252,7 @@
       ]
     }
   ],
-  "revision": 1119,
+  "revision": 1120,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13814,5 +13827,5 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     }
   },
-  "updated_at": "2026-12-20T00:01:42Z"
+  "updated_at": "2026-12-20T00:01:44Z"
 }
