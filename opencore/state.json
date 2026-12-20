@@ -8535,7 +8535,7 @@
       ]
     }
   ],
-  "revision": 1148,
+  "revision": 1149,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9705,6 +9705,12 @@
           "owner": "shift-2026-12-20-1-continuous-50568911163",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T02:13:20Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Diagnosed the missing workspace-patch recovery path: the checkout contained no pending patch payload and no implementation for restoring staged durable workspace changes. Added a bounded, in-workspace patch recovery module, wired it into shift startup and a recover-patch CLI command, preserved bounded unknown state metadata, prevented external-directory access, and recorded applied/rejected changes in durable events and shift reports. All 36 tests pass.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T02:20:17Z"
         }
       ],
       "expected_result": "Pending durable workspace changes are restored onto a clean main checkout using only in-workspace access, no external-directory permission is required, the applied change set is recorded, and `python -m pytest -q` passes.",
@@ -9712,16 +9718,16 @@
       "id": "task_1cd8e5b93ce64c13",
       "idempotency_key": "plan:2edf0acc32d9d05de6c9a635",
       "last_error": null,
-      "last_updated": "2026-12-20T02:20:14Z",
-      "lock_expires_at": "2026-12-20T02:28:20Z",
-      "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
+      "last_updated": "2026-12-20T02:20:17Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 99,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Diagnosed the missing workspace-patch recovery path: the checkout contained no pending patch payload and no implementation for restoring staged durable workspace changes. Added a bounded, in-workspace patch recovery module, wired it into shift startup and a recover-patch CLI command, preserved bounded unknown state metadata, prevented external-directory access, and recorded applied/rejected changes in durable events and shift reports. All 36 tests pass.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "recovery",
         "workspace-persistence",
@@ -14324,5 +14330,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:20:14Z"
+  "updated_at": "2026-12-20T02:20:17Z"
 }
