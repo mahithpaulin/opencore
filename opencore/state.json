@@ -9000,7 +9000,7 @@
       ]
     }
   ],
-  "revision": 1207,
+  "revision": 1208,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11982,6 +11982,12 @@
           "owner": "shift-2026-12-20-2-continuous-50599382351",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T08:04:28Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Implemented durable workspace capture and restore across fresh runners. Completed tasks now stage uncommitted edits after verification and before COMPLETED, scan staged content/diffs for secrets, enforce file/byte bounds, commit to an opencore/ feature branch (never main), optionally push that branch, and store a bounded patch artifact in durable state. The task checkpoint, execution history, and shift report record the branch, commit, artifact, and files. Pending captures are reapplied at the next shift start, with already-applied and conflict cases handled explicitly.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T08:12:54Z"
         }
       ],
       "expected_result": "Task edits survive runner teardown and are available to the next shift; tests cover capture, secret rejection, restore, and report/checkpoint evidence; nothing is merged or pushed to main.",
@@ -11989,16 +11995,16 @@
       "id": "task_73fccdfc9bf24383",
       "idempotency_key": "plan:1dc8fcd5f707cc934374b96d",
       "last_error": null,
-      "last_updated": "2026-12-20T08:12:50Z",
-      "lock_expires_at": "2026-12-20T08:19:28Z",
-      "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
+      "last_updated": "2026-12-20T08:12:54Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 98,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Implemented durable workspace capture and restore across fresh runners. Completed tasks now stage uncommitted edits after verification and before COMPLETED, scan staged content/diffs for secrets, enforce file/byte bounds, commit to an opencore/ feature branch (never main), optionally push that branch, and store a bounded patch artifact in durable state. The task checkpoint, execution history, and shift report record the branch, commit, artifact, and files. Pending captures are reapplied at the next shift start, with already-applied and conflict cases handled explicitly.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore",
         "reliability",
@@ -15108,5 +15114,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:12:50Z"
+  "updated_at": "2026-12-20T08:12:54Z"
 }
