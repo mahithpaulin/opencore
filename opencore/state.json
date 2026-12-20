@@ -6808,6 +6808,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Persist completed task workspace changes across fresh runners"
+    },
+    {
+      "body": "Added fallback reads for GitHub state files whose Contents API response omits inline content or reports encoding 'none'. GitHubContentsAPI now fetches via the git blob API (or raw download_url fallback), decodes base64/UTF-8 content, and raises CorruptStateError for malformed responses. Added fake-runner tests covering inline state, large/missing-content blob fetches, download_url fallback, malformed payloads, and GitStateStore loading a large snapshot.",
+      "created_at": "2026-12-20T08:14:43Z",
+      "delivered_to": [],
+      "id": "notification_00417fadbe084bc7",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Read GitHub state files when Contents API omits inline content"
     }
   ],
   "reports": [
@@ -9105,7 +9114,7 @@
       ]
     }
   ],
-  "revision": 1220,
+  "revision": 1221,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15246,5 +15255,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:14:39Z"
+  "updated_at": "2026-12-20T08:14:44Z"
 }
