@@ -5643,6 +5643,19 @@
       "source": "task:task_848d6d3a197d42a6",
       "updated_at": "2026-12-20T02:29:22Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Redaction is applied before truncation using environment secrets plus token/key patterns, and report Markdown uses the sanitized fields.",
+      "content_hash": "a452fc586e5a08d86258857a1836dc999d848dcbddefd0c74621223b9be5af07",
+      "created_at": "2026-12-20T02:29:25Z",
+      "expires_at": "2027-12-20T02:29:25Z",
+      "id": "memory_3bae841072c742fd",
+      "metadata": {},
+      "source": "task:task_848d6d3a197d42a6",
+      "updated_at": "2026-12-20T02:29:25Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -8711,7 +8724,7 @@
       ]
     }
   ],
-  "revision": 1176,
+  "revision": 1177,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14587,5 +14600,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:29:23Z"
+  "updated_at": "2026-12-20T02:29:26Z"
 }
