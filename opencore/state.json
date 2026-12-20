@@ -554,14 +554,14 @@
       "version": 22
     },
     "task_73fccdfc9bf24383": {
-      "created_at": "2026-12-20T08:04:28Z",
+      "created_at": "2026-12-20T08:04:31Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-20-2-continuous-50599382351"
+        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_73fccdfc9bf24383",
-      "version": 1
+      "version": 64
     },
     "task_746102ef9d084b26": {
       "created_at": "2026-12-17T23:48:40Z",
@@ -8989,7 +8989,7 @@
       ]
     }
   ],
-  "revision": 1205,
+  "revision": 1206,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11943,14 +11943,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T08:04:28Z",
+        "created_at": "2026-12-20T08:04:31Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-20-2-continuous-50599382351"
+          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_73fccdfc9bf24383",
-        "version": 1
+        "version": 64
       },
       "created_at": "2026-12-20T08:04:13Z",
       "description": "Completed tasks edit the working tree, but nothing commits, pushes, or snapshots those edits before the runner ends (auto_pull_requests is false), so verified work is lost between shifts. Implement durable capture of uncommitted workspace changes after a successful task and before marking it COMPLETED: scan staged content for secrets, bound the captured size, commit to a dedicated opencore/ feature branch (never main) or a bounded state artifact, and restore or reapply the captured changes at the next shift start. Record the branch/commit or artifact in the task checkpoint and report. Include tests that simulate a runner teardown and a fresh workspace restore, plus conflict and secret-detection cases.",
@@ -11967,7 +11967,7 @@
       "id": "task_73fccdfc9bf24383",
       "idempotency_key": "plan:1dc8fcd5f707cc934374b96d",
       "last_error": null,
-      "last_updated": "2026-12-20T08:04:28Z",
+      "last_updated": "2026-12-20T08:04:31Z",
       "lock_expires_at": "2026-12-20T08:19:28Z",
       "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
@@ -15086,5 +15086,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:04:28Z"
+  "updated_at": "2026-12-20T08:04:31Z"
 }
