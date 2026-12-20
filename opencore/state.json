@@ -9254,9 +9254,130 @@
         "task_ad68797764fa46d4",
         "task_ff14431d2cad458d"
       ]
+    },
+    {
+      "actual_shift": 2,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-20T08:21:03Z",
+      "errors": [],
+      "expected_shift": 2,
+      "github_changes": [],
+      "memory_updates": 15,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 13941,
+          "output": 120,
+          "reasoning": 34
+        },
+        "task:task_73fccdfc9bf24383": {
+          "cache": {
+            "read": 4224,
+            "write": 0
+          },
+          "input": 1590,
+          "output": 100,
+          "reasoning": 16
+        },
+        "task:task_c7dc893aa274486a": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1046,
+          "output": 94,
+          "reasoning": 17
+        },
+        "task:task_d5f20fe8ca0c41b0": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1024,
+          "output": 107,
+          "reasoning": 17
+        },
+        "task:task_d920c4181cde4793": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5740,
+          "output": 82,
+          "reasoning": 36
+        },
+        "task:task_de0fb46d678546e9": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5824,
+          "output": 89,
+          "reasoning": 18
+        }
+      },
+      "next_shift_plan": [
+        "Prioritize durable workspace capture first: main is missing the fixes reported complete in recent shifts, so confirmed changes are currently lost when runners end.",
+        "Next, fix large-state reads before the ~712 KB state snapshot crosses the Contents API inline limit.",
+        "Restrict gh child environments across github service, state adapter, and inbox.",
+        "Reapply and verify the OpenCode parser error-supersession fix and controller-vs-model verification separation with targeted tests.",
+        "Run `python -m pytest -q` after each change and record verification output in task checkpoints and the shift report."
+      ],
+      "path": "reports/shift-2026-12-20-2-continuous-50599382351.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-20-2-continuous-50599382351",
+      "started_at": "2026-12-20T08:01:46Z",
+      "tasks_attempted": [
+        "task_73fccdfc9bf24383",
+        "task_c7dc893aa274486a",
+        "task_d5f20fe8ca0c41b0",
+        "task_d920c4181cde4793",
+        "task_de0fb46d678546e9"
+      ],
+      "tasks_completed": [
+        "task_73fccdfc9bf24383",
+        "task_c7dc893aa274486a",
+        "task_d5f20fe8ca0c41b0",
+        "task_d920c4181cde4793",
+        "task_de0fb46d678546e9"
+      ]
     }
   ],
-  "revision": 1245,
+  "revision": 1246,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10013,16 +10134,34 @@
     },
     "shift-2026-12-20-2-continuous-50599382351": {
       "actual_shift": 2,
-      "completed_tasks": [],
-      "ended_at": null,
+      "completed_tasks": [
+        "task_73fccdfc9bf24383",
+        "task_c7dc893aa274486a",
+        "task_d5f20fe8ca0c41b0",
+        "task_d920c4181cde4793",
+        "task_de0fb46d678546e9"
+      ],
+      "ended_at": "2026-12-20T08:21:03Z",
       "errors": [],
       "expected_shift": 2,
       "id": "shift-2026-12-20-2-continuous-50599382351",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Prioritize durable workspace capture first: main is missing the fixes reported complete in recent shifts, so confirmed changes are currently lost when runners end.",
+        "Next, fix large-state reads before the ~712 KB state snapshot crosses the Contents API inline limit.",
+        "Restrict gh child environments across github service, state adapter, and inbox.",
+        "Reapply and verify the OpenCode parser error-supersession fix and controller-vs-model verification separation with targeted tests.",
+        "Run `python -m pytest -q` after each change and record verification output in task checkpoints and the shift report."
+      ],
+      "planned_tasks": [
+        "task_73fccdfc9bf24383",
+        "task_c7dc893aa274486a",
+        "task_d5f20fe8ca0c41b0",
+        "task_d920c4181cde4793",
+        "task_de0fb46d678546e9"
+      ],
       "report_path": null,
       "started_at": "2026-12-20T08:01:46Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -15474,5 +15613,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:21:02Z"
+  "updated_at": "2026-12-20T08:21:05Z"
 }
