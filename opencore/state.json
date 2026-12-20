@@ -2137,6 +2137,16 @@
         "error": "planning failed: opencode model failure: Permission denied: shell"
       },
       "timestamp": "2026-12-20T18:24:03Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_bc1a30284c5c4f9c",
+      "metadata": {
+        "report": "reports/shift-2026-12-20-4-continuous-50662459925.md"
+      },
+      "timestamp": "2026-12-20T18:24:12Z"
     }
   ],
   "goals": {
@@ -9552,7 +9562,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1271,
+  "revision": 1272,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15818,5 +15828,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T18:24:09Z"
+  "updated_at": "2026-12-20T18:24:13Z"
 }
