@@ -111,14 +111,14 @@
       "version": 35
     },
     "task_1cd8e5b93ce64c13": {
-      "created_at": "2026-12-20T02:13:21Z",
+      "created_at": "2026-12-20T02:13:24Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-20-1-continuous-50568911163"
+        "shift_run_id": "shift-2026-12-20-1-continuous-50568911163"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_1cd8e5b93ce64c13",
-      "version": 1
+      "version": 62
     },
     "task_1d3d5849c6914a9e": {
       "created_at": "2026-12-17T09:05:50Z",
@@ -8521,7 +8521,7 @@
       ]
     }
   ],
-  "revision": 1146,
+  "revision": 1147,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -9660,14 +9660,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-20T02:13:21Z",
+        "created_at": "2026-12-20T02:13:24Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-20-1-continuous-50568911163"
+          "shift_run_id": "shift-2026-12-20-1-continuous-50568911163"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_1cd8e5b93ce64c13",
-        "version": 1
+        "version": 62
       },
       "created_at": "2026-12-20T02:13:09Z",
       "description": "A previous recovery task failed with `Permission denied: external_directory`, and the current fresh checkout lacks changes recorded by recent completed tasks. Diagnose the pending workspace-patch recovery path using only files inside the repository and the workspace; do not relax `opencode.json` permissions or read secrets. Restore only validated, conflict-free changes onto the current checkout while preserving unrelated files, and record the exact applied changes.",
@@ -9684,7 +9684,7 @@
       "id": "task_1cd8e5b93ce64c13",
       "idempotency_key": "plan:2edf0acc32d9d05de6c9a635",
       "last_error": null,
-      "last_updated": "2026-12-20T02:13:20Z",
+      "last_updated": "2026-12-20T02:13:24Z",
       "lock_expires_at": "2026-12-20T02:28:20Z",
       "lock_owner": "shift-2026-12-20-1-continuous-50568911163",
       "max_attempts": 3,
@@ -14296,5 +14296,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T02:13:21Z"
+  "updated_at": "2026-12-20T02:13:24Z"
 }
