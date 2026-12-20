@@ -9116,7 +9116,7 @@
       ]
     }
   ],
-  "revision": 1224,
+  "revision": 1225,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14686,6 +14686,12 @@
           "owner": "shift-2026-12-20-2-continuous-50599382351",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-20T08:14:46Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added a shared minimal gh subprocess environment builder in agent/security.py and wired GitHubService, GitHubContentsAPI, and inbox._run_gh to use it. The builder forwards only basic runtime variables plus GH_TOKEN, preferring GH_TOKEN and promoting GITHUB_TOKEN without forwarding it. Added tests verifying secret exclusion at all three gh call sites and token precedence.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-20T08:15:50Z"
         }
       ],
       "expected_result": "All gh subprocesses receive only required variables; tests verify secret exclusion and GH_TOKEN/GITHUB_TOKEN handling.",
@@ -14693,16 +14699,16 @@
       "id": "task_d920c4181cde4793",
       "idempotency_key": "plan:2794cc358f165cfe1e42d935",
       "last_error": null,
-      "last_updated": "2026-12-20T08:15:46Z",
-      "lock_expires_at": "2026-12-20T08:29:46Z",
-      "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
+      "last_updated": "2026-12-20T08:15:50Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added a shared minimal gh subprocess environment builder in agent/security.py and wired GitHubService, GitHubContentsAPI, and inbox._run_gh to use it. The builder forwards only basic runtime variables plus GH_TOKEN, preferring GH_TOKEN and promoting GITHUB_TOKEN without forwarding it. Added tests verifying secret exclusion at all three gh call sites and token precedence.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "repo:mahithpaulin/opencore",
         "security",
@@ -15275,5 +15281,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:15:46Z"
+  "updated_at": "2026-12-20T08:15:50Z"
 }
