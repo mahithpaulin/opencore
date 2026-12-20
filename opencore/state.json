@@ -1249,12 +1249,12 @@
       "version": 58
     },
     "task_d5f20fe8ca0c41b0": {
-      "created_at": "2026-12-20T08:04:22Z",
+      "created_at": "2026-12-20T08:16:04Z",
       "data": {
-        "description": "_parse_output keeps any event error forever via `error = _extract_error(event) or error`, so a transient retry diagnostic emitted before a valid assistant response causes the whole run to fail. Track terminal versus transient/retry errors separately, clear retry errors when a later non-empty assistant event or structured response arrives, keep terminal errors persistent, and fail closed when an error remains. Add targeted parser tests for transient-then-success, terminal error, and error-with-no-output cases.",
-        "expected_result": "Valid later assistant output succeeds despite earlier transient errors; terminal errors still fail closed; targeted tests and the full suite pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-20-2-continuous-50599382351"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_d5f20fe8ca0c41b0",
       "version": 1
     },
@@ -9151,7 +9151,7 @@
       ]
     }
   ],
-  "revision": 1228,
+  "revision": 1229,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14669,27 +14669,43 @@
       "title": "Verify and complete automatic workspace persistence across fresh runners"
     },
     "task_d5f20fe8ca0c41b0": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-20T08:16:04Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-2-continuous-50599382351"
+        },
+        "stage": "claimed",
+        "task_id": "task_d5f20fe8ca0c41b0",
+        "version": 1
+      },
       "created_at": "2026-12-20T08:04:22Z",
       "description": "_parse_output keeps any event error forever via `error = _extract_error(event) or error`, so a transient retry diagnostic emitted before a valid assistant response causes the whole run to fail. Track terminal versus transient/retry errors separately, clear retry errors when a later non-empty assistant event or structured response arrives, keep terminal errors persistent, and fail closed when an error remains. Add targeted parser tests for transient-then-success, terminal error, and error-with-no-output cases.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-20-2-continuous-50599382351",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-20T08:16:03Z"
+        }
+      ],
       "expected_result": "Valid later assistant output succeeds despite earlier transient errors; terminal errors still fail closed; targeted tests and the full suite pass.",
       "goal_id": "goal-operational",
       "id": "task_d5f20fe8ca0c41b0",
       "idempotency_key": "plan:4079eadc239bdecfa66a829c",
       "last_error": null,
-      "last_updated": "2026-12-20T08:04:22Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-20T08:16:03Z",
+      "lock_expires_at": "2026-12-20T08:31:03Z",
+      "lock_owner": "shift-2026-12-20-2-continuous-50599382351",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "repo:mahithpaulin/opencore",
         "runtime",
@@ -15316,5 +15332,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-20T08:16:02Z"
+  "updated_at": "2026-12-20T08:16:04Z"
 }
