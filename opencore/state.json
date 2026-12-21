@@ -6361,6 +6361,19 @@
       "source": "task:task_40f509c1b733403f",
       "updated_at": "2026-12-21T01:00:39Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Pre-existing uncommitted changes in agent/engine.py, agent/inbox.py, agent/state.py, tests/test_core.py, and tests/test_inbox.py were preserved.",
+      "content_hash": "f647196e3bdd5717c637a8790a4a215be767182b3e2f71742a5d273d7d431fcf",
+      "created_at": "2026-12-21T01:00:42Z",
+      "expires_at": "2027-12-21T01:00:42Z",
+      "id": "memory_d2043337d15c4425",
+      "metadata": {},
+      "source": "task:task_40f509c1b733403f",
+      "updated_at": "2026-12-21T01:00:42Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9954,7 +9967,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1336,
+  "revision": 1337,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16530,5 +16543,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T01:00:40Z"
+  "updated_at": "2026-12-21T01:00:43Z"
 }
