@@ -374,12 +374,12 @@
       "version": 17
     },
     "task_40f509c1b733403f": {
-      "created_at": "2026-12-21T00:53:31Z",
+      "created_at": "2026-12-21T00:58:42Z",
       "data": {
-        "description": "Machine requests from repository_dispatch, workflow_dispatch, issues, and CLI are persisted with unbounded description and title text. Large external payloads can bloat the durable state snapshot and exceed GitHub Contents API or state limits. Enforce documented maximum lengths before creating tasks, truncating safely without breaking idempotency keys or existing deduplication.",
-        "expected_result": "Oversized requests are bounded before persistence, normal requests are unchanged, and tests cover dispatch, issue, and CLI request paths."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-1-continuous-50703550305"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_40f509c1b733403f",
       "version": 1
     },
@@ -9908,7 +9908,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1329,
+  "revision": 1330,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12119,27 +12119,43 @@
       "title": "Diagnose and mitigate external_directory task failures"
     },
     "task_40f509c1b733403f": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T00:58:42Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-1-continuous-50703550305"
+        },
+        "stage": "claimed",
+        "task_id": "task_40f509c1b733403f",
+        "version": 1
+      },
       "created_at": "2026-12-21T00:53:31Z",
       "description": "Machine requests from repository_dispatch, workflow_dispatch, issues, and CLI are persisted with unbounded description and title text. Large external payloads can bloat the durable state snapshot and exceed GitHub Contents API or state limits. Enforce documented maximum lengths before creating tasks, truncating safely without breaking idempotency keys or existing deduplication.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-1-continuous-50703550305",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T00:58:41Z"
+        }
+      ],
       "expected_result": "Oversized requests are bounded before persistence, normal requests are unchanged, and tests cover dispatch, issue, and CLI request paths.",
       "goal_id": "goal-improvement",
       "id": "task_40f509c1b733403f",
       "idempotency_key": "plan:2bb07fd8a62ab99b9d6817da",
       "last_error": null,
-      "last_updated": "2026-12-21T00:53:31Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T00:58:41Z",
+      "lock_expires_at": "2026-12-21T01:13:41Z",
+      "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "inbox",
         "validation",
@@ -16455,5 +16471,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:58:39Z"
+  "updated_at": "2026-12-21T00:58:42Z"
 }
