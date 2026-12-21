@@ -7386,6 +7386,19 @@
       "source": "task:task_1eca3af129314baf",
       "updated_at": "2026-12-21T23:13:39Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The repository had no existing webhook adapter tests; tests/test_core.py only exercised file/console notification delivery.",
+      "content_hash": "79ba4aa079d434ec37fdfa36c4e23f16c1392f27e6752dbc826a8222f9e006e9",
+      "created_at": "2026-12-21T23:13:42Z",
+      "expires_at": "2027-12-21T23:13:42Z",
+      "id": "memory_c1b7611f8d8146e3",
+      "metadata": {},
+      "source": "task:task_1eca3af129314baf",
+      "updated_at": "2026-12-21T23:13:42Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11486,7 +11499,7 @@
       ]
     }
   ],
-  "revision": 1514,
+  "revision": 1515,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19040,5 +19053,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:13:40Z"
+  "updated_at": "2026-12-21T23:13:43Z"
 }
