@@ -180,12 +180,12 @@
       "version": 43
     },
     "task_1eca3af129314baf": {
-      "created_at": "2026-12-21T23:04:19Z",
+      "created_at": "2026-12-21T23:11:51Z",
       "data": {
-        "description": "WebhookNotificationAdapter only checks that the configured URL has an http/https scheme and a hostname, so loopback, private, link-local, or reserved IP targets and redirects to internal hosts are accepted when webhooks are enabled. Add host validation that rejects non-global addresses (including IPv4-mapped IPv6 and blocked hostnames), use an injectable resolver for testability, and prevent automatic redirects to untrusted targets or revalidate redirect destinations. Preserve existing behavior when webhooks are disabled and add unit tests for allowed public URLs, private IPs, localhost, and redirect handling.",
-        "expected_result": "Webhook delivery rejects loopback/private/link-local targets and unsafe redirects while retaining valid public webhook delivery; new tests and full pytest suite pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-4-continuous-50920525743"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_1eca3af129314baf",
       "version": 1
     },
@@ -11428,7 +11428,7 @@
       ]
     }
   ],
-  "revision": 1506,
+  "revision": 1507,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13002,27 +13002,43 @@
       "title": "Validate task status updates before durable persistence"
     },
     "task_1eca3af129314baf": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T23:11:51Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-4-continuous-50920525743"
+        },
+        "stage": "claimed",
+        "task_id": "task_1eca3af129314baf",
+        "version": 1
+      },
       "created_at": "2026-12-21T23:04:19Z",
       "description": "WebhookNotificationAdapter only checks that the configured URL has an http/https scheme and a hostname, so loopback, private, link-local, or reserved IP targets and redirects to internal hosts are accepted when webhooks are enabled. Add host validation that rejects non-global addresses (including IPv4-mapped IPv6 and blocked hostnames), use an injectable resolver for testability, and prevent automatic redirects to untrusted targets or revalidate redirect destinations. Preserve existing behavior when webhooks are disabled and add unit tests for allowed public URLs, private IPs, localhost, and redirect handling.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-4-continuous-50920525743",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T23:11:50Z"
+        }
+      ],
       "expected_result": "Webhook delivery rejects loopback/private/link-local targets and unsafe redirects while retaining valid public webhook delivery; new tests and full pytest suite pass.",
       "goal_id": "goal-improvement",
       "id": "task_1eca3af129314baf",
       "idempotency_key": "plan:b8984a450e5199ca32fa175f",
       "last_error": null,
-      "last_updated": "2026-12-21T23:04:19Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T23:11:50Z",
+      "lock_expires_at": "2026-12-21T23:26:50Z",
+      "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 76,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "notifications",
@@ -18954,5 +18970,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:11:48Z"
+  "updated_at": "2026-12-21T23:11:51Z"
 }
