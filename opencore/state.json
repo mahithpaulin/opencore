@@ -833,12 +833,19 @@
       "version": 50
     },
     "task_980b7f7849714f98": {
-      "created_at": "2026-12-21T06:53:52Z",
+      "created_at": "2026-12-21T06:55:00Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-2-continuous-50744190411"
+        "created_at": "2026-12-21T06:54:50Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-21-2-continuous-50744190411",
+          "verification": "38 passed"
+        },
+        "stage": "completed",
+        "task_id": "task_980b7f7849714f98",
+        "version": 78
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_980b7f7849714f98",
       "version": 77
     },
@@ -10410,7 +10417,7 @@
       ]
     }
   ],
-  "revision": 1390,
+  "revision": 1391,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14571,12 +14578,19 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T06:53:52Z",
+        "created_at": "2026-12-21T06:55:00Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-2-continuous-50744190411"
+          "created_at": "2026-12-21T06:54:50Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-21-2-continuous-50744190411",
+            "verification": "38 passed"
+          },
+          "stage": "completed",
+          "task_id": "task_980b7f7849714f98",
+          "version": 78
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_980b7f7849714f98",
         "version": 77
       },
@@ -14595,7 +14609,7 @@
       "id": "task_980b7f7849714f98",
       "idempotency_key": "plan:78d1afcc1ff5ee5604d0f71f",
       "last_error": null,
-      "last_updated": "2026-12-21T06:53:52Z",
+      "last_updated": "2026-12-21T06:55:00Z",
       "lock_expires_at": "2026-12-21T07:08:48Z",
       "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
       "max_attempts": 3,
@@ -17294,5 +17308,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:53:52Z"
+  "updated_at": "2026-12-21T06:55:00Z"
 }
