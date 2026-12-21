@@ -8272,6 +8272,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 3 had errors"
+    },
+    {
+      "body": "Fixed SupabaseStateStore create/PATCH conflict handling so 2xx creates return immediately, only 409/conflict triggers retries, and empty/no-match PATCH responses or 204 are treated as retryable version conflicts. Each retry re-reads state before mutation. Added focused fake-opener unit tests.",
+      "created_at": "2026-12-21T23:05:33Z",
+      "delivered_to": [],
+      "id": "notification_26690290675b47c2",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Fix Supabase state creation and optimistic-conflict retry handling"
     }
   ],
   "reports": [
@@ -11209,7 +11218,7 @@
       ]
     }
   ],
-  "revision": 1478,
+  "revision": 1479,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18642,5 +18651,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:05:30Z"
+  "updated_at": "2026-12-21T23:05:34Z"
 }
