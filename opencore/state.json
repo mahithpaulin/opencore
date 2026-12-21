@@ -7651,6 +7651,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Recover LocalStateStore from backup when the primary file is missing"
+    },
+    {
+      "body": "Bounded and validated task-result payloads in ShiftEngine._save_result so malformed model output fails only the affected task, oversized list/string/checkpoint data is capped before persistence, and the remaining shift continues.",
+      "created_at": "2026-12-21T06:49:50Z",
+      "delivered_to": [],
+      "id": "notification_6bbdce3edbd14731",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Validate and bound task-result payloads before persisting them"
     }
   ],
   "reports": [
@@ -10346,7 +10355,7 @@
       ]
     }
   ],
-  "revision": 1379,
+  "revision": 1380,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17185,5 +17194,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:49:45Z"
+  "updated_at": "2026-12-21T06:49:51Z"
 }
