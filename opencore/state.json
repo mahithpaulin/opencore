@@ -6875,6 +6875,19 @@
       "source": "task:task_7c4b6dbb72324da0",
       "updated_at": "2026-12-21T16:23:24Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "AgentState had no durable delivery-marker field, and engine notification history was unbounded.",
+      "content_hash": "cdf3f74851186bbb87d75db845cd683db58624ac4b06ccb3372adbc8dcfbf10a",
+      "created_at": "2026-12-21T16:23:27Z",
+      "expires_at": "2027-12-21T16:23:27Z",
+      "id": "memory_cb8775e3702c4039",
+      "metadata": {},
+      "source": "task:task_7c4b6dbb72324da0",
+      "updated_at": "2026-12-21T16:23:27Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10781,7 +10794,7 @@
       ]
     }
   ],
-  "revision": 1433,
+  "revision": 1434,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17940,5 +17953,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:23:25Z"
+  "updated_at": "2026-12-21T16:23:28Z"
 }
