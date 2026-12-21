@@ -449,12 +449,19 @@
       "version": 37
     },
     "task_4cf9942b6eaa4c00": {
-      "created_at": "2026-12-21T16:15:45Z",
+      "created_at": "2026-12-21T16:17:50Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+        "files_changed": [
+          "agent/tasks/service.py",
+          "agent/cli.py",
+          "tests/test_approvals.py",
+          "README.md"
+        ],
+        "stage": "completed",
+        "task_id": "task_4cf9942b6eaa4c00",
+        "tests_passed": 30
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_4cf9942b6eaa4c00",
       "version": 79
     },
@@ -10643,7 +10650,7 @@
       ]
     }
   ],
-  "revision": 1413,
+  "revision": 1414,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13224,12 +13231,19 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T16:15:45Z",
+        "created_at": "2026-12-21T16:17:50Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+          "files_changed": [
+            "agent/tasks/service.py",
+            "agent/cli.py",
+            "tests/test_approvals.py",
+            "README.md"
+          ],
+          "stage": "completed",
+          "task_id": "task_4cf9942b6eaa4c00",
+          "tests_passed": 30
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_4cf9942b6eaa4c00",
         "version": 79
       },
@@ -13248,7 +13262,7 @@
       "id": "task_4cf9942b6eaa4c00",
       "idempotency_key": "plan:03d80ad4fa493c8936f5534e",
       "last_error": null,
-      "last_updated": "2026-12-21T16:15:45Z",
+      "last_updated": "2026-12-21T16:17:50Z",
       "lock_expires_at": "2026-12-21T16:30:42Z",
       "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
@@ -17736,5 +17750,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:15:45Z"
+  "updated_at": "2026-12-21T16:17:50Z"
 }
