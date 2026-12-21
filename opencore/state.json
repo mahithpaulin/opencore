@@ -7544,6 +7544,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Bound machine-request payload sizes before persisting tasks"
+    },
+    {
+      "body": "Validated GoalService.update, MemoryService.update, and TaskService.update_status/split before mutating durable state, and added regression tests confirming invalid updates raise while state remains reloadable and valid updates still work.",
+      "created_at": "2026-12-21T06:45:20Z",
+      "delivered_to": [],
+      "id": "notification_445ba60ce8934d8e",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Validate mutable domain fields before persisting durable state"
     }
   ],
   "reports": [
@@ -10239,7 +10248,7 @@
       ]
     }
   ],
-  "revision": 1363,
+  "revision": 1364,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17023,5 +17032,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:45:14Z"
+  "updated_at": "2026-12-21T06:45:21Z"
 }
