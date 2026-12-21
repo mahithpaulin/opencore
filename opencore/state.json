@@ -6503,6 +6503,19 @@
       "source": "task:task_e2e06a64a95e4f07",
       "updated_at": "2026-12-21T06:45:10Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "All mutations now validate inputs inside the store mutate callback before any field is changed, preserving loadability across fresh runners.",
+      "content_hash": "0bb3c9a47f9687d02b33a30548d92a2f917fc183fd5a58fab40db91d88e9fbe7",
+      "created_at": "2026-12-21T06:45:13Z",
+      "expires_at": "2027-12-21T06:45:13Z",
+      "id": "memory_8785f72deea74d4c",
+      "metadata": {},
+      "source": "task:task_e2e06a64a95e4f07",
+      "updated_at": "2026-12-21T06:45:13Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10226,7 +10239,7 @@
       ]
     }
   ],
-  "revision": 1362,
+  "revision": 1363,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17010,5 +17023,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:45:11Z"
+  "updated_at": "2026-12-21T06:45:14Z"
 }
