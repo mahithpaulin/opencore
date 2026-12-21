@@ -9974,9 +9974,130 @@
       "started_at": "2026-12-20T21:51:20Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-21T01:00:52Z",
+      "errors": [],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 14,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14029,
+          "output": 157,
+          "reasoning": 152
+        },
+        "task:task_2021c0b1820c47cb": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5852,
+          "output": 94,
+          "reasoning": 16
+        },
+        "task:task_40f509c1b733403f": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5835,
+          "output": 80,
+          "reasoning": 16
+        },
+        "task:task_5f3300db1ab44e46": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5800,
+          "output": 95,
+          "reasoning": 10
+        },
+        "task:task_a7160eabf6144cea": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5797,
+          "output": 76,
+          "reasoning": 19
+        },
+        "task:task_e5685a18b318450f": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5814,
+          "output": 80,
+          "reasoning": 18
+        }
+      },
+      "next_shift_plan": [
+        "Fix LocalStateStore corrupt-primary backup preservation and run targeted plus full pytest.",
+        "Harden planner proposal parsing so malformed model output cannot abort a shift.",
+        "Fail closed on missing issue author association and bound machine-request payload sizes.",
+        "Cap durable notification retention and verify state snapshots stay bounded across repeated appends.",
+        "Review any failures, record verified evidence in checkpoints and the shift report, and preserve resumable status."
+      ],
+      "path": "reports/shift-2026-12-21-1-continuous-50703550305.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-21-1-continuous-50703550305",
+      "started_at": "2026-12-21T00:51:23Z",
+      "tasks_attempted": [
+        "task_2021c0b1820c47cb",
+        "task_40f509c1b733403f",
+        "task_5f3300db1ab44e46",
+        "task_a7160eabf6144cea",
+        "task_e5685a18b318450f"
+      ],
+      "tasks_completed": [
+        "task_2021c0b1820c47cb",
+        "task_40f509c1b733403f",
+        "task_5f3300db1ab44e46",
+        "task_a7160eabf6144cea",
+        "task_e5685a18b318450f"
+      ]
     }
   ],
-  "revision": 1339,
+  "revision": 1340,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -10809,16 +10930,34 @@
     },
     "shift-2026-12-21-1-continuous-50703550305": {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": null,
+      "completed_tasks": [
+        "task_2021c0b1820c47cb",
+        "task_40f509c1b733403f",
+        "task_5f3300db1ab44e46",
+        "task_a7160eabf6144cea",
+        "task_e5685a18b318450f"
+      ],
+      "ended_at": "2026-12-21T01:00:52Z",
       "errors": [],
       "expected_shift": 1,
       "id": "shift-2026-12-21-1-continuous-50703550305",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Fix LocalStateStore corrupt-primary backup preservation and run targeted plus full pytest.",
+        "Harden planner proposal parsing so malformed model output cannot abort a shift.",
+        "Fail closed on missing issue author association and bound machine-request payload sizes.",
+        "Cap durable notification retention and verify state snapshots stay bounded across repeated appends.",
+        "Review any failures, record verified evidence in checkpoints and the shift report, and preserve resumable status."
+      ],
+      "planned_tasks": [
+        "task_2021c0b1820c47cb",
+        "task_40f509c1b733403f",
+        "task_5f3300db1ab44e46",
+        "task_a7160eabf6144cea",
+        "task_e5685a18b318450f"
+      ],
       "report_path": null,
       "started_at": "2026-12-21T00:51:23Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -16552,5 +16691,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T01:00:50Z"
+  "updated_at": "2026-12-21T01:00:53Z"
 }
