@@ -6335,6 +6335,19 @@
       "source": "task:task_40f509c1b733403f",
       "updated_at": "2026-12-21T01:00:33Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "agent/cli.py constructed CLI IncomingRequest objects with unbounded text.",
+      "content_hash": "0b3d51ed276de8ea095cd908842d8422529895c2955dcd6658a729dbdcb6481e",
+      "created_at": "2026-12-21T01:00:36Z",
+      "expires_at": "2027-12-21T01:00:36Z",
+      "id": "memory_e54ae4e17dba44a4",
+      "metadata": {},
+      "source": "task:task_40f509c1b733403f",
+      "updated_at": "2026-12-21T01:00:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9928,7 +9941,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1334,
+  "revision": 1335,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16504,5 +16517,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T01:00:34Z"
+  "updated_at": "2026-12-21T01:00:37Z"
 }
