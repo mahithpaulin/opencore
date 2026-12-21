@@ -6962,6 +6962,28 @@
       "source": "task:task_a5a8e360dcfa43f6",
       "updated_at": "2026-12-21T16:25:03Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "assumption",
+      "content": "Routed ResearchService note persistence through MemoryService so research notes are stored as knowledge records with knowledge retention expiry, deduplicated by content/source via MemoryRecord.content_hash, metadata-merged on repeats, and prunable through the state store while preserving the ResearchNote contract. Added focused tests for deduplication, retention expiry/pruning, and durable reload.",
+      "content_hash": "80ebfddfef3731d432dc980a23f5c86bb413b990b277a38ce046bae592af933b",
+      "created_at": "2026-12-21T16:25:05Z",
+      "expires_at": null,
+      "id": "research_9e389a191aa0474b",
+      "metadata": {
+        "hypotheses": [],
+        "note_metadata": {
+          "hypotheses": [],
+          "sources": [],
+          "task_id": "task_a5a8e360dcfa43f6"
+        },
+        "sources": [],
+        "topic": "Apply research memory retention and deduplication through MemoryService"
+      },
+      "source": "research",
+      "updated_at": "2026-12-21T16:25:05Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10877,7 +10899,7 @@
       ]
     }
   ],
-  "revision": 1444,
+  "revision": 1445,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18067,5 +18089,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:25:03Z"
+  "updated_at": "2026-12-21T16:25:06Z"
 }
