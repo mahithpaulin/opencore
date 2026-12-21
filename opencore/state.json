@@ -6348,6 +6348,19 @@
       "source": "task:task_40f509c1b733403f",
       "updated_at": "2026-12-21T01:00:36Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Idempotency keys are derived independently from explicit request identifiers or fallback tokens, so truncating title/text does not alter deduplication.",
+      "content_hash": "9e4a92d37f1620b3633d0d1c9d717fc9592cc172f9e8ea5560646f8b63be0de3",
+      "created_at": "2026-12-21T01:00:39Z",
+      "expires_at": "2027-12-21T01:00:39Z",
+      "id": "memory_a0d62339189d4976",
+      "metadata": {},
+      "source": "task:task_40f509c1b733403f",
+      "updated_at": "2026-12-21T01:00:39Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9941,7 +9954,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1335,
+  "revision": 1336,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16517,5 +16530,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T01:00:37Z"
+  "updated_at": "2026-12-21T01:00:40Z"
 }
