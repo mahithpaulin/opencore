@@ -1278,14 +1278,14 @@
       "version": 43
     },
     "task_c786984606ce4b0c": {
-      "created_at": "2026-12-21T16:25:12Z",
+      "created_at": "2026-12-21T16:25:15Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-3-continuous-50843220349"
+        "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_c786984606ce4b0c",
-      "version": 1
+      "version": 79
     },
     "task_c7dc893aa274486a": {
       "created_at": "2026-12-20T08:20:40Z",
@@ -10908,7 +10908,7 @@
       ]
     }
   ],
-  "revision": 1447,
+  "revision": 1448,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16614,14 +16614,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T16:25:12Z",
+        "created_at": "2026-12-21T16:25:15Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-3-continuous-50843220349"
+          "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_c786984606ce4b0c",
-        "version": 1
+        "version": 79
       },
       "created_at": "2026-12-21T16:15:40Z",
       "description": "GitHubService makes a single subprocess call per API request and immediately aborts repository observations or pull-request preparation on rate limits and transient failures. Add configurable bounded retries with exponential backoff for transient GitHub errors and rate-limit responses while not retrying deterministic authentication or not-found failures. Make sleeping injectable for tests and keep final errors clearly typed. Cover retry recovery, exhaustion, and non-retryable failures with tests.",
@@ -16638,7 +16638,7 @@
       "id": "task_c786984606ce4b0c",
       "idempotency_key": "plan:45fb914664290881e7497a8e",
       "last_error": null,
-      "last_updated": "2026-12-21T16:25:12Z",
+      "last_updated": "2026-12-21T16:25:15Z",
       "lock_expires_at": "2026-12-21T16:40:12Z",
       "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
@@ -18114,5 +18114,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:25:12Z"
+  "updated_at": "2026-12-21T16:25:15Z"
 }
