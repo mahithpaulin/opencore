@@ -11278,7 +11278,7 @@
       ]
     }
   ],
-  "revision": 1490,
+  "revision": 1491,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18679,6 +18679,12 @@
           "owner": "shift-2026-12-21-4-continuous-50920525743",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T23:08:21Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added agent_id identity validation to LocalStateStore, GitStateStore, and SupabaseStateStore so a snapshot belonging to another agent raises a corruption/state error before any mutator runs or write occurs. Introduced StateIdentityMismatch (a CorruptStateError subclass); local store no longer masks an identity mismatch by falling back to a stale .bak file. Added focused tests for all three backends confirming fail-closed behavior and no writes; full pytest suite passes (40 tests).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T23:09:35Z"
         }
       ],
       "expected_result": "All state backends reject mismatched agent_id snapshots before mutation, and tests verify no write occurs; full pytest suite passes.",
@@ -18686,16 +18692,16 @@
       "id": "task_fef06197e4fc4818",
       "idempotency_key": "plan:93120e51ec8b89e72125fadd",
       "last_error": null,
-      "last_updated": "2026-12-21T23:09:31Z",
-      "lock_expires_at": "2026-12-21T23:23:21Z",
-      "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
+      "last_updated": "2026-12-21T23:09:35Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added agent_id identity validation to LocalStateStore, GitStateStore, and SupabaseStateStore so a snapshot belonging to another agent raises a corruption/state error before any mutator runs or write occurs. Introduced StateIdentityMismatch (a CorruptStateError subclass); local store no longer masks an identity mismatch by falling back to a stale .bak file. Added focused tests for all three backends confirming fail-closed behavior and no writes; full pytest suite passes (40 tests).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "durable-state",
         "identity",
@@ -18761,5 +18767,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:09:31Z"
+  "updated_at": "2026-12-21T23:09:35Z"
 }
