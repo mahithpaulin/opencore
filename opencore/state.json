@@ -814,6 +814,16 @@
       "task_id": "task_9685752954dc4198",
       "version": 50
     },
+    "task_980b7f7849714f98": {
+      "created_at": "2026-12-21T06:39:51Z",
+      "data": {
+        "description": "MemoryService.remember_once returns the first record matching metadata.key forever, so updated prompts or operating instructions seeded under the same key are never reflected in durable memory. Update the existing keyed record content, confidence, source, merged metadata, expiry, and version when a newer observation is provided while keeping one record per key; add tests for changed content and idempotent repeats.",
+        "expected_result": "Keyed memory updates on changed content without duplicates, and regression tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_980b7f7849714f98",
+      "version": 1
+    },
     "task_9815bc6472ee42f9": {
       "created_at": "2026-12-17T03:14:12Z",
       "data": {
@@ -10158,7 +10168,7 @@
       ]
     }
   ],
-  "revision": 1353,
+  "revision": 1354,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14231,6 +14241,35 @@
       ],
       "title": "Bound durable notification, execution-history, and report growth"
     },
+    "task_980b7f7849714f98": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T06:39:51Z",
+      "description": "MemoryService.remember_once returns the first record matching metadata.key forever, so updated prompts or operating instructions seeded under the same key are never reflected in durable memory. Update the existing keyed record content, confidence, source, merged metadata, expiry, and version when a newer observation is provided while keeping one record per key; add tests for changed content and idempotent repeats.",
+      "execution_history": [],
+      "expected_result": "Keyed memory updates on changed content without duplicates, and regression tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_980b7f7849714f98",
+      "idempotency_key": "plan:78d1afcc1ff5ee5604d0f71f",
+      "last_error": null,
+      "last_updated": "2026-12-21T06:39:51Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 84,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "memory",
+        "durability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Refresh keyed memory records when remembered content changes"
+    },
     "task_9815bc6472ee42f9": {
       "attempts": 2,
       "branch": null,
@@ -16885,5 +16924,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:39:46Z"
+  "updated_at": "2026-12-21T06:39:51Z"
 }
