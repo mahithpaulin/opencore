@@ -7992,6 +7992,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Restrict prepared pull requests to changes owned by the current task"
+    },
+    {
+      "body": "Persisted notification deduplication markers in durable state and a bounded file-side marker fallback, so duplicate important notifications are suppressed across fresh engine/store instances within the configured window while preserving stdout/file delivery and bounding notification history.",
+      "created_at": "2026-12-21T16:23:34Z",
+      "delivered_to": [],
+      "id": "notification_b3bda9c5edf247d6",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Persist notification deduplication across fresh runners"
     }
   ],
   "reports": [
@@ -10807,7 +10816,7 @@
       ]
     }
   ],
-  "revision": 1435,
+  "revision": 1436,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17966,5 +17975,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:23:30Z"
+  "updated_at": "2026-12-21T16:23:34Z"
 }
