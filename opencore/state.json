@@ -6464,6 +6464,19 @@
       "source": "task:task_e2e06a64a95e4f07",
       "updated_at": "2026-12-21T06:44:59Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "MemoryService.update previously assigned content/confidence/source/metadata directly to MemoryRecord, bypassing validation and allowing empty content or unknown confidence values.",
+      "content_hash": "b3025c4b28e94f533dad2eefc150200802d54583bd72920a00e6491b6263fc4c",
+      "created_at": "2026-12-21T06:45:03Z",
+      "expires_at": "2027-12-21T06:45:03Z",
+      "id": "memory_570ab849445f4e71",
+      "metadata": {},
+      "source": "task:task_e2e06a64a95e4f07",
+      "updated_at": "2026-12-21T06:45:03Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10187,7 +10200,7 @@
       ]
     }
   ],
-  "revision": 1359,
+  "revision": 1360,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16971,5 +16984,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:45:01Z"
+  "updated_at": "2026-12-21T06:45:04Z"
 }
