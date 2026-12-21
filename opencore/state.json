@@ -7393,6 +7393,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Bound durable notification history retention"
+    },
+    {
+      "body": "Bounded machine-request titles to 200 characters and request text/descriptions to 6,000 characters before task persistence across repository_dispatch, workflow_dispatch, issue, and CLI paths. Idempotency keys and deduplication remain based on the original request key, normal requests are unchanged, and the limits are documented in README.md.",
+      "created_at": "2026-12-21T01:00:47Z",
+      "delivered_to": [],
+      "id": "notification_ef8401afc3eb4e04",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound machine-request payload sizes before persisting tasks"
     }
   ],
   "reports": [
@@ -9967,7 +9976,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1337,
+  "revision": 1338,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16543,5 +16552,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T01:00:43Z"
+  "updated_at": "2026-12-21T01:00:48Z"
 }
