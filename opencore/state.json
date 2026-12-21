@@ -179,6 +179,16 @@
       "task_id": "task_1e811573a7034708",
       "version": 43
     },
+    "task_1eca3af129314baf": {
+      "created_at": "2026-12-21T23:04:19Z",
+      "data": {
+        "description": "WebhookNotificationAdapter only checks that the configured URL has an http/https scheme and a hostname, so loopback, private, link-local, or reserved IP targets and redirects to internal hosts are accepted when webhooks are enabled. Add host validation that rejects non-global addresses (including IPv4-mapped IPv6 and blocked hostnames), use an injectable resolver for testability, and prevent automatic redirects to untrusted targets or revalidate redirect destinations. Preserve existing behavior when webhooks are disabled and add unit tests for allowed public URLs, private IPs, localhost, and redirect handling.",
+        "expected_result": "Webhook delivery rejects loopback/private/link-local targets and unsafe redirects while retaining valid public webhook delivery; new tests and full pytest suite pass."
+      },
+      "stage": "created",
+      "task_id": "task_1eca3af129314baf",
+      "version": 1
+    },
     "task_2021c0b1820c47cb": {
       "created_at": "2026-12-21T00:54:17Z",
       "data": {
@@ -11154,7 +11164,7 @@
       ]
     }
   ],
-  "revision": 1470,
+  "revision": 1471,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12726,6 +12736,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Validate task status updates before durable persistence"
+    },
+    "task_1eca3af129314baf": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T23:04:19Z",
+      "description": "WebhookNotificationAdapter only checks that the configured URL has an http/https scheme and a hostname, so loopback, private, link-local, or reserved IP targets and redirects to internal hosts are accepted when webhooks are enabled. Add host validation that rejects non-global addresses (including IPv4-mapped IPv6 and blocked hostnames), use an injectable resolver for testability, and prevent automatic redirects to untrusted targets or revalidate redirect destinations. Preserve existing behavior when webhooks are disabled and add unit tests for allowed public URLs, private IPs, localhost, and redirect handling.",
+      "execution_history": [],
+      "expected_result": "Webhook delivery rejects loopback/private/link-local targets and unsafe redirects while retaining valid public webhook delivery; new tests and full pytest suite pass.",
+      "goal_id": "goal-improvement",
+      "id": "task_1eca3af129314baf",
+      "idempotency_key": "plan:b8984a450e5199ca32fa175f",
+      "last_error": null,
+      "last_updated": "2026-12-21T23:04:19Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 76,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "security",
+        "notifications",
+        "ssrf",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Harden webhook notifications against private-network SSRF and unsafe redirects"
     },
     "task_2021c0b1820c47cb": {
       "attempts": 1,
@@ -18528,5 +18569,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:04:16Z"
+  "updated_at": "2026-12-21T23:04:19Z"
 }
