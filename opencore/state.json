@@ -410,6 +410,16 @@
       "task_id": "task_40f509c1b733403f",
       "version": 75
     },
+    "task_4695502bcbd84ddc": {
+      "created_at": "2026-12-21T06:39:46Z",
+      "data": {
+        "description": "Tasks created by the inbox have no repo: tag, so ShiftEngine._verify finds no configured repository and returns success without running configured verification; an explicit unknown repo: tag does the same. Add the configured default or current authorized repository tag when enqueuing machine requests from CLI, issue polling, and watch paths, and make verification fail closed when a task names an unknown repository. Preserve behavior for repository-independent tasks and add tests for enqueue and verification.",
+        "expected_result": "Machine-request tasks run their configured verification command, unknown repo tags fail verification, and tests cover both paths."
+      },
+      "stage": "created",
+      "task_id": "task_4695502bcbd84ddc",
+      "version": 1
+    },
     "task_48326457038541bd": {
       "created_at": "2026-12-18T02:49:06Z",
       "data": {
@@ -10148,7 +10158,7 @@
       ]
     }
   ],
-  "revision": 1352,
+  "revision": 1353,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12507,6 +12517,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Bound machine-request payload sizes before persisting tasks"
+    },
+    "task_4695502bcbd84ddc": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T06:39:46Z",
+      "description": "Tasks created by the inbox have no repo: tag, so ShiftEngine._verify finds no configured repository and returns success without running configured verification; an explicit unknown repo: tag does the same. Add the configured default or current authorized repository tag when enqueuing machine requests from CLI, issue polling, and watch paths, and make verification fail closed when a task names an unknown repository. Preserve behavior for repository-independent tasks and add tests for enqueue and verification.",
+      "execution_history": [],
+      "expected_result": "Machine-request tasks run their configured verification command, unknown repo tags fail verification, and tests cover both paths.",
+      "goal_id": "goal-operational",
+      "id": "task_4695502bcbd84ddc",
+      "idempotency_key": "plan:6998e36c707852955bffcbd2",
+      "last_error": null,
+      "last_updated": "2026-12-21T06:39:46Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "verification",
+        "inbox",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Attach configured repository verification to machine-request tasks"
     },
     "task_48326457038541bd": {
       "attempts": 3,
@@ -16845,5 +16885,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:39:42Z"
+  "updated_at": "2026-12-21T06:39:46Z"
 }
