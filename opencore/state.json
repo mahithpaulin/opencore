@@ -11170,7 +11170,7 @@
       ]
     }
   ],
-  "revision": 1474,
+  "revision": 1475,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15276,6 +15276,12 @@
           "owner": "shift-2026-12-21-4-continuous-50920525743",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T23:04:20Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Fixed SupabaseStateStore create/PATCH conflict handling so 2xx creates return immediately, only 409/conflict triggers retries, and empty/no-match PATCH responses or 204 are treated as retryable version conflicts. Each retry re-reads state before mutation. Added focused fake-opener unit tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T23:05:22Z"
         }
       ],
       "expected_result": "SupabaseStateStore creates rows once, retries optimistic conflicts without duplicate mutations, and fails closed only on non-conflict errors; new unit tests and the full pytest suite pass.",
@@ -15283,16 +15289,16 @@
       "id": "task_82c9dc70a9bc46b1",
       "idempotency_key": "plan:85ca4db102263842bf9b091d",
       "last_error": null,
-      "last_updated": "2026-12-21T23:05:19Z",
-      "lock_expires_at": "2026-12-21T23:19:20Z",
-      "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
+      "last_updated": "2026-12-21T23:05:22Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 94,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Fixed SupabaseStateStore create/PATCH conflict handling so 2xx creates return immediately, only 409/conflict triggers retries, and empty/no-match PATCH responses or 204 are treated as retryable version conflicts. Each retry re-reads state before mutation. Added focused fake-opener unit tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "durable-state",
         "supabase",
@@ -18597,5 +18603,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:05:19Z"
+  "updated_at": "2026-12-21T23:05:22Z"
 }
