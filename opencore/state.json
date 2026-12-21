@@ -10174,7 +10174,7 @@
       ]
     }
   ],
-  "revision": 1357,
+  "revision": 1358,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16533,6 +16533,12 @@
           "owner": "shift-2026-12-21-2-continuous-50744190411",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T06:39:53Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Validated GoalService.update, MemoryService.update, and TaskService.update_status/split before mutating durable state, and added regression tests confirming invalid updates raise while state remains reloadable and valid updates still work.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T06:44:57Z"
         }
       ],
       "expected_result": "Invalid updates are rejected before durable writes, state remains reloadable, and all tests pass.",
@@ -16540,16 +16546,16 @@
       "id": "task_e2e06a64a95e4f07",
       "idempotency_key": "plan:07b2f30a86abbe56a0693e22",
       "last_error": null,
-      "last_updated": "2026-12-21T06:44:52Z",
-      "lock_expires_at": "2026-12-21T06:54:53Z",
-      "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
+      "last_updated": "2026-12-21T06:44:57Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 93,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Validated GoalService.update, MemoryService.update, and TaskService.update_status/split before mutating durable state, and added regression tests confirming invalid updates raise while state remains reloadable and valid updates still work.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "durable-state",
@@ -16952,5 +16958,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:44:52Z"
+  "updated_at": "2026-12-21T06:44:57Z"
 }
