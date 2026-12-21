@@ -10825,7 +10825,7 @@
       ]
     }
   ],
-  "revision": 1439,
+  "revision": 1440,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15654,6 +15654,12 @@
           "owner": "shift-2026-12-21-3-continuous-50843220349",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T16:23:37Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Routed ResearchService note persistence through MemoryService so research notes are stored as knowledge records with knowledge retention expiry, deduplicated by content/source via MemoryRecord.content_hash, metadata-merged on repeats, and prunable through the state store while preserving the ResearchNote contract. Added focused tests for deduplication, retention expiry/pruning, and durable reload.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T16:24:54Z"
         }
       ],
       "expected_result": "Research notes are deduplicated, receive knowledge retention expiry, can be pruned normally, and persist consistently through the state store; existing research behavior and tests pass.",
@@ -15661,16 +15667,16 @@
       "id": "task_a5a8e360dcfa43f6",
       "idempotency_key": "plan:b2b5b46f44d7df148f0a00ee",
       "last_error": null,
-      "last_updated": "2026-12-21T16:24:50Z",
-      "lock_expires_at": "2026-12-21T16:38:37Z",
-      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
+      "last_updated": "2026-12-21T16:24:54Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Routed ResearchService note persistence through MemoryService so research notes are stored as knowledge records with knowledge retention expiry, deduplicated by content/source via MemoryRecord.content_hash, metadata-merged on repeats, and prunable through the state store while preserving the ResearchNote contract. Added focused tests for deduplication, retention expiry/pruning, and durable reload.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "memory",
         "research",
@@ -18009,5 +18015,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:24:50Z"
+  "updated_at": "2026-12-21T16:24:54Z"
 }
