@@ -10450,9 +10450,129 @@
         "task_a7160eabf6144cea",
         "task_e5685a18b318450f"
       ]
+    },
+    {
+      "actual_shift": 2,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-21T06:55:25Z",
+      "errors": [],
+      "expected_shift": 2,
+      "github_changes": [],
+      "memory_updates": 16,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 13969,
+          "output": 105,
+          "reasoning": 127
+        },
+        "task:task_16de8870f4734288": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5771,
+          "output": 54,
+          "reasoning": 11
+        },
+        "task:task_2662677cc9c447ed": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5777,
+          "output": 103,
+          "reasoning": 20
+        },
+        "task:task_4695502bcbd84ddc": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1119,
+          "output": 100,
+          "reasoning": 13
+        },
+        "task:task_980b7f7849714f98": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1068,
+          "output": 81,
+          "reasoning": 17
+        },
+        "task:task_e2e06a64a95e4f07": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5785,
+          "output": 81,
+          "reasoning": 7
+        }
+      },
+      "next_shift_plan": [
+        "Execute the tasks in priority order with small bounded edits and checkpoint evidence after each.",
+        "Run targeted tests for each change plus python -m pytest -q before marking a task complete.",
+        "Preserve any pre-existing uncommitted workspace changes and record them before editing.",
+        "If state corruption or verification blocks a task, mark it with precise evidence and keep a focused follow-up rather than widening scope."
+      ],
+      "path": "reports/shift-2026-12-21-2-continuous-50744190411.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-21-2-continuous-50744190411",
+      "started_at": "2026-12-21T06:36:16Z",
+      "tasks_attempted": [
+        "task_16de8870f4734288",
+        "task_2662677cc9c447ed",
+        "task_4695502bcbd84ddc",
+        "task_980b7f7849714f98",
+        "task_e2e06a64a95e4f07"
+      ],
+      "tasks_completed": [
+        "task_16de8870f4734288",
+        "task_2662677cc9c447ed",
+        "task_4695502bcbd84ddc",
+        "task_980b7f7849714f98",
+        "task_e2e06a64a95e4f07"
+      ]
     }
   ],
-  "revision": 1396,
+  "revision": 1397,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11316,16 +11436,33 @@
     },
     "shift-2026-12-21-2-continuous-50744190411": {
       "actual_shift": 2,
-      "completed_tasks": [],
-      "ended_at": null,
+      "completed_tasks": [
+        "task_16de8870f4734288",
+        "task_2662677cc9c447ed",
+        "task_4695502bcbd84ddc",
+        "task_980b7f7849714f98",
+        "task_e2e06a64a95e4f07"
+      ],
+      "ended_at": "2026-12-21T06:55:25Z",
       "errors": [],
       "expected_shift": 2,
       "id": "shift-2026-12-21-2-continuous-50744190411",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Execute the tasks in priority order with small bounded edits and checkpoint evidence after each.",
+        "Run targeted tests for each change plus python -m pytest -q before marking a task complete.",
+        "Preserve any pre-existing uncommitted workspace changes and record them before editing.",
+        "If state corruption or verification blocks a task, mark it with precise evidence and keep a focused follow-up rather than widening scope."
+      ],
+      "planned_tasks": [
+        "task_16de8870f4734288",
+        "task_2662677cc9c447ed",
+        "task_4695502bcbd84ddc",
+        "task_980b7f7849714f98",
+        "task_e2e06a64a95e4f07"
+      ],
       "report_path": null,
       "started_at": "2026-12-21T06:36:16Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -17349,5 +17486,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:55:23Z"
+  "updated_at": "2026-12-21T06:55:28Z"
 }
