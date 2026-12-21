@@ -730,12 +730,12 @@
       "version": 54
     },
     "task_7c4b6dbb72324da0": {
-      "created_at": "2026-12-21T16:15:34Z",
+      "created_at": "2026-12-21T16:20:52Z",
       "data": {
-        "description": "NotificationService keeps deduplication timestamps only in memory, so a new runner can resend an important notification already delivered within the 24-hour window. Persist delivery markers or use durable notification history so duplicate keys are suppressed across fresh engine/store instances without unbounded history growth, while preserving existing file and stdout behavior. Add tests covering same-process and fresh-store deduplication.",
-        "expected_result": "Duplicate important notifications are suppressed across fresh runner instances for the configured window, delivery results remain accurate, notification state stays bounded, and tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-3-continuous-50843220349"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_7c4b6dbb72324da0",
       "version": 1
     },
@@ -10762,7 +10762,7 @@
       ]
     }
   ],
-  "revision": 1428,
+  "revision": 1429,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14508,27 +14508,43 @@
       "title": "Read durable GitHub state beyond the Contents API inline-size limit"
     },
     "task_7c4b6dbb72324da0": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T16:20:52Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-3-continuous-50843220349"
+        },
+        "stage": "claimed",
+        "task_id": "task_7c4b6dbb72324da0",
+        "version": 1
+      },
       "created_at": "2026-12-21T16:15:34Z",
       "description": "NotificationService keeps deduplication timestamps only in memory, so a new runner can resend an important notification already delivered within the 24-hour window. Persist delivery markers or use durable notification history so duplicate keys are suppressed across fresh engine/store instances without unbounded history growth, while preserving existing file and stdout behavior. Add tests covering same-process and fresh-store deduplication.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-3-continuous-50843220349",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T16:20:51Z"
+        }
+      ],
       "expected_result": "Duplicate important notifications are suppressed across fresh runner instances for the configured window, delivery results remain accurate, notification state stays bounded, and tests pass.",
       "goal_id": "goal-operational",
       "id": "task_7c4b6dbb72324da0",
       "idempotency_key": "plan:da93755e33c3d1e68c6fa29c",
       "last_error": null,
-      "last_updated": "2026-12-21T16:15:34Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T16:20:51Z",
+      "lock_expires_at": "2026-12-21T16:35:51Z",
+      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "notifications",
         "durability",
@@ -17893,5 +17909,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:20:50Z"
+  "updated_at": "2026-12-21T16:20:52Z"
 }
