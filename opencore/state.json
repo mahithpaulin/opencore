@@ -1093,14 +1093,14 @@
       "version": 33
     },
     "task_ac5607ac2daa45c8": {
-      "created_at": "2026-12-21T23:09:56Z",
+      "created_at": "2026-12-21T23:09:59Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-4-continuous-50920525743"
+        "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_ac5607ac2daa45c8",
-      "version": 1
+      "version": 81
     },
     "task_acfba4371d274a0f": {
       "created_at": "2026-12-16T15:54:04Z",
@@ -11352,7 +11352,7 @@
       ]
     }
   ],
-  "revision": 1498,
+  "revision": 1499,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16454,14 +16454,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T23:09:56Z",
+        "created_at": "2026-12-21T23:09:59Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-4-continuous-50920525743"
+          "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_ac5607ac2daa45c8",
-        "version": 1
+        "version": 81
       },
       "created_at": "2026-12-21T23:04:16Z",
       "description": "Continuous runners append unbounded shift_runs and every task transition appends unbounded execution_history entries, steadily enlarging the single JSON snapshot stored on GitHub/Supabase. Add explicit caps (keeping recent entries and all currently RUNNING/IN_PROGRESS records) when starting shifts and when appending task execution/status history, while preserving checkpoints for active tasks and terminal report references. Cover pruning behavior in unit tests.",
@@ -16478,7 +16478,7 @@
       "id": "task_ac5607ac2daa45c8",
       "idempotency_key": "plan:9ac2a8861772ce408505d238",
       "last_error": null,
-      "last_updated": "2026-12-21T23:09:55Z",
+      "last_updated": "2026-12-21T23:09:59Z",
       "lock_expires_at": "2026-12-21T23:24:55Z",
       "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
       "max_attempts": 3,
@@ -18857,5 +18857,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:09:56Z"
+  "updated_at": "2026-12-21T23:09:59Z"
 }
