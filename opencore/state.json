@@ -7276,6 +7276,19 @@
       "source": "task:task_fef06197e4fc4818",
       "updated_at": "2026-12-21T23:09:48Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Durable state stores shift_runs as a dict and task.execution_history as unbounded lists; engine and TaskService appended without caps.",
+      "content_hash": "22c8b012ed6f848137904aa77e4334362a46bc3b2408aa69a880dd2eec3c3613",
+      "created_at": "2026-12-21T23:11:36Z",
+      "expires_at": "2027-12-21T23:11:36Z",
+      "id": "memory_385529a7b4ae43ba",
+      "metadata": {},
+      "source": "task:task_ac5607ac2daa45c8",
+      "updated_at": "2026-12-21T23:11:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11367,7 +11380,7 @@
       ]
     }
   ],
-  "revision": 1501,
+  "revision": 1502,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18893,5 +18906,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:11:34Z"
+  "updated_at": "2026-12-21T23:11:37Z"
 }
