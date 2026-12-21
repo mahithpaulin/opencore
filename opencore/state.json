@@ -6579,6 +6579,19 @@
       "source": "task:task_2662677cc9c447ed",
       "updated_at": "2026-12-21T06:49:37Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Result lists are capped to 20 items with 2000-character items, summaries to 6000 characters, and checkpoints are sanitized to JSON-safe bounded values with an 8000-character serialized cap.",
+      "content_hash": "b333af705f5f4c75be146bc3273fbf5e6f6595a00e50376bf747d02ef954a809",
+      "created_at": "2026-12-21T06:49:40Z",
+      "expires_at": "2027-12-21T06:49:40Z",
+      "id": "memory_f4a6ef4cddbf4ea9",
+      "metadata": {},
+      "source": "task:task_2662677cc9c447ed",
+      "updated_at": "2026-12-21T06:49:40Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10320,7 +10333,7 @@
       ]
     }
   ],
-  "revision": 1377,
+  "revision": 1378,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17159,5 +17172,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:49:38Z"
+  "updated_at": "2026-12-21T06:49:41Z"
 }
