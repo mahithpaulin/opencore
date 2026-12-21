@@ -7360,6 +7360,19 @@
       "source": "task:task_1eca3af129314baf",
       "updated_at": "2026-12-21T23:13:34Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "IPv4-mapped IPv6 literals (::ffff:127.0.0.1) are not reliably rejected by is_global alone in all cases and should be unwrapped to their IPv4 form.",
+      "content_hash": "14fc2ca2284169c0245fe303b7bbe25fae1033b0eb0c58a7309a496e93f4cdfd",
+      "created_at": "2026-12-21T23:13:37Z",
+      "expires_at": "2027-12-21T23:13:37Z",
+      "id": "memory_108bd967f0a6472b",
+      "metadata": {},
+      "source": "task:task_1eca3af129314baf",
+      "updated_at": "2026-12-21T23:13:37Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11460,7 +11473,7 @@
       ]
     }
   ],
-  "revision": 1512,
+  "revision": 1513,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19014,5 +19027,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:13:35Z"
+  "updated_at": "2026-12-21T23:13:37Z"
 }
