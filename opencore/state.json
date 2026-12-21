@@ -6830,6 +6830,19 @@
       "source": "task:task_c9cd98e93cac47e1",
       "updated_at": "2026-12-21T16:20:40Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Baseline comparison must include working-tree and index fingerprints so task modifications to pre-existing dirty or staged files fail closed.",
+      "content_hash": "6d05b8d46b8d0b67deea66be9f4931d1f69bb0203bb9ac6c155c875bb61d5916",
+      "created_at": "2026-12-21T16:20:42Z",
+      "expires_at": "2027-12-21T16:20:42Z",
+      "id": "memory_a675ae60dddf4846",
+      "metadata": {},
+      "source": "task:task_c9cd98e93cac47e1",
+      "updated_at": "2026-12-21T16:20:42Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10727,7 +10740,7 @@
       ]
     }
   ],
-  "revision": 1425,
+  "revision": 1426,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17858,5 +17871,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:20:41Z"
+  "updated_at": "2026-12-21T16:20:43Z"
 }
