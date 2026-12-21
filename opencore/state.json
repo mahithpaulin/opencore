@@ -7132,6 +7132,19 @@
       "source": "task:task_82c9dc70a9bc46b1",
       "updated_at": "2026-12-21T23:05:26Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The retry loop already re-reads state at the start of each attempt, so returning immediately on create success is sufficient to avoid duplicate mutation of the same persisted state.",
+      "content_hash": "2bf5a94343819a4b320ff97f8d15586a444997dd3d5cebfcc4b69293ae737ee2",
+      "created_at": "2026-12-21T23:05:29Z",
+      "expires_at": "2027-12-21T23:05:29Z",
+      "id": "memory_89441b37c5b146a4",
+      "metadata": {},
+      "source": "task:task_82c9dc70a9bc46b1",
+      "updated_at": "2026-12-21T23:05:29Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11196,7 +11209,7 @@
       ]
     }
   ],
-  "revision": 1477,
+  "revision": 1478,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18629,5 +18642,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:05:27Z"
+  "updated_at": "2026-12-21T23:05:30Z"
 }
