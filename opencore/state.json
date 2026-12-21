@@ -880,6 +880,16 @@
       "task_id": "task_a558646dd88346dc",
       "version": 37
     },
+    "task_a7160eabf6144cea": {
+      "created_at": "2026-12-21T00:53:22Z",
+      "data": {
+        "description": "ShiftEngine._create_planned_tasks assumes planner proposals contain integer priorities and well-formed list fields. A non-numeric priority, string tags, or malformed next_shift_plan can raise and abort the entire shift after planning. Validate or skip malformed task entries and coerce bounded fields safely so one bad proposal does not fail the shift.",
+        "expected_result": "Malformed planner proposals are skipped or safely normalized without terminating the shift; valid proposals are still created and next_shift_plan is parsed defensively, verified by regression tests."
+      },
+      "stage": "created",
+      "task_id": "task_a7160eabf6144cea",
+      "version": 1
+    },
     "task_ab66897768264b10": {
       "created_at": "2026-12-17T20:26:18Z",
       "data": {
@@ -9684,7 +9694,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1295,
+  "revision": 1296,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13932,6 +13942,35 @@
       ],
       "title": "Fail closed when staged changes include unscannable files"
     },
+    "task_a7160eabf6144cea": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T00:53:22Z",
+      "description": "ShiftEngine._create_planned_tasks assumes planner proposals contain integer priorities and well-formed list fields. A non-numeric priority, string tags, or malformed next_shift_plan can raise and abort the entire shift after planning. Validate or skip malformed task entries and coerce bounded fields safely so one bad proposal does not fail the shift.",
+      "execution_history": [],
+      "expected_result": "Malformed planner proposals are skipped or safely normalized without terminating the shift; valid proposals are still created and next_shift_plan is parsed defensively, verified by regression tests.",
+      "goal_id": "goal-operational",
+      "id": "task_a7160eabf6144cea",
+      "idempotency_key": "plan:736116d9c3902d35cea244d5",
+      "last_error": null,
+      "last_updated": "2026-12-21T00:53:22Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 92,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "planner",
+        "robustness",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Ignore malformed planner proposals without aborting the shift"
+    },
     "task_ab66897768264b10": {
       "attempts": 1,
       "branch": null,
@@ -16008,5 +16047,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:53:19Z"
+  "updated_at": "2026-12-21T00:53:22Z"
 }
