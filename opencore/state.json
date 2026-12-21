@@ -1015,12 +1015,12 @@
       "version": 37
     },
     "task_a5a8e360dcfa43f6": {
-      "created_at": "2026-12-21T16:15:37Z",
+      "created_at": "2026-12-21T16:23:37Z",
       "data": {
-        "description": "ResearchService.record_note appends knowledge MemoryRecord objects directly to state with no expires_at and bypasses MemoryService deduplication, so repeated research tasks can grow memory indefinitely and prune() never removes those records. Route research-note persistence through MemoryService with knowledge-category retention, stable deduplication by content and source, and metadata updates for repeated findings while keeping the ResearchNote contract unchanged. Add tests for duplicate notes, retention expiry, and durable reload.",
-        "expected_result": "Research notes are deduplicated, receive knowledge retention expiry, can be pruned normally, and persist consistently through the state store; existing research behavior and tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-3-continuous-50843220349"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_a5a8e360dcfa43f6",
       "version": 1
     },
@@ -10816,7 +10816,7 @@
       ]
     }
   ],
-  "revision": 1436,
+  "revision": 1437,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15616,27 +15616,43 @@
       "title": "Fail closed when staged changes include unscannable files"
     },
     "task_a5a8e360dcfa43f6": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T16:23:37Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-3-continuous-50843220349"
+        },
+        "stage": "claimed",
+        "task_id": "task_a5a8e360dcfa43f6",
+        "version": 1
+      },
       "created_at": "2026-12-21T16:15:37Z",
       "description": "ResearchService.record_note appends knowledge MemoryRecord objects directly to state with no expires_at and bypasses MemoryService deduplication, so repeated research tasks can grow memory indefinitely and prune() never removes those records. Route research-note persistence through MemoryService with knowledge-category retention, stable deduplication by content and source, and metadata updates for repeated findings while keeping the ResearchNote contract unchanged. Add tests for duplicate notes, retention expiry, and durable reload.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-3-continuous-50843220349",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T16:23:37Z"
+        }
+      ],
       "expected_result": "Research notes are deduplicated, receive knowledge retention expiry, can be pruned normally, and persist consistently through the state store; existing research behavior and tests pass.",
       "goal_id": "goal-operational",
       "id": "task_a5a8e360dcfa43f6",
       "idempotency_key": "plan:b2b5b46f44d7df148f0a00ee",
       "last_error": null,
-      "last_updated": "2026-12-21T16:15:37Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T16:23:37Z",
+      "lock_expires_at": "2026-12-21T16:38:37Z",
+      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "memory",
         "research",
@@ -17975,5 +17991,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:23:34Z"
+  "updated_at": "2026-12-21T16:23:37Z"
 }
