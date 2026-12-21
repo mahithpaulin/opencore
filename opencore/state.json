@@ -1400,6 +1400,16 @@
       "task_id": "task_e1e93faac01a4a88",
       "version": 50
     },
+    "task_e2e06a64a95e4f07": {
+      "created_at": "2026-12-21T06:39:33Z",
+      "data": {
+        "description": "GoalService.update, MemoryService.update, and TaskService.update_status/split can write invalid values directly to dataclass attributes after construction, bypassing validation so the next fresh-runner load can fail with corrupt state. Validate values inside each mutation before store persistence while preserving valid-input behavior, and add regression tests proving invalid updates raise and leave state loadable.",
+        "expected_result": "Invalid updates are rejected before durable writes, state remains reloadable, and all tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_e2e06a64a95e4f07",
+      "version": 1
+    },
     "task_e5685a18b318450f": {
       "created_at": "2026-12-21T00:56:55Z",
       "data": {
@@ -10118,7 +10128,7 @@
       ]
     }
   ],
-  "revision": 1349,
+  "revision": 1350,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16331,6 +16341,36 @@
       ],
       "title": "Distinguish controller-run verification from model-reported verification claims"
     },
+    "task_e2e06a64a95e4f07": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T06:39:33Z",
+      "description": "GoalService.update, MemoryService.update, and TaskService.update_status/split can write invalid values directly to dataclass attributes after construction, bypassing validation so the next fresh-runner load can fail with corrupt state. Validate values inside each mutation before store persistence while preserving valid-input behavior, and add regression tests proving invalid updates raise and leave state loadable.",
+      "execution_history": [],
+      "expected_result": "Invalid updates are rejected before durable writes, state remains reloadable, and all tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_e2e06a64a95e4f07",
+      "idempotency_key": "plan:07b2f30a86abbe56a0693e22",
+      "last_error": null,
+      "last_updated": "2026-12-21T06:39:33Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 93,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "durable-state",
+        "validation",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Validate mutable domain fields before persisting durable state"
+    },
     "task_e5685a18b318450f": {
       "attempts": 1,
       "branch": null,
@@ -16725,5 +16765,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:36:43Z"
+  "updated_at": "2026-12-21T06:39:33Z"
 }
