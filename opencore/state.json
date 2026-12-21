@@ -8482,6 +8482,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Reject durable state snapshots belonging to another agent"
+    },
+    {
+      "body": "Bounded durable state growth by adding configurable caps for shift_runs and per-task execution_history. Shift starts now prune shift runs while preserving all RUNNING runs, runs referenced by stored reports, and recent entries. Task status/execution appends prune each task history while preserving recent entries and active RUNNING/IN_PROGRESS records. Added unit tests and README/config documentation; full suite passes.",
+      "created_at": "2026-12-21T23:11:48Z",
+      "delivered_to": [],
+      "id": "notification_c8c519c4eb224482",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound shift-run and per-task execution history in durable state"
     }
   ],
   "reports": [
@@ -11419,7 +11428,7 @@
       ]
     }
   ],
-  "revision": 1505,
+  "revision": 1506,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18945,5 +18954,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:11:44Z"
+  "updated_at": "2026-12-21T23:11:48Z"
 }
