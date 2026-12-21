@@ -10255,7 +10255,7 @@
       ]
     }
   ],
-  "revision": 1367,
+  "revision": 1368,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11557,6 +11557,12 @@
           "owner": "shift-2026-12-21-2-continuous-50744190411",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T06:45:23Z"
+        },
+        {
+          "error": null,
+          "result_summary": "LocalStateStore now falls back to state.json.bak when the primary state file is missing, while still returning a fresh AgentState when neither file exists. Added regression coverage for loading from backup, mutating and persisting without losing prior records, and empty-store behavior.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T06:46:20Z"
         }
       ],
       "expected_result": "LocalStateStore loads and continues from the .bak snapshot when the primary is missing, verified by regression tests.",
@@ -11564,16 +11570,16 @@
       "id": "task_16de8870f4734288",
       "idempotency_key": "plan:2f30b5ed339cd966adcba3f4",
       "last_error": null,
-      "last_updated": "2026-12-21T06:46:16Z",
-      "lock_expires_at": "2026-12-21T07:00:23Z",
-      "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
+      "last_updated": "2026-12-21T06:46:20Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 91,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "LocalStateStore now falls back to state.json.bak when the primary state file is missing, while still returning a fresh AgentState when neither file exists. Added regression coverage for loading from backup, mutating and persisting without losing prior records, and empty-store behavior.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "durability",
         "state",
@@ -17062,5 +17068,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:46:16Z"
+  "updated_at": "2026-12-21T06:46:20Z"
 }
