@@ -1255,6 +1255,16 @@
       "task_id": "task_c6bce5d829614ffb",
       "version": 43
     },
+    "task_c786984606ce4b0c": {
+      "created_at": "2026-12-21T16:15:40Z",
+      "data": {
+        "description": "GitHubService makes a single subprocess call per API request and immediately aborts repository observations or pull-request preparation on rate limits and transient failures. Add configurable bounded retries with exponential backoff for transient GitHub errors and rate-limit responses while not retrying deterministic authentication or not-found failures. Make sleeping injectable for tests and keep final errors clearly typed. Cover retry recovery, exhaustion, and non-retryable failures with tests.",
+        "expected_result": "Transient GitHub API failures recover when a retry succeeds, retries are bounded and redacted, deterministic failures are not retried, and tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_c786984606ce4b0c",
+      "version": 1
+    },
     "task_c7dc893aa274486a": {
       "created_at": "2026-12-20T08:20:40Z",
       "data": {
@@ -10633,7 +10643,7 @@
       ]
     }
   ],
-  "revision": 1410,
+  "revision": 1411,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16247,6 +16257,36 @@
       ],
       "title": "Restore credential isolation for GitHub, inbox, and verification subprocesses"
     },
+    "task_c786984606ce4b0c": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T16:15:40Z",
+      "description": "GitHubService makes a single subprocess call per API request and immediately aborts repository observations or pull-request preparation on rate limits and transient failures. Add configurable bounded retries with exponential backoff for transient GitHub errors and rate-limit responses while not retrying deterministic authentication or not-found failures. Make sleeping injectable for tests and keep final errors clearly typed. Cover retry recovery, exhaustion, and non-retryable failures with tests.",
+      "execution_history": [],
+      "expected_result": "Transient GitHub API failures recover when a retry succeeds, retries are bounded and redacted, deterministic failures are not retried, and tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_c786984606ce4b0c",
+      "idempotency_key": "plan:45fb914664290881e7497a8e",
+      "last_error": null,
+      "last_updated": "2026-12-21T16:15:40Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 78,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "github",
+        "resilience",
+        "testing",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Add bounded retry and backoff for transient GitHub API failures"
+    },
     "task_c7dc893aa274486a": {
       "attempts": 1,
       "branch": null,
@@ -17680,5 +17720,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:15:37Z"
+  "updated_at": "2026-12-21T16:15:40Z"
 }
