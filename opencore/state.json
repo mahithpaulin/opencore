@@ -1290,14 +1290,14 @@
       "version": 64
     },
     "task_c9cd98e93cac47e1": {
-      "created_at": "2026-12-21T16:18:10Z",
+      "created_at": "2026-12-21T16:18:12Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-3-continuous-50843220349"
+        "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_c9cd98e93cac47e1",
-      "version": 1
+      "version": 79
     },
     "task_cae4e61f9af94600": {
       "created_at": "2026-12-16T15:52:50Z",
@@ -10711,7 +10711,7 @@
       ]
     }
   ],
-  "revision": 1421,
+  "revision": 1422,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16447,14 +16447,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T16:18:10Z",
+        "created_at": "2026-12-21T16:18:12Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-3-continuous-50843220349"
+          "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_c9cd98e93cac47e1",
-        "version": 1
+        "version": 79
       },
       "created_at": "2026-12-21T16:15:32Z",
       "description": "GitHubService.prepare_pull_request stages every working-tree change with git add -A, so pre-existing or concurrent edits can be committed into an unrelated task's branch and PR. Establish a per-task baseline or allowlist during execution, stage only the task's changed paths, and fail closed with a clear error when unrelated dirty files cannot be safely isolated. Add temporary-repository tests for clean, scoped, and conflicting working trees.",
@@ -16471,7 +16471,7 @@
       "id": "task_c9cd98e93cac47e1",
       "idempotency_key": "plan:e31e3c4a841c095c440c8abc",
       "last_error": null,
-      "last_updated": "2026-12-21T16:18:09Z",
+      "last_updated": "2026-12-21T16:18:12Z",
       "lock_expires_at": "2026-12-21T16:33:09Z",
       "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
@@ -17833,5 +17833,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:18:10Z"
+  "updated_at": "2026-12-21T16:18:12Z"
 }
