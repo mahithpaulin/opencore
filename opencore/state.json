@@ -436,6 +436,16 @@
       "task_id": "task_5b8fe3583d2045e8",
       "version": 30
     },
+    "task_5f3300db1ab44e46": {
+      "created_at": "2026-12-21T00:53:28Z",
+      "data": {
+        "description": "ShiftEngine._notify appends every notification to durable state, but state.notifications has no retention cap unlike events, reports, shift runs, and terminal tasks. Over continuous operation this can grow the state snapshot indefinitely. Bound retained notifications with a deterministic cap while keeping the most recent entries and preserving notification behavior.",
+        "expected_result": "Durable notification history is bounded on append without losing recent notifications; regression tests cover cap enforcement and normal notification delivery."
+      },
+      "stage": "created",
+      "task_id": "task_5f3300db1ab44e46",
+      "version": 1
+    },
     "task_633d52d6b38e4680": {
       "created_at": "2026-12-16T15:48:52Z",
       "data": {
@@ -9704,7 +9714,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1297,
+  "revision": 1298,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12266,6 +12276,35 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Make task mutation retries side-effect safe"
+    },
+    "task_5f3300db1ab44e46": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T00:53:28Z",
+      "description": "ShiftEngine._notify appends every notification to durable state, but state.notifications has no retention cap unlike events, reports, shift runs, and terminal tasks. Over continuous operation this can grow the state snapshot indefinitely. Bound retained notifications with a deterministic cap while keeping the most recent entries and preserving notification behavior.",
+      "execution_history": [],
+      "expected_result": "Durable notification history is bounded on append without losing recent notifications; regression tests cover cap enforcement and normal notification delivery.",
+      "goal_id": "goal-operational",
+      "id": "task_5f3300db1ab44e46",
+      "idempotency_key": "plan:45692af9f49ef3a5f5c29177",
+      "last_error": null,
+      "last_updated": "2026-12-21T00:53:28Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 84,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "notifications",
+        "state-retention",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Bound durable notification history retention"
     },
     "task_633d52d6b38e4680": {
       "attempts": 3,
@@ -16086,5 +16125,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:53:25Z"
+  "updated_at": "2026-12-21T00:53:28Z"
 }
