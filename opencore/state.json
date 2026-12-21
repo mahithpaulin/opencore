@@ -7274,6 +7274,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Ignore malformed planner proposals without aborting the shift"
+    },
+    {
+      "body": "Changed request_from_issue to fail closed: issues are now rejected unless author_association is explicitly OWNER, MEMBER, or COLLABORATOR. Added regression coverage for missing, blank, whitespace, and None associations while confirming trusted associations still enqueue requests. Full test suite passes (28 tests).",
+      "created_at": "2026-12-21T00:57:09Z",
+      "delivered_to": [],
+      "id": "notification_644f5025631d49f9",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Fail closed when GitHub issue author association is missing"
     }
   ],
   "reports": [
@@ -9848,7 +9857,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1320,
+  "revision": 1321,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16370,5 +16379,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:57:05Z"
+  "updated_at": "2026-12-21T00:57:10Z"
 }
