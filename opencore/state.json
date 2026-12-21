@@ -10914,7 +10914,7 @@
       ]
     }
   ],
-  "revision": 1449,
+  "revision": 1450,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16643,6 +16643,12 @@
           "owner": "shift-2026-12-21-3-continuous-50843220349",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T16:25:12Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added configurable bounded retries with capped exponential backoff and typed error classification for GitHub API calls, including injectable sleep and secret redaction; added focused tests covering recovery, exhaustion, non-retryable auth/not-found failures, timeout retries, and configuration validation.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T16:27:10Z"
         }
       ],
       "expected_result": "Transient GitHub API failures recover when a retry succeeds, retries are bounded and redacted, deterministic failures are not retried, and tests pass.",
@@ -16650,16 +16656,16 @@
       "id": "task_c786984606ce4b0c",
       "idempotency_key": "plan:45fb914664290881e7497a8e",
       "last_error": null,
-      "last_updated": "2026-12-21T16:27:06Z",
-      "lock_expires_at": "2026-12-21T16:40:12Z",
-      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
+      "last_updated": "2026-12-21T16:27:10Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added configurable bounded retries with capped exponential backoff and typed error classification for GitHub API calls, including injectable sleep and secret redaction; added focused tests covering recovery, exhaustion, non-retryable auth/not-found failures, timeout retries, and configuration validation.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "github",
         "resilience",
@@ -18126,5 +18132,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:27:06Z"
+  "updated_at": "2026-12-21T16:27:10Z"
 }
