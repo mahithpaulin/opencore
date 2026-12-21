@@ -1391,12 +1391,17 @@
       "version": 50
     },
     "task_e5685a18b318450f": {
-      "created_at": "2026-12-21T00:56:22Z",
+      "created_at": "2026-12-21T00:56:55Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
+        "changes": [
+          "agent/inbox.py",
+          "tests/test_inbox.py"
+        ],
+        "stage": "executing",
+        "status": "completed",
+        "task_id": "task_e5685a18b318450f"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_e5685a18b318450f",
       "version": 75
     },
@@ -9817,7 +9822,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1316,
+  "revision": 1317,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15949,12 +15954,17 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T00:56:22Z",
+        "created_at": "2026-12-21T00:56:55Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
+          "changes": [
+            "agent/inbox.py",
+            "tests/test_inbox.py"
+          ],
+          "stage": "executing",
+          "status": "completed",
+          "task_id": "task_e5685a18b318450f"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_e5685a18b318450f",
         "version": 75
       },
@@ -15973,7 +15983,7 @@
       "id": "task_e5685a18b318450f",
       "idempotency_key": "plan:d1018aec3194991fe0fa753c",
       "last_error": null,
-      "last_updated": "2026-12-21T00:56:22Z",
+      "last_updated": "2026-12-21T00:56:55Z",
       "lock_expires_at": "2026-12-21T01:11:19Z",
       "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
       "max_attempts": 3,
@@ -16328,5 +16338,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:56:22Z"
+  "updated_at": "2026-12-21T00:56:55Z"
 }
