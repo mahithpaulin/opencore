@@ -7325,6 +7325,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Fail closed when GitHub issue author association is missing"
+    },
+    {
+      "body": "Bounded durable notification history in ShiftEngine._notify to the most recent 500 entries on append, preserving existing notification delivery and adding regression tests for cap enforcement and delivery behavior.",
+      "created_at": "2026-12-21T00:58:38Z",
+      "delivered_to": [],
+      "id": "notification_00f539ea2f1a421d",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound durable notification history retention"
     }
   ],
   "reports": [
@@ -9899,7 +9908,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1328,
+  "revision": 1329,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16446,5 +16455,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:58:35Z"
+  "updated_at": "2026-12-21T00:58:39Z"
 }
