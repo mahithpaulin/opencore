@@ -7334,6 +7334,19 @@
       "source": "task:task_ac5607ac2daa45c8",
       "updated_at": "2026-12-21T23:11:44Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "WebhookNotificationAdapter previously validated only http/https scheme and a non-empty hostname, so private/loopback/link-local targets and redirects were accepted when allowed=True.",
+      "content_hash": "838d1c3159625644c3affb56bc6375af319952bf47bf3de9dac703178b4e85c6",
+      "created_at": "2026-12-21T23:13:32Z",
+      "expires_at": "2027-12-21T23:13:32Z",
+      "id": "memory_47964e62995043f9",
+      "metadata": {},
+      "source": "task:task_1eca3af129314baf",
+      "updated_at": "2026-12-21T23:13:32Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11434,7 +11447,7 @@
       ]
     }
   ],
-  "revision": 1510,
+  "revision": 1511,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18988,5 +19001,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:13:30Z"
+  "updated_at": "2026-12-21T23:13:33Z"
 }
