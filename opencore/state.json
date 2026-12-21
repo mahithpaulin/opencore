@@ -10294,7 +10294,7 @@
       ]
     }
   ],
-  "revision": 1374,
+  "revision": 1375,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11954,6 +11954,12 @@
           "owner": "shift-2026-12-21-2-continuous-50744190411",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T06:46:37Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Bounded and validated task-result payloads in ShiftEngine._save_result so malformed model output fails only the affected task, oversized list/string/checkpoint data is capped before persistence, and the remaining shift continues.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T06:49:31Z"
         }
       ],
       "expected_result": "Malformed task results fail only that task, oversized result data is bounded, and the shift continues with passing tests.",
@@ -11961,16 +11967,16 @@
       "id": "task_2662677cc9c447ed",
       "idempotency_key": "plan:ac17d5e242ed8db004c8b919",
       "last_error": null,
-      "last_updated": "2026-12-21T06:49:26Z",
-      "lock_expires_at": "2026-12-21T07:01:37Z",
-      "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
+      "last_updated": "2026-12-21T06:49:31Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Bounded and validated task-result payloads in ShiftEngine._save_result so malformed model output fails only the affected task, oversized list/string/checkpoint data is capped before persistence, and the remaining shift continues.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "robustness",
         "state",
@@ -17127,5 +17133,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:49:26Z"
+  "updated_at": "2026-12-21T06:49:31Z"
 }
