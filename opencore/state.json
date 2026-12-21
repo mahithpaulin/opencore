@@ -6173,6 +6173,19 @@
       "source": "task:task_c7dc893aa274486a",
       "updated_at": "2026-12-20T08:20:52Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "LocalStateStore._write previously rotated any existing primary file into .bak unconditionally, including a corrupt primary recovered from backup.",
+      "content_hash": "d44b71cea00639ad60958ae84a6be5881ad5399e6aa0eb7031a3d874cfd305dc",
+      "created_at": "2026-12-21T00:54:23Z",
+      "expires_at": "2027-12-21T00:54:23Z",
+      "id": "memory_e8cc1150edbf493a",
+      "metadata": {},
+      "source": "task:task_2021c0b1820c47cb",
+      "updated_at": "2026-12-21T00:54:23Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9730,7 +9743,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1303,
+  "revision": 1304,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16199,5 +16212,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:54:21Z"
+  "updated_at": "2026-12-21T00:54:24Z"
 }
