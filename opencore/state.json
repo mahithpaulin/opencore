@@ -7222,6 +7222,19 @@
       "source": "task:task_fef06197e4fc4818",
       "updated_at": "2026-12-21T23:09:39Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "SupabaseStateStore._read queried by agent_id but did not verify the returned snapshot's internal agent_id, so a mispointed row could inject another agent's identity.",
+      "content_hash": "c0d6ba4bbb9ca2d82340722cf1ed81a4fe2305110b985d3f01bc862b1446cfa1",
+      "created_at": "2026-12-21T23:09:42Z",
+      "expires_at": "2027-12-21T23:09:42Z",
+      "id": "memory_44280a289adf4376",
+      "metadata": {},
+      "source": "task:task_fef06197e4fc4818",
+      "updated_at": "2026-12-21T23:09:42Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11304,7 +11317,7 @@
       ]
     }
   ],
-  "revision": 1493,
+  "revision": 1494,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18793,5 +18806,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:09:40Z"
+  "updated_at": "2026-12-21T23:09:42Z"
 }
