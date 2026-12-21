@@ -907,14 +907,14 @@
       "version": 37
     },
     "task_a7160eabf6144cea": {
-      "created_at": "2026-12-21T00:54:36Z",
+      "created_at": "2026-12-21T00:54:39Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-1-continuous-50703550305"
+        "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_a7160eabf6144cea",
-      "version": 1
+      "version": 75
     },
     "task_ab66897768264b10": {
       "created_at": "2026-12-17T20:26:18Z",
@@ -9778,7 +9778,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1308,
+  "revision": 1309,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14117,14 +14117,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T00:54:36Z",
+        "created_at": "2026-12-21T00:54:39Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-1-continuous-50703550305"
+          "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_a7160eabf6144cea",
-        "version": 1
+        "version": 75
       },
       "created_at": "2026-12-21T00:53:22Z",
       "description": "ShiftEngine._create_planned_tasks assumes planner proposals contain integer priorities and well-formed list fields. A non-numeric priority, string tags, or malformed next_shift_plan can raise and abort the entire shift after planning. Validate or skip malformed task entries and coerce bounded fields safely so one bad proposal does not fail the shift.",
@@ -14141,7 +14141,7 @@
       "id": "task_a7160eabf6144cea",
       "idempotency_key": "plan:736116d9c3902d35cea244d5",
       "last_error": null,
-      "last_updated": "2026-12-21T00:54:35Z",
+      "last_updated": "2026-12-21T00:54:39Z",
       "lock_expires_at": "2026-12-21T01:09:35Z",
       "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
       "max_attempts": 3,
@@ -16263,5 +16263,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:54:36Z"
+  "updated_at": "2026-12-21T00:54:39Z"
 }
