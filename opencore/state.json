@@ -7887,6 +7887,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Refresh keyed memory records when remembered content changes"
+    },
+    {
+      "body": "Added validated TaskService approval transitions (approve/reject) and CLI commands to list waiting tasks and resolve decisions, with durable history/checkpoint records and fresh-process tests.",
+      "created_at": "2026-12-21T16:18:07Z",
+      "delivered_to": [],
+      "id": "notification_7df60216d21848e2",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Add CLI commands to resolve tasks waiting for approval"
     }
   ],
   "reports": [
@@ -10702,7 +10711,7 @@
       ]
     }
   ],
-  "revision": 1419,
+  "revision": 1420,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17808,5 +17817,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:18:03Z"
+  "updated_at": "2026-12-21T16:18:08Z"
 }
