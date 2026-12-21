@@ -1658,6 +1658,16 @@
       "task_id": "task_f49415b738404242",
       "version": 35
     },
+    "task_fef06197e4fc4818": {
+      "created_at": "2026-12-21T23:04:13Z",
+      "data": {
+        "description": "LocalStateStore, GitStateStore, and SupabaseStateStore currently load any AgentState whose agent_id is present without checking it matches the configured agent_id. A mispointed state file or row could cause OpenCore to inherit another agent's identity, memory, goals, and tasks and then overwrite it. Validate agent_id during load/read in all three stores and raise a corruption/state error before any mutation when it does not match. Add focused tests for local and Git stores (and Supabase via fake opener) confirming mismatched snapshots fail closed without writing.",
+        "expected_result": "All state backends reject mismatched agent_id snapshots before mutation, and tests verify no write occurs; full pytest suite passes."
+      },
+      "stage": "created",
+      "task_id": "task_fef06197e4fc4818",
+      "version": 1
+    },
     "task_ff14431d2cad458d": {
       "created_at": "2026-12-20T02:31:17Z",
       "data": {
@@ -11134,7 +11144,7 @@
       ]
     }
   ],
-  "revision": 1468,
+  "revision": 1469,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18390,6 +18400,37 @@
       ],
       "title": "Fence task split with lease ownership and validate subtask payloads"
     },
+    "task_fef06197e4fc4818": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T23:04:13Z",
+      "description": "LocalStateStore, GitStateStore, and SupabaseStateStore currently load any AgentState whose agent_id is present without checking it matches the configured agent_id. A mispointed state file or row could cause OpenCore to inherit another agent's identity, memory, goals, and tasks and then overwrite it. Validate agent_id during load/read in all three stores and raise a corruption/state error before any mutation when it does not match. Add focused tests for local and Git stores (and Supabase via fake opener) confirming mismatched snapshots fail closed without writing.",
+      "execution_history": [],
+      "expected_result": "All state backends reject mismatched agent_id snapshots before mutation, and tests verify no write occurs; full pytest suite passes.",
+      "goal_id": "goal-operational",
+      "id": "task_fef06197e4fc4818",
+      "idempotency_key": "plan:93120e51ec8b89e72125fadd",
+      "last_error": null,
+      "last_updated": "2026-12-21T23:04:13Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 86,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "durable-state",
+        "identity",
+        "security",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Reject durable state snapshots belonging to another agent"
+    },
     "task_ff14431d2cad458d": {
       "attempts": 1,
       "branch": null,
@@ -18446,5 +18487,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:04:10Z"
+  "updated_at": "2026-12-21T23:04:13Z"
 }
