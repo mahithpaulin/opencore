@@ -10362,7 +10362,7 @@
       ]
     }
   ],
-  "revision": 1383,
+  "revision": 1384,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12805,6 +12805,12 @@
           "owner": "shift-2026-12-21-2-continuous-50744190411",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T06:49:53Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Machine-request tasks now receive a configured/default repository tag through CLI, issue-polling, and watch enqueue paths, and ShiftEngine verification runs configured commands or fails closed for unknown repo tags while preserving repository-independent task behavior.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T06:53:30Z"
         }
       ],
       "expected_result": "Machine-request tasks run their configured verification command, unknown repo tags fail verification, and tests cover both paths.",
@@ -12812,16 +12818,16 @@
       "id": "task_4695502bcbd84ddc",
       "idempotency_key": "plan:6998e36c707852955bffcbd2",
       "last_error": null,
-      "last_updated": "2026-12-21T06:53:24Z",
-      "lock_expires_at": "2026-12-21T07:04:53Z",
-      "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
+      "last_updated": "2026-12-21T06:53:30Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Machine-request tasks now receive a configured/default repository tag through CLI, issue-polling, and watch enqueue paths, and ShiftEngine verification runs configured commands or fails closed for unknown repo tags while preserving repository-independent task behavior.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "verification",
         "inbox",
@@ -17224,5 +17230,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:53:24Z"
+  "updated_at": "2026-12-21T06:53:30Z"
 }
