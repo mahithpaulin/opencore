@@ -1391,12 +1391,12 @@
       "version": 50
     },
     "task_e5685a18b318450f": {
-      "created_at": "2026-12-21T00:53:25Z",
+      "created_at": "2026-12-21T00:56:20Z",
       "data": {
-        "description": "request_from_issue currently accepts an issue when author_association is absent or empty because it only rejects non-empty untrusted values. Since issue payloads and API responses are untrusted input, fail closed unless the author association is explicitly OWNER, MEMBER, or COLLABORATOR, and add tests for missing and blank associations.",
-        "expected_result": "Issues with missing, blank, or untrusted author_association are rejected; trusted associations still enqueue requests, covered by regression tests."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-1-continuous-50703550305"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_e5685a18b318450f",
       "version": 1
     },
@@ -9817,7 +9817,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1314,
+  "revision": 1315,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15946,27 +15946,43 @@
       "title": "Distinguish controller-run verification from model-reported verification claims"
     },
     "task_e5685a18b318450f": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T00:56:20Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-1-continuous-50703550305"
+        },
+        "stage": "claimed",
+        "task_id": "task_e5685a18b318450f",
+        "version": 1
+      },
       "created_at": "2026-12-21T00:53:25Z",
       "description": "request_from_issue currently accepts an issue when author_association is absent or empty because it only rejects non-empty untrusted values. Since issue payloads and API responses are untrusted input, fail closed unless the author association is explicitly OWNER, MEMBER, or COLLABORATOR, and add tests for missing and blank associations.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-1-continuous-50703550305",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T00:56:19Z"
+        }
+      ],
       "expected_result": "Issues with missing, blank, or untrusted author_association are rejected; trusted associations still enqueue requests, covered by regression tests.",
       "goal_id": "goal-improvement",
       "id": "task_e5685a18b318450f",
       "idempotency_key": "plan:d1018aec3194991fe0fa753c",
       "last_error": null,
-      "last_updated": "2026-12-21T00:53:25Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T00:56:19Z",
+      "lock_expires_at": "2026-12-21T01:11:19Z",
+      "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "inbox",
         "security",
@@ -16312,5 +16328,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:56:17Z"
+  "updated_at": "2026-12-21T00:56:20Z"
 }
