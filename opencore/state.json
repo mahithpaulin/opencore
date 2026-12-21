@@ -9782,7 +9782,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1310,
+  "revision": 1311,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14142,6 +14142,12 @@
           "owner": "shift-2026-12-21-1-continuous-50703550305",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T00:54:35Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened ShiftEngine._create_planned_tasks so malformed planner proposals are skipped or safely normalized instead of raising and aborting the shift. Added bounded coercion helpers for priority and text fields, defensive handling of non-dict proposals, string/dict tags, unhashable goal_id, and malformed next_shift_plan shapes, plus regression tests including a full shift run with malformed planner output.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T00:56:07Z"
         }
       ],
       "expected_result": "Malformed planner proposals are skipped or safely normalized without terminating the shift; valid proposals are still created and next_shift_plan is parsed defensively, verified by regression tests.",
@@ -14149,16 +14155,16 @@
       "id": "task_a7160eabf6144cea",
       "idempotency_key": "plan:736116d9c3902d35cea244d5",
       "last_error": null,
-      "last_updated": "2026-12-21T00:56:03Z",
-      "lock_expires_at": "2026-12-21T01:09:35Z",
-      "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
+      "last_updated": "2026-12-21T00:56:07Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened ShiftEngine._create_planned_tasks so malformed planner proposals are skipped or safely normalized instead of raising and aborting the shift. Added bounded coercion helpers for priority and text fields, defensive handling of non-dict proposals, string/dict tags, unhashable goal_id, and malformed next_shift_plan shapes, plus regression tests including a full shift run with malformed planner output.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "planner",
         "robustness",
@@ -16271,5 +16277,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:56:03Z"
+  "updated_at": "2026-12-21T00:56:07Z"
 }
