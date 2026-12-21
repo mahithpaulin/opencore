@@ -7748,6 +7748,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Attach configured repository verification to machine-request tasks"
+    },
+    {
+      "body": "Updated MemoryService.remember_once so keyed memory records refresh content, confidence, source, merged metadata, expiry, updated_at, and version when a newer observation differs, while identical repeats remain idempotent and keep one record per key. Added regression tests for changed content and idempotent repeats.",
+      "created_at": "2026-12-21T06:55:18Z",
+      "delivered_to": [],
+      "id": "notification_a154bd53d7fd4e70",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Refresh keyed memory records when remembered content changes"
     }
   ],
   "reports": [
@@ -10443,7 +10452,7 @@
       ]
     }
   ],
-  "revision": 1394,
+  "revision": 1395,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17340,5 +17349,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:55:13Z"
+  "updated_at": "2026-12-21T06:55:20Z"
 }
