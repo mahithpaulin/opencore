@@ -10714,7 +10714,7 @@
       ]
     }
   ],
-  "revision": 1423,
+  "revision": 1424,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16470,6 +16470,12 @@
           "owner": "shift-2026-12-21-3-continuous-50843220349",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T16:18:09Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added per-task workspace baselines and scoped staging to pull-request preparation. GitHubService now fingerprints dirty/untracked/index state before task execution, stages only task-owned paths, preserves unrelated dirty files, and fails closed on pre-existing staged changes, modified baseline files, unresolved conflicts, missing baselines, or no task changes. Added temporary-repository tests for clean, scoped, and conflicting working trees.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T16:20:38Z"
         }
       ],
       "expected_result": "Pull-request preparation commits only paths changed by that task, preserves unrelated working-tree changes, refuses ambiguous cases safely, and tests pass.",
@@ -16477,16 +16483,16 @@
       "id": "task_c9cd98e93cac47e1",
       "idempotency_key": "plan:e31e3c4a841c095c440c8abc",
       "last_error": null,
-      "last_updated": "2026-12-21T16:20:34Z",
-      "lock_expires_at": "2026-12-21T16:33:09Z",
-      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
+      "last_updated": "2026-12-21T16:20:38Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added per-task workspace baselines and scoped staging to pull-request preparation. GitHubService now fingerprints dirty/untracked/index state before task execution, stages only task-owned paths, preserves unrelated dirty files, and fails closed on pre-existing staged changes, modified baseline files, unresolved conflicts, missing baselines, or no task changes. Added temporary-repository tests for clean, scoped, and conflicting working trees.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "github",
         "integrity",
@@ -17839,5 +17845,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:20:34Z"
+  "updated_at": "2026-12-21T16:20:38Z"
 }
