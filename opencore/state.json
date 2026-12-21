@@ -6862,6 +6862,19 @@
       "source": "task:task_c9cd98e93cac47e1",
       "updated_at": "2026-12-21T16:20:45Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "NotificationService stored deduplication timestamps only in _last_delivery, so fresh runner/store instances could resend notifications inside the 24-hour window.",
+      "content_hash": "b93bcdc37fb90de0fa68fe8cf7e5d561ee447aba941f4ab097353edaae0cf3e1",
+      "created_at": "2026-12-21T16:23:24Z",
+      "expires_at": "2027-12-21T16:23:24Z",
+      "id": "memory_d7f18f1622a24a01",
+      "metadata": {},
+      "source": "task:task_7c4b6dbb72324da0",
+      "updated_at": "2026-12-21T16:23:24Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10768,7 +10781,7 @@
       ]
     }
   ],
-  "revision": 1432,
+  "revision": 1433,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17927,5 +17940,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:23:22Z"
+  "updated_at": "2026-12-21T16:23:25Z"
 }
