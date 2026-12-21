@@ -9860,7 +9860,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1324,
+  "revision": 1325,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12505,6 +12505,12 @@
           "owner": "shift-2026-12-21-1-continuous-50703550305",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T00:57:12Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Bounded durable notification history in ShiftEngine._notify to the most recent 500 entries on append, preserving existing notification delivery and adding regression tests for cap enforcement and delivery behavior.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T00:58:27Z"
         }
       ],
       "expected_result": "Durable notification history is bounded on append without losing recent notifications; regression tests cover cap enforcement and normal notification delivery.",
@@ -12512,16 +12518,16 @@
       "id": "task_5f3300db1ab44e46",
       "idempotency_key": "plan:45692af9f49ef3a5f5c29177",
       "last_error": null,
-      "last_updated": "2026-12-21T00:58:23Z",
-      "lock_expires_at": "2026-12-21T01:12:12Z",
-      "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
+      "last_updated": "2026-12-21T00:58:27Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Bounded durable notification history in ShiftEngine._notify to the most recent 500 entries on append, preserving existing notification delivery and adding regression tests for cap enforcement and delivery behavior.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "notifications",
         "state-retention",
@@ -16401,5 +16407,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:58:23Z"
+  "updated_at": "2026-12-21T00:58:27Z"
 }
