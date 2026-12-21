@@ -7234,6 +7234,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Preserve last known-good local state backup during corrupt-primary recovery"
+    },
+    {
+      "body": "Hardened ShiftEngine._create_planned_tasks so malformed planner proposals are skipped or safely normalized instead of raising and aborting the shift. Added bounded coercion helpers for priority and text fields, defensive handling of non-dict proposals, string/dict tags, unhashable goal_id, and malformed next_shift_plan shapes, plus regression tests including a full shift run with malformed planner output.",
+      "created_at": "2026-12-21T00:56:16Z",
+      "delivered_to": [],
+      "id": "notification_17af819ce51b4318",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Ignore malformed planner proposals without aborting the shift"
     }
   ],
   "reports": [
@@ -9808,7 +9817,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1313,
+  "revision": 1314,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16303,5 +16312,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:56:12Z"
+  "updated_at": "2026-12-21T00:56:17Z"
 }
