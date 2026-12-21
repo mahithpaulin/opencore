@@ -833,12 +833,12 @@
       "version": 50
     },
     "task_980b7f7849714f98": {
-      "created_at": "2026-12-21T06:39:51Z",
+      "created_at": "2026-12-21T06:53:49Z",
       "data": {
-        "description": "MemoryService.remember_once returns the first record matching metadata.key forever, so updated prompts or operating instructions seeded under the same key are never reflected in durable memory. Update the existing keyed record content, confidence, source, merged metadata, expiry, and version when a newer observation is provided while keeping one record per key; add tests for changed content and idempotent repeats.",
-        "expected_result": "Keyed memory updates on changed content without duplicates, and regression tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-2-continuous-50744190411"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_980b7f7849714f98",
       "version": 1
     },
@@ -10410,7 +10410,7 @@
       ]
     }
   ],
-  "revision": 1388,
+  "revision": 1389,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14568,27 +14568,43 @@
       "title": "Bound durable notification, execution-history, and report growth"
     },
     "task_980b7f7849714f98": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T06:53:49Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-2-continuous-50744190411"
+        },
+        "stage": "claimed",
+        "task_id": "task_980b7f7849714f98",
+        "version": 1
+      },
       "created_at": "2026-12-21T06:39:51Z",
       "description": "MemoryService.remember_once returns the first record matching metadata.key forever, so updated prompts or operating instructions seeded under the same key are never reflected in durable memory. Update the existing keyed record content, confidence, source, merged metadata, expiry, and version when a newer observation is provided while keeping one record per key; add tests for changed content and idempotent repeats.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-2-continuous-50744190411",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T06:53:48Z"
+        }
+      ],
       "expected_result": "Keyed memory updates on changed content without duplicates, and regression tests pass.",
       "goal_id": "goal-operational",
       "id": "task_980b7f7849714f98",
       "idempotency_key": "plan:78d1afcc1ff5ee5604d0f71f",
       "last_error": null,
-      "last_updated": "2026-12-21T06:39:51Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T06:53:48Z",
+      "lock_expires_at": "2026-12-21T07:08:48Z",
+      "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "memory",
         "durability",
@@ -17278,5 +17294,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:53:46Z"
+  "updated_at": "2026-12-21T06:53:49Z"
 }
