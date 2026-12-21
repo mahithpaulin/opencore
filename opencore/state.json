@@ -2578,6 +2578,16 @@
         "shift": 4
       },
       "timestamp": "2026-12-21T23:02:10Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_39d3b6bf15a24be6",
+      "metadata": {
+        "report": "reports/shift-2026-12-21-4-continuous-50920525743.md"
+      },
+      "timestamp": "2026-12-21T23:13:56Z"
     }
   ],
   "goals": {
@@ -11630,7 +11640,7 @@
       ]
     }
   ],
-  "revision": 1518,
+  "revision": 1519,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19203,5 +19213,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:13:52Z"
+  "updated_at": "2026-12-21T23:13:57Z"
 }
