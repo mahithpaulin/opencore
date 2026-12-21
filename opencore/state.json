@@ -808,12 +808,12 @@
       "version": 33
     },
     "task_82c9dc70a9bc46b1": {
-      "created_at": "2026-12-21T23:04:08Z",
+      "created_at": "2026-12-21T23:04:21Z",
       "data": {
-        "description": "In agent/memory/supabase.py, SupabaseStateStore.mutate treats a successful create (HTTP 201) as a conflict and retries the mutator against the already-created row, which can duplicate tasks/memory entries. It also treats a PATCH returning 200 with an empty representation as a hard failure instead of a version conflict. Fix create to return on 2xx success, retry only on 409/conflict, and treat empty/no-match PATCH results (or 204) as retryable conflicts. Ensure a mutator is never applied twice to the same persisted state. Add unit tests with a fake opener covering create success, create conflict, and version-conflict retry.",
-        "expected_result": "SupabaseStateStore creates rows once, retries optimistic conflicts without duplicate mutations, and fails closed only on non-conflict errors; new unit tests and the full pytest suite pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-4-continuous-50920525743"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_82c9dc70a9bc46b1",
       "version": 1
     },
@@ -11164,7 +11164,7 @@
       ]
     }
   ],
-  "revision": 1471,
+  "revision": 1472,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15244,27 +15244,43 @@
       "title": "Retry transient durable state failures with bounded backoff"
     },
     "task_82c9dc70a9bc46b1": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T23:04:21Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-4-continuous-50920525743"
+        },
+        "stage": "claimed",
+        "task_id": "task_82c9dc70a9bc46b1",
+        "version": 1
+      },
       "created_at": "2026-12-21T23:04:08Z",
       "description": "In agent/memory/supabase.py, SupabaseStateStore.mutate treats a successful create (HTTP 201) as a conflict and retries the mutator against the already-created row, which can duplicate tasks/memory entries. It also treats a PATCH returning 200 with an empty representation as a hard failure instead of a version conflict. Fix create to return on 2xx success, retry only on 409/conflict, and treat empty/no-match PATCH results (or 204) as retryable conflicts. Ensure a mutator is never applied twice to the same persisted state. Add unit tests with a fake opener covering create success, create conflict, and version-conflict retry.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-4-continuous-50920525743",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T23:04:20Z"
+        }
+      ],
       "expected_result": "SupabaseStateStore creates rows once, retries optimistic conflicts without duplicate mutations, and fails closed only on non-conflict errors; new unit tests and the full pytest suite pass.",
       "goal_id": "goal-operational",
       "id": "task_82c9dc70a9bc46b1",
       "idempotency_key": "plan:85ca4db102263842bf9b091d",
       "last_error": null,
-      "last_updated": "2026-12-21T23:04:08Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T23:04:20Z",
+      "lock_expires_at": "2026-12-21T23:19:20Z",
+      "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 94,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "durable-state",
         "supabase",
@@ -18569,5 +18585,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:04:19Z"
+  "updated_at": "2026-12-21T23:04:21Z"
 }
