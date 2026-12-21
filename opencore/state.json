@@ -9730,7 +9730,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1302,
+  "revision": 1303,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11178,6 +11178,12 @@
           "owner": "shift-2026-12-21-1-continuous-50703550305",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T00:53:33Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Updated LocalStateStore._write so a corrupt primary state file is never rotated into the .bak slot, preserving the last known-good backup during recovery while still repairing the primary and rotating backups normally for healthy writes. Added regression tests for both recovery and healthy backup rotation; full test suite passes.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T00:54:21Z"
         }
       ],
       "expected_result": "A corrupt primary with a valid backup can be loaded, mutated, and reloaded; the .bak file remains valid and contains the last known-good snapshot, with regression tests covering both recovery and normal backup rotation.",
@@ -11185,16 +11191,16 @@
       "id": "task_2021c0b1820c47cb",
       "idempotency_key": "plan:3078eb8f31c3f5e51b357c79",
       "last_error": null,
-      "last_updated": "2026-12-21T00:54:17Z",
-      "lock_expires_at": "2026-12-21T01:08:33Z",
-      "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
+      "last_updated": "2026-12-21T00:54:21Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 94,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Updated LocalStateStore._write so a corrupt primary state file is never rotated into the .bak slot, preserving the last known-good backup during recovery while still repairing the primary and rotating backups normally for healthy writes. Added regression tests for both recovery and healthy backup rotation; full test suite passes.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "state",
         "recovery",
@@ -16193,5 +16199,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:54:17Z"
+  "updated_at": "2026-12-21T00:54:21Z"
 }
