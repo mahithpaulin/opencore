@@ -1278,12 +1278,18 @@
       "version": 43
     },
     "task_c786984606ce4b0c": {
-      "created_at": "2026-12-21T16:25:15Z",
+      "created_at": "2026-12-21T16:27:06Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+        "created_at": "2026-12-21T16:25:15Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+        },
+        "stage": "completed",
+        "task_id": "task_c786984606ce4b0c",
+        "version": 80
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_c786984606ce4b0c",
       "version": 79
     },
@@ -10908,7 +10914,7 @@
       ]
     }
   ],
-  "revision": 1448,
+  "revision": 1449,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16614,12 +16620,18 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T16:25:15Z",
+        "created_at": "2026-12-21T16:27:06Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+          "created_at": "2026-12-21T16:25:15Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+          },
+          "stage": "completed",
+          "task_id": "task_c786984606ce4b0c",
+          "version": 80
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_c786984606ce4b0c",
         "version": 79
       },
@@ -16638,7 +16650,7 @@
       "id": "task_c786984606ce4b0c",
       "idempotency_key": "plan:45fb914664290881e7497a8e",
       "last_error": null,
-      "last_updated": "2026-12-21T16:25:15Z",
+      "last_updated": "2026-12-21T16:27:06Z",
       "lock_expires_at": "2026-12-21T16:40:12Z",
       "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
@@ -18114,5 +18126,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:25:15Z"
+  "updated_at": "2026-12-21T16:27:06Z"
 }
