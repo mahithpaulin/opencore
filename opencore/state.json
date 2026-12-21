@@ -11506,9 +11506,131 @@
         "task_c786984606ce4b0c",
         "task_c9cd98e93cac47e1"
       ]
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-21T23:13:51Z",
+      "errors": [],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 20,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 13920,
+          "output": 97,
+          "reasoning": 51
+        },
+        "task:task_1eca3af129314baf": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1155,
+          "output": 115,
+          "reasoning": 19
+        },
+        "task:task_82c9dc70a9bc46b1": {
+          "cache": {
+            "read": 4224,
+            "write": 0
+          },
+          "input": 1655,
+          "output": 125,
+          "reasoning": 12
+        },
+        "task:task_ac5607ac2daa45c8": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1138,
+          "output": 95,
+          "reasoning": 14
+        },
+        "task:task_e6fd7ee946f64231": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5900,
+          "output": 82,
+          "reasoning": 17
+        },
+        "task:task_fef06197e4fc4818": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1156,
+          "output": 96,
+          "reasoning": 0
+        }
+      },
+      "next_shift_plan": [
+        "Run the current pytest baseline and inspect agent/memory/supabase.py, agent/engine.py, agent/runtime/opencode.py, agent/state.py, agent/memory/git.py, and agent/notifications/service.py before editing.",
+        "Implement and test the SupabaseStateStore create/conflict fix first; verify no duplicate mutator application with a fake opener.",
+        "Enforce the shift deadline budget through planner, runtime retries, and verification using an injectable clock.",
+        "Add agent_id mismatch checks to all state backends and tests proving mismatched state fails closed without writes.",
+        "Bound shift_runs and per-task execution_history, then harden webhook URL/redirect validation.",
+        "Run the full pytest suite after each change, preserve unrelated dirty files, and checkpoint only task-owned changes with evidence."
+      ],
+      "path": "reports/shift-2026-12-21-4-continuous-50920525743.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-21-4-continuous-50920525743",
+      "started_at": "2026-12-21T23:01:49Z",
+      "tasks_attempted": [
+        "task_1eca3af129314baf",
+        "task_82c9dc70a9bc46b1",
+        "task_ac5607ac2daa45c8",
+        "task_e6fd7ee946f64231",
+        "task_fef06197e4fc4818"
+      ],
+      "tasks_completed": [
+        "task_1eca3af129314baf",
+        "task_82c9dc70a9bc46b1",
+        "task_ac5607ac2daa45c8",
+        "task_e6fd7ee946f64231",
+        "task_fef06197e4fc4818"
+      ]
     }
   ],
-  "revision": 1517,
+  "revision": 1518,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12434,16 +12556,35 @@
     },
     "shift-2026-12-21-4-continuous-50920525743": {
       "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": null,
+      "completed_tasks": [
+        "task_1eca3af129314baf",
+        "task_82c9dc70a9bc46b1",
+        "task_ac5607ac2daa45c8",
+        "task_e6fd7ee946f64231",
+        "task_fef06197e4fc4818"
+      ],
+      "ended_at": "2026-12-21T23:13:51Z",
       "errors": [],
       "expected_shift": 4,
       "id": "shift-2026-12-21-4-continuous-50920525743",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Run the current pytest baseline and inspect agent/memory/supabase.py, agent/engine.py, agent/runtime/opencode.py, agent/state.py, agent/memory/git.py, and agent/notifications/service.py before editing.",
+        "Implement and test the SupabaseStateStore create/conflict fix first; verify no duplicate mutator application with a fake opener.",
+        "Enforce the shift deadline budget through planner, runtime retries, and verification using an injectable clock.",
+        "Add agent_id mismatch checks to all state backends and tests proving mismatched state fails closed without writes.",
+        "Bound shift_runs and per-task execution_history, then harden webhook URL/redirect validation.",
+        "Run the full pytest suite after each change, preserve unrelated dirty files, and checkpoint only task-owned changes with evidence."
+      ],
+      "planned_tasks": [
+        "task_1eca3af129314baf",
+        "task_82c9dc70a9bc46b1",
+        "task_ac5607ac2daa45c8",
+        "task_e6fd7ee946f64231",
+        "task_fef06197e4fc4818"
+      ],
       "report_path": null,
       "started_at": "2026-12-21T23:01:49Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -19062,5 +19203,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:13:49Z"
+  "updated_at": "2026-12-21T23:13:52Z"
 }
