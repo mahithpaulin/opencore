@@ -1290,12 +1290,12 @@
       "version": 64
     },
     "task_c9cd98e93cac47e1": {
-      "created_at": "2026-12-21T16:15:32Z",
+      "created_at": "2026-12-21T16:18:10Z",
       "data": {
-        "description": "GitHubService.prepare_pull_request stages every working-tree change with git add -A, so pre-existing or concurrent edits can be committed into an unrelated task's branch and PR. Establish a per-task baseline or allowlist during execution, stage only the task's changed paths, and fail closed with a clear error when unrelated dirty files cannot be safely isolated. Add temporary-repository tests for clean, scoped, and conflicting working trees.",
-        "expected_result": "Pull-request preparation commits only paths changed by that task, preserves unrelated working-tree changes, refuses ambiguous cases safely, and tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-3-continuous-50843220349"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_c9cd98e93cac47e1",
       "version": 1
     },
@@ -10711,7 +10711,7 @@
       ]
     }
   ],
-  "revision": 1420,
+  "revision": 1421,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16444,27 +16444,43 @@
       "title": "Distinguish controller verification from model-reported verification claims"
     },
     "task_c9cd98e93cac47e1": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T16:18:10Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-3-continuous-50843220349"
+        },
+        "stage": "claimed",
+        "task_id": "task_c9cd98e93cac47e1",
+        "version": 1
+      },
       "created_at": "2026-12-21T16:15:32Z",
       "description": "GitHubService.prepare_pull_request stages every working-tree change with git add -A, so pre-existing or concurrent edits can be committed into an unrelated task's branch and PR. Establish a per-task baseline or allowlist during execution, stage only the task's changed paths, and fail closed with a clear error when unrelated dirty files cannot be safely isolated. Add temporary-repository tests for clean, scoped, and conflicting working trees.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-3-continuous-50843220349",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T16:18:09Z"
+        }
+      ],
       "expected_result": "Pull-request preparation commits only paths changed by that task, preserves unrelated working-tree changes, refuses ambiguous cases safely, and tests pass.",
       "goal_id": "goal-operational",
       "id": "task_c9cd98e93cac47e1",
       "idempotency_key": "plan:e31e3c4a841c095c440c8abc",
       "last_error": null,
-      "last_updated": "2026-12-21T16:15:32Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T16:18:09Z",
+      "lock_expires_at": "2026-12-21T16:33:09Z",
+      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "github",
         "integrity",
@@ -17817,5 +17833,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:18:08Z"
+  "updated_at": "2026-12-21T16:18:10Z"
 }
