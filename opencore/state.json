@@ -7003,6 +7003,19 @@
       "source": "task:task_c786984606ce4b0c",
       "updated_at": "2026-12-21T16:27:12Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing recovery.retry_with_backoff and security.redact_text utilities were reusable for bounded exponential backoff and redaction.",
+      "content_hash": "d4bc444ce51ac83d59d638f3f221cc2fa2327c4f6dc3e6bfeb271a2b9314e36c",
+      "created_at": "2026-12-21T16:27:14Z",
+      "expires_at": "2027-12-21T16:27:14Z",
+      "id": "memory_c637dafa78a54a31",
+      "metadata": {},
+      "source": "task:task_c786984606ce4b0c",
+      "updated_at": "2026-12-21T16:27:14Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10927,7 +10940,7 @@
       ]
     }
   ],
-  "revision": 1451,
+  "revision": 1452,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18145,5 +18158,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:27:12Z"
+  "updated_at": "2026-12-21T16:27:15Z"
 }
