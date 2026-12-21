@@ -730,12 +730,18 @@
       "version": 54
     },
     "task_7c4b6dbb72324da0": {
-      "created_at": "2026-12-21T16:20:54Z",
+      "created_at": "2026-12-21T16:23:18Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+        "created_at": "2026-12-21T16:20:54Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+        },
+        "stage": "executing",
+        "task_id": "task_7c4b6dbb72324da0",
+        "version": 79
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_7c4b6dbb72324da0",
       "version": 79
     },
@@ -10762,7 +10768,7 @@
       ]
     }
   ],
-  "revision": 1430,
+  "revision": 1431,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14511,12 +14517,18 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T16:20:54Z",
+        "created_at": "2026-12-21T16:23:18Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+          "created_at": "2026-12-21T16:20:54Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
+          },
+          "stage": "executing",
+          "task_id": "task_7c4b6dbb72324da0",
+          "version": 79
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_7c4b6dbb72324da0",
         "version": 79
       },
@@ -14535,7 +14547,7 @@
       "id": "task_7c4b6dbb72324da0",
       "idempotency_key": "plan:da93755e33c3d1e68c6fa29c",
       "last_error": null,
-      "last_updated": "2026-12-21T16:20:54Z",
+      "last_updated": "2026-12-21T16:23:18Z",
       "lock_expires_at": "2026-12-21T16:35:51Z",
       "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
@@ -17909,5 +17921,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:20:54Z"
+  "updated_at": "2026-12-21T16:23:18Z"
 }
