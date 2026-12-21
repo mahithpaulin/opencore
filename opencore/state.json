@@ -1614,12 +1614,15 @@
       "version": 75
     },
     "task_e6fd7ee946f64231": {
-      "created_at": "2026-12-21T23:05:39Z",
+      "created_at": "2026-12-21T23:08:05Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
+        "shift_run_id": "shift-2026-12-21-4-continuous-50920525743",
+        "stage": "completed",
+        "status": "COMPLETED",
+        "task_id": "task_e6fd7ee946f64231"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_e6fd7ee946f64231",
       "version": 81
     },
@@ -11218,7 +11221,7 @@
       ]
     }
   ],
-  "revision": 1481,
+  "revision": 1482,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18255,12 +18258,15 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T23:05:39Z",
+        "created_at": "2026-12-21T23:08:05Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
+          "shift_run_id": "shift-2026-12-21-4-continuous-50920525743",
+          "stage": "completed",
+          "status": "COMPLETED",
+          "task_id": "task_e6fd7ee946f64231"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_e6fd7ee946f64231",
         "version": 81
       },
@@ -18279,7 +18285,7 @@
       "id": "task_e6fd7ee946f64231",
       "idempotency_key": "plan:2a0d15c926735ff928e57cfb",
       "last_error": null,
-      "last_updated": "2026-12-21T23:05:39Z",
+      "last_updated": "2026-12-21T23:08:05Z",
       "lock_expires_at": "2026-12-21T23:20:36Z",
       "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
       "max_attempts": 3,
@@ -18667,5 +18673,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:05:39Z"
+  "updated_at": "2026-12-21T23:08:05Z"
 }
