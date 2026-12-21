@@ -1614,14 +1614,14 @@
       "version": 75
     },
     "task_e6fd7ee946f64231": {
-      "created_at": "2026-12-21T23:05:37Z",
+      "created_at": "2026-12-21T23:05:39Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-4-continuous-50920525743"
+        "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_e6fd7ee946f64231",
-      "version": 1
+      "version": 81
     },
     "task_eb88a2a4572c4ca5": {
       "created_at": "2026-12-17T09:08:36Z",
@@ -11218,7 +11218,7 @@
       ]
     }
   ],
-  "revision": 1480,
+  "revision": 1481,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18255,14 +18255,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T23:05:37Z",
+        "created_at": "2026-12-21T23:05:39Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-4-continuous-50920525743"
+          "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_e6fd7ee946f64231",
-        "version": 1
+        "version": 81
       },
       "created_at": "2026-12-21T23:04:10Z",
       "description": "ShiftEngine can overrun its safe deadline: the planner is started even with under 120 seconds remaining, OpenCodeRuntime gives each retry the full request timeout (so three retries can triple the budget), and verification commands each get the full verification timeout. Add a monotonic deadline budget propagated through RuntimeRequest/OpenCodeRuntime so retries clamp to remaining time and stop when exhausted, skip planning when insufficient time remains, and bound verification command timeouts by remaining shift time. Use an injectable clock for deterministic tests covering exhausted budgets and retry truncation.",
@@ -18279,7 +18279,7 @@
       "id": "task_e6fd7ee946f64231",
       "idempotency_key": "plan:2a0d15c926735ff928e57cfb",
       "last_error": null,
-      "last_updated": "2026-12-21T23:05:36Z",
+      "last_updated": "2026-12-21T23:05:39Z",
       "lock_expires_at": "2026-12-21T23:20:36Z",
       "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
       "max_attempts": 3,
@@ -18667,5 +18667,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:05:37Z"
+  "updated_at": "2026-12-21T23:05:39Z"
 }
