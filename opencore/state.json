@@ -11367,7 +11367,7 @@
       ]
     }
   ],
-  "revision": 1500,
+  "revision": 1501,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16501,6 +16501,12 @@
           "owner": "shift-2026-12-21-4-continuous-50920525743",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T23:09:55Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Bounded durable state growth by adding configurable caps for shift_runs and per-task execution_history. Shift starts now prune shift runs while preserving all RUNNING runs, runs referenced by stored reports, and recent entries. Task status/execution appends prune each task history while preserving recent entries and active RUNNING/IN_PROGRESS records. Added unit tests and README/config documentation; full suite passes.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T23:11:34Z"
         }
       ],
       "expected_result": "Durable state growth is bounded by configurable or documented limits for shift_runs and task execution_history, with active records preserved; tests and full pytest suite pass.",
@@ -16508,16 +16514,16 @@
       "id": "task_ac5607ac2daa45c8",
       "idempotency_key": "plan:9ac2a8861772ce408505d238",
       "last_error": null,
-      "last_updated": "2026-12-21T23:11:31Z",
-      "lock_expires_at": "2026-12-21T23:24:55Z",
-      "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
+      "last_updated": "2026-12-21T23:11:34Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Bounded durable state growth by adding configurable caps for shift_runs and per-task execution_history. Shift starts now prune shift runs while preserving all RUNNING runs, runs referenced by stored reports, and recent entries. Task status/execution appends prune each task history while preserving recent entries and active RUNNING/IN_PROGRESS records. Added unit tests and README/config documentation; full suite passes.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "durable-state",
         "retention",
@@ -18887,5 +18893,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:11:31Z"
+  "updated_at": "2026-12-21T23:11:34Z"
 }
