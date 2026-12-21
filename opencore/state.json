@@ -6186,6 +6186,19 @@
       "source": "task:task_2021c0b1820c47cb",
       "updated_at": "2026-12-21T00:54:23Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Because load() falls back to .bak on corrupt primary JSON, the following mutate() overwrote that known-good backup with corrupt content.",
+      "content_hash": "1abd5e74b99af1da5669a9e4633fb7bc55fc3e20b25c9651d550d7c1948c823e",
+      "created_at": "2026-12-21T00:54:25Z",
+      "expires_at": "2027-12-21T00:54:25Z",
+      "id": "memory_052fe093e3a24ccd",
+      "metadata": {},
+      "source": "task:task_2021c0b1820c47cb",
+      "updated_at": "2026-12-21T00:54:25Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9743,7 +9756,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1304,
+  "revision": 1305,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16212,5 +16225,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:54:24Z"
+  "updated_at": "2026-12-21T00:54:26Z"
 }
