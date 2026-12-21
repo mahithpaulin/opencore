@@ -6199,6 +6199,19 @@
       "source": "task:task_2021c0b1820c47cb",
       "updated_at": "2026-12-21T00:54:25Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Validating the primary via _read_path before rotation preserves the existing backup when the primary is corrupt.",
+      "content_hash": "20f7721b467bfff4a88d672dabc1dc1f6efac9ceb606b4bc5cf03b79e373a19e",
+      "created_at": "2026-12-21T00:54:28Z",
+      "expires_at": "2027-12-21T00:54:28Z",
+      "id": "memory_7e9daf49fb6e4048",
+      "metadata": {},
+      "source": "task:task_2021c0b1820c47cb",
+      "updated_at": "2026-12-21T00:54:28Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9756,7 +9769,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1305,
+  "revision": 1306,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16225,5 +16238,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:54:26Z"
+  "updated_at": "2026-12-21T00:54:28Z"
 }
