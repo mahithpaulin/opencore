@@ -1441,14 +1441,14 @@
       "version": 50
     },
     "task_e2e06a64a95e4f07": {
-      "created_at": "2026-12-21T06:39:55Z",
+      "created_at": "2026-12-21T06:39:58Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-2-continuous-50744190411"
+        "shift_run_id": "shift-2026-12-21-2-continuous-50744190411"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_e2e06a64a95e4f07",
-      "version": 1
+      "version": 77
     },
     "task_e5685a18b318450f": {
       "created_at": "2026-12-21T00:56:55Z",
@@ -10168,7 +10168,7 @@
       ]
     }
   ],
-  "revision": 1355,
+  "revision": 1356,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16504,14 +16504,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T06:39:55Z",
+        "created_at": "2026-12-21T06:39:58Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-2-continuous-50744190411"
+          "shift_run_id": "shift-2026-12-21-2-continuous-50744190411"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_e2e06a64a95e4f07",
-        "version": 1
+        "version": 77
       },
       "created_at": "2026-12-21T06:39:33Z",
       "description": "GoalService.update, MemoryService.update, and TaskService.update_status/split can write invalid values directly to dataclass attributes after construction, bypassing validation so the next fresh-runner load can fail with corrupt state. Validate values inside each mutation before store persistence while preserving valid-input behavior, and add regression tests proving invalid updates raise and leave state loadable.",
@@ -16528,7 +16528,7 @@
       "id": "task_e2e06a64a95e4f07",
       "idempotency_key": "plan:07b2f30a86abbe56a0693e22",
       "last_error": null,
-      "last_updated": "2026-12-21T06:39:53Z",
+      "last_updated": "2026-12-21T06:39:58Z",
       "lock_expires_at": "2026-12-21T06:54:53Z",
       "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
       "max_attempts": 3,
@@ -16940,5 +16940,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:39:55Z"
+  "updated_at": "2026-12-21T06:39:58Z"
 }
