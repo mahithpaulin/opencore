@@ -1587,6 +1587,16 @@
       "task_id": "task_e5685a18b318450f",
       "version": 75
     },
+    "task_e6fd7ee946f64231": {
+      "created_at": "2026-12-21T23:04:10Z",
+      "data": {
+        "description": "ShiftEngine can overrun its safe deadline: the planner is started even with under 120 seconds remaining, OpenCodeRuntime gives each retry the full request timeout (so three retries can triple the budget), and verification commands each get the full verification timeout. Add a monotonic deadline budget propagated through RuntimeRequest/OpenCodeRuntime so retries clamp to remaining time and stop when exhausted, skip planning when insufficient time remains, and bound verification command timeouts by remaining shift time. Use an injectable clock for deterministic tests covering exhausted budgets and retry truncation.",
+        "expected_result": "No planner, retry attempt, or verification command can run beyond the shift's remaining budget; deterministic unit tests and the full pytest suite pass."
+      },
+      "stage": "created",
+      "task_id": "task_e6fd7ee946f64231",
+      "version": 1
+    },
     "task_eb88a2a4572c4ca5": {
       "created_at": "2026-12-17T09:08:36Z",
       "data": {
@@ -11124,7 +11134,7 @@
       ]
     }
   ],
-  "revision": 1467,
+  "revision": 1468,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18067,6 +18077,37 @@
       ],
       "title": "Fail closed when GitHub issue author association is missing"
     },
+    "task_e6fd7ee946f64231": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T23:04:10Z",
+      "description": "ShiftEngine can overrun its safe deadline: the planner is started even with under 120 seconds remaining, OpenCodeRuntime gives each retry the full request timeout (so three retries can triple the budget), and verification commands each get the full verification timeout. Add a monotonic deadline budget propagated through RuntimeRequest/OpenCodeRuntime so retries clamp to remaining time and stop when exhausted, skip planning when insufficient time remains, and bound verification command timeouts by remaining shift time. Use an injectable clock for deterministic tests covering exhausted budgets and retry truncation.",
+      "execution_history": [],
+      "expected_result": "No planner, retry attempt, or verification command can run beyond the shift's remaining budget; deterministic unit tests and the full pytest suite pass.",
+      "goal_id": "goal-operational",
+      "id": "task_e6fd7ee946f64231",
+      "idempotency_key": "plan:2a0d15c926735ff928e57cfb",
+      "last_error": null,
+      "last_updated": "2026-12-21T23:04:10Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "runtime",
+        "deadline",
+        "reliability",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Enforce the shift deadline across planning, model retries, and verification"
+    },
     "task_eb88a2a4572c4ca5": {
       "attempts": 2,
       "branch": null,
@@ -18405,5 +18446,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:04:08Z"
+  "updated_at": "2026-12-21T23:04:10Z"
 }
