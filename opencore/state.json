@@ -6843,6 +6843,19 @@
       "source": "task:task_c9cd98e93cac47e1",
       "updated_at": "2026-12-21T16:20:42Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Unrelated unstaged and untracked files can be preserved by staging only paths absent from the baseline and verifying the staged set.",
+      "content_hash": "514059d6f7d5177022892f3dc5cbbfa6b99d550405dffd5fa679bd2e45f6283a",
+      "created_at": "2026-12-21T16:20:45Z",
+      "expires_at": "2027-12-21T16:20:45Z",
+      "id": "memory_73c752bcaec149f1",
+      "metadata": {},
+      "source": "task:task_c9cd98e93cac47e1",
+      "updated_at": "2026-12-21T16:20:45Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10740,7 +10753,7 @@
       ]
     }
   ],
-  "revision": 1426,
+  "revision": 1427,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17871,5 +17884,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:20:43Z"
+  "updated_at": "2026-12-21T16:20:45Z"
 }
