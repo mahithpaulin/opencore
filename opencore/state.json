@@ -449,12 +449,12 @@
       "version": 37
     },
     "task_4cf9942b6eaa4c00": {
-      "created_at": "2026-12-21T16:15:29Z",
+      "created_at": "2026-12-21T16:15:42Z",
       "data": {
-        "description": "Tasks that return WAITING_FOR_APPROVAL are persisted with no supported way for an operator to inspect or resolve them. Add validated TaskService transitions to approve a waiting task (return it to PENDING and clear stale retry/lease fields) or reject/cancel it with a recorded reason, plus CLI subcommands to list waiting tasks and apply a decision. Record every transition in execution history and cover invalid transitions and fresh-process persistence in tests.",
-        "expected_result": "An operator can list WAITING_FOR_APPROVAL tasks and approve or reject them through the CLI; decisions persist in durable state, invalid transitions are rejected, and the test suite passes."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-3-continuous-50843220349"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_4cf9942b6eaa4c00",
       "version": 1
     },
@@ -10643,7 +10643,7 @@
       ]
     }
   ],
-  "revision": 1411,
+  "revision": 1412,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13221,27 +13221,43 @@
       "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
     },
     "task_4cf9942b6eaa4c00": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T16:15:42Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-3-continuous-50843220349"
+        },
+        "stage": "claimed",
+        "task_id": "task_4cf9942b6eaa4c00",
+        "version": 1
+      },
       "created_at": "2026-12-21T16:15:29Z",
       "description": "Tasks that return WAITING_FOR_APPROVAL are persisted with no supported way for an operator to inspect or resolve them. Add validated TaskService transitions to approve a waiting task (return it to PENDING and clear stale retry/lease fields) or reject/cancel it with a recorded reason, plus CLI subcommands to list waiting tasks and apply a decision. Record every transition in execution history and cover invalid transitions and fresh-process persistence in tests.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-3-continuous-50843220349",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T16:15:42Z"
+        }
+      ],
       "expected_result": "An operator can list WAITING_FOR_APPROVAL tasks and approve or reject them through the CLI; decisions persist in durable state, invalid transitions are rejected, and the test suite passes.",
       "goal_id": "goal-operational",
       "id": "task_4cf9942b6eaa4c00",
       "idempotency_key": "plan:03d80ad4fa493c8936f5534e",
       "last_error": null,
-      "last_updated": "2026-12-21T16:15:29Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T16:15:42Z",
+      "lock_expires_at": "2026-12-21T16:30:42Z",
+      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "autonomy",
         "workflow",
@@ -17720,5 +17736,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:15:40Z"
+  "updated_at": "2026-12-21T16:15:42Z"
 }
