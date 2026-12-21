@@ -6638,6 +6638,19 @@
       "source": "task:task_4695502bcbd84ddc",
       "updated_at": "2026-12-21T06:53:35Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The configured default repository is the first enabled entry in config.repositories, matching existing bootstrap task behavior.",
+      "content_hash": "3fb31ae1fd85e799dbb1e4ab1e0370c20b80f3d45cfe13e62d83715dcf8338c5",
+      "created_at": "2026-12-21T06:53:38Z",
+      "expires_at": "2027-12-21T06:53:38Z",
+      "id": "memory_d2a6285192aa448d",
+      "metadata": {},
+      "source": "task:task_4695502bcbd84ddc",
+      "updated_at": "2026-12-21T06:53:38Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10388,7 +10401,7 @@
       ]
     }
   ],
-  "revision": 1386,
+  "revision": 1387,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17256,5 +17269,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:53:36Z"
+  "updated_at": "2026-12-21T06:53:39Z"
 }
