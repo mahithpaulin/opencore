@@ -808,14 +808,14 @@
       "version": 33
     },
     "task_82c9dc70a9bc46b1": {
-      "created_at": "2026-12-21T23:04:21Z",
+      "created_at": "2026-12-21T23:04:23Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-4-continuous-50920525743"
+        "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_82c9dc70a9bc46b1",
-      "version": 1
+      "version": 81
     },
     "task_848d6d3a197d42a6": {
       "created_at": "2026-12-20T02:29:16Z",
@@ -11164,7 +11164,7 @@
       ]
     }
   ],
-  "revision": 1472,
+  "revision": 1473,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15247,14 +15247,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T23:04:21Z",
+        "created_at": "2026-12-21T23:04:23Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-4-continuous-50920525743"
+          "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_82c9dc70a9bc46b1",
-        "version": 1
+        "version": 81
       },
       "created_at": "2026-12-21T23:04:08Z",
       "description": "In agent/memory/supabase.py, SupabaseStateStore.mutate treats a successful create (HTTP 201) as a conflict and retries the mutator against the already-created row, which can duplicate tasks/memory entries. It also treats a PATCH returning 200 with an empty representation as a hard failure instead of a version conflict. Fix create to return on 2xx success, retry only on 409/conflict, and treat empty/no-match PATCH results (or 204) as retryable conflicts. Ensure a mutator is never applied twice to the same persisted state. Add unit tests with a fake opener covering create success, create conflict, and version-conflict retry.",
@@ -15271,7 +15271,7 @@
       "id": "task_82c9dc70a9bc46b1",
       "idempotency_key": "plan:85ca4db102263842bf9b091d",
       "last_error": null,
-      "last_updated": "2026-12-21T23:04:20Z",
+      "last_updated": "2026-12-21T23:04:23Z",
       "lock_expires_at": "2026-12-21T23:19:20Z",
       "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
       "max_attempts": 3,
@@ -18585,5 +18585,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:04:21Z"
+  "updated_at": "2026-12-21T23:04:23Z"
 }
