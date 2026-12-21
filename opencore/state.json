@@ -163,14 +163,14 @@
       "version": 43
     },
     "task_2021c0b1820c47cb": {
-      "created_at": "2026-12-21T00:53:33Z",
+      "created_at": "2026-12-21T00:53:36Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-1-continuous-50703550305"
+        "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_2021c0b1820c47cb",
-      "version": 1
+      "version": 75
     },
     "task_2507092a1aea4201": {
       "created_at": "2026-12-17T20:23:33Z",
@@ -9724,7 +9724,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1300,
+  "revision": 1301,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -11149,14 +11149,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T00:53:33Z",
+        "created_at": "2026-12-21T00:53:36Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-1-continuous-50703550305"
+          "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_2021c0b1820c47cb",
-        "version": 1
+        "version": 75
       },
       "created_at": "2026-12-21T00:53:19Z",
       "description": "LocalStateStore._write rotates the current primary file into the .bak slot before replacing it. When load() recovers a corrupt primary from .bak, the next mutate() overwrites that known-good backup with the corrupt primary, eliminating the last recoverable snapshot. Preserve the last known-good backup when the primary is corrupt, while repairing the primary and keeping normal backup rotation for healthy writes.",
@@ -11173,7 +11173,7 @@
       "id": "task_2021c0b1820c47cb",
       "idempotency_key": "plan:3078eb8f31c3f5e51b357c79",
       "last_error": null,
-      "last_updated": "2026-12-21T00:53:33Z",
+      "last_updated": "2026-12-21T00:53:36Z",
       "lock_expires_at": "2026-12-21T01:08:33Z",
       "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
       "max_attempts": 3,
@@ -16181,5 +16181,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:53:33Z"
+  "updated_at": "2026-12-21T00:53:36Z"
 }
