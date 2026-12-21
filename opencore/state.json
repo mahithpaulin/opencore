@@ -1360,6 +1360,16 @@
       "task_id": "task_e1e93faac01a4a88",
       "version": 50
     },
+    "task_e5685a18b318450f": {
+      "created_at": "2026-12-21T00:53:25Z",
+      "data": {
+        "description": "request_from_issue currently accepts an issue when author_association is absent or empty because it only rejects non-empty untrusted values. Since issue payloads and API responses are untrusted input, fail closed unless the author association is explicitly OWNER, MEMBER, or COLLABORATOR, and add tests for missing and blank associations.",
+        "expected_result": "Issues with missing, blank, or untrusted author_association are rejected; trusted associations still enqueue requests, covered by regression tests."
+      },
+      "stage": "created",
+      "task_id": "task_e5685a18b318450f",
+      "version": 1
+    },
     "task_eb88a2a4572c4ca5": {
       "created_at": "2026-12-17T09:08:36Z",
       "data": {
@@ -9694,7 +9704,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1296,
+  "revision": 1297,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15709,6 +15719,35 @@
       ],
       "title": "Distinguish controller-run verification from model-reported verification claims"
     },
+    "task_e5685a18b318450f": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-21T00:53:25Z",
+      "description": "request_from_issue currently accepts an issue when author_association is absent or empty because it only rejects non-empty untrusted values. Since issue payloads and API responses are untrusted input, fail closed unless the author association is explicitly OWNER, MEMBER, or COLLABORATOR, and add tests for missing and blank associations.",
+      "execution_history": [],
+      "expected_result": "Issues with missing, blank, or untrusted author_association are rejected; trusted associations still enqueue requests, covered by regression tests.",
+      "goal_id": "goal-improvement",
+      "id": "task_e5685a18b318450f",
+      "idempotency_key": "plan:d1018aec3194991fe0fa753c",
+      "last_error": null,
+      "last_updated": "2026-12-21T00:53:25Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 86,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "inbox",
+        "security",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Fail closed when GitHub issue author association is missing"
+    },
     "task_eb88a2a4572c4ca5": {
       "attempts": 2,
       "branch": null,
@@ -16047,5 +16086,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:53:22Z"
+  "updated_at": "2026-12-21T00:53:25Z"
 }
