@@ -8323,6 +8323,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Fix Supabase state creation and optimistic-conflict retry handling"
+    },
+    {
+      "body": "Added a monotonic deadline budget to RuntimeRequest/OpenCodeRuntime and wired it through ShiftEngine so planner, model retries, task runs, and verification are bounded by the shift budget. Added deterministic fake-clock tests and verified the full pytest suite passes.",
+      "created_at": "2026-12-21T23:08:19Z",
+      "delivered_to": [],
+      "id": "notification_ec003b1cd8a54c6b",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Enforce the shift deadline across planning, model retries, and verification"
     }
   ],
   "reports": [
@@ -11260,7 +11269,7 @@
       ]
     }
   ],
-  "revision": 1486,
+  "revision": 1487,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18718,5 +18727,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:08:16Z"
+  "updated_at": "2026-12-21T23:08:19Z"
 }
