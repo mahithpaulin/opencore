@@ -10768,7 +10768,7 @@
       ]
     }
   ],
-  "revision": 1431,
+  "revision": 1432,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14540,6 +14540,12 @@
           "owner": "shift-2026-12-21-3-continuous-50843220349",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T16:20:51Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Persisted notification deduplication markers in durable state and a bounded file-side marker fallback, so duplicate important notifications are suppressed across fresh engine/store instances within the configured window while preserving stdout/file delivery and bounding notification history.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T16:23:22Z"
         }
       ],
       "expected_result": "Duplicate important notifications are suppressed across fresh runner instances for the configured window, delivery results remain accurate, notification state stays bounded, and tests pass.",
@@ -14547,16 +14553,16 @@
       "id": "task_7c4b6dbb72324da0",
       "idempotency_key": "plan:da93755e33c3d1e68c6fa29c",
       "last_error": null,
-      "last_updated": "2026-12-21T16:23:18Z",
-      "lock_expires_at": "2026-12-21T16:35:51Z",
-      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
+      "last_updated": "2026-12-21T16:23:22Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Persisted notification deduplication markers in durable state and a bounded file-side marker fallback, so duplicate important notifications are suppressed across fresh engine/store instances within the configured window while preserving stdout/file delivery and bounding notification history.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "notifications",
         "durability",
@@ -17921,5 +17927,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:23:18Z"
+  "updated_at": "2026-12-21T16:23:22Z"
 }
