@@ -6990,6 +6990,19 @@
       "source": "research",
       "updated_at": "2026-12-21T16:25:05Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitHubService previously made single subprocess calls with no retry logic and raised generic GitHubError/GitHubRateLimitError without distinguishing auth or not-found failures.",
+      "content_hash": "62e59f6899c229b22d3b14db0b7d88dafb655a4f43c074a61475c71cb7f7a503",
+      "created_at": "2026-12-21T16:27:12Z",
+      "expires_at": "2027-12-21T16:27:12Z",
+      "id": "memory_d38d161d42e040a2",
+      "metadata": {},
+      "source": "task:task_c786984606ce4b0c",
+      "updated_at": "2026-12-21T16:27:12Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10914,7 +10927,7 @@
       ]
     }
   ],
-  "revision": 1450,
+  "revision": 1451,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18132,5 +18145,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:27:10Z"
+  "updated_at": "2026-12-21T16:27:12Z"
 }
