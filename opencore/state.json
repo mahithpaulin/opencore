@@ -7302,6 +7302,19 @@
       "source": "task:task_ac5607ac2daa45c8",
       "updated_at": "2026-12-21T23:11:39Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Checkpoints are stored separately in state.checkpoints keyed by task id and are not touched by history pruning, so active-task checkpoints remain intact.",
+      "content_hash": "50ca4c2ff8becd64fa263983d096845309aafcdaab089f7203e6d6811f7191cf",
+      "created_at": "2026-12-21T23:11:41Z",
+      "expires_at": "2027-12-21T23:11:41Z",
+      "id": "memory_bcc58d6927e946c7",
+      "metadata": {},
+      "source": "task:task_ac5607ac2daa45c8",
+      "updated_at": "2026-12-21T23:11:41Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11393,7 +11406,7 @@
       ]
     }
   ],
-  "revision": 1503,
+  "revision": 1504,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18919,5 +18932,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:11:39Z"
+  "updated_at": "2026-12-21T23:11:42Z"
 }
