@@ -10417,7 +10417,7 @@
       ]
     }
   ],
-  "revision": 1391,
+  "revision": 1392,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14602,6 +14602,12 @@
           "owner": "shift-2026-12-21-2-continuous-50744190411",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T06:53:48Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Updated MemoryService.remember_once so keyed memory records refresh content, confidence, source, merged metadata, expiry, updated_at, and version when a newer observation differs, while identical repeats remain idempotent and keep one record per key. Added regression tests for changed content and idempotent repeats.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T06:55:05Z"
         }
       ],
       "expected_result": "Keyed memory updates on changed content without duplicates, and regression tests pass.",
@@ -14609,16 +14615,16 @@
       "id": "task_980b7f7849714f98",
       "idempotency_key": "plan:78d1afcc1ff5ee5604d0f71f",
       "last_error": null,
-      "last_updated": "2026-12-21T06:55:00Z",
-      "lock_expires_at": "2026-12-21T07:08:48Z",
-      "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
+      "last_updated": "2026-12-21T06:55:05Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Updated MemoryService.remember_once so keyed memory records refresh content, confidence, source, merged metadata, expiry, updated_at, and version when a newer observation differs, while identical repeats remain idempotent and keep one record per key. Added regression tests for changed content and idempotent repeats.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "memory",
         "durability",
@@ -17308,5 +17314,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:55:00Z"
+  "updated_at": "2026-12-21T06:55:05Z"
 }
