@@ -6451,6 +6451,19 @@
       "source": "task:task_40f509c1b733403f",
       "updated_at": "2026-12-21T01:00:42Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GoalService.update previously assigned priority/progress directly to Goal, bypassing Goal.__post_init__ range validation.",
+      "content_hash": "098de3613a60f3ad2ce837e62dcb29bafcc51853916a08c85346a10870710f99",
+      "created_at": "2026-12-21T06:44:59Z",
+      "expires_at": "2027-12-21T06:44:59Z",
+      "id": "memory_47a336ffbc2b4df9",
+      "metadata": {},
+      "source": "task:task_e2e06a64a95e4f07",
+      "updated_at": "2026-12-21T06:44:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10174,7 +10187,7 @@
       ]
     }
   ],
-  "revision": 1358,
+  "revision": 1359,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16958,5 +16971,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:44:57Z"
+  "updated_at": "2026-12-21T06:45:01Z"
 }
