@@ -6762,6 +6762,19 @@
       "source": "task:task_980b7f7849714f98",
       "updated_at": "2026-12-21T06:55:11Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService lacked any transition out of WAITING_FOR_APPROVAL; approve now requires WAITING_FOR_APPROVAL, returns the task to PENDING, clears retry_at/lock_owner/lock_expires_at/last_error, and records execution history plus an approval_approved checkpoint.",
+      "content_hash": "aa718df45f4ffa13f28c628eef9ed4cd198316fb3e39e4ef12563ecf619cc564",
+      "created_at": "2026-12-21T16:17:55Z",
+      "expires_at": "2027-12-21T16:17:55Z",
+      "id": "memory_e7dd255ac3894fa6",
+      "metadata": {},
+      "source": "task:task_4cf9942b6eaa4c00",
+      "updated_at": "2026-12-21T16:17:55Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10650,7 +10663,7 @@
       ]
     }
   ],
-  "revision": 1415,
+  "revision": 1416,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17756,5 +17769,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:17:54Z"
+  "updated_at": "2026-12-21T16:17:56Z"
 }
