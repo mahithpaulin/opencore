@@ -7148,6 +7148,19 @@
       "source": "task:task_82c9dc70a9bc46b1",
       "updated_at": "2026-12-21T23:05:29Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "RuntimeRequest now supports deadline_monotonic, and OpenCodeRuntime accepts an injectable clock to clamp each attempt timeout, retry backoff sleep, and early-exit when the deadline is exhausted.",
+      "content_hash": "c7e6e0d6cf2b8265106017d5725a1783121152cc2e6739ab44d8d24373fb8460",
+      "created_at": "2026-12-21T23:08:10Z",
+      "expires_at": "2027-12-21T23:08:10Z",
+      "id": "memory_9c6c3690ec0447eb",
+      "metadata": {},
+      "source": "task:task_e6fd7ee946f64231",
+      "updated_at": "2026-12-21T23:08:10Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11221,7 +11234,7 @@
       ]
     }
   ],
-  "revision": 1483,
+  "revision": 1484,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18679,5 +18692,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:08:09Z"
+  "updated_at": "2026-12-21T23:08:11Z"
 }
