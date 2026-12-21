@@ -1441,12 +1441,12 @@
       "version": 50
     },
     "task_e2e06a64a95e4f07": {
-      "created_at": "2026-12-21T06:39:33Z",
+      "created_at": "2026-12-21T06:39:55Z",
       "data": {
-        "description": "GoalService.update, MemoryService.update, and TaskService.update_status/split can write invalid values directly to dataclass attributes after construction, bypassing validation so the next fresh-runner load can fail with corrupt state. Validate values inside each mutation before store persistence while preserving valid-input behavior, and add regression tests proving invalid updates raise and leave state loadable.",
-        "expected_result": "Invalid updates are rejected before durable writes, state remains reloadable, and all tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-21-2-continuous-50744190411"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_e2e06a64a95e4f07",
       "version": 1
     },
@@ -10168,7 +10168,7 @@
       ]
     }
   ],
-  "revision": 1354,
+  "revision": 1355,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16501,27 +16501,43 @@
       "title": "Distinguish controller-run verification from model-reported verification claims"
     },
     "task_e2e06a64a95e4f07": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-21T06:39:55Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-2-continuous-50744190411"
+        },
+        "stage": "claimed",
+        "task_id": "task_e2e06a64a95e4f07",
+        "version": 1
+      },
       "created_at": "2026-12-21T06:39:33Z",
       "description": "GoalService.update, MemoryService.update, and TaskService.update_status/split can write invalid values directly to dataclass attributes after construction, bypassing validation so the next fresh-runner load can fail with corrupt state. Validate values inside each mutation before store persistence while preserving valid-input behavior, and add regression tests proving invalid updates raise and leave state loadable.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-21-2-continuous-50744190411",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-21T06:39:53Z"
+        }
+      ],
       "expected_result": "Invalid updates are rejected before durable writes, state remains reloadable, and all tests pass.",
       "goal_id": "goal-operational",
       "id": "task_e2e06a64a95e4f07",
       "idempotency_key": "plan:07b2f30a86abbe56a0693e22",
       "last_error": null,
-      "last_updated": "2026-12-21T06:39:33Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-21T06:39:53Z",
+      "lock_expires_at": "2026-12-21T06:54:53Z",
+      "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 93,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "durable-state",
@@ -16924,5 +16940,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:39:51Z"
+  "updated_at": "2026-12-21T06:39:55Z"
 }
