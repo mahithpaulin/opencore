@@ -730,14 +730,14 @@
       "version": 54
     },
     "task_7c4b6dbb72324da0": {
-      "created_at": "2026-12-21T16:20:52Z",
+      "created_at": "2026-12-21T16:20:54Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-3-continuous-50843220349"
+        "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_7c4b6dbb72324da0",
-      "version": 1
+      "version": 79
     },
     "task_7f1f752af33d41ec": {
       "created_at": "2026-12-19T07:55:31Z",
@@ -10762,7 +10762,7 @@
       ]
     }
   ],
-  "revision": 1429,
+  "revision": 1430,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14511,14 +14511,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T16:20:52Z",
+        "created_at": "2026-12-21T16:20:54Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-3-continuous-50843220349"
+          "shift_run_id": "shift-2026-12-21-3-continuous-50843220349"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_7c4b6dbb72324da0",
-        "version": 1
+        "version": 79
       },
       "created_at": "2026-12-21T16:15:34Z",
       "description": "NotificationService keeps deduplication timestamps only in memory, so a new runner can resend an important notification already delivered within the 24-hour window. Persist delivery markers or use durable notification history so duplicate keys are suppressed across fresh engine/store instances without unbounded history growth, while preserving existing file and stdout behavior. Add tests covering same-process and fresh-store deduplication.",
@@ -14535,7 +14535,7 @@
       "id": "task_7c4b6dbb72324da0",
       "idempotency_key": "plan:da93755e33c3d1e68c6fa29c",
       "last_error": null,
-      "last_updated": "2026-12-21T16:20:51Z",
+      "last_updated": "2026-12-21T16:20:54Z",
       "lock_expires_at": "2026-12-21T16:35:51Z",
       "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
       "max_attempts": 3,
@@ -17909,5 +17909,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:20:52Z"
+  "updated_at": "2026-12-21T16:20:54Z"
 }
