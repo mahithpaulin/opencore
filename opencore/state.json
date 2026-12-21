@@ -1688,14 +1688,14 @@
       "version": 35
     },
     "task_fef06197e4fc4818": {
-      "created_at": "2026-12-21T23:08:22Z",
+      "created_at": "2026-12-21T23:08:24Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-4-continuous-50920525743"
+        "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_fef06197e4fc4818",
-      "version": 1
+      "version": 81
     },
     "task_ff14431d2cad458d": {
       "created_at": "2026-12-20T02:31:17Z",
@@ -11269,7 +11269,7 @@
       ]
     }
   ],
-  "revision": 1488,
+  "revision": 1489,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18644,14 +18644,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T23:08:22Z",
+        "created_at": "2026-12-21T23:08:24Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-4-continuous-50920525743"
+          "shift_run_id": "shift-2026-12-21-4-continuous-50920525743"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_fef06197e4fc4818",
-        "version": 1
+        "version": 81
       },
       "created_at": "2026-12-21T23:04:13Z",
       "description": "LocalStateStore, GitStateStore, and SupabaseStateStore currently load any AgentState whose agent_id is present without checking it matches the configured agent_id. A mispointed state file or row could cause OpenCore to inherit another agent's identity, memory, goals, and tasks and then overwrite it. Validate agent_id during load/read in all three stores and raise a corruption/state error before any mutation when it does not match. Add focused tests for local and Git stores (and Supabase via fake opener) confirming mismatched snapshots fail closed without writing.",
@@ -18668,7 +18668,7 @@
       "id": "task_fef06197e4fc4818",
       "idempotency_key": "plan:93120e51ec8b89e72125fadd",
       "last_error": null,
-      "last_updated": "2026-12-21T23:08:21Z",
+      "last_updated": "2026-12-21T23:08:24Z",
       "lock_expires_at": "2026-12-21T23:23:21Z",
       "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
       "max_attempts": 3,
@@ -18743,5 +18743,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:08:22Z"
+  "updated_at": "2026-12-21T23:08:24Z"
 }
