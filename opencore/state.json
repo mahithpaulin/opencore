@@ -1391,14 +1391,14 @@
       "version": 50
     },
     "task_e5685a18b318450f": {
-      "created_at": "2026-12-21T00:56:20Z",
+      "created_at": "2026-12-21T00:56:22Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-1-continuous-50703550305"
+        "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_e5685a18b318450f",
-      "version": 1
+      "version": 75
     },
     "task_eb88a2a4572c4ca5": {
       "created_at": "2026-12-17T09:08:36Z",
@@ -9817,7 +9817,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1315,
+  "revision": 1316,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15949,14 +15949,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T00:56:20Z",
+        "created_at": "2026-12-21T00:56:22Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-1-continuous-50703550305"
+          "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_e5685a18b318450f",
-        "version": 1
+        "version": 75
       },
       "created_at": "2026-12-21T00:53:25Z",
       "description": "request_from_issue currently accepts an issue when author_association is absent or empty because it only rejects non-empty untrusted values. Since issue payloads and API responses are untrusted input, fail closed unless the author association is explicitly OWNER, MEMBER, or COLLABORATOR, and add tests for missing and blank associations.",
@@ -15973,7 +15973,7 @@
       "id": "task_e5685a18b318450f",
       "idempotency_key": "plan:d1018aec3194991fe0fa753c",
       "last_error": null,
-      "last_updated": "2026-12-21T00:56:19Z",
+      "last_updated": "2026-12-21T00:56:22Z",
       "lock_expires_at": "2026-12-21T01:11:19Z",
       "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
       "max_attempts": 3,
@@ -16328,5 +16328,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:56:20Z"
+  "updated_at": "2026-12-21T00:56:22Z"
 }
