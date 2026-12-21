@@ -6801,6 +6801,19 @@
       "source": "task:task_4cf9942b6eaa4c00",
       "updated_at": "2026-12-21T16:18:00Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "CLI supports approvals list/approve/reject plus flat aliases waiting/approve/reject under the configured durable state backend.",
+      "content_hash": "768c52ba7825ac6cc958a74c5e0802881becc423c023726afbfb2deb163d70ae",
+      "created_at": "2026-12-21T16:18:02Z",
+      "expires_at": "2027-12-21T16:18:02Z",
+      "id": "memory_0cff7de3483c4f99",
+      "metadata": {},
+      "source": "task:task_4cf9942b6eaa4c00",
+      "updated_at": "2026-12-21T16:18:02Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10689,7 +10702,7 @@
       ]
     }
   ],
-  "revision": 1418,
+  "revision": 1419,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17795,5 +17808,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:18:01Z"
+  "updated_at": "2026-12-21T16:18:03Z"
 }
