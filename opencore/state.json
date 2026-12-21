@@ -8157,6 +8157,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Add bounded retry and backoff for transient GitHub API failures"
+    },
+    {
+      "body": "research note remains assumption: Apply research memory retention and deduplication through MemoryService",
+      "created_at": "2026-12-21T16:27:33Z",
+      "delivered_to": [],
+      "id": "notification_2284704cfd7849f6",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 3 had errors"
     }
   ],
   "reports": [
@@ -11094,7 +11103,7 @@
       ]
     }
   ],
-  "revision": 1457,
+  "revision": 1458,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18331,5 +18340,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:27:31Z"
+  "updated_at": "2026-12-21T16:27:34Z"
 }
