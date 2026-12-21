@@ -11434,7 +11434,7 @@
       ]
     }
   ],
-  "revision": 1509,
+  "revision": 1510,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13034,6 +13034,12 @@
           "owner": "shift-2026-12-21-4-continuous-50920525743",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T23:11:50Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened WebhookNotificationAdapter against SSRF: added scheme/host validation that rejects non-global, loopback, private, link-local, reserved, multicast, unspecified, and IPv4-mapped IPv6 addresses; blocked internal hostnames; injected a resolver for testability; and replaced the default urlopen with an opener whose redirect handler revalidates every redirect destination. Webhook-disabled behavior is unchanged. Added 36 unit tests; full suite passes (84 tests).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T23:13:30Z"
         }
       ],
       "expected_result": "Webhook delivery rejects loopback/private/link-local targets and unsafe redirects while retaining valid public webhook delivery; new tests and full pytest suite pass.",
@@ -13041,16 +13047,16 @@
       "id": "task_1eca3af129314baf",
       "idempotency_key": "plan:b8984a450e5199ca32fa175f",
       "last_error": null,
-      "last_updated": "2026-12-21T23:13:27Z",
-      "lock_expires_at": "2026-12-21T23:26:50Z",
-      "lock_owner": "shift-2026-12-21-4-continuous-50920525743",
+      "last_updated": "2026-12-21T23:13:30Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 76,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened WebhookNotificationAdapter against SSRF: added scheme/host validation that rejects non-global, loopback, private, link-local, reserved, multicast, unspecified, and IPv4-mapped IPv6 addresses; blocked internal hostnames; injected a resolver for testability; and replaced the default urlopen with an opener whose redirect handler revalidates every redirect destination. Webhook-disabled behavior is unchanged. Added 36 unit tests; full suite passes (84 tests).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "notifications",
@@ -18982,5 +18988,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:13:27Z"
+  "updated_at": "2026-12-21T23:13:30Z"
 }
