@@ -7174,6 +7174,19 @@
       "source": "task:task_e6fd7ee946f64231",
       "updated_at": "2026-12-21T23:08:13Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing unrelated working-tree changes in agent/memory/supabase.py and tests/test_supabase_state.py were preserved untouched.",
+      "content_hash": "373212f821798553d5ea5649a275d8a8038a6948ebdc197a33a577b59f1a641d",
+      "created_at": "2026-12-21T23:08:15Z",
+      "expires_at": "2027-12-21T23:08:15Z",
+      "id": "memory_534d731dd25840b6",
+      "metadata": {},
+      "source": "task:task_e6fd7ee946f64231",
+      "updated_at": "2026-12-21T23:08:15Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11247,7 +11260,7 @@
       ]
     }
   ],
-  "revision": 1485,
+  "revision": 1486,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18705,5 +18718,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:08:13Z"
+  "updated_at": "2026-12-21T23:08:16Z"
 }
