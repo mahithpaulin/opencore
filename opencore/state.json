@@ -6490,6 +6490,19 @@
       "source": "task:task_e2e06a64a95e4f07",
       "updated_at": "2026-12-21T06:45:06Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService.split could partially create earlier subtasks and fail on a later invalid item, leaving partial mutations in stores without rollback.",
+      "content_hash": "7cb35f170d3540bffc6a648f9717511d2ff6f0c6a7435c96d61d8bbcf62bfdb7",
+      "created_at": "2026-12-21T06:45:10Z",
+      "expires_at": "2027-12-21T06:45:10Z",
+      "id": "memory_402d58faf9d6413e",
+      "metadata": {},
+      "source": "task:task_e2e06a64a95e4f07",
+      "updated_at": "2026-12-21T06:45:10Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10213,7 +10226,7 @@
       ]
     }
   ],
-  "revision": 1361,
+  "revision": 1362,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16997,5 +17010,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:45:07Z"
+  "updated_at": "2026-12-21T06:45:11Z"
 }
