@@ -7106,6 +7106,19 @@
       "source": "task:task_c786984606ce4b0c",
       "updated_at": "2026-12-21T16:27:17Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "SupabaseStateStore.mutate previously treated POST 201 as a conflict, causing the mutator to run again against the newly created row and potentially duplicating tasks/memory entries.",
+      "content_hash": "4194bac46d1a4d9b2c3ff02d94787e47100757a6c44979c101ac045b16f0f555",
+      "created_at": "2026-12-21T23:05:24Z",
+      "expires_at": "2027-12-21T23:05:24Z",
+      "id": "memory_7e6287fcf4c34c8d",
+      "metadata": {},
+      "source": "task:task_82c9dc70a9bc46b1",
+      "updated_at": "2026-12-21T23:05:24Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11170,7 +11183,7 @@
       ]
     }
   ],
-  "revision": 1475,
+  "revision": 1476,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18603,5 +18616,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T23:05:22Z"
+  "updated_at": "2026-12-21T23:05:25Z"
 }
