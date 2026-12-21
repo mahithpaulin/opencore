@@ -9822,7 +9822,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1317,
+  "revision": 1318,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15976,6 +15976,12 @@
           "owner": "shift-2026-12-21-1-continuous-50703550305",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T00:56:19Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Changed request_from_issue to fail closed: issues are now rejected unless author_association is explicitly OWNER, MEMBER, or COLLABORATOR. Added regression coverage for missing, blank, whitespace, and None associations while confirming trusted associations still enqueue requests. Full test suite passes (28 tests).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T00:56:59Z"
         }
       ],
       "expected_result": "Issues with missing, blank, or untrusted author_association are rejected; trusted associations still enqueue requests, covered by regression tests.",
@@ -15983,16 +15989,16 @@
       "id": "task_e5685a18b318450f",
       "idempotency_key": "plan:d1018aec3194991fe0fa753c",
       "last_error": null,
-      "last_updated": "2026-12-21T00:56:55Z",
-      "lock_expires_at": "2026-12-21T01:11:19Z",
-      "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
+      "last_updated": "2026-12-21T00:56:59Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Changed request_from_issue to fail closed: issues are now rejected unless author_association is explicitly OWNER, MEMBER, or COLLABORATOR. Added regression coverage for missing, blank, whitespace, and None associations while confirming trusted associations still enqueue requests. Full test suite passes (28 tests).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "inbox",
         "security",
@@ -16338,5 +16344,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:56:55Z"
+  "updated_at": "2026-12-21T00:56:59Z"
 }
