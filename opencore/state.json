@@ -7706,6 +7706,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Validate and bound task-result payloads before persisting them"
+    },
+    {
+      "body": "Machine-request tasks now receive a configured/default repository tag through CLI, issue-polling, and watch enqueue paths, and ShiftEngine verification runs configured commands or fails closed for unknown repo tags while preserving repository-independent task behavior.",
+      "created_at": "2026-12-21T06:53:45Z",
+      "delivered_to": [],
+      "id": "notification_57f2fbc8f7dc4ce4",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Attach configured repository verification to machine-request tasks"
     }
   ],
   "reports": [
@@ -10401,7 +10410,7 @@
       ]
     }
   ],
-  "revision": 1387,
+  "revision": 1388,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17269,5 +17278,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:53:39Z"
+  "updated_at": "2026-12-21T06:53:46Z"
 }
