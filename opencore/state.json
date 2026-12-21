@@ -10650,7 +10650,7 @@
       ]
     }
   ],
-  "revision": 1414,
+  "revision": 1415,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13255,6 +13255,12 @@
           "owner": "shift-2026-12-21-3-continuous-50843220349",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-21T16:15:42Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added validated TaskService approval transitions (approve/reject) and CLI commands to list waiting tasks and resolve decisions, with durable history/checkpoint records and fresh-process tests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-21T16:17:54Z"
         }
       ],
       "expected_result": "An operator can list WAITING_FOR_APPROVAL tasks and approve or reject them through the CLI; decisions persist in durable state, invalid transitions are rejected, and the test suite passes.",
@@ -13262,16 +13268,16 @@
       "id": "task_4cf9942b6eaa4c00",
       "idempotency_key": "plan:03d80ad4fa493c8936f5534e",
       "last_error": null,
-      "last_updated": "2026-12-21T16:17:50Z",
-      "lock_expires_at": "2026-12-21T16:30:42Z",
-      "lock_owner": "shift-2026-12-21-3-continuous-50843220349",
+      "last_updated": "2026-12-21T16:17:54Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added validated TaskService approval transitions (approve/reject) and CLI commands to list waiting tasks and resolve decisions, with durable history/checkpoint records and fresh-process tests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "autonomy",
         "workflow",
@@ -17750,5 +17756,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:17:50Z"
+  "updated_at": "2026-12-21T16:17:54Z"
 }
