@@ -374,12 +374,19 @@
       "version": 17
     },
     "task_40f509c1b733403f": {
-      "created_at": "2026-12-21T00:58:45Z",
+      "created_at": "2026-12-21T01:00:27Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
+        "files_changed": [
+          "agent/inbox.py",
+          "agent/cli.py",
+          "README.md",
+          "tests/test_inbox.py"
+        ],
+        "stage": "completed",
+        "task_id": "task_40f509c1b733403f",
+        "tests_passed": 33
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_40f509c1b733403f",
       "version": 75
     },
@@ -9908,7 +9915,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1331,
+  "revision": 1332,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12122,12 +12129,19 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T00:58:45Z",
+        "created_at": "2026-12-21T01:00:27Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
+          "files_changed": [
+            "agent/inbox.py",
+            "agent/cli.py",
+            "README.md",
+            "tests/test_inbox.py"
+          ],
+          "stage": "completed",
+          "task_id": "task_40f509c1b733403f",
+          "tests_passed": 33
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_40f509c1b733403f",
         "version": 75
       },
@@ -12146,7 +12160,7 @@
       "id": "task_40f509c1b733403f",
       "idempotency_key": "plan:2bb07fd8a62ab99b9d6817da",
       "last_error": null,
-      "last_updated": "2026-12-21T00:58:45Z",
+      "last_updated": "2026-12-21T01:00:27Z",
       "lock_expires_at": "2026-12-21T01:13:41Z",
       "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
       "max_attempts": 3,
@@ -16471,5 +16485,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:58:45Z"
+  "updated_at": "2026-12-21T01:00:27Z"
 }
