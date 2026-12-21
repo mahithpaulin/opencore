@@ -833,14 +833,14 @@
       "version": 50
     },
     "task_980b7f7849714f98": {
-      "created_at": "2026-12-21T06:53:49Z",
+      "created_at": "2026-12-21T06:53:52Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-21-2-continuous-50744190411"
+        "shift_run_id": "shift-2026-12-21-2-continuous-50744190411"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_980b7f7849714f98",
-      "version": 1
+      "version": 77
     },
     "task_9815bc6472ee42f9": {
       "created_at": "2026-12-17T03:14:12Z",
@@ -10410,7 +10410,7 @@
       ]
     }
   ],
-  "revision": 1389,
+  "revision": 1390,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14571,14 +14571,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T06:53:49Z",
+        "created_at": "2026-12-21T06:53:52Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-21-2-continuous-50744190411"
+          "shift_run_id": "shift-2026-12-21-2-continuous-50744190411"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_980b7f7849714f98",
-        "version": 1
+        "version": 77
       },
       "created_at": "2026-12-21T06:39:51Z",
       "description": "MemoryService.remember_once returns the first record matching metadata.key forever, so updated prompts or operating instructions seeded under the same key are never reflected in durable memory. Update the existing keyed record content, confidence, source, merged metadata, expiry, and version when a newer observation is provided while keeping one record per key; add tests for changed content and idempotent repeats.",
@@ -14595,7 +14595,7 @@
       "id": "task_980b7f7849714f98",
       "idempotency_key": "plan:78d1afcc1ff5ee5604d0f71f",
       "last_error": null,
-      "last_updated": "2026-12-21T06:53:48Z",
+      "last_updated": "2026-12-21T06:53:52Z",
       "lock_expires_at": "2026-12-21T07:08:48Z",
       "lock_owner": "shift-2026-12-21-2-continuous-50744190411",
       "max_attempts": 3,
@@ -17294,5 +17294,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T06:53:49Z"
+  "updated_at": "2026-12-21T06:53:52Z"
 }
