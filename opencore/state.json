@@ -7938,6 +7938,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Add CLI commands to resolve tasks waiting for approval"
+    },
+    {
+      "body": "Added per-task workspace baselines and scoped staging to pull-request preparation. GitHubService now fingerprints dirty/untracked/index state before task execution, stages only task-owned paths, preserves unrelated dirty files, and fails closed on pre-existing staged changes, modified baseline files, unresolved conflicts, missing baselines, or no task changes. Added temporary-repository tests for clean, scoped, and conflicting working trees.",
+      "created_at": "2026-12-21T16:20:49Z",
+      "delivered_to": [],
+      "id": "notification_0aeae3c5c6fd413a",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Restrict prepared pull requests to changes owned by the current task"
     }
   ],
   "reports": [
@@ -10753,7 +10762,7 @@
       ]
     }
   ],
-  "revision": 1427,
+  "revision": 1428,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17884,5 +17893,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T16:20:45Z"
+  "updated_at": "2026-12-21T16:20:50Z"
 }
