@@ -453,12 +453,15 @@
       "version": 30
     },
     "task_5f3300db1ab44e46": {
-      "created_at": "2026-12-21T00:57:16Z",
+      "created_at": "2026-12-21T00:58:23Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
+        "stage": "executing",
+        "summary": "Notification retention cap implemented and verified.",
+        "task_id": "task_5f3300db1ab44e46",
+        "version": 76
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_5f3300db1ab44e46",
       "version": 75
     },
@@ -9857,7 +9860,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1323,
+  "revision": 1324,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12482,12 +12485,15 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-21T00:57:16Z",
+        "created_at": "2026-12-21T00:58:23Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
+          "stage": "executing",
+          "summary": "Notification retention cap implemented and verified.",
+          "task_id": "task_5f3300db1ab44e46",
+          "version": 76
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_5f3300db1ab44e46",
         "version": 75
       },
@@ -12506,7 +12512,7 @@
       "id": "task_5f3300db1ab44e46",
       "idempotency_key": "plan:45692af9f49ef3a5f5c29177",
       "last_error": null,
-      "last_updated": "2026-12-21T00:57:16Z",
+      "last_updated": "2026-12-21T00:58:23Z",
       "lock_expires_at": "2026-12-21T01:12:12Z",
       "lock_owner": "shift-2026-12-21-1-continuous-50703550305",
       "max_attempts": 3,
@@ -16395,5 +16401,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-21T00:57:16Z"
+  "updated_at": "2026-12-21T00:58:23Z"
 }
