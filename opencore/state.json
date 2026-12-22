@@ -7619,6 +7619,19 @@
       "source": "task:task_325c4c7f29ef4ab3",
       "updated_at": "2026-12-22T03:57:33Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitHubService._scan_staged_files previously read worktree regular files as UTF-8 and silently skipped missing, symlinked, binary, oversized, or undecodable paths.",
+      "content_hash": "5e2f1b5ae1c79e5f6688df133fb07ec6b3d7bbfe729383414a67257299c598b3",
+      "created_at": "2026-12-22T04:01:44Z",
+      "expires_at": "2027-12-22T04:01:44Z",
+      "id": "memory_950b2afdc4e34490",
+      "metadata": {},
+      "source": "task:task_c8cf9c3ff8c84e86",
+      "updated_at": "2026-12-22T04:01:44Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11877,7 +11890,7 @@
       ]
     }
   ],
-  "revision": 1567,
+  "revision": 1568,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19752,5 +19765,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:01:43Z"
+  "updated_at": "2026-12-22T04:01:45Z"
 }
