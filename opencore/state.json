@@ -7858,6 +7858,19 @@
       "source": "task:task_f042f78719ee4ece",
       "updated_at": "2026-12-22T10:58:08Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Successful PR preparation before completion preserves COMPLETED status and existing github_changes reporting.",
+      "content_hash": "23199f831fe36b9a1fcf68d3c721f2232c9781764dfd2c276e5d8cc4d70d187a",
+      "created_at": "2026-12-22T10:58:10Z",
+      "expires_at": "2027-12-22T10:58:10Z",
+      "id": "memory_b62b469211a24cf3",
+      "metadata": {},
+      "source": "task:task_f042f78719ee4ece",
+      "updated_at": "2026-12-22T10:58:10Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12267,7 +12280,7 @@
       ]
     }
   ],
-  "revision": 1606,
+  "revision": 1607,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20373,5 +20386,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T10:58:09Z"
+  "updated_at": "2026-12-22T10:58:11Z"
 }
