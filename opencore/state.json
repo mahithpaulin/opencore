@@ -544,12 +544,12 @@
       "version": 43
     },
     "task_54391c5a95f24e76": {
-      "created_at": "2026-12-22T03:47:16Z",
+      "created_at": "2026-12-22T03:50:47Z",
       "data": {
-        "description": "ShiftEngine.run writes the shift report from a finally block, but _write_report performs local file writes and durable state mutations without protective handling. An unwritable reports directory, failing store.write_report call, or state-store error can escape finally, mask the original shift outcome, skip event/notification handling, and leave the shift_run marked RUNNING. Make finalization best-effort and non-throwing: capture finalization failures in the returned report, preserve earlier task errors, attempt durable status updates safely, and always emit a minimal serializable result. Cover local write, durable report write, and state mutation failures in tests.",
-        "expected_result": "Shift runs always return a report/status explaining any finalization failure instead of raising from finally, while preserving prior errors and completing durable state when the backend remains available."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-1-continuous-50965598286"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_54391c5a95f24e76",
       "version": 1
     },
@@ -11776,7 +11776,7 @@
       ]
     }
   ],
-  "revision": 1541,
+  "revision": 1542,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14825,27 +14825,43 @@
       "title": "Restore durable state backup and Supabase CAS correctness"
     },
     "task_54391c5a95f24e76": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T03:50:47Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-1-continuous-50965598286"
+        },
+        "stage": "claimed",
+        "task_id": "task_54391c5a95f24e76",
+        "version": 1
+      },
       "created_at": "2026-12-22T03:47:16Z",
       "description": "ShiftEngine.run writes the shift report from a finally block, but _write_report performs local file writes and durable state mutations without protective handling. An unwritable reports directory, failing store.write_report call, or state-store error can escape finally, mask the original shift outcome, skip event/notification handling, and leave the shift_run marked RUNNING. Make finalization best-effort and non-throwing: capture finalization failures in the returned report, preserve earlier task errors, attempt durable status updates safely, and always emit a minimal serializable result. Cover local write, durable report write, and state mutation failures in tests.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-1-continuous-50965598286",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T03:50:46Z"
+        }
+      ],
       "expected_result": "Shift runs always return a report/status explaining any finalization failure instead of raising from finally, while preserving prior errors and completing durable state when the backend remains available.",
       "goal_id": "goal-operational",
       "id": "task_54391c5a95f24e76",
       "idempotency_key": "plan:bd0d4cce1e03ad3ee00ca986",
       "last_error": null,
-      "last_updated": "2026-12-22T03:47:16Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T03:50:46Z",
+      "lock_expires_at": "2026-12-22T04:05:46Z",
+      "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "reports",
@@ -19548,5 +19564,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:50:44Z"
+  "updated_at": "2026-12-22T03:50:47Z"
 }
