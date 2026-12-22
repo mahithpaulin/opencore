@@ -7537,6 +7537,19 @@
       "source": "task:task_70dcd2eeb1cf453c",
       "updated_at": "2026-12-22T03:50:39Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "_write_report previously performed local writes and state mutations without protection, so failures could escape the finally block and leave shift_run RUNNING.",
+      "content_hash": "412e983261ffbe4645c08f8e014bac8d36faeb88c15f633a2d30af4aa44ce680",
+      "created_at": "2026-12-22T03:53:51Z",
+      "expires_at": "2027-12-22T03:53:51Z",
+      "id": "memory_0e23ccd435e94e31",
+      "metadata": {},
+      "source": "task:task_54391c5a95f24e76",
+      "updated_at": "2026-12-22T03:53:51Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11777,7 +11790,7 @@
       ]
     }
   ],
-  "revision": 1545,
+  "revision": 1546,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19572,5 +19585,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:53:50Z"
+  "updated_at": "2026-12-22T03:53:52Z"
 }
