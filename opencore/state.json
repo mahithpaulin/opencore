@@ -589,6 +589,16 @@
       "task_id": "task_633d52d6b38e4680",
       "version": 22
     },
+    "task_66cf2cd6eefb4140": {
+      "created_at": "2026-12-22T10:52:14Z",
+      "data": {
+        "description": "Tasks may carry a repo:<owner/name> tag, but ShiftEngine executes only in config.root; _verify returns success for an unconfigured repository and no other repository is checked out. Before running a repository-scoped task, require that the repository is configured and has a usable local workspace, or explicitly block/defer it with a clear checkpoint instead of reporting COMPLETED without verification.",
+        "expected_result": "Tasks scoped to unknown or unavailable repositories are blocked or deferred without completion claims, while tasks for the configured local OpenCore repository retain current behavior; tests cover both paths."
+      },
+      "stage": "created",
+      "task_id": "task_66cf2cd6eefb4140",
+      "version": 1
+    },
     "task_6bf11734ba0b46c2": {
       "created_at": "2026-12-16T22:55:01Z",
       "data": {
@@ -12192,7 +12202,7 @@
       ]
     }
   ],
-  "revision": 1596,
+  "revision": 1597,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15529,6 +15539,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Preserve completed task changes when PR automation is off"
+    },
+    "task_66cf2cd6eefb4140": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-22T10:52:14Z",
+      "description": "Tasks may carry a repo:<owner/name> tag, but ShiftEngine executes only in config.root; _verify returns success for an unconfigured repository and no other repository is checked out. Before running a repository-scoped task, require that the repository is configured and has a usable local workspace, or explicitly block/defer it with a clear checkpoint instead of reporting COMPLETED without verification.",
+      "execution_history": [],
+      "expected_result": "Tasks scoped to unknown or unavailable repositories are blocked or deferred without completion claims, while tasks for the configured local OpenCore repository retain current behavior; tests cover both paths.",
+      "goal_id": "goal-operational",
+      "id": "task_66cf2cd6eefb4140",
+      "idempotency_key": "plan:82786096d2f6e2d8b952094c",
+      "last_error": null,
+      "last_updated": "2026-12-22T10:52:14Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 86,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "tasks",
+        "repositories",
+        "verification",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Fail closed when a task targets an unavailable repository workspace"
     },
     "task_6bf11734ba0b46c2": {
       "attempts": 1,
@@ -20180,5 +20221,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T10:52:11Z"
+  "updated_at": "2026-12-22T10:52:14Z"
 }
