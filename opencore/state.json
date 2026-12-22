@@ -8344,6 +8344,19 @@
       "source": "task:task_f7e6081b916147e6",
       "updated_at": "2026-12-22T17:56:40Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "_prepare_pull_request previously only recorded PR data in engine github_changes and execution_history, leaving Task.branch and Task.pull_request_url unset.",
+      "content_hash": "e1134026aac8217178c7817ffbe02782aab28c0592a3f63a978c2701ef33b1bf",
+      "created_at": "2026-12-22T17:58:02Z",
+      "expires_at": "2027-12-22T17:58:02Z",
+      "id": "memory_41a4c797dbc942a9",
+      "metadata": {},
+      "source": "task:task_607c71f7627349f1",
+      "updated_at": "2026-12-22T17:58:02Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12945,7 +12958,7 @@
       ]
     }
   ],
-  "revision": 1694,
+  "revision": 1695,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21470,5 +21483,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:58:00Z"
+  "updated_at": "2026-12-22T17:58:03Z"
 }
