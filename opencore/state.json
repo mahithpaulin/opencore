@@ -8171,6 +8171,19 @@
       "source": "task:task_758ebd72c2144879",
       "updated_at": "2026-12-22T11:10:06Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine claimed tasks with a fixed 900-second lease while task execution could run for task_timeout_minutes (90 minutes).",
+      "content_hash": "8043ba4694d94baa57f7bef7d123c82b6683578797f8a54b0b1c331c9b07c442",
+      "created_at": "2026-12-22T17:54:23Z",
+      "expires_at": "2027-12-22T17:54:23Z",
+      "id": "memory_408ff4f71c6741a8",
+      "metadata": {},
+      "source": "task:task_89b3ad6ec2d94826",
+      "updated_at": "2026-12-22T17:54:23Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12745,7 +12758,7 @@
       ]
     }
   ],
-  "revision": 1667,
+  "revision": 1668,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21197,5 +21210,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:54:21Z"
+  "updated_at": "2026-12-22T17:54:24Z"
 }
