@@ -2,14 +2,14 @@
   "agent_id": "opencore",
   "checkpoints": {
     "task_00dace6a0f8c4cb5": {
-      "created_at": "2026-12-22T17:58:17Z",
+      "created_at": "2026-12-22T17:58:19Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-3-continuous-51127377572"
+        "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_00dace6a0f8c4cb5",
-      "version": 1
+      "version": 87
     },
     "task_05f7c217b6724570": {
       "created_at": "2026-12-19T08:08:12Z",
@@ -13006,7 +13006,7 @@
       ]
     }
   ],
-  "revision": 1700,
+  "revision": 1701,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14045,14 +14045,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T17:58:17Z",
+        "created_at": "2026-12-22T17:58:19Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-3-continuous-51127377572"
+          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_00dace6a0f8c4cb5",
-        "version": 1
+        "version": 87
       },
       "created_at": "2026-12-22T17:50:15Z",
       "description": "OpenCodeRuntime.run marks every nonzero process exit as retryable, so deterministic authentication, configuration, and CLI errors consume retries and backoff. Reuse transient error classification for process stderr and stdout, fail fast on deterministic errors, and preserve bounded retry and backoff for timeouts and transient provider failures; add tests for both paths.",
@@ -14069,7 +14069,7 @@
       "id": "task_00dace6a0f8c4cb5",
       "idempotency_key": "plan:b4f55270ba1ea92b7afcd855",
       "last_error": null,
-      "last_updated": "2026-12-22T17:58:16Z",
+      "last_updated": "2026-12-22T17:58:19Z",
       "lock_expires_at": "2026-12-22T18:13:16Z",
       "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
@@ -21547,5 +21547,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:58:17Z"
+  "updated_at": "2026-12-22T17:58:19Z"
 }
