@@ -1799,14 +1799,14 @@
       "version": 62
     },
     "task_ff918962900a4c86": {
-      "created_at": "2026-12-22T04:02:01Z",
+      "created_at": "2026-12-22T04:02:03Z",
       "data": {
         "attempt": 2,
-        "owner": "shift-2026-12-22-1-continuous-50965598286"
+        "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_ff918962900a4c86",
-      "version": 1
+      "version": 83
     }
   },
   "events": [
@@ -11951,7 +11951,7 @@
       ]
     }
   ],
-  "revision": 1574,
+  "revision": 1575,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19778,14 +19778,14 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T04:02:01Z",
+        "created_at": "2026-12-22T04:02:03Z",
         "data": {
           "attempt": 2,
-          "owner": "shift-2026-12-22-1-continuous-50965598286"
+          "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_ff918962900a4c86",
-        "version": 1
+        "version": 83
       },
       "created_at": "2026-12-22T03:47:26Z",
       "description": "NotificationService records _last_delivery by dedupe key whenever any adapter succeeds. If a file/console adapter succeeds while a webhook adapter fails, the key is marked delivered and the failed adapter is suppressed for the 24-hour window. Track successful delivery per dedupe key and adapter, skip only adapters that actually delivered within the window, and allow failed, skipped, or disabled adapters to be attempted again later. Bound the in-memory deduplication map for long-running shifts and add tests with mixed-success fake adapters that recover on a later notification.",
@@ -19813,7 +19813,7 @@
       "id": "task_ff918962900a4c86",
       "idempotency_key": "plan:77c990c9973f23ca18b42f7d",
       "last_error": "opencode model failure: Permission denied: read",
-      "last_updated": "2026-12-22T04:02:00Z",
+      "last_updated": "2026-12-22T04:02:03Z",
       "lock_expires_at": "2026-12-22T04:17:00Z",
       "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
       "max_attempts": 3,
@@ -19832,5 +19832,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:02:01Z"
+  "updated_at": "2026-12-22T04:02:03Z"
 }
