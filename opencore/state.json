@@ -8568,6 +8568,19 @@
       "source": "task:task_ab58e4af5ed04ea1",
       "updated_at": "2026-12-22T22:40:53Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Pre-existing unrelated uncommitted changes exist in agent/state.py and tests/test_core.py; left untouched.",
+      "content_hash": "7db8bd5c2d24d63ad8b8b6f4cbb229e102d03cacbebfdf8b1712413c7fa2bb92",
+      "created_at": "2026-12-22T22:40:56Z",
+      "expires_at": "2027-12-22T22:40:56Z",
+      "id": "memory_caafd8564f764c08",
+      "metadata": {},
+      "source": "task:task_ab58e4af5ed04ea1",
+      "updated_at": "2026-12-22T22:40:56Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -13326,7 +13339,7 @@
       ]
     }
   ],
-  "revision": 1737,
+  "revision": 1738,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22105,5 +22118,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:40:54Z"
+  "updated_at": "2026-12-22T22:40:58Z"
 }
