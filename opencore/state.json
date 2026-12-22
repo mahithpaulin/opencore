@@ -775,12 +775,12 @@
       "version": 35
     },
     "task_758ebd72c2144879": {
-      "created_at": "2026-12-22T10:52:20Z",
+      "created_at": "2026-12-22T11:09:16Z",
       "data": {
-        "description": "GoalService.create writes state.goals[goal.id] = goal, so passing an existing goal_id silently replaces stored progress, deadline, status, and history. Reject duplicate IDs before mutation, or make the operation explicitly idempotent without modifying the existing goal, and add regression coverage so seeding or creation cannot reset active goals.",
-        "expected_result": "Creating with an existing goal ID no longer modifies the stored goal and raises a clear error, or returns it unchanged under documented idempotent semantics; tests verify progress, status, and deadline preservation."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-2-continuous-51038064826"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_758ebd72c2144879",
       "version": 1
     },
@@ -12506,7 +12506,7 @@
       ]
     }
   ],
-  "revision": 1636,
+  "revision": 1637,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16523,27 +16523,43 @@
       "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
     },
     "task_758ebd72c2144879": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T11:09:16Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-2-continuous-51038064826"
+        },
+        "stage": "claimed",
+        "task_id": "task_758ebd72c2144879",
+        "version": 1
+      },
       "created_at": "2026-12-22T10:52:20Z",
       "description": "GoalService.create writes state.goals[goal.id] = goal, so passing an existing goal_id silently replaces stored progress, deadline, status, and history. Reject duplicate IDs before mutation, or make the operation explicitly idempotent without modifying the existing goal, and add regression coverage so seeding or creation cannot reset active goals.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-2-continuous-51038064826",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T11:09:15Z"
+        }
+      ],
       "expected_result": "Creating with an existing goal ID no longer modifies the stored goal and raises a clear error, or returns it unchanged under documented idempotent semantics; tests verify progress, status, and deadline preservation.",
       "goal_id": "goal-operational",
       "id": "task_758ebd72c2144879",
       "idempotency_key": "plan:74a70226f46b48e5262066c3",
       "last_error": null,
-      "last_updated": "2026-12-22T10:52:20Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T11:09:15Z",
+      "lock_expires_at": "2026-12-22T11:24:15Z",
+      "lock_owner": "shift-2026-12-22-2-continuous-51038064826",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 78,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "goals",
         "data-integrity",
@@ -20699,5 +20715,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:09:13Z"
+  "updated_at": "2026-12-22T11:09:16Z"
 }
