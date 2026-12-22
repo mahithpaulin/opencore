@@ -13409,7 +13409,7 @@
       ]
     }
   ],
-  "revision": 1750,
+  "revision": 1751,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15482,6 +15482,12 @@
           "owner": "shift-2026-12-22-4-continuous-51188094982",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T22:42:47Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Updated watch_requests to inspect durable state for PENDING tasks tagged machine-request and dispatch the continuous runner when actionable pending work exists or new requests arrive, including when polling only reports duplicates. Completed/non-pending tasks do not trigger dispatch. Added regression tests for duplicate pending requests, pending requests absent from polling, and completed requests.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T22:43:50Z"
         }
       ],
       "expected_result": "A restarted receiver dispatches the continuous runner for durable pending machine-request tasks even when polling reports them as duplicates, and does not dispatch when no actionable pending request exists.",
@@ -15489,16 +15495,16 @@
       "id": "task_2cc8a90985044f91",
       "idempotency_key": "plan:7f7635fafa15115f523c2111",
       "last_error": null,
-      "last_updated": "2026-12-22T22:43:45Z",
-      "lock_expires_at": "2026-12-22T22:57:47Z",
-      "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
+      "last_updated": "2026-12-22T22:43:50Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Updated watch_requests to inspect durable state for PENDING tasks tagged machine-request and dispatch the continuous runner when actionable pending work exists or new requests arrive, including when polling only reports duplicates. Completed/non-pending tasks do not trigger dispatch. Added regression tests for duplicate pending requests, pending requests absent from polling, and completed requests.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "inbox",
@@ -22239,5 +22245,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:43:45Z"
+  "updated_at": "2026-12-22T22:43:50Z"
 }
