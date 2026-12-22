@@ -270,6 +270,16 @@
       "task_id": "task_2662677cc9c447ed",
       "version": 77
     },
+    "task_2cc8a90985044f91": {
+      "created_at": "2026-12-22T22:38:56Z",
+      "data": {
+        "description": "watch_requests only dispatches the continuous runner when newly enqueued tasks were found. If a receiver enqueued a task and then failed before dispatch, a restarted receiver sees only duplicates and never dispatches the still-pending task. Make the watch loop detect pending machine-request tasks in durable state and dispatch when a matching continuous runner is not active, while avoiding redundant dispatches. Add regression tests for duplicate pending tasks and already-completed tasks.",
+        "expected_result": "A restarted receiver dispatches the continuous runner for durable pending machine-request tasks even when polling reports them as duplicates, and does not dispatch when no actionable pending request exists."
+      },
+      "stage": "created",
+      "task_id": "task_2cc8a90985044f91",
+      "version": 1
+    },
     "task_2f70cec2d0fe485b": {
       "created_at": "2026-12-18T13:32:57Z",
       "data": {
@@ -13236,7 +13246,7 @@
       ]
     }
   ],
-  "revision": 1722,
+  "revision": 1723,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15256,6 +15266,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Validate and bound task-result payloads before persisting them"
+    },
+    "task_2cc8a90985044f91": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-22T22:38:56Z",
+      "description": "watch_requests only dispatches the continuous runner when newly enqueued tasks were found. If a receiver enqueued a task and then failed before dispatch, a restarted receiver sees only duplicates and never dispatches the still-pending task. Make the watch loop detect pending machine-request tasks in durable state and dispatch when a matching continuous runner is not active, while avoiding redundant dispatches. Add regression tests for duplicate pending tasks and already-completed tasks.",
+      "execution_history": [],
+      "expected_result": "A restarted receiver dispatches the continuous runner for durable pending machine-request tasks even when polling reports them as duplicates, and does not dispatch when no actionable pending request exists.",
+      "goal_id": "goal-operational",
+      "id": "task_2cc8a90985044f91",
+      "idempotency_key": "plan:7f7635fafa15115f523c2111",
+      "last_error": null,
+      "last_updated": "2026-12-22T22:38:56Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 86,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "inbox",
+        "dispatch",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Redispatch pending machine-request tasks after a receiver restart"
     },
     "task_2f70cec2d0fe485b": {
       "attempts": 1,
@@ -21903,5 +21943,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:38:52Z"
+  "updated_at": "2026-12-22T22:38:56Z"
 }
