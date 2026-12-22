@@ -8510,6 +8510,19 @@
       "source": "task:task_00dace6a0f8c4cb5",
       "updated_at": "2026-12-22T17:59:12Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "LocalStateStore._write previously promoted the corrupt primary file into .bak before replacing primary, destroying the only recoverable snapshot.",
+      "content_hash": "bfa478e401d6c5d985e04e96865d027842f76e66553f207b1bf55c9f534993d7",
+      "created_at": "2026-12-22T22:40:06Z",
+      "expires_at": "2027-12-22T22:40:06Z",
+      "id": "memory_0dd00059e10949dd",
+      "metadata": {},
+      "source": "task:task_01a4b03faafd4cf6",
+      "updated_at": "2026-12-22T22:40:06Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -13259,7 +13272,7 @@
       ]
     }
   ],
-  "revision": 1728,
+  "revision": 1729,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22010,5 +22023,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:40:04Z"
+  "updated_at": "2026-12-22T22:40:07Z"
 }
