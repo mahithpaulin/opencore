@@ -383,15 +383,14 @@
       "version": 28
     },
     "task_37b079aba11042fa": {
-      "created_at": "2026-12-22T17:52:14Z",
+      "created_at": "2026-12-22T17:54:42Z",
       "data": {
-        "model_reported_verification_handling": "unverified_evidence",
-        "stage": "completed",
-        "task_id": "task_37b079aba11042fa"
+        "attempt": 2,
+        "owner": "shift-2026-12-22-3-continuous-51127377572"
       },
-      "stage": "model-result",
+      "stage": "claimed",
       "task_id": "task_37b079aba11042fa",
-      "version": 87
+      "version": 1
     },
     "task_37bdeb05f7bb4b8b": {
       "created_at": "2026-12-19T13:55:25Z",
@@ -12806,7 +12805,7 @@
       ]
     }
   ],
-  "revision": 1672,
+  "revision": 1673,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15235,18 +15234,17 @@
       "title": "Bound durable state growth for task history and notifications"
     },
     "task_37b079aba11042fa": {
-      "attempts": 1,
+      "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T17:52:14Z",
+        "created_at": "2026-12-22T17:54:42Z",
         "data": {
-          "model_reported_verification_handling": "unverified_evidence",
-          "stage": "completed",
-          "task_id": "task_37b079aba11042fa"
+          "attempt": 2,
+          "owner": "shift-2026-12-22-3-continuous-51127377572"
         },
-        "stage": "model-result",
+        "stage": "claimed",
         "task_id": "task_37b079aba11042fa",
-        "version": 87
+        "version": 1
       },
       "created_at": "2026-12-22T17:50:03Z",
       "description": "In ShiftEngine._save_result, findings are persisted with confidence='verified' whenever the model's self-reported verification list is non-empty, even if no configured repository verification command ran. Track whether configured verification actually executed and passed, and only mark findings and research notes verified on that basis; record model-reported verification text as unverified evidence. Add tests for no configured commands, passing commands, failing commands, and self-reported verification only.",
@@ -15261,6 +15259,12 @@
           "error": "configured verification failed",
           "status": "FAILED",
           "timestamp": "2026-12-22T17:52:19Z"
+        },
+        {
+          "attempt": 2,
+          "owner": "shift-2026-12-22-3-continuous-51127377572",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T17:54:41Z"
         }
       ],
       "expected_result": "Findings and research notes are marked verified only when configured verification actually ran and passed, with tests proving self-reported verification alone remains unverified.",
@@ -15268,16 +15272,16 @@
       "id": "task_37b079aba11042fa",
       "idempotency_key": "plan:c9d249499c4a23c002e71f04",
       "last_error": "configured verification failed",
-      "last_updated": "2026-12-22T17:52:19Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T17:54:41Z",
+      "lock_expires_at": "2026-12-22T18:09:41Z",
+      "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-22T17:53:19Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "verification",
         "state",
@@ -21258,5 +21262,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:54:39Z"
+  "updated_at": "2026-12-22T17:54:42Z"
 }
