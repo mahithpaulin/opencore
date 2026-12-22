@@ -1101,12 +1101,19 @@
       "version": 26
     },
     "task_98cc1f74fcc6447c": {
-      "created_at": "2026-12-22T22:41:10Z",
+      "created_at": "2026-12-22T22:42:24Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
+        "data": {
+          "files_changed": [
+            "agent/engine.py",
+            "tests/test_engine_planning.py"
+          ],
+          "tests_passed": 29
+        },
+        "stage": "completed",
+        "task_id": "task_98cc1f74fcc6447c"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_98cc1f74fcc6447c",
       "version": 89
     },
@@ -13348,7 +13355,7 @@
       ]
     }
   ],
-  "revision": 1741,
+  "revision": 1742,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18681,12 +18688,19 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T22:41:10Z",
+        "created_at": "2026-12-22T22:42:24Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
+          "data": {
+            "files_changed": [
+              "agent/engine.py",
+              "tests/test_engine_planning.py"
+            ],
+            "tests_passed": 29
+          },
+          "stage": "completed",
+          "task_id": "task_98cc1f74fcc6447c"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_98cc1f74fcc6447c",
         "version": 89
       },
@@ -18705,7 +18719,7 @@
       "id": "task_98cc1f74fcc6447c",
       "idempotency_key": "plan:f4ae2751a60b9bd5639a12cb",
       "last_error": null,
-      "last_updated": "2026-12-22T22:41:10Z",
+      "last_updated": "2026-12-22T22:42:24Z",
       "lock_expires_at": "2026-12-22T22:56:06Z",
       "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
       "max_attempts": 3,
@@ -22143,5 +22157,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:41:10Z"
+  "updated_at": "2026-12-22T22:42:24Z"
 }
