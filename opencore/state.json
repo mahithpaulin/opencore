@@ -1760,12 +1760,18 @@
       "version": 28
     },
     "task_f042f78719ee4ece": {
-      "created_at": "2026-12-22T10:52:25Z",
+      "created_at": "2026-12-22T10:57:58Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-22-2-continuous-51038064826"
+        "modified_files": [
+          "agent/engine.py",
+          "tests/test_core.py"
+        ],
+        "stage": "completed",
+        "task_id": "task_f042f78719ee4ece",
+        "tests": "27 passed"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_f042f78719ee4ece",
       "version": 85
     },
@@ -12222,7 +12228,7 @@
       ]
     }
   ],
-  "revision": 1601,
+  "revision": 1602,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19870,12 +19876,18 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T10:52:25Z",
+        "created_at": "2026-12-22T10:57:58Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-22-2-continuous-51038064826"
+          "modified_files": [
+            "agent/engine.py",
+            "tests/test_core.py"
+          ],
+          "stage": "completed",
+          "task_id": "task_f042f78719ee4ece",
+          "tests": "27 passed"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_f042f78719ee4ece",
         "version": 85
       },
@@ -19894,7 +19906,7 @@
       "id": "task_f042f78719ee4ece",
       "idempotency_key": "plan:68e30c60f0357b98863631b6",
       "last_error": null,
-      "last_updated": "2026-12-22T10:52:25Z",
+      "last_updated": "2026-12-22T10:57:58Z",
       "lock_expires_at": "2026-12-22T11:07:22Z",
       "lock_owner": "shift-2026-12-22-2-continuous-51038064826",
       "max_attempts": 3,
@@ -20316,5 +20328,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T10:52:25Z"
+  "updated_at": "2026-12-22T10:57:58Z"
 }
