@@ -1230,6 +1230,16 @@
       "task_id": "task_a7160eabf6144cea",
       "version": 75
     },
+    "task_ab58e4af5ed04ea1": {
+      "created_at": "2026-12-22T22:38:48Z",
+      "data": {
+        "description": "request_from_issue in agent/inbox.py rejects untrusted non-empty author_association values but currently accepts issues where author_association is missing or blank. Change validation to fail closed unless the association is explicitly present and in TRUSTED_ASSOCIATIONS. Add tests for OWNER/MEMBER/COLLABORATOR acceptance and missing, null, blank, and untrusted association rejection.",
+        "expected_result": "Only issues with an explicit trusted association can become machine-request tasks, with regression tests and the full test suite passing."
+      },
+      "stage": "created",
+      "task_id": "task_ab58e4af5ed04ea1",
+      "version": 1
+    },
     "task_ab66897768264b10": {
       "created_at": "2026-12-17T20:26:18Z",
       "data": {
@@ -13216,7 +13226,7 @@
       ]
     }
   ],
-  "revision": 1720,
+  "revision": 1721,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18968,6 +18978,35 @@
       ],
       "title": "Ignore malformed planner proposals without aborting the shift"
     },
+    "task_ab58e4af5ed04ea1": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-22T22:38:48Z",
+      "description": "request_from_issue in agent/inbox.py rejects untrusted non-empty author_association values but currently accepts issues where author_association is missing or blank. Change validation to fail closed unless the association is explicitly present and in TRUSTED_ASSOCIATIONS. Add tests for OWNER/MEMBER/COLLABORATOR acceptance and missing, null, blank, and untrusted association rejection.",
+      "execution_history": [],
+      "expected_result": "Only issues with an explicit trusted association can become machine-request tasks, with regression tests and the full test suite passing.",
+      "goal_id": "goal-improvement",
+      "id": "task_ab58e4af5ed04ea1",
+      "idempotency_key": "plan:0dc89ab9509524854386c3b9",
+      "last_error": null,
+      "last_updated": "2026-12-22T22:38:48Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "security",
+        "inbox",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Require an explicit trusted GitHub author association for issue-based machine requests"
+    },
     "task_ab66897768264b10": {
       "attempts": 1,
       "branch": null,
@@ -21824,5 +21863,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:38:44Z"
+  "updated_at": "2026-12-22T22:38:48Z"
 }
