@@ -8588,6 +8588,19 @@
       "source": "task:task_ab58e4af5ed04ea1",
       "updated_at": "2026-12-22T22:40:56Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "_create_planned_tasks previously called int() on priority without handling TypeError/ValueError and iterated tags without validating type, allowing malformed planner output or null fields to abort the shift.",
+      "content_hash": "b2d57c72a614e701fbd3bc4f56bf558629b50688c46147e666a4d544681f51bf",
+      "created_at": "2026-12-22T22:42:31Z",
+      "expires_at": "2027-12-22T22:42:31Z",
+      "id": "memory_2ecc4db515bc490c",
+      "metadata": {},
+      "source": "task:task_98cc1f74fcc6447c",
+      "updated_at": "2026-12-22T22:42:31Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -13355,7 +13368,7 @@
       ]
     }
   ],
-  "revision": 1743,
+  "revision": 1744,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22163,5 +22176,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:42:29Z"
+  "updated_at": "2026-12-22T22:42:32Z"
 }
