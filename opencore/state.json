@@ -8009,6 +8009,19 @@
       "source": "task:task_66cf2cd6eefb4140",
       "updated_at": "2026-12-22T11:05:55Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Notification previously stored delivered_to as an empty list and had no persisted per-adapter outcome metadata.",
+      "content_hash": "3dc3c349097852928b0fa6a47a337e8ba8c6db6b74df2f0ed76d75d55b8f4c75",
+      "created_at": "2026-12-22T11:09:01Z",
+      "expires_at": "2027-12-22T11:09:01Z",
+      "id": "memory_24f7b39827744e7d",
+      "metadata": {},
+      "source": "task:task_c8c157a82aeb4f02",
+      "updated_at": "2026-12-22T11:09:01Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12445,7 +12458,7 @@
       ]
     }
   ],
-  "revision": 1631,
+  "revision": 1632,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20638,5 +20651,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:09:00Z"
+  "updated_at": "2026-12-22T11:09:02Z"
 }
