@@ -7632,6 +7632,19 @@
       "source": "task:task_c8cf9c3ff8c84e86",
       "updated_at": "2026-12-22T04:01:44Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The staged diff is now parsed from `git diff --cached --raw --no-renames -z`, and each non-deleted staged entry is validated by mode/status before reading its index blob.",
+      "content_hash": "0b498a3ccb4573605fda4a2fcc27ef73a298071f6e2bdbf60702a9814624d4f0",
+      "created_at": "2026-12-22T04:01:47Z",
+      "expires_at": "2027-12-22T04:01:47Z",
+      "id": "memory_74fecff3893a412d",
+      "metadata": {},
+      "source": "task:task_c8cf9c3ff8c84e86",
+      "updated_at": "2026-12-22T04:01:47Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11890,7 +11903,7 @@
       ]
     }
   ],
-  "revision": 1568,
+  "revision": 1569,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19765,5 +19778,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:01:45Z"
+  "updated_at": "2026-12-22T04:01:47Z"
 }
