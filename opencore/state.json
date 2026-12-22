@@ -8083,6 +8083,19 @@
       "source": "task:task_758ebd72c2144879",
       "updated_at": "2026-12-22T11:10:03Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GoalService.seed already skipped existing goal IDs, but delegated preservation depended on create's behavior being protected elsewhere.",
+      "content_hash": "39d2fd927f763e31722e444e7df938733ac927eb12ae088f97b9dac83a79f27b",
+      "created_at": "2026-12-22T11:10:06Z",
+      "expires_at": "2027-12-22T11:10:06Z",
+      "id": "memory_19ae6cb755c645e4",
+      "metadata": {},
+      "source": "task:task_758ebd72c2144879",
+      "updated_at": "2026-12-22T11:10:06Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12528,7 +12541,7 @@
       ]
     }
   ],
-  "revision": 1641,
+  "revision": 1642,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20752,5 +20765,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:10:04Z"
+  "updated_at": "2026-12-22T11:10:07Z"
 }
