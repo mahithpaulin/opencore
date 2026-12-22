@@ -8370,6 +8370,19 @@
       "source": "task:task_607c71f7627349f1",
       "updated_at": "2026-12-22T17:58:05Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Repeated preparation for an already prepared task is a no-op, while failed preparation persists nothing and remains retryable.",
+      "content_hash": "9f20e47e42141314e673030ffa0f239f1976f29ff5688768df6452c51195ed00",
+      "created_at": "2026-12-22T17:58:07Z",
+      "expires_at": "2027-12-22T17:58:07Z",
+      "id": "memory_83383ce5d18e4b58",
+      "metadata": {},
+      "source": "task:task_607c71f7627349f1",
+      "updated_at": "2026-12-22T17:58:07Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12971,7 +12984,7 @@
       ]
     }
   ],
-  "revision": 1696,
+  "revision": 1697,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21496,5 +21509,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:58:05Z"
+  "updated_at": "2026-12-22T17:58:08Z"
 }
