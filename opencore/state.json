@@ -12817,7 +12817,7 @@
       ]
     }
   ],
-  "revision": 1675,
+  "revision": 1676,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15289,23 +15289,29 @@
           "owner": "shift-2026-12-22-3-continuous-51127377572",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T17:54:41Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Verified that ShiftEngine._save_result now gates verified confidence on configured verification actually running and passing. The implementation in the working tree tracks configured_passed via _verify (returning False when no repository/commands exist or a command fails), records model-reported verification as unverified evidence in task execution history and memory/research metadata, and marks findings/research notes verified only when configured verification passed (and research notes have sources). All four required scenarios are covered by tests. No additional code changes were needed; all 31 tests pass.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T17:55:27Z"
         }
       ],
       "expected_result": "Findings and research notes are marked verified only when configured verification actually ran and passed, with tests proving self-reported verification alone remains unverified.",
       "goal_id": "goal-improvement",
       "id": "task_37b079aba11042fa",
       "idempotency_key": "plan:c9d249499c4a23c002e71f04",
-      "last_error": "configured verification failed",
-      "last_updated": "2026-12-22T17:55:22Z",
-      "lock_expires_at": "2026-12-22T18:09:41Z",
-      "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
+      "last_error": null,
+      "last_updated": "2026-12-22T17:55:27Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 92,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Verified that ShiftEngine._save_result now gates verified confidence on configured verification actually running and passing. The implementation in the working tree tracks configured_passed via _verify (returning False when no repository/commands exist or a command fails), records model-reported verification as unverified evidence in task execution history and memory/research metadata, and marks findings/research notes verified only when configured verification passed (and research notes have sources). All four required scenarios are covered by tests. No additional code changes were needed; all 31 tests pass.",
       "retry_at": "2026-12-22T17:53:19Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "verification",
         "state",
@@ -21286,5 +21292,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:55:22Z"
+  "updated_at": "2026-12-22T17:55:27Z"
 }
