@@ -9097,6 +9097,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 1 had errors"
+    },
+    {
+      "body": "ShiftEngine now detects workspace changes made during a task and fails closed unless a pull request/branch is successfully prepared, persisting a bounded patch with SHA-256 and a resumable checkpoint while recording an error; clean no-op tasks still complete.",
+      "created_at": "2026-12-22T10:58:15Z",
+      "delivered_to": [],
+      "id": "notification_23185fe6598947f8",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Fail closed when completed task changes cannot be persisted"
     }
   ],
   "reports": [
@@ -12280,7 +12289,7 @@
       ]
     }
   ],
-  "revision": 1607,
+  "revision": 1608,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20386,5 +20395,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T10:58:11Z"
+  "updated_at": "2026-12-22T10:58:15Z"
 }
