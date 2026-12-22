@@ -12400,7 +12400,7 @@
       ]
     }
   ],
-  "revision": 1623,
+  "revision": 1624,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15765,6 +15765,12 @@
           "owner": "shift-2026-12-22-2-continuous-51038064826",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T11:03:44Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Repository-scoped tasks now fail closed before execution when their repo tag is unconfigured, disabled, or does not correspond to the configured local git workspace. Unavailable tasks are blocked with a repository_unavailable checkpoint and never invoked or reported COMPLETED; verification also fails closed for unavailable repositories while configured local repository behavior is preserved.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T11:05:50Z"
         }
       ],
       "expected_result": "Tasks scoped to unknown or unavailable repositories are blocked or deferred without completion claims, while tasks for the configured local OpenCore repository retain current behavior; tests cover both paths.",
@@ -15772,16 +15778,16 @@
       "id": "task_66cf2cd6eefb4140",
       "idempotency_key": "plan:82786096d2f6e2d8b952094c",
       "last_error": null,
-      "last_updated": "2026-12-22T11:05:46Z",
-      "lock_expires_at": "2026-12-22T11:18:44Z",
-      "lock_owner": "shift-2026-12-22-2-continuous-51038064826",
+      "last_updated": "2026-12-22T11:05:50Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Repository-scoped tasks now fail closed before execution when their repo tag is unconfigured, disabled, or does not correspond to the configured local git workspace. Unavailable tasks are blocked with a repository_unavailable checkpoint and never invoked or reported COMPLETED; verification also fails closed for unavailable repositories while configured local repository behavior is preserved.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "tasks",
         "repositories",
@@ -20555,5 +20561,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:05:46Z"
+  "updated_at": "2026-12-22T11:05:50Z"
 }
