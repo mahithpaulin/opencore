@@ -8410,6 +8410,19 @@
       "source": "task:task_00dace6a0f8c4cb5",
       "updated_at": "2026-12-22T17:59:07Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "_TRANSIENT_ERROR already existed and was used for model-reported errors but not process exit stderr/stdout.",
+      "content_hash": "85130f900f8128770d489e6e563f809e2accd4e69c95decf2035ebf3f9792fed",
+      "created_at": "2026-12-22T17:59:10Z",
+      "expires_at": "2027-12-22T17:59:10Z",
+      "id": "memory_3eec9a7c3a5945f0",
+      "metadata": {},
+      "source": "task:task_00dace6a0f8c4cb5",
+      "updated_at": "2026-12-22T17:59:10Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -13020,7 +13033,7 @@
       ]
     }
   ],
-  "revision": 1704,
+  "revision": 1705,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21568,5 +21581,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:59:08Z"
+  "updated_at": "2026-12-22T17:59:11Z"
 }
