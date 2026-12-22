@@ -11877,7 +11877,7 @@
       ]
     }
   ],
-  "revision": 1566,
+  "revision": 1567,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18153,23 +18153,29 @@
           "owner": "shift-2026-12-22-1-continuous-50965598286",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T04:00:26Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Staged-file scanning now inspects Git index blobs rather than worktree files, rejects symlinks/submodules/large files, scans binary content losslessly for secrets, and fails closed with GitHubError when the index or a blob cannot be inspected. Added tests covering index-vs-worktree content, binary and large-file secrets, symlinks, and uninspectable blobs/size lookups, all verifying prepare_pull_request leaves HEAD unchanged.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T04:01:43Z"
         }
       ],
       "expected_result": "Every staged file is inspected from the Git index, and preparation fails before commit if content cannot be scanned; secret-containing binaries, large files, and symlinks are rejected.",
       "goal_id": "goal-improvement",
       "id": "task_c8cf9c3ff8c84e86",
       "idempotency_key": "plan:0a869a85d7bb8e0543375e69",
-      "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-22T04:01:39Z",
-      "lock_expires_at": "2026-12-22T04:15:26Z",
-      "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
+      "last_error": null,
+      "last_updated": "2026-12-22T04:01:43Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Staged-file scanning now inspects Git index blobs rather than worktree files, rejects symlinks/submodules/large files, scans binary content losslessly for secrets, and fails closed with GitHubError when the index or a blob cannot be inspected. Added tests covering index-vs-worktree content, binary and large-file secrets, symlinks, and uninspectable blobs/size lookups, all verifying prepare_pull_request leaves HEAD unchanged.",
       "retry_at": "2026-12-22T04:00:22Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "github",
@@ -19746,5 +19752,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:01:39Z"
+  "updated_at": "2026-12-22T04:01:43Z"
 }
