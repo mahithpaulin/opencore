@@ -1101,12 +1101,12 @@
       "version": 26
     },
     "task_98cc1f74fcc6447c": {
-      "created_at": "2026-12-22T22:38:52Z",
+      "created_at": "2026-12-22T22:41:07Z",
       "data": {
-        "description": "ShiftEngine._create_planned_tasks assumes each proposal's priority can be converted with int() and tags is iterable as expected. A planner response with a non-numeric priority, null fields, or malformed tags can raise and abort the whole shift before any task runs. Isolate validation per proposal, coerce or skip invalid items safely, and add tests proving malformed entries are skipped while valid proposals are still created.",
-        "expected_result": "Malformed planner task entries are ignored with a recorded error or diagnostic, valid entries are persisted, and the shift continues without crashing."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-4-continuous-51188094982"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_98cc1f74fcc6447c",
       "version": 1
     },
@@ -13348,7 +13348,7 @@
       ]
     }
   ],
-  "revision": 1739,
+  "revision": 1740,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18678,27 +18678,43 @@
       "title": "Validate memory and goal updates before durable persistence"
     },
     "task_98cc1f74fcc6447c": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T22:41:07Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-4-continuous-51188094982"
+        },
+        "stage": "claimed",
+        "task_id": "task_98cc1f74fcc6447c",
+        "version": 1
+      },
       "created_at": "2026-12-22T22:38:52Z",
       "description": "ShiftEngine._create_planned_tasks assumes each proposal's priority can be converted with int() and tags is iterable as expected. A planner response with a non-numeric priority, null fields, or malformed tags can raise and abort the whole shift before any task runs. Isolate validation per proposal, coerce or skip invalid items safely, and add tests proving malformed entries are skipped while valid proposals are still created.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-4-continuous-51188094982",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T22:41:06Z"
+        }
+      ],
       "expected_result": "Malformed planner task entries are ignored with a recorded error or diagnostic, valid entries are persisted, and the shift continues without crashing.",
       "goal_id": "goal-operational",
       "id": "task_98cc1f74fcc6447c",
       "idempotency_key": "plan:f4ae2751a60b9bd5639a12cb",
       "last_error": null,
-      "last_updated": "2026-12-22T22:38:52Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T22:41:06Z",
+      "lock_expires_at": "2026-12-22T22:56:06Z",
+      "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 87,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "planning",
         "reliability",
@@ -22127,5 +22143,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:41:04Z"
+  "updated_at": "2026-12-22T22:41:07Z"
 }
