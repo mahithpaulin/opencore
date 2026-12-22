@@ -7690,6 +7690,19 @@
       "source": "task:task_c8cf9c3ff8c84e86",
       "updated_at": "2026-12-22T04:01:53Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "NotificationService._last_delivery now keys successful deliveries by (dedupe_key, adapter_name) instead of only the dedupe key.",
+      "content_hash": "8d40f691d8472365f7d8707231c853a16016c7630f012830d8df86c90058f9c5",
+      "created_at": "2026-12-22T04:02:45Z",
+      "expires_at": "2027-12-22T04:02:45Z",
+      "id": "memory_c11c38ec5b9c4ca9",
+      "metadata": {},
+      "source": "task:task_ff918962900a4c86",
+      "updated_at": "2026-12-22T04:02:45Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11957,7 +11970,7 @@
       ]
     }
   ],
-  "revision": 1577,
+  "revision": 1578,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19850,5 +19863,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:02:43Z"
+  "updated_at": "2026-12-22T04:02:45Z"
 }
