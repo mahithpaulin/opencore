@@ -1415,12 +1415,12 @@
       "version": 64
     },
     "task_c8cf9c3ff8c84e86": {
-      "created_at": "2026-12-22T03:47:23Z",
+      "created_at": "2026-12-22T03:57:40Z",
       "data": {
-        "description": "GitHubService._scan_staged_files reads only current worktree regular files up to 2 MB as UTF-8 and silently skips oversized, binary, undecodable, symlinked, or missing paths. A staged secret can therefore be committed without being scanned. Scan the staged index content (for example via git show of each staged path/blob) with explicit handling for binary and large files, and fail closed with GitHubError when a staged change cannot be inspected rather than skipping it. Add tests for staged secrets in binary or large files and for unreadable/uninspectable entries, verifying prepare_pull_request does not commit them.",
-        "expected_result": "Every staged file is inspected from the Git index, and preparation fails before commit if content cannot be scanned; secret-containing binaries, large files, and symlinks are rejected."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-1-continuous-50965598286"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_c8cf9c3ff8c84e86",
       "version": 1
     },
@@ -11875,7 +11875,7 @@
       ]
     }
   ],
-  "revision": 1557,
+  "revision": 1558,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18118,27 +18118,43 @@
       "title": "Distinguish controller verification from model-reported verification claims"
     },
     "task_c8cf9c3ff8c84e86": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T03:57:40Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-1-continuous-50965598286"
+        },
+        "stage": "claimed",
+        "task_id": "task_c8cf9c3ff8c84e86",
+        "version": 1
+      },
       "created_at": "2026-12-22T03:47:23Z",
       "description": "GitHubService._scan_staged_files reads only current worktree regular files up to 2 MB as UTF-8 and silently skips oversized, binary, undecodable, symlinked, or missing paths. A staged secret can therefore be committed without being scanned. Scan the staged index content (for example via git show of each staged path/blob) with explicit handling for binary and large files, and fail closed with GitHubError when a staged change cannot be inspected rather than skipping it. Add tests for staged secrets in binary or large files and for unreadable/uninspectable entries, verifying prepare_pull_request does not commit them.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-1-continuous-50965598286",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T03:57:40Z"
+        }
+      ],
       "expected_result": "Every staged file is inspected from the Git index, and preparation fails before commit if content cannot be scanned; secret-containing binaries, large files, and symlinks are rejected.",
       "goal_id": "goal-improvement",
       "id": "task_c8cf9c3ff8c84e86",
       "idempotency_key": "plan:0a869a85d7bb8e0543375e69",
       "last_error": null,
-      "last_updated": "2026-12-22T03:47:23Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T03:57:40Z",
+      "lock_expires_at": "2026-12-22T04:12:40Z",
+      "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "github",
@@ -19694,5 +19710,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:57:38Z"
+  "updated_at": "2026-12-22T03:57:40Z"
 }
