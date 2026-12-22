@@ -11715,7 +11715,7 @@
       ]
     }
   ],
-  "revision": 1535,
+  "revision": 1536,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15311,6 +15311,12 @@
           "owner": "shift-2026-12-22-1-continuous-50965598286",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T03:47:28Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Wired ShutdownFlag/shutdown_scope into CLI, shift engine, and OpenCode runtime. Shutdown requests now stop new task claims, terminate active model subprocesses within a bounded grace timeout, release interrupted tasks back to a recoverable PENDING state, and still finalize the shift report. Added shutdown tests for planning, active task, failed runtime result, and subprocess termination.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T03:50:31Z"
         }
       ],
       "expected_result": "Shutdown signals cause a bounded graceful stop: no new tasks are claimed, the active model subprocess is terminated, the interrupted task remains recoverable, and a shift report is written.",
@@ -15318,16 +15324,16 @@
       "id": "task_70dcd2eeb1cf453c",
       "idempotency_key": "plan:af4ed3062cc2e59d18e70473",
       "last_error": null,
-      "last_updated": "2026-12-22T03:50:27Z",
-      "lock_expires_at": "2026-12-22T04:02:28Z",
-      "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
+      "last_updated": "2026-12-22T03:50:31Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Wired ShutdownFlag/shutdown_scope into CLI, shift engine, and OpenCode runtime. Shutdown requests now stop new task claims, terminate active model subprocesses within a bounded grace timeout, release interrupted tasks back to a recoverable PENDING state, and still finalize the shift report. Added shutdown tests for planning, active task, failed runtime result, and subprocess termination.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "signals",
@@ -19481,5 +19487,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:50:27Z"
+  "updated_at": "2026-12-22T03:50:31Z"
 }
