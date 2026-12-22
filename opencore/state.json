@@ -956,12 +956,12 @@
       "version": 62
     },
     "task_89b3ad6ec2d94826": {
-      "created_at": "2026-12-22T17:50:06Z",
+      "created_at": "2026-12-22T17:52:23Z",
       "data": {
-        "description": "ShiftEngine claims tasks with a default 900-second lease while task execution can run up to task_timeout_minutes (90 minutes), allowing leases to expire mid-execution and tasks to be recovered by another shift. Renew the lease during long-running task execution or derive the lease duration from the task timeout, ensure completion and failure clear it, and add tests using a controlled clock for long tasks and crashed-owner recovery.",
-        "expected_result": "Active tasks cannot lose their lease before the configured execution timeout, expired or crashed owners are still recovered, and tests cover both paths."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-3-continuous-51127377572"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_89b3ad6ec2d94826",
       "version": 1
     },
@@ -12742,7 +12742,7 @@
       ]
     }
   ],
-  "revision": 1663,
+  "revision": 1664,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17477,27 +17477,43 @@
       "title": "Persist bounded, redacted verification failure evidence"
     },
     "task_89b3ad6ec2d94826": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T17:52:23Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-3-continuous-51127377572"
+        },
+        "stage": "claimed",
+        "task_id": "task_89b3ad6ec2d94826",
+        "version": 1
+      },
       "created_at": "2026-12-22T17:50:06Z",
       "description": "ShiftEngine claims tasks with a default 900-second lease while task execution can run up to task_timeout_minutes (90 minutes), allowing leases to expire mid-execution and tasks to be recovered by another shift. Renew the lease during long-running task execution or derive the lease duration from the task timeout, ensure completion and failure clear it, and add tests using a controlled clock for long tasks and crashed-owner recovery.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-3-continuous-51127377572",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T17:52:22Z"
+        }
+      ],
       "expected_result": "Active tasks cannot lose their lease before the configured execution timeout, expired or crashed owners are still recovered, and tests cover both paths.",
       "goal_id": "goal-operational",
       "id": "task_89b3ad6ec2d94826",
       "idempotency_key": "plan:3c05ed306ed3823275b9c8ac",
       "last_error": null,
-      "last_updated": "2026-12-22T17:50:06Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T17:52:22Z",
+      "lock_expires_at": "2026-12-22T18:07:22Z",
+      "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "leases",
@@ -21169,5 +21185,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:52:19Z"
+  "updated_at": "2026-12-22T17:52:23Z"
 }
