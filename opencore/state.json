@@ -13,14 +13,14 @@
       "version": 87
     },
     "task_01a4b03faafd4cf6": {
-      "created_at": "2026-12-22T22:39:03Z",
+      "created_at": "2026-12-22T22:39:06Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-4-continuous-51188094982"
+        "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_01a4b03faafd4cf6",
-      "version": 1
+      "version": 89
     },
     "task_05f7c217b6724570": {
       "created_at": "2026-12-19T08:08:12Z",
@@ -13256,7 +13256,7 @@
       ]
     }
   ],
-  "revision": 1725,
+  "revision": 1726,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14379,14 +14379,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T22:39:03Z",
+        "created_at": "2026-12-22T22:39:06Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-4-continuous-51188094982"
+          "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_01a4b03faafd4cf6",
-        "version": 1
+        "version": 89
       },
       "created_at": "2026-12-22T22:38:44Z",
       "description": "In agent/state.py, LocalStateStore falls back to the .bak snapshot when the primary JSON is corrupt, but _write still rotates the corrupt primary file into .bak before replacing the primary. This destroys the only recoverable snapshot if another failure occurs. Update backup rotation so corrupt primary data is never promoted over a valid backup, and add regression tests covering corrupt-primary recovery followed by a successful mutation.",
@@ -14403,7 +14403,7 @@
       "id": "task_01a4b03faafd4cf6",
       "idempotency_key": "plan:ab81f1ffaab5e806def4c6c1",
       "last_error": null,
-      "last_updated": "2026-12-22T22:39:02Z",
+      "last_updated": "2026-12-22T22:39:06Z",
       "lock_expires_at": "2026-12-22T22:54:02Z",
       "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
       "max_attempts": 3,
@@ -21998,5 +21998,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:39:03Z"
+  "updated_at": "2026-12-22T22:39:06Z"
 }
