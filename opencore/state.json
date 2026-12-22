@@ -8357,6 +8357,19 @@
       "source": "task:task_607c71f7627349f1",
       "updated_at": "2026-12-22T17:58:02Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService now persists branch, pull request URL, commit metadata, and the pull_request_prepared execution event in a single store mutation.",
+      "content_hash": "9b0f9965ed064f714984eaba0f8576f22f302d518657083db0309dcb3addf9b7",
+      "created_at": "2026-12-22T17:58:05Z",
+      "expires_at": "2027-12-22T17:58:05Z",
+      "id": "memory_cd0cd44653cd473e",
+      "metadata": {},
+      "source": "task:task_607c71f7627349f1",
+      "updated_at": "2026-12-22T17:58:05Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12958,7 +12971,7 @@
       ]
     }
   ],
-  "revision": 1695,
+  "revision": 1696,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21483,5 +21496,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:58:03Z"
+  "updated_at": "2026-12-22T17:58:05Z"
 }
