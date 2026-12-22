@@ -9579,6 +9579,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Keep task leases valid for the full task execution timeout"
+    },
+    {
+      "body": "Verified that ShiftEngine._save_result now gates verified confidence on configured verification actually running and passing. The implementation in the working tree tracks configured_passed via _verify (returning False when no repository/commands exist or a command fails), records model-reported verification as unverified evidence in task execution history and memory/research metadata, and marks findings/research notes verified only when configured verification passed (and research notes have sources). All four required scenarios are covered by tests. No additional code changes were needed; all 31 tests pass.",
+      "created_at": "2026-12-22T17:55:49Z",
+      "delivered_to": [],
+      "id": "notification_4c25264ad312494b",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Require real verification before marking task findings verified"
     }
   ],
   "reports": [
@@ -12882,7 +12891,7 @@
       ]
     }
   ],
-  "revision": 1681,
+  "revision": 1682,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21357,5 +21366,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:55:44Z"
+  "updated_at": "2026-12-22T17:55:50Z"
 }
