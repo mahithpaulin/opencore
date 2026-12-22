@@ -7928,6 +7928,19 @@
       "source": "task:task_e93aef907ba4470d",
       "updated_at": "2026-12-22T11:03:30Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GitHub and inbox gh subprocesses inherited the full environment, including unrelated credentials.",
+      "content_hash": "627b70662a3f78b188769f0e97f9ccb312b1e0ecf41bcce2041cd8ae35824ca1",
+      "created_at": "2026-12-22T11:03:32Z",
+      "expires_at": "2027-12-22T11:03:32Z",
+      "id": "memory_6c3c986f061e4926",
+      "metadata": {},
+      "source": "task:task_e93aef907ba4470d",
+      "updated_at": "2026-12-22T11:03:32Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12346,7 +12359,7 @@
       ]
     }
   ],
-  "revision": 1616,
+  "revision": 1617,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20479,5 +20492,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:03:31Z"
+  "updated_at": "2026-12-22T11:03:33Z"
 }
