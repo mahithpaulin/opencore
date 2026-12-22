@@ -9970,6 +9970,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Require an explicit trusted GitHub author association for issue-based machine requests"
+    },
+    {
+      "body": "Hardened ShiftEngine._create_planned_tasks so each planner proposal is validated and isolated; malformed proposals are skipped with recorded error diagnostics while valid proposals are still persisted and the shift continues.",
+      "created_at": "2026-12-22T22:42:45Z",
+      "delivered_to": [],
+      "id": "notification_78a9be212ff540f0",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Validate and ignore malformed planner task proposals without aborting the shift"
     }
   ],
   "reports": [
@@ -13394,7 +13403,7 @@
       ]
     }
   ],
-  "revision": 1746,
+  "revision": 1747,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22202,5 +22211,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:42:39Z"
+  "updated_at": "2026-12-22T22:42:46Z"
 }
