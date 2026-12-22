@@ -9915,6 +9915,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Preserve known-good local state backups when recovering a corrupt primary snapshot"
+    },
+    {
+      "body": "Changed request_from_issue to fail closed unless author_association is explicitly present and trusted, and added regression tests covering trusted and missing/null/blank/untrusted associations. Full test suite passes (27 passed).",
+      "created_at": "2026-12-22T22:41:03Z",
+      "delivered_to": [],
+      "id": "notification_e3aeeb66914e423a",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Require an explicit trusted GitHub author association for issue-based machine requests"
     }
   ],
   "reports": [
@@ -13339,7 +13348,7 @@
       ]
     }
   ],
-  "revision": 1738,
+  "revision": 1739,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22118,5 +22127,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:40:58Z"
+  "updated_at": "2026-12-22T22:41:04Z"
 }
