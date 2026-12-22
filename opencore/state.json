@@ -1254,14 +1254,14 @@
       "version": 75
     },
     "task_ab58e4af5ed04ea1": {
-      "created_at": "2026-12-22T22:40:21Z",
+      "created_at": "2026-12-22T22:40:24Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-4-continuous-51188094982"
+        "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_ab58e4af5ed04ea1",
-      "version": 1
+      "version": 89
     },
     "task_ab66897768264b10": {
       "created_at": "2026-12-17T20:26:18Z",
@@ -13307,7 +13307,7 @@
       ]
     }
   ],
-  "revision": 1733,
+  "revision": 1734,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19148,14 +19148,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T22:40:21Z",
+        "created_at": "2026-12-22T22:40:24Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-4-continuous-51188094982"
+          "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_ab58e4af5ed04ea1",
-        "version": 1
+        "version": 89
       },
       "created_at": "2026-12-22T22:38:48Z",
       "description": "request_from_issue in agent/inbox.py rejects untrusted non-empty author_association values but currently accepts issues where author_association is missing or blank. Change validation to fail closed unless the association is explicitly present and in TRUSTED_ASSOCIATIONS. Add tests for OWNER/MEMBER/COLLABORATOR acceptance and missing, null, blank, and untrusted association rejection.",
@@ -19172,7 +19172,7 @@
       "id": "task_ab58e4af5ed04ea1",
       "idempotency_key": "plan:0dc89ab9509524854386c3b9",
       "last_error": null,
-      "last_updated": "2026-12-22T22:40:20Z",
+      "last_updated": "2026-12-22T22:40:24Z",
       "lock_expires_at": "2026-12-22T22:55:20Z",
       "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
       "max_attempts": 3,
@@ -22074,5 +22074,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:40:21Z"
+  "updated_at": "2026-12-22T22:40:24Z"
 }
