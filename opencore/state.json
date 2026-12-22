@@ -7497,6 +7497,19 @@
       "source": "task:task_70dcd2eeb1cf453c",
       "updated_at": "2026-12-22T03:50:33Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Engine previously had no way to observe shutdown requests between planning/tasks or during a runtime call.",
+      "content_hash": "9b7a2cc1c48564820fdd655a51767c441b75fcfda5e897e582e6aea201ca7617",
+      "created_at": "2026-12-22T03:50:35Z",
+      "expires_at": "2027-12-22T03:50:35Z",
+      "id": "memory_c52ba0c5349e45e2",
+      "metadata": {},
+      "source": "task:task_70dcd2eeb1cf453c",
+      "updated_at": "2026-12-22T03:50:35Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11728,7 +11741,7 @@
       ]
     }
   ],
-  "revision": 1537,
+  "revision": 1538,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19500,5 +19513,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:50:33Z"
+  "updated_at": "2026-12-22T03:50:35Z"
 }
