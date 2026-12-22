@@ -7973,6 +7973,19 @@
       "source": "task:task_e93aef907ba4470d",
       "updated_at": "2026-12-22T11:03:37Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine previously executed every task in config.root and _verify returned success for unconfigured repo tags.",
+      "content_hash": "ff8a5ed0f36c0386c6e356205c196959978aac380e33ca9690b157734e728c08",
+      "created_at": "2026-12-22T11:05:53Z",
+      "expires_at": "2027-12-22T11:05:53Z",
+      "id": "memory_ce05699ae23c4e2c",
+      "metadata": {},
+      "source": "task:task_66cf2cd6eefb4140",
+      "updated_at": "2026-12-22T11:05:53Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12400,7 +12413,7 @@
       ]
     }
   ],
-  "revision": 1624,
+  "revision": 1625,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20561,5 +20574,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:05:50Z"
+  "updated_at": "2026-12-22T11:05:53Z"
 }
