@@ -7832,6 +7832,19 @@
       "source": "task:task_f042f78719ee4ece",
       "updated_at": "2026-12-22T10:58:04Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Workspace detection now compares pre-task and post-task git snapshots (HEAD, tracked diff fingerprint, and untracked file hashes), with a file-manifest fallback for non-git roots.",
+      "content_hash": "dd2c4eb293e6da5ee2db279774c8b0a1f2799fb4fa6c8649b6e0697b441ba646",
+      "created_at": "2026-12-22T10:58:06Z",
+      "expires_at": "2027-12-22T10:58:06Z",
+      "id": "memory_9742bfe13028425d",
+      "metadata": {},
+      "source": "task:task_f042f78719ee4ece",
+      "updated_at": "2026-12-22T10:58:06Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12241,7 +12254,7 @@
       ]
     }
   ],
-  "revision": 1604,
+  "revision": 1605,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20347,5 +20360,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T10:58:04Z"
+  "updated_at": "2026-12-22T10:58:07Z"
 }
