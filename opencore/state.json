@@ -8070,6 +8070,19 @@
       "source": "task:task_c8c157a82aeb4f02",
       "updated_at": "2026-12-22T11:09:09Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "GoalService.create previously assigned state.goals[goal.id] = goal unconditionally, silently replacing existing goals.",
+      "content_hash": "0507790c2ed90c199a07d9cb4bf4f96f6b8c8ecabe8142eac512c60d11f43f3b",
+      "created_at": "2026-12-22T11:10:03Z",
+      "expires_at": "2027-12-22T11:10:03Z",
+      "id": "memory_4651647eabe04515",
+      "metadata": {},
+      "source": "task:task_758ebd72c2144879",
+      "updated_at": "2026-12-22T11:10:03Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12515,7 +12528,7 @@
       ]
     }
   ],
-  "revision": 1640,
+  "revision": 1641,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20739,5 +20752,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:10:02Z"
+  "updated_at": "2026-12-22T11:10:04Z"
 }
