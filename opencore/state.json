@@ -956,14 +956,14 @@
       "version": 62
     },
     "task_89b3ad6ec2d94826": {
-      "created_at": "2026-12-22T17:52:23Z",
+      "created_at": "2026-12-22T17:52:26Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-3-continuous-51127377572"
+        "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_89b3ad6ec2d94826",
-      "version": 1
+      "version": 87
     },
     "task_8cbef846d4f242ab": {
       "created_at": "2026-12-18T02:43:31Z",
@@ -12742,7 +12742,7 @@
       ]
     }
   ],
-  "revision": 1664,
+  "revision": 1665,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17480,14 +17480,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T17:52:23Z",
+        "created_at": "2026-12-22T17:52:26Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-3-continuous-51127377572"
+          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_89b3ad6ec2d94826",
-        "version": 1
+        "version": 87
       },
       "created_at": "2026-12-22T17:50:06Z",
       "description": "ShiftEngine claims tasks with a default 900-second lease while task execution can run up to task_timeout_minutes (90 minutes), allowing leases to expire mid-execution and tasks to be recovered by another shift. Renew the lease during long-running task execution or derive the lease duration from the task timeout, ensure completion and failure clear it, and add tests using a controlled clock for long tasks and crashed-owner recovery.",
@@ -17504,7 +17504,7 @@
       "id": "task_89b3ad6ec2d94826",
       "idempotency_key": "plan:3c05ed306ed3823275b9c8ac",
       "last_error": null,
-      "last_updated": "2026-12-22T17:52:22Z",
+      "last_updated": "2026-12-22T17:52:26Z",
       "lock_expires_at": "2026-12-22T18:07:22Z",
       "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
@@ -21185,5 +21185,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:52:23Z"
+  "updated_at": "2026-12-22T17:52:26Z"
 }
