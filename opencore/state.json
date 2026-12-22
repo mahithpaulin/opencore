@@ -1909,14 +1909,14 @@
       "version": 35
     },
     "task_f7e6081b916147e6": {
-      "created_at": "2026-12-22T17:55:53Z",
+      "created_at": "2026-12-22T17:55:56Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-3-continuous-51127377572"
+        "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_f7e6081b916147e6",
-      "version": 1
+      "version": 87
     },
     "task_fef06197e4fc4818": {
       "created_at": "2026-12-21T23:09:31Z",
@@ -12891,7 +12891,7 @@
       ]
     }
   ],
-  "revision": 1683,
+  "revision": 1684,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21153,14 +21153,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T17:55:53Z",
+        "created_at": "2026-12-22T17:55:56Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-3-continuous-51127377572"
+          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_f7e6081b916147e6",
-        "version": 1
+        "version": 87
       },
       "created_at": "2026-12-22T17:50:09Z",
       "description": "inbox.dispatch_continuous_if_idle treats any gh API, subprocess, or parsing failure as zero active runs and dispatches another continuous workflow, risking duplicate runners and state contention. Distinguish a confirmed-empty result from an unknown result and return an explicit indeterminate or failed status without dispatching when the active-run check fails; update callers and tests.",
@@ -21177,7 +21177,7 @@
       "id": "task_f7e6081b916147e6",
       "idempotency_key": "plan:f3ce66eb62b8298c3dff59d7",
       "last_error": null,
-      "last_updated": "2026-12-22T17:55:52Z",
+      "last_updated": "2026-12-22T17:55:56Z",
       "lock_expires_at": "2026-12-22T18:10:52Z",
       "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
@@ -21382,5 +21382,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:55:53Z"
+  "updated_at": "2026-12-22T17:55:56Z"
 }
