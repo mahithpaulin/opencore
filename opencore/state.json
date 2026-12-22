@@ -12445,7 +12445,7 @@
       ]
     }
   ],
-  "revision": 1630,
+  "revision": 1631,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18840,6 +18840,12 @@
           "owner": "shift-2026-12-22-2-continuous-51038064826",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T11:06:01Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Updated durable notification handling so ShiftEngine._notify records per-adapter delivery outcomes on persisted notifications, including accurate delivered_to entries and redacted failure/skip/deduplication metadata, while preserving per-adapter deduplication and notification retention.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T11:09:00Z"
         }
       ],
       "expected_result": "Durable state contains accurate delivered_to and redacted outcome metadata for delivered, partially delivered, skipped, failed, and deduplicated notifications; tests verify failed or skipped adapters are never recorded as delivered.",
@@ -18847,16 +18853,16 @@
       "id": "task_c8c157a82aeb4f02",
       "idempotency_key": "plan:3ef79db1074314d5afb2264e",
       "last_error": null,
-      "last_updated": "2026-12-22T11:08:56Z",
-      "lock_expires_at": "2026-12-22T11:21:01Z",
-      "lock_owner": "shift-2026-12-22-2-continuous-51038064826",
+      "last_updated": "2026-12-22T11:09:00Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Updated durable notification handling so ShiftEngine._notify records per-adapter delivery outcomes on persisted notifications, including accurate delivered_to entries and redacted failure/skip/deduplication metadata, while preserving per-adapter deduplication and notification retention.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "notifications",
         "observability",
@@ -20632,5 +20638,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:08:56Z"
+  "updated_at": "2026-12-22T11:09:00Z"
 }
