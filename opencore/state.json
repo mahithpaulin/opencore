@@ -672,12 +672,26 @@
       "version": 41
     },
     "task_70dcd2eeb1cf453c": {
-      "created_at": "2026-12-22T03:47:31Z",
+      "created_at": "2026-12-22T03:50:27Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
+        "data": {
+          "attempt": 1,
+          "changed_files": [
+            "agent/cli.py",
+            "agent/engine.py",
+            "agent/recovery/service.py",
+            "agent/runtime/base.py",
+            "agent/runtime/opencode.py",
+            "config/agent.yaml",
+            "tests/test_shutdown.py"
+          ],
+          "tests_passed": 27
+        },
+        "stage": "completed",
+        "task_id": "task_70dcd2eeb1cf453c",
+        "version": 84
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_70dcd2eeb1cf453c",
       "version": 83
     },
@@ -11701,7 +11715,7 @@
       ]
     }
   ],
-  "revision": 1534,
+  "revision": 1535,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15266,12 +15280,26 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T03:47:31Z",
+        "created_at": "2026-12-22T03:50:27Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
+          "data": {
+            "attempt": 1,
+            "changed_files": [
+              "agent/cli.py",
+              "agent/engine.py",
+              "agent/recovery/service.py",
+              "agent/runtime/base.py",
+              "agent/runtime/opencode.py",
+              "config/agent.yaml",
+              "tests/test_shutdown.py"
+            ],
+            "tests_passed": 27
+          },
+          "stage": "completed",
+          "task_id": "task_70dcd2eeb1cf453c",
+          "version": 84
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_70dcd2eeb1cf453c",
         "version": 83
       },
@@ -15290,7 +15318,7 @@
       "id": "task_70dcd2eeb1cf453c",
       "idempotency_key": "plan:af4ed3062cc2e59d18e70473",
       "last_error": null,
-      "last_updated": "2026-12-22T03:47:31Z",
+      "last_updated": "2026-12-22T03:50:27Z",
       "lock_expires_at": "2026-12-22T04:02:28Z",
       "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
       "max_attempts": 3,
@@ -19453,5 +19481,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:47:31Z"
+  "updated_at": "2026-12-22T03:50:27Z"
 }
