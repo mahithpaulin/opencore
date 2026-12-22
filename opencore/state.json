@@ -274,12 +274,18 @@
       "version": 77
     },
     "task_2cc8a90985044f91": {
-      "created_at": "2026-12-22T22:42:52Z",
+      "created_at": "2026-12-22T22:43:45Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
+        "created_at": "2026-12-22T22:42:52Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
+        },
+        "stage": "executing",
+        "task_id": "task_2cc8a90985044f91",
+        "version": 89
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_2cc8a90985044f91",
       "version": 89
     },
@@ -13403,7 +13409,7 @@
       ]
     }
   ],
-  "revision": 1749,
+  "revision": 1750,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15453,12 +15459,18 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T22:42:52Z",
+        "created_at": "2026-12-22T22:43:45Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
+          "created_at": "2026-12-22T22:42:52Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
+          },
+          "stage": "executing",
+          "task_id": "task_2cc8a90985044f91",
+          "version": 89
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_2cc8a90985044f91",
         "version": 89
       },
@@ -15477,7 +15489,7 @@
       "id": "task_2cc8a90985044f91",
       "idempotency_key": "plan:7f7635fafa15115f523c2111",
       "last_error": null,
-      "last_updated": "2026-12-22T22:42:52Z",
+      "last_updated": "2026-12-22T22:43:45Z",
       "lock_expires_at": "2026-12-22T22:57:47Z",
       "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
       "max_attempts": 3,
@@ -22227,5 +22239,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:42:52Z"
+  "updated_at": "2026-12-22T22:43:45Z"
 }
