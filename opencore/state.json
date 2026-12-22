@@ -7941,6 +7941,19 @@
       "source": "task:task_e93aef907ba4470d",
       "updated_at": "2026-12-22T11:03:32Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Core secret redaction existed, but GitHub command errors exposed raw stderr without applying configured known secrets.",
+      "content_hash": "2486f124fd9d050b14c7c97ffd2596c5889974d83085ce82b4223569b50b0c00",
+      "created_at": "2026-12-22T11:03:35Z",
+      "expires_at": "2027-12-22T11:03:35Z",
+      "id": "memory_74e390b9fe3a42e8",
+      "metadata": {},
+      "source": "task:task_e93aef907ba4470d",
+      "updated_at": "2026-12-22T11:03:35Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12359,7 +12372,7 @@
       ]
     }
   ],
-  "revision": 1617,
+  "revision": 1618,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20492,5 +20505,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:03:33Z"
+  "updated_at": "2026-12-22T11:03:35Z"
 }
