@@ -7591,6 +7591,19 @@
       "source": "task:task_325c4c7f29ef4ab3",
       "updated_at": "2026-12-22T03:57:28Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "NotificationService delivered caller-provided notification bodies directly to adapters and files without redaction.",
+      "content_hash": "6156048c58b7f4bd1375e6bed77adc37a664a1f4d121b94173b5de3b811d8399",
+      "created_at": "2026-12-22T03:57:30Z",
+      "expires_at": "2027-12-22T03:57:30Z",
+      "id": "memory_d354406771af4d2b",
+      "metadata": {},
+      "source": "task:task_325c4c7f29ef4ab3",
+      "updated_at": "2026-12-22T03:57:30Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11840,7 +11853,7 @@
       ]
     }
   ],
-  "revision": 1554,
+  "revision": 1555,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19659,5 +19672,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:57:29Z"
+  "updated_at": "2026-12-22T03:57:31Z"
 }
