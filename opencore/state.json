@@ -8397,6 +8397,19 @@
       "source": "task:task_607c71f7627349f1",
       "updated_at": "2026-12-22T17:58:10Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "OpenCodeRuntime.run previously set retryable=True for every nonzero process exit, causing deterministic errors to exhaust retries and backoff.",
+      "content_hash": "db0b6e75d9383f413da42e0a68e87ec7d1d69f576a0ca7836fdc5920c55a9899",
+      "created_at": "2026-12-22T17:59:07Z",
+      "expires_at": "2027-12-22T17:59:07Z",
+      "id": "memory_1db970ff31034447",
+      "metadata": {},
+      "source": "task:task_00dace6a0f8c4cb5",
+      "updated_at": "2026-12-22T17:59:07Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -13007,7 +13020,7 @@
       ]
     }
   ],
-  "revision": 1703,
+  "revision": 1704,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21555,5 +21568,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:59:05Z"
+  "updated_at": "2026-12-22T17:59:08Z"
 }
