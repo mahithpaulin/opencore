@@ -1737,12 +1737,12 @@
       "version": 81
     },
     "task_e93aef907ba4470d": {
-      "created_at": "2026-12-22T10:52:11Z",
+      "created_at": "2026-12-22T10:58:18Z",
       "data": {
-        "description": "Several tasks recorded COMPLETED in durable memory, such as per-adapter notification deduplication, staged-index secret scanning, fail-closed issue author association, secret redaction, and restricted gh environments, are absent from current main. Audit recent completed tasks against repository code and tests, write a concise landed/missing reconciliation with evidence, and restore the highest-risk missing fixes in one focused, verified patch or prepared PR instead of assuming durable completion means code landed.",
-        "expected_result": "A reconciliation report lists each audited completed task with code/test evidence; the highest-risk missing fixes are restored in a bounded change with regression tests; full verification passes and unresolved items are captured as concrete follow-up tasks."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-2-continuous-51038064826"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_e93aef907ba4470d",
       "version": 1
     },
@@ -12289,7 +12289,7 @@
       ]
     }
   ],
-  "revision": 1608,
+  "revision": 1609,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19838,27 +19838,43 @@
       "title": "Enforce the shift deadline across planning, model retries, and verification"
     },
     "task_e93aef907ba4470d": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T10:58:18Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-2-continuous-51038064826"
+        },
+        "stage": "claimed",
+        "task_id": "task_e93aef907ba4470d",
+        "version": 1
+      },
       "created_at": "2026-12-22T10:52:11Z",
       "description": "Several tasks recorded COMPLETED in durable memory, such as per-adapter notification deduplication, staged-index secret scanning, fail-closed issue author association, secret redaction, and restricted gh environments, are absent from current main. Audit recent completed tasks against repository code and tests, write a concise landed/missing reconciliation with evidence, and restore the highest-risk missing fixes in one focused, verified patch or prepared PR instead of assuming durable completion means code landed.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-2-continuous-51038064826",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T10:58:17Z"
+        }
+      ],
       "expected_result": "A reconciliation report lists each audited completed task with code/test evidence; the highest-risk missing fixes are restored in a bounded change with regression tests; full verification passes and unresolved items are captured as concrete follow-up tasks.",
       "goal_id": "goal-operational",
       "id": "task_e93aef907ba4470d",
       "idempotency_key": "plan:8c089cc83f9f84693e703ac9",
       "last_error": null,
-      "last_updated": "2026-12-22T10:52:11Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T10:58:17Z",
+      "lock_expires_at": "2026-12-22T11:13:17Z",
+      "lock_owner": "shift-2026-12-22-2-continuous-51038064826",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 96,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reconciliation",
         "durability",
@@ -20395,5 +20411,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T10:58:15Z"
+  "updated_at": "2026-12-22T10:58:18Z"
 }
