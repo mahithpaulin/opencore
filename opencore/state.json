@@ -8633,6 +8633,19 @@
       "source": "task:task_98cc1f74fcc6447c",
       "updated_at": "2026-12-22T22:42:38Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "watch_requests only triggered dispatch when poll_requests returned newly enqueued items, so a restarted receiver could leave durable pending machine-request tasks undispatched.",
+      "content_hash": "565d4a241123e3fdbc497494dd0413d53fc2b29e657b77ec4491bbc643c49835",
+      "created_at": "2026-12-22T22:43:52Z",
+      "expires_at": "2027-12-22T22:43:52Z",
+      "id": "memory_593b51e024ae4a0f",
+      "metadata": {},
+      "source": "task:task_2cc8a90985044f91",
+      "updated_at": "2026-12-22T22:43:52Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -13409,7 +13422,7 @@
       ]
     }
   ],
-  "revision": 1751,
+  "revision": 1752,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22245,5 +22258,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:43:50Z"
+  "updated_at": "2026-12-22T22:43:53Z"
 }
