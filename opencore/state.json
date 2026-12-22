@@ -8950,6 +8950,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Scan staged Git index blobs and fail closed when inspection is impossible"
+    },
+    {
+      "body": "Verified and completed per-adapter notification deduplication: delivery timestamps are tracked by (dedupe_key, adapter), only adapters that actually delivered within the 24-hour window are skipped, failed/skipped/disabled adapters remain eligible for retry, and the deduplication map is pruned by age and bounded by max_dedupe_entries. Added regression coverage for a disabled external adapter recovering when enabled.",
+      "created_at": "2026-12-22T04:02:57Z",
+      "delivered_to": [],
+      "id": "notification_d452c39a9c2e43f0",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Track notification deduplication per adapter so failed channels retry"
     }
   ],
   "reports": [
@@ -12009,7 +12018,7 @@
       ]
     }
   ],
-  "revision": 1581,
+  "revision": 1582,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19902,5 +19911,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:02:53Z"
+  "updated_at": "2026-12-22T04:02:57Z"
 }
