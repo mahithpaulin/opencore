@@ -13313,7 +13313,7 @@
       ]
     }
   ],
-  "revision": 1735,
+  "revision": 1736,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19177,6 +19177,12 @@
           "owner": "shift-2026-12-22-4-continuous-51188094982",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T22:40:20Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Changed request_from_issue to fail closed unless author_association is explicitly present and trusted, and added regression tests covering trusted and missing/null/blank/untrusted associations. Full test suite passes (27 passed).",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T22:40:51Z"
         }
       ],
       "expected_result": "Only issues with an explicit trusted association can become machine-request tasks, with regression tests and the full test suite passing.",
@@ -19184,16 +19190,16 @@
       "id": "task_ab58e4af5ed04ea1",
       "idempotency_key": "plan:0dc89ab9509524854386c3b9",
       "last_error": null,
-      "last_updated": "2026-12-22T22:40:46Z",
-      "lock_expires_at": "2026-12-22T22:55:20Z",
-      "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
+      "last_updated": "2026-12-22T22:40:51Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Changed request_from_issue to fail closed unless author_association is explicitly present and trusted, and added regression tests covering trusted and missing/null/blank/untrusted associations. Full test suite passes (27 passed).",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "security",
         "inbox",
@@ -22086,5 +22092,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:40:46Z"
+  "updated_at": "2026-12-22T22:40:51Z"
 }
