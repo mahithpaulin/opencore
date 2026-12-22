@@ -8328,6 +8328,19 @@
       "source": "task:task_f7e6081b916147e6",
       "updated_at": "2026-12-22T17:56:36Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "watch_requests already logs the returned dispatcher status, so it surfaces indeterminate without further changes.",
+      "content_hash": "d95018172eaa4b9351e3b6f6e7c5e1f61936ca2bc7bcaaf4da7c458b7f499387",
+      "created_at": "2026-12-22T17:56:40Z",
+      "expires_at": "2027-12-22T17:56:40Z",
+      "id": "memory_e256f160d31b49eb",
+      "metadata": {},
+      "source": "task:task_f7e6081b916147e6",
+      "updated_at": "2026-12-22T17:56:40Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12920,7 +12933,7 @@
       ]
     }
   ],
-  "revision": 1688,
+  "revision": 1689,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21420,5 +21433,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:56:37Z"
+  "updated_at": "2026-12-22T17:56:41Z"
 }
