@@ -8302,6 +8302,19 @@
       "source": "task:task_37b079aba11042fa",
       "updated_at": "2026-12-22T17:55:42Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Previously, failed active-run queries were coerced to active=0 and triggered a new workflow dispatch.",
+      "content_hash": "9b64062f909c5a73ac87a9118cdaac33bd5701b99d116f9c10616328cf0dd200",
+      "created_at": "2026-12-22T17:56:33Z",
+      "expires_at": "2027-12-22T17:56:33Z",
+      "id": "memory_39e9c63676244d9f",
+      "metadata": {},
+      "source": "task:task_f7e6081b916147e6",
+      "updated_at": "2026-12-22T17:56:33Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12894,7 +12907,7 @@
       ]
     }
   ],
-  "revision": 1686,
+  "revision": 1687,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21394,5 +21407,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:56:31Z"
+  "updated_at": "2026-12-22T17:56:34Z"
 }
