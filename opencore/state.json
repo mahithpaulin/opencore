@@ -9494,6 +9494,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Prevent GoalService.create from overwriting existing goals"
+    },
+    {
+      "body": "Derived task lease duration from the configured task execution timeout plus a grace period, made ShiftEngine use its controlled clock consistently for task claiming and recovery, added controlled-clock recovery support to recover_owners, and added tests covering long-task lease validity, lock clearing on completion/failure, expired-lease recovery, and crashed-owner recovery.",
+      "created_at": "2026-12-22T17:54:38Z",
+      "delivered_to": [],
+      "id": "notification_d86c2bb6d3094f4d",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Keep task leases valid for the full task execution timeout"
     }
   ],
   "reports": [
@@ -12797,7 +12806,7 @@
       ]
     }
   ],
-  "revision": 1671,
+  "revision": 1672,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21249,5 +21258,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:54:33Z"
+  "updated_at": "2026-12-22T17:54:39Z"
 }
