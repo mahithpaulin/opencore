@@ -7703,6 +7703,19 @@
       "source": "task:task_ff918962900a4c86",
       "updated_at": "2026-12-22T04:02:45Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Deduplication pruning removes expired entries and caps the map at max_dedupe_entries (default 1024), evicting oldest entries.",
+      "content_hash": "ae834608d2bbce03787f2e394a973003bc7e4963969e5ea4cd7fd20073286266",
+      "created_at": "2026-12-22T04:02:47Z",
+      "expires_at": "2027-12-22T04:02:47Z",
+      "id": "memory_9705a9ceabe946e0",
+      "metadata": {},
+      "source": "task:task_ff918962900a4c86",
+      "updated_at": "2026-12-22T04:02:47Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11970,7 +11983,7 @@
       ]
     }
   ],
-  "revision": 1578,
+  "revision": 1579,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19863,5 +19876,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:02:45Z"
+  "updated_at": "2026-12-22T04:02:48Z"
 }
