@@ -12894,7 +12894,7 @@
       ]
     }
   ],
-  "revision": 1685,
+  "revision": 1686,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21176,6 +21176,12 @@
           "owner": "shift-2026-12-22-3-continuous-51127377572",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T17:55:52Z"
+        },
+        {
+          "error": null,
+          "result_summary": "dispatch_continuous_if_idle now fails closed: non-zero gh results, subprocess/OS errors, empty output, and malformed or negative counts return an explicit 'indeterminate' status without dispatching. Confirmed idle (0) still dispatches, and active runs still return 'active'. Added tests covering failure modes and active-run behavior; full test suite passes.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T17:56:31Z"
         }
       ],
       "expected_result": "A failed active-run query never triggers a new dispatch and returns a clear indeterminate or failed result, while a confirmed idle state still dispatches normally.",
@@ -21183,16 +21189,16 @@
       "id": "task_f7e6081b916147e6",
       "idempotency_key": "plan:f3ce66eb62b8298c3dff59d7",
       "last_error": null,
-      "last_updated": "2026-12-22T17:56:26Z",
-      "lock_expires_at": "2026-12-22T18:10:52Z",
-      "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
+      "last_updated": "2026-12-22T17:56:31Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "dispatch_continuous_if_idle now fails closed: non-zero gh results, subprocess/OS errors, empty output, and malformed or negative counts return an explicit 'indeterminate' status without dispatching. Confirmed idle (0) still dispatches, and active runs still return 'active'. Added tests covering failure modes and active-run behavior; full test suite passes.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "inbox",
@@ -21388,5 +21394,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:56:26Z"
+  "updated_at": "2026-12-22T17:56:31Z"
 }
