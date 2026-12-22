@@ -11777,7 +11777,7 @@
       ]
     }
   ],
-  "revision": 1544,
+  "revision": 1545,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14847,6 +14847,12 @@
           "owner": "shift-2026-12-22-1-continuous-50965598286",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T03:50:46Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Made ShiftEngine finalization best-effort and non-throwing. Report generation now tolerates state-load, local-write, durable-report-write, state-update, event, notification, and serialization failures, recording them in the returned report while preserving earlier errors and attempting a minimal fallback state update. Added tests for local write failures, durable store failures, state mutation failures, preservation of prior errors, and minimal-report fallback.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T03:53:50Z"
         }
       ],
       "expected_result": "Shift runs always return a report/status explaining any finalization failure instead of raising from finally, while preserving prior errors and completing durable state when the backend remains available.",
@@ -14854,16 +14860,16 @@
       "id": "task_54391c5a95f24e76",
       "idempotency_key": "plan:bd0d4cce1e03ad3ee00ca986",
       "last_error": null,
-      "last_updated": "2026-12-22T03:53:45Z",
-      "lock_expires_at": "2026-12-22T04:05:46Z",
-      "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
+      "last_updated": "2026-12-22T03:53:50Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Made ShiftEngine finalization best-effort and non-throwing. Report generation now tolerates state-load, local-write, durable-report-write, state-update, event, notification, and serialization failures, recording them in the returned report while preserving earlier errors and attempting a minimal fallback state update. Added tests for local write failures, durable store failures, state mutation failures, preservation of prior errors, and minimal-report fallback.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "reports",
@@ -19566,5 +19572,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:53:45Z"
+  "updated_at": "2026-12-22T03:53:50Z"
 }
