@@ -7819,6 +7819,19 @@
       "source": "task:task_ff918962900a4c86",
       "updated_at": "2026-12-22T04:02:52Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Previously, agent/engine.py marked tasks COMPLETED after verification before attempting PR preparation, so task workspace edits could disappear on fresh runners while durable state claimed completion.",
+      "content_hash": "991f73cf26cad25d641e733d7739875938ebd3e1c232541df33971bd94b49982",
+      "created_at": "2026-12-22T10:58:04Z",
+      "expires_at": "2027-12-22T10:58:04Z",
+      "id": "memory_4fc53d4cb17a4cdf",
+      "metadata": {},
+      "source": "task:task_f042f78719ee4ece",
+      "updated_at": "2026-12-22T10:58:04Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12228,7 +12241,7 @@
       ]
     }
   ],
-  "revision": 1603,
+  "revision": 1604,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20334,5 +20347,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T10:58:02Z"
+  "updated_at": "2026-12-22T10:58:04Z"
 }
