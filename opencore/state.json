@@ -7876,6 +7876,19 @@
       "source": "task:task_f042f78719ee4ece",
       "updated_at": "2026-12-22T10:58:10Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "main commit dc938cd lacks the advertised completed fixes despite verified durable-memory completion records.",
+      "content_hash": "6b465ef955bb310a3610da8f9ec09de7316eb70d739267cbf9337b3bb16c0181",
+      "created_at": "2026-12-22T11:03:22Z",
+      "expires_at": "2027-12-22T11:03:22Z",
+      "id": "memory_a10834ff5a4b4dee",
+      "metadata": {},
+      "source": "task:task_e93aef907ba4470d",
+      "updated_at": "2026-12-22T11:03:22Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12294,7 +12307,7 @@
       ]
     }
   ],
-  "revision": 1612,
+  "revision": 1613,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20427,5 +20440,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:03:20Z"
+  "updated_at": "2026-12-22T11:03:23Z"
 }
