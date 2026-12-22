@@ -9243,6 +9243,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Reconcile completed task records with unlanded repository fixes"
+    },
+    {
+      "body": "Repository-scoped tasks now fail closed before execution when their repo tag is unconfigured, disabled, or does not correspond to the configured local git workspace. Unavailable tasks are blocked with a repository_unavailable checkpoint and never invoked or reported COMPLETED; verification also fails closed for unavailable repositories while configured local repository behavior is preserved.",
+      "created_at": "2026-12-22T11:05:59Z",
+      "delivered_to": [],
+      "id": "notification_a00d49faa46647a6",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Fail closed when a task targets an unavailable repository workspace"
     }
   ],
   "reports": [
@@ -12426,7 +12435,7 @@
       ]
     }
   ],
-  "revision": 1626,
+  "revision": 1627,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20587,5 +20596,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:05:55Z"
+  "updated_at": "2026-12-22T11:06:00Z"
 }
