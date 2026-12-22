@@ -1909,12 +1909,12 @@
       "version": 35
     },
     "task_f7e6081b916147e6": {
-      "created_at": "2026-12-22T17:50:09Z",
+      "created_at": "2026-12-22T17:55:53Z",
       "data": {
-        "description": "inbox.dispatch_continuous_if_idle treats any gh API, subprocess, or parsing failure as zero active runs and dispatches another continuous workflow, risking duplicate runners and state contention. Distinguish a confirmed-empty result from an unknown result and return an explicit indeterminate or failed status without dispatching when the active-run check fails; update callers and tests.",
-        "expected_result": "A failed active-run query never triggers a new dispatch and returns a clear indeterminate or failed result, while a confirmed idle state still dispatches normally."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-3-continuous-51127377572"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_f7e6081b916147e6",
       "version": 1
     },
@@ -12891,7 +12891,7 @@
       ]
     }
   ],
-  "revision": 1682,
+  "revision": 1683,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21150,27 +21150,43 @@
       "title": "Fence task split with lease ownership and validate subtask payloads"
     },
     "task_f7e6081b916147e6": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T17:55:53Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-3-continuous-51127377572"
+        },
+        "stage": "claimed",
+        "task_id": "task_f7e6081b916147e6",
+        "version": 1
+      },
       "created_at": "2026-12-22T17:50:09Z",
       "description": "inbox.dispatch_continuous_if_idle treats any gh API, subprocess, or parsing failure as zero active runs and dispatches another continuous workflow, risking duplicate runners and state contention. Distinguish a confirmed-empty result from an unknown result and return an explicit indeterminate or failed status without dispatching when the active-run check fails; update callers and tests.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-3-continuous-51127377572",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T17:55:52Z"
+        }
+      ],
       "expected_result": "A failed active-run query never triggers a new dispatch and returns a clear indeterminate or failed result, while a confirmed idle state still dispatches normally.",
       "goal_id": "goal-operational",
       "id": "task_f7e6081b916147e6",
       "idempotency_key": "plan:f3ce66eb62b8298c3dff59d7",
       "last_error": null,
-      "last_updated": "2026-12-22T17:50:09Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T17:55:52Z",
+      "lock_expires_at": "2026-12-22T18:10:52Z",
+      "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "reliability",
         "inbox",
@@ -21366,5 +21382,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:55:50Z"
+  "updated_at": "2026-12-22T17:55:53Z"
 }
