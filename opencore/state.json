@@ -8614,6 +8614,19 @@
       "source": "task:task_98cc1f74fcc6447c",
       "updated_at": "2026-12-22T22:42:34Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Malformed next_shift_plan values were also not guarded against non-list input.",
+      "content_hash": "ce785da5a80fdabd4c85abb56f65bb720d7e10d2b7c443e66f84dfd2c355bf46",
+      "created_at": "2026-12-22T22:42:38Z",
+      "expires_at": "2027-12-22T22:42:38Z",
+      "id": "memory_e28ecc0dfbc44fc0",
+      "metadata": {},
+      "source": "task:task_98cc1f74fcc6447c",
+      "updated_at": "2026-12-22T22:42:38Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -13381,7 +13394,7 @@
       ]
     }
   ],
-  "revision": 1745,
+  "revision": 1746,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22189,5 +22202,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:42:36Z"
+  "updated_at": "2026-12-22T22:42:39Z"
 }
