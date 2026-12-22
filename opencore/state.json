@@ -12016,9 +12016,133 @@
         "task_e6fd7ee946f64231",
         "task_fef06197e4fc4818"
       ]
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-22T04:03:01Z",
+      "errors": [
+        "Scan staged Git index blobs and fail closed when inspection is impossible: opencode model failure: Permission denied: external_directory",
+        "Track notification deduplication per adapter so failed channels retry: opencode model failure: Permission denied: read"
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 19,
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 1024,
+            "write": 0
+          },
+          "input": 13134,
+          "output": 116,
+          "reasoning": 92
+        },
+        "task:task_325c4c7f29ef4ab3": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5878,
+          "output": 81,
+          "reasoning": 8
+        },
+        "task:task_54391c5a95f24e76": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5931,
+          "output": 93,
+          "reasoning": 14
+        },
+        "task:task_70dcd2eeb1cf453c": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5935,
+          "output": 95,
+          "reasoning": 13
+        },
+        "task:task_c8cf9c3ff8c84e86": {
+          "cache": {
+            "read": 5143,
+            "write": 0
+          },
+          "input": 693,
+          "output": 82,
+          "reasoning": 17
+        },
+        "task:task_ff918962900a4c86": {
+          "cache": {
+            "read": 4641,
+            "write": 0
+          },
+          "input": 1247,
+          "output": 87,
+          "reasoning": 17
+        }
+      },
+      "next_shift_plan": [
+        "Execute the graceful shutdown task first and verify signal handling with fake models before touching runtime subprocess code.",
+        "Implement report finalization resilience next, then run the full test suite to confirm no report/state regressions.",
+        "Apply secret redaction at persistence boundaries and add targeted leakage tests.",
+        "Harden staged index secret scanning and verify prepared-pull-request behavior remains bounded and fail-closed.",
+        "Fix per-adapter notification deduplication and run python -m pytest -q after each task; if interrupted, preserve the active task checkpoint and resume from the first incomplete task."
+      ],
+      "path": "reports/shift-2026-12-22-1-continuous-50965598286.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-22-1-continuous-50965598286",
+      "started_at": "2026-12-22T03:43:51Z",
+      "tasks_attempted": [
+        "task_325c4c7f29ef4ab3",
+        "task_54391c5a95f24e76",
+        "task_70dcd2eeb1cf453c",
+        "task_c8cf9c3ff8c84e86",
+        "task_ff918962900a4c86"
+      ],
+      "tasks_completed": [
+        "task_325c4c7f29ef4ab3",
+        "task_54391c5a95f24e76",
+        "task_70dcd2eeb1cf453c",
+        "task_c8cf9c3ff8c84e86",
+        "task_ff918962900a4c86"
+      ]
     }
   ],
-  "revision": 1583,
+  "revision": 1584,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -12976,16 +13100,37 @@
     },
     "shift-2026-12-22-1-continuous-50965598286": {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "completed_tasks": [
+        "task_325c4c7f29ef4ab3",
+        "task_54391c5a95f24e76",
+        "task_70dcd2eeb1cf453c",
+        "task_c8cf9c3ff8c84e86",
+        "task_ff918962900a4c86"
+      ],
+      "ended_at": "2026-12-22T04:03:01Z",
+      "errors": [
+        "Scan staged Git index blobs and fail closed when inspection is impossible: opencode model failure: Permission denied: external_directory",
+        "Track notification deduplication per adapter so failed channels retry: opencode model failure: Permission denied: read"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-22-1-continuous-50965598286",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Execute the graceful shutdown task first and verify signal handling with fake models before touching runtime subprocess code.",
+        "Implement report finalization resilience next, then run the full test suite to confirm no report/state regressions.",
+        "Apply secret redaction at persistence boundaries and add targeted leakage tests.",
+        "Harden staged index secret scanning and verify prepared-pull-request behavior remains bounded and fail-closed.",
+        "Fix per-adapter notification deduplication and run python -m pytest -q after each task; if interrupted, preserve the active task checkpoint and resume from the first incomplete task."
+      ],
+      "planned_tasks": [
+        "task_325c4c7f29ef4ab3",
+        "task_54391c5a95f24e76",
+        "task_70dcd2eeb1cf453c",
+        "task_c8cf9c3ff8c84e86",
+        "task_ff918962900a4c86"
+      ],
       "report_path": null,
       "started_at": "2026-12-22T03:43:51Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -19911,5 +20056,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:03:00Z"
+  "updated_at": "2026-12-22T04:03:03Z"
 }
