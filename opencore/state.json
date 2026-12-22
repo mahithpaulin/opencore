@@ -13,12 +13,15 @@
       "version": 87
     },
     "task_01a4b03faafd4cf6": {
-      "created_at": "2026-12-22T22:39:06Z",
+      "created_at": "2026-12-22T22:39:59Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
+        "shift_run_id": "shift-2026-12-22-4-continuous-51188094982",
+        "stage": "completed",
+        "summary": "Corrupt primary is no longer promoted over valid .bak; regression tests added and full suite passes.",
+        "task_id": "task_01a4b03faafd4cf6"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_01a4b03faafd4cf6",
       "version": 89
     },
@@ -13256,7 +13259,7 @@
       ]
     }
   ],
-  "revision": 1726,
+  "revision": 1727,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14379,12 +14382,15 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T22:39:06Z",
+        "created_at": "2026-12-22T22:39:59Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
+          "shift_run_id": "shift-2026-12-22-4-continuous-51188094982",
+          "stage": "completed",
+          "summary": "Corrupt primary is no longer promoted over valid .bak; regression tests added and full suite passes.",
+          "task_id": "task_01a4b03faafd4cf6"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_01a4b03faafd4cf6",
         "version": 89
       },
@@ -14403,7 +14409,7 @@
       "id": "task_01a4b03faafd4cf6",
       "idempotency_key": "plan:ab81f1ffaab5e806def4c6c1",
       "last_error": null,
-      "last_updated": "2026-12-22T22:39:06Z",
+      "last_updated": "2026-12-22T22:39:59Z",
       "lock_expires_at": "2026-12-22T22:54:02Z",
       "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
       "max_attempts": 3,
@@ -21998,5 +22004,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:39:06Z"
+  "updated_at": "2026-12-22T22:39:59Z"
 }
