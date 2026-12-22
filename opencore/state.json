@@ -1415,14 +1415,14 @@
       "version": 64
     },
     "task_c8cf9c3ff8c84e86": {
-      "created_at": "2026-12-22T03:57:42Z",
+      "created_at": "2026-12-22T04:00:27Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
+        "attempt": 2,
+        "owner": "shift-2026-12-22-1-continuous-50965598286"
       },
-      "stage": "executing",
+      "stage": "claimed",
       "task_id": "task_c8cf9c3ff8c84e86",
-      "version": 83
+      "version": 1
     },
     "task_c9cd98e93cac47e1": {
       "created_at": "2026-12-21T16:20:34Z",
@@ -11875,7 +11875,7 @@
       ]
     }
   ],
-  "revision": 1563,
+  "revision": 1564,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18118,17 +18118,17 @@
       "title": "Distinguish controller verification from model-reported verification claims"
     },
     "task_c8cf9c3ff8c84e86": {
-      "attempts": 1,
+      "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T03:57:42Z",
+        "created_at": "2026-12-22T04:00:27Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
+          "attempt": 2,
+          "owner": "shift-2026-12-22-1-continuous-50965598286"
         },
-        "stage": "executing",
+        "stage": "claimed",
         "task_id": "task_c8cf9c3ff8c84e86",
-        "version": 83
+        "version": 1
       },
       "created_at": "2026-12-22T03:47:23Z",
       "description": "GitHubService._scan_staged_files reads only current worktree regular files up to 2 MB as UTF-8 and silently skips oversized, binary, undecodable, symlinked, or missing paths. A staged secret can therefore be committed without being scanned. Scan the staged index content (for example via git show of each staged path/blob) with explicit handling for binary and large files, and fail closed with GitHubError when a staged change cannot be inspected rather than skipping it. Add tests for staged secrets in binary or large files and for unreadable/uninspectable entries, verifying prepare_pull_request does not commit them.",
@@ -18143,6 +18143,12 @@
           "error": "opencode model failure: Permission denied: external_directory",
           "status": "FAILED",
           "timestamp": "2026-12-22T03:59:22Z"
+        },
+        {
+          "attempt": 2,
+          "owner": "shift-2026-12-22-1-continuous-50965598286",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T04:00:26Z"
         }
       ],
       "expected_result": "Every staged file is inspected from the Git index, and preparation fails before commit if content cannot be scanned; secret-containing binaries, large files, and symlinks are rejected.",
@@ -18150,16 +18156,16 @@
       "id": "task_c8cf9c3ff8c84e86",
       "idempotency_key": "plan:0a869a85d7bb8e0543375e69",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-22T03:59:22Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T04:00:26Z",
+      "lock_expires_at": "2026-12-22T04:15:26Z",
+      "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-22T04:00:22Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "github",
@@ -19736,5 +19742,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:00:24Z"
+  "updated_at": "2026-12-22T04:00:27Z"
 }
