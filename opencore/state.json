@@ -586,6 +586,16 @@
       "task_id": "task_5f3300db1ab44e46",
       "version": 75
     },
+    "task_607c71f7627349f1": {
+      "created_at": "2026-12-22T17:50:12Z",
+      "data": {
+        "description": "Task already has branch and pull_request_url fields, but _prepare_pull_request only appends report and execution metadata, leaving the task record unable to show where completed work was prepared. Atomically persist branch and pull request URL (and commit metadata) on the task after preparation, avoid duplicate preparation for the same task, and add tests covering success and failure paths.",
+        "expected_result": "Completed task records durably expose prepared branch and pull request metadata, repeated preparation is idempotent, and report and task state remain consistent."
+      },
+      "stage": "created",
+      "task_id": "task_607c71f7627349f1",
+      "version": 1
+    },
     "task_633d52d6b38e4680": {
       "created_at": "2026-12-16T15:48:52Z",
       "data": {
@@ -12721,7 +12731,7 @@
       ]
     }
   ],
-  "revision": 1657,
+  "revision": 1658,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16042,6 +16052,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Bound durable notification history retention"
+    },
+    "task_607c71f7627349f1": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-22T17:50:12Z",
+      "description": "Task already has branch and pull_request_url fields, but _prepare_pull_request only appends report and execution metadata, leaving the task record unable to show where completed work was prepared. Atomically persist branch and pull request URL (and commit metadata) on the task after preparation, avoid duplicate preparation for the same task, and add tests covering success and failure paths.",
+      "execution_history": [],
+      "expected_result": "Completed task records durably expose prepared branch and pull request metadata, repeated preparation is idempotent, and report and task state remain consistent.",
+      "goal_id": "goal-improvement",
+      "id": "task_607c71f7627349f1",
+      "idempotency_key": "plan:f4e6cc4979f8885a3a7f16d9",
+      "last_error": null,
+      "last_updated": "2026-12-22T17:50:12Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 79,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "github",
+        "pull-requests",
+        "state",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Persist prepared pull request metadata on task records"
     },
     "task_633d52d6b38e4680": {
       "attempts": 3,
@@ -21065,5 +21106,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:50:09Z"
+  "updated_at": "2026-12-22T17:50:12Z"
 }
