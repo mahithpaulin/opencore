@@ -274,14 +274,14 @@
       "version": 77
     },
     "task_2cc8a90985044f91": {
-      "created_at": "2026-12-22T22:42:49Z",
+      "created_at": "2026-12-22T22:42:52Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-4-continuous-51188094982"
+        "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_2cc8a90985044f91",
-      "version": 1
+      "version": 89
     },
     "task_2f70cec2d0fe485b": {
       "created_at": "2026-12-18T13:32:57Z",
@@ -13403,7 +13403,7 @@
       ]
     }
   ],
-  "revision": 1748,
+  "revision": 1749,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15453,14 +15453,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T22:42:49Z",
+        "created_at": "2026-12-22T22:42:52Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-4-continuous-51188094982"
+          "shift_run_id": "shift-2026-12-22-4-continuous-51188094982"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_2cc8a90985044f91",
-        "version": 1
+        "version": 89
       },
       "created_at": "2026-12-22T22:38:56Z",
       "description": "watch_requests only dispatches the continuous runner when newly enqueued tasks were found. If a receiver enqueued a task and then failed before dispatch, a restarted receiver sees only duplicates and never dispatches the still-pending task. Make the watch loop detect pending machine-request tasks in durable state and dispatch when a matching continuous runner is not active, while avoiding redundant dispatches. Add regression tests for duplicate pending tasks and already-completed tasks.",
@@ -15477,7 +15477,7 @@
       "id": "task_2cc8a90985044f91",
       "idempotency_key": "plan:7f7635fafa15115f523c2111",
       "last_error": null,
-      "last_updated": "2026-12-22T22:42:47Z",
+      "last_updated": "2026-12-22T22:42:52Z",
       "lock_expires_at": "2026-12-22T22:57:47Z",
       "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
       "max_attempts": 3,
@@ -22227,5 +22227,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:42:49Z"
+  "updated_at": "2026-12-22T22:42:52Z"
 }
