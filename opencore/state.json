@@ -383,12 +383,24 @@
       "version": 28
     },
     "task_37b079aba11042fa": {
-      "created_at": "2026-12-22T17:54:45Z",
+      "created_at": "2026-12-22T17:55:22Z",
       "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
+        "created_at": "2026-12-22T17:55:14Z",
+        "data": {
+          "attempt": 2,
+          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572",
+          "verified_tests": [
+            "test_no_configured_verification_keeps_findings_unverified",
+            "test_passing_configured_verification_marks_findings_and_research_verified",
+            "test_failing_configured_verification_fails_task",
+            "test_self_reported_verification_only_is_unverified_evidence"
+          ]
+        },
+        "stage": "completed",
+        "task_id": "task_37b079aba11042fa",
+        "version": 88
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_37b079aba11042fa",
       "version": 87
     },
@@ -12805,7 +12817,7 @@
       ]
     }
   ],
-  "revision": 1674,
+  "revision": 1675,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15237,12 +15249,24 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T17:54:45Z",
+        "created_at": "2026-12-22T17:55:22Z",
         "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
+          "created_at": "2026-12-22T17:55:14Z",
+          "data": {
+            "attempt": 2,
+            "shift_run_id": "shift-2026-12-22-3-continuous-51127377572",
+            "verified_tests": [
+              "test_no_configured_verification_keeps_findings_unverified",
+              "test_passing_configured_verification_marks_findings_and_research_verified",
+              "test_failing_configured_verification_fails_task",
+              "test_self_reported_verification_only_is_unverified_evidence"
+            ]
+          },
+          "stage": "completed",
+          "task_id": "task_37b079aba11042fa",
+          "version": 88
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_37b079aba11042fa",
         "version": 87
       },
@@ -15272,7 +15296,7 @@
       "id": "task_37b079aba11042fa",
       "idempotency_key": "plan:c9d249499c4a23c002e71f04",
       "last_error": "configured verification failed",
-      "last_updated": "2026-12-22T17:54:45Z",
+      "last_updated": "2026-12-22T17:55:22Z",
       "lock_expires_at": "2026-12-22T18:09:41Z",
       "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
@@ -21262,5 +21286,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:54:45Z"
+  "updated_at": "2026-12-22T17:55:22Z"
 }
