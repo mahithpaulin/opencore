@@ -7484,6 +7484,19 @@
       "source": "task:task_1eca3af129314baf",
       "updated_at": "2026-12-21T23:13:42Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShutdownFlag and shutdown_scope existed but were unused; ShutdownFlag also had a missing Iterable typing import.",
+      "content_hash": "f9e85fb61a1361393a96ff6e8f1199d0166e3d7bff87b243ef9455468c93dc30",
+      "created_at": "2026-12-22T03:50:33Z",
+      "expires_at": "2027-12-22T03:50:33Z",
+      "id": "memory_d4e98ca604464a90",
+      "metadata": {},
+      "source": "task:task_70dcd2eeb1cf453c",
+      "updated_at": "2026-12-22T03:50:33Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11715,7 +11728,7 @@
       ]
     }
   ],
-  "revision": 1536,
+  "revision": 1537,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19487,5 +19500,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:50:31Z"
+  "updated_at": "2026-12-22T03:50:33Z"
 }
