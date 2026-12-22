@@ -9762,6 +9762,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Retry OpenCode runs only for transient failures"
+    },
+    {
+      "body": "Require real verification before marking task findings verified: verification failed",
+      "created_at": "2026-12-22T17:59:29Z",
+      "delivered_to": [],
+      "id": "notification_5684c262b3d546d7",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 3 had errors"
     }
   ],
   "reports": [
@@ -13186,7 +13195,7 @@
       ]
     }
   ],
-  "revision": 1710,
+  "revision": 1711,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21752,5 +21761,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:59:28Z"
+  "updated_at": "2026-12-22T17:59:30Z"
 }
