@@ -590,14 +590,14 @@
       "version": 22
     },
     "task_66cf2cd6eefb4140": {
-      "created_at": "2026-12-22T11:03:44Z",
+      "created_at": "2026-12-22T11:03:47Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-2-continuous-51038064826"
+        "shift_run_id": "shift-2026-12-22-2-continuous-51038064826"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_66cf2cd6eefb4140",
-      "version": 1
+      "version": 85
     },
     "task_6bf11734ba0b46c2": {
       "created_at": "2026-12-16T22:55:01Z",
@@ -12394,7 +12394,7 @@
       ]
     }
   ],
-  "revision": 1621,
+  "revision": 1622,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15736,14 +15736,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T11:03:44Z",
+        "created_at": "2026-12-22T11:03:47Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-2-continuous-51038064826"
+          "shift_run_id": "shift-2026-12-22-2-continuous-51038064826"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_66cf2cd6eefb4140",
-        "version": 1
+        "version": 85
       },
       "created_at": "2026-12-22T10:52:14Z",
       "description": "Tasks may carry a repo:<owner/name> tag, but ShiftEngine executes only in config.root; _verify returns success for an unconfigured repository and no other repository is checked out. Before running a repository-scoped task, require that the repository is configured and has a usable local workspace, or explicitly block/defer it with a clear checkpoint instead of reporting COMPLETED without verification.",
@@ -15760,7 +15760,7 @@
       "id": "task_66cf2cd6eefb4140",
       "idempotency_key": "plan:82786096d2f6e2d8b952094c",
       "last_error": null,
-      "last_updated": "2026-12-22T11:03:44Z",
+      "last_updated": "2026-12-22T11:03:47Z",
       "lock_expires_at": "2026-12-22T11:18:44Z",
       "lock_owner": "shift-2026-12-22-2-continuous-51038064826",
       "max_attempts": 3,
@@ -20543,5 +20543,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:03:44Z"
+  "updated_at": "2026-12-22T11:03:47Z"
 }
