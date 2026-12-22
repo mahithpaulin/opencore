@@ -8184,6 +8184,19 @@
       "source": "task:task_89b3ad6ec2d94826",
       "updated_at": "2026-12-22T17:54:23Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService completion and failure paths already cleared lock_owner and lock_expires_at; new tests now assert this behavior.",
+      "content_hash": "457e862cb2150f4e64b24059de7c505bc22cb7d5e9591c73fa4f9d0f51937f10",
+      "created_at": "2026-12-22T17:54:26Z",
+      "expires_at": "2027-12-22T17:54:26Z",
+      "id": "memory_4f2977795a994c57",
+      "metadata": {},
+      "source": "task:task_89b3ad6ec2d94826",
+      "updated_at": "2026-12-22T17:54:26Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12758,7 +12771,7 @@
       ]
     }
   ],
-  "revision": 1668,
+  "revision": 1669,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21210,5 +21223,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:54:24Z"
+  "updated_at": "2026-12-22T17:54:27Z"
 }
