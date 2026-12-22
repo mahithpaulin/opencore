@@ -8022,6 +8022,19 @@
       "source": "task:task_c8c157a82aeb4f02",
       "updated_at": "2026-12-22T11:09:01Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine._notify persisted notifications before delivery and discarded the DeliveryResult list returned by NotificationService.notify.",
+      "content_hash": "7cec10cc62999ba3eada8ad5f6a9252e76445e338cb25d8306d1f05d41c3509b",
+      "created_at": "2026-12-22T11:09:04Z",
+      "expires_at": "2027-12-22T11:09:04Z",
+      "id": "memory_4c199150efbd488c",
+      "metadata": {},
+      "source": "task:task_c8c157a82aeb4f02",
+      "updated_at": "2026-12-22T11:09:04Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12458,7 +12471,7 @@
       ]
     }
   ],
-  "revision": 1632,
+  "revision": 1633,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20651,5 +20664,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:09:02Z"
+  "updated_at": "2026-12-22T11:09:04Z"
 }
