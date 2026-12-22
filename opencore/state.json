@@ -7578,6 +7578,19 @@
       "source": "task:task_54391c5a95f24e76",
       "updated_at": "2026-12-22T03:53:56Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine appended raw exception/runtime/verification text to errors, events, task failures, reports, and notifications without passing it through agent/security.py.",
+      "content_hash": "ca6b02335c43dfb8b461e4831f0dadb9111e295a11723a67284a7617bbffe580",
+      "created_at": "2026-12-22T03:57:28Z",
+      "expires_at": "2027-12-22T03:57:28Z",
+      "id": "memory_a3ab161397054360",
+      "metadata": {},
+      "source": "task:task_325c4c7f29ef4ab3",
+      "updated_at": "2026-12-22T03:57:28Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -11827,7 +11840,7 @@
       ]
     }
   ],
-  "revision": 1553,
+  "revision": 1554,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19646,5 +19659,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:57:27Z"
+  "updated_at": "2026-12-22T03:57:29Z"
 }
