@@ -372,6 +372,16 @@
       "task_id": "task_3635767f74f24b0b",
       "version": 28
     },
+    "task_37b079aba11042fa": {
+      "created_at": "2026-12-22T17:50:03Z",
+      "data": {
+        "description": "In ShiftEngine._save_result, findings are persisted with confidence='verified' whenever the model's self-reported verification list is non-empty, even if no configured repository verification command ran. Track whether configured verification actually executed and passed, and only mark findings and research notes verified on that basis; record model-reported verification text as unverified evidence. Add tests for no configured commands, passing commands, failing commands, and self-reported verification only.",
+        "expected_result": "Findings and research notes are marked verified only when configured verification actually ran and passed, with tests proving self-reported verification alone remains unverified."
+      },
+      "stage": "created",
+      "task_id": "task_37b079aba11042fa",
+      "version": 1
+    },
     "task_37bdeb05f7bb4b8b": {
       "created_at": "2026-12-19T13:55:25Z",
       "data": {
@@ -12691,7 +12701,7 @@
       ]
     }
   ],
-  "revision": 1654,
+  "revision": 1655,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15088,6 +15098,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Bound durable state growth for task history and notifications"
+    },
+    "task_37b079aba11042fa": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-22T17:50:03Z",
+      "description": "In ShiftEngine._save_result, findings are persisted with confidence='verified' whenever the model's self-reported verification list is non-empty, even if no configured repository verification command ran. Track whether configured verification actually executed and passed, and only mark findings and research notes verified on that basis; record model-reported verification text as unverified evidence. Add tests for no configured commands, passing commands, failing commands, and self-reported verification only.",
+      "execution_history": [],
+      "expected_result": "Findings and research notes are marked verified only when configured verification actually ran and passed, with tests proving self-reported verification alone remains unverified.",
+      "goal_id": "goal-improvement",
+      "id": "task_37b079aba11042fa",
+      "idempotency_key": "plan:c9d249499c4a23c002e71f04",
+      "last_error": null,
+      "last_updated": "2026-12-22T17:50:03Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 92,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "verification",
+        "state",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Require real verification before marking task findings verified"
     },
     "task_37bdeb05f7bb4b8b": {
       "attempts": 1,
@@ -20945,5 +20985,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:48:14Z"
+  "updated_at": "2026-12-22T17:50:03Z"
 }
