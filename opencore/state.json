@@ -8523,6 +8523,19 @@
       "source": "task:task_01a4b03faafd4cf6",
       "updated_at": "2026-12-22T22:40:06Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "_write now validates the existing primary via _read_path and only rotates it into .bak when it decodes as valid AgentState; corrupt primary files are skipped.",
+      "content_hash": "d874fd7a97e2f2a639f52d0e4e73ed6785d8d5b59ac3a58f9ff9d0313d868648",
+      "created_at": "2026-12-22T22:40:09Z",
+      "expires_at": "2027-12-22T22:40:09Z",
+      "id": "memory_90f72fcc1894442b",
+      "metadata": {},
+      "source": "task:task_01a4b03faafd4cf6",
+      "updated_at": "2026-12-22T22:40:09Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -13272,7 +13285,7 @@
       ]
     }
   ],
-  "revision": 1729,
+  "revision": 1730,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22023,5 +22036,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:40:07Z"
+  "updated_at": "2026-12-22T22:40:10Z"
 }
