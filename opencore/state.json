@@ -7889,6 +7889,19 @@
       "source": "task:task_e93aef907ba4470d",
       "updated_at": "2026-12-22T11:03:22Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Notification deduplication was global per key with no pruning or size cap, rather than per adapter with a bounded map.",
+      "content_hash": "05346d0eb305c486966990c0c7aa0f20ac7f8cf56200ac34c26049974c21106a",
+      "created_at": "2026-12-22T11:03:25Z",
+      "expires_at": "2027-12-22T11:03:25Z",
+      "id": "memory_8b818c8b60144bb6",
+      "metadata": {},
+      "source": "task:task_e93aef907ba4470d",
+      "updated_at": "2026-12-22T11:03:25Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12307,7 +12320,7 @@
       ]
     }
   ],
-  "revision": 1613,
+  "revision": 1614,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20440,5 +20453,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:03:23Z"
+  "updated_at": "2026-12-22T11:03:26Z"
 }
