@@ -13355,7 +13355,7 @@
       ]
     }
   ],
-  "revision": 1742,
+  "revision": 1743,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -18712,6 +18712,12 @@
           "owner": "shift-2026-12-22-4-continuous-51188094982",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T22:41:06Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Hardened ShiftEngine._create_planned_tasks so each planner proposal is validated and isolated; malformed proposals are skipped with recorded error diagnostics while valid proposals are still persisted and the shift continues.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T22:42:29Z"
         }
       ],
       "expected_result": "Malformed planner task entries are ignored with a recorded error or diagnostic, valid entries are persisted, and the shift continues without crashing.",
@@ -18719,16 +18725,16 @@
       "id": "task_98cc1f74fcc6447c",
       "idempotency_key": "plan:f4ae2751a60b9bd5639a12cb",
       "last_error": null,
-      "last_updated": "2026-12-22T22:42:24Z",
-      "lock_expires_at": "2026-12-22T22:56:06Z",
-      "lock_owner": "shift-2026-12-22-4-continuous-51188094982",
+      "last_updated": "2026-12-22T22:42:29Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 87,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Hardened ShiftEngine._create_planned_tasks so each planner proposal is validated and isolated; malformed proposals are skipped with recorded error diagnostics while valid proposals are still persisted and the shift continues.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "planning",
         "reliability",
@@ -22157,5 +22163,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:42:24Z"
+  "updated_at": "2026-12-22T22:42:29Z"
 }
