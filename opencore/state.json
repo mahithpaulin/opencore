@@ -8883,6 +8883,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Redact secrets from persisted shift errors, events, reports, and notifications"
+    },
+    {
+      "body": "Staged-file scanning now inspects Git index blobs rather than worktree files, rejects symlinks/submodules/large files, scans binary content losslessly for secrets, and fails closed with GitHubError when the index or a blob cannot be inspected. Added tests covering index-vs-worktree content, binary and large-file secrets, symlinks, and uninspectable blobs/size lookups, all verifying prepare_pull_request leaves HEAD unchanged.",
+      "created_at": "2026-12-22T04:01:58Z",
+      "delivered_to": [],
+      "id": "notification_70b9438861a44db5",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Scan staged Git index blobs and fail closed when inspection is impossible"
     }
   ],
   "reports": [
@@ -11942,7 +11951,7 @@
       ]
     }
   ],
-  "revision": 1572,
+  "revision": 1573,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19817,5 +19826,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T04:01:54Z"
+  "updated_at": "2026-12-22T04:01:58Z"
 }
