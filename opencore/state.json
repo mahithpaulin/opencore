@@ -9874,6 +9874,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 3 had errors"
+    },
+    {
+      "body": "Updated LocalStateStore._write so a corrupt primary snapshot is never rotated into the .bak file, preserving the last valid backup during recovery. Added regression tests for corrupt-primary recovery followed by a successful mutation, plus a no-backup corrupt-primary case.",
+      "created_at": "2026-12-22T22:40:17Z",
+      "delivered_to": [],
+      "id": "notification_5b1addb5d1814b1a",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Preserve known-good local state backups when recovering a corrupt primary snapshot"
     }
   ],
   "reports": [
@@ -13298,7 +13307,7 @@
       ]
     }
   ],
-  "revision": 1731,
+  "revision": 1732,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -22049,5 +22058,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T22:40:13Z"
+  "updated_at": "2026-12-22T22:40:18Z"
 }
