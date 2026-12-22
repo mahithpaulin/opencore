@@ -1,6 +1,16 @@
 {
   "agent_id": "opencore",
   "checkpoints": {
+    "task_00dace6a0f8c4cb5": {
+      "created_at": "2026-12-22T17:50:15Z",
+      "data": {
+        "description": "OpenCodeRuntime.run marks every nonzero process exit as retryable, so deterministic authentication, configuration, and CLI errors consume retries and backoff. Reuse transient error classification for process stderr and stdout, fail fast on deterministic errors, and preserve bounded retry and backoff for timeouts and transient provider failures; add tests for both paths.",
+        "expected_result": "Deterministic OpenCode process failures stop after one attempt, transient failures still retry with bounded backoff, and tests verify both behaviors."
+      },
+      "stage": "created",
+      "task_id": "task_00dace6a0f8c4cb5",
+      "version": 1
+    },
     "task_05f7c217b6724570": {
       "created_at": "2026-12-19T08:08:12Z",
       "data": {
@@ -12731,7 +12741,7 @@
       ]
     }
   ],
-  "revision": 1658,
+  "revision": 1659,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13766,6 +13776,36 @@
     }
   },
   "tasks": {
+    "task_00dace6a0f8c4cb5": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-22T17:50:15Z",
+      "description": "OpenCodeRuntime.run marks every nonzero process exit as retryable, so deterministic authentication, configuration, and CLI errors consume retries and backoff. Reuse transient error classification for process stderr and stdout, fail fast on deterministic errors, and preserve bounded retry and backoff for timeouts and transient provider failures; add tests for both paths.",
+      "execution_history": [],
+      "expected_result": "Deterministic OpenCode process failures stop after one attempt, transient failures still retry with bounded backoff, and tests verify both behaviors.",
+      "goal_id": "goal-operational",
+      "id": "task_00dace6a0f8c4cb5",
+      "idempotency_key": "plan:b4f55270ba1ea92b7afcd855",
+      "last_error": null,
+      "last_updated": "2026-12-22T17:50:15Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 77,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "runtime",
+        "retries",
+        "tests",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Retry OpenCode runs only for transient failures"
+    },
     "task_05f7c217b6724570": {
       "attempts": 1,
       "branch": null,
@@ -21106,5 +21146,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:50:12Z"
+  "updated_at": "2026-12-22T17:50:15Z"
 }
