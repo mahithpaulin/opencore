@@ -672,14 +672,14 @@
       "version": 41
     },
     "task_70dcd2eeb1cf453c": {
-      "created_at": "2026-12-22T03:47:29Z",
+      "created_at": "2026-12-22T03:47:31Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-1-continuous-50965598286"
+        "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_70dcd2eeb1cf453c",
-      "version": 1
+      "version": 83
     },
     "task_72953d91be774218": {
       "created_at": "2026-12-19T08:03:54Z",
@@ -11701,7 +11701,7 @@
       ]
     }
   ],
-  "revision": 1533,
+  "revision": 1534,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15266,14 +15266,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T03:47:29Z",
+        "created_at": "2026-12-22T03:47:31Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-1-continuous-50965598286"
+          "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_70dcd2eeb1cf453c",
-        "version": 1
+        "version": 83
       },
       "created_at": "2026-12-22T03:47:13Z",
       "description": "agent/recovery/service.py defines ShutdownFlag and shutdown_scope, but nothing in the CLI, engine, or runtime uses them. A SIGINT/SIGTERM only sets an unchecked flag while an OpenCode subprocess can continue running until the hard job timeout, delaying handoff and risking a missing report or unrecovered task lock. Integrate signal handling into agent/cli.py, agent/engine.py, and agent/runtime/opencode.py so shutdown stops claiming new tasks, terminates an active model process within a bounded timeout, leaves the interrupted task recoverable, and still finalizes the shift report. Add tests using fake signals/runtimes for shutdown during planning and during a task.",
@@ -15290,7 +15290,7 @@
       "id": "task_70dcd2eeb1cf453c",
       "idempotency_key": "plan:af4ed3062cc2e59d18e70473",
       "last_error": null,
-      "last_updated": "2026-12-22T03:47:28Z",
+      "last_updated": "2026-12-22T03:47:31Z",
       "lock_expires_at": "2026-12-22T04:02:28Z",
       "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
       "max_attempts": 3,
@@ -19453,5 +19453,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:47:29Z"
+  "updated_at": "2026-12-22T03:47:31Z"
 }
