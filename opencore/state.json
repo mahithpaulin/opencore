@@ -8757,6 +8757,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Wire graceful shutdown handling into active shifts and model subprocesses"
+    },
+    {
+      "body": "Made ShiftEngine finalization best-effort and non-throwing. Report generation now tolerates state-load, local-write, durable-report-write, state-update, event, notification, and serialization failures, recording them in the returned report while preserving earlier errors and attempting a minimal fallback state update. Added tests for local write failures, durable store failures, state mutation failures, preservation of prior errors, and minimal-report fallback.",
+      "created_at": "2026-12-22T03:54:01Z",
+      "delivered_to": [],
+      "id": "notification_be2283fc441f4535",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Return a usable shift report when report or state persistence fails"
     }
   ],
   "reports": [
@@ -11816,7 +11825,7 @@
       ]
     }
   ],
-  "revision": 1548,
+  "revision": 1549,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19611,5 +19620,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:53:57Z"
+  "updated_at": "2026-12-22T03:54:01Z"
 }
