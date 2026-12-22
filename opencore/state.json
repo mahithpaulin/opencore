@@ -383,14 +383,14 @@
       "version": 28
     },
     "task_37b079aba11042fa": {
-      "created_at": "2026-12-22T17:50:17Z",
+      "created_at": "2026-12-22T17:50:20Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-3-continuous-51127377572"
+        "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_37b079aba11042fa",
-      "version": 1
+      "version": 87
     },
     "task_37bdeb05f7bb4b8b": {
       "created_at": "2026-12-19T13:55:25Z",
@@ -12741,7 +12741,7 @@
       ]
     }
   ],
-  "revision": 1660,
+  "revision": 1661,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15173,14 +15173,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T17:50:17Z",
+        "created_at": "2026-12-22T17:50:20Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-3-continuous-51127377572"
+          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_37b079aba11042fa",
-        "version": 1
+        "version": 87
       },
       "created_at": "2026-12-22T17:50:03Z",
       "description": "In ShiftEngine._save_result, findings are persisted with confidence='verified' whenever the model's self-reported verification list is non-empty, even if no configured repository verification command ran. Track whether configured verification actually executed and passed, and only mark findings and research notes verified on that basis; record model-reported verification text as unverified evidence. Add tests for no configured commands, passing commands, failing commands, and self-reported verification only.",
@@ -15197,7 +15197,7 @@
       "id": "task_37b079aba11042fa",
       "idempotency_key": "plan:c9d249499c4a23c002e71f04",
       "last_error": null,
-      "last_updated": "2026-12-22T17:50:17Z",
+      "last_updated": "2026-12-22T17:50:20Z",
       "lock_expires_at": "2026-12-22T18:05:17Z",
       "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
@@ -21162,5 +21162,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:50:17Z"
+  "updated_at": "2026-12-22T17:50:20Z"
 }
