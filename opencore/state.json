@@ -8273,6 +8273,19 @@
       "source": "task:task_37b079aba11042fa",
       "updated_at": "2026-12-22T17:55:36Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Failed configured verification records verification_evidence and fails the task without persisting findings; model-reported verification text is also recorded as unverified evidence for non-completed statuses.",
+      "content_hash": "7b8386a9887e55b18ae3d76d0e6bed082e0a0ee4fada5bac1eb2710d36df2b69",
+      "created_at": "2026-12-22T17:55:40Z",
+      "expires_at": "2027-12-22T17:55:40Z",
+      "id": "memory_3fdd5f93f4d247fa",
+      "metadata": {},
+      "source": "task:task_37b079aba11042fa",
+      "updated_at": "2026-12-22T17:55:40Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12856,7 +12869,7 @@
       ]
     }
   ],
-  "revision": 1679,
+  "revision": 1680,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21331,5 +21344,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:55:37Z"
+  "updated_at": "2026-12-22T17:55:41Z"
 }
