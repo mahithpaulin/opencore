@@ -9743,6 +9743,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Persist prepared pull request metadata on task records"
+    },
+    {
+      "body": "OpenCodeRuntime now classifies nonzero process failures using the existing transient-error heuristic across both stderr and stdout. Deterministic authentication/configuration/CLI errors fail after one attempt without sleeping, while timeouts and transient provider failures retain bounded retries and exponential backoff. Added four regression tests covering deterministic stderr/stdout failures, transient process retries, and timeout retry bounds.",
+      "created_at": "2026-12-22T17:59:17Z",
+      "delivered_to": [],
+      "id": "notification_20a4371390ce4f3f",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Retry OpenCode runs only for transient failures"
     }
   ],
   "reports": [
@@ -13046,7 +13055,7 @@
       ]
     }
   ],
-  "revision": 1706,
+  "revision": 1707,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21594,5 +21603,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:59:13Z"
+  "updated_at": "2026-12-22T17:59:17Z"
 }
