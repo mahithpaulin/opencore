@@ -286,12 +286,12 @@
       "version": 43
     },
     "task_325c4c7f29ef4ab3": {
-      "created_at": "2026-12-22T03:47:20Z",
+      "created_at": "2026-12-22T03:54:04Z",
       "data": {
-        "description": "Engine errors, execution-event metadata, shift JSON/Markdown reports, durable reports, and notification bodies can persist raw exception, subprocess, or adapter text. Runtime errors are partially redacted, but other failure paths are not checked against configured environment secrets or secret patterns. Apply bounded redaction at persistence and output boundaries using agent/security.py and known configured secret values, including errors passed to _notify and data saved to local and durable reports. Add tests that inject a configured secret through a fake runtime/verification/notification failure and assert it never appears in reports, state events, notification files, or durable report output.",
-        "expected_result": "Persisted and emitted error surfaces remain useful but never contain configured secret values or recognized secret patterns, with regression tests covering reports, events, and notifications."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-1-continuous-50965598286"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_325c4c7f29ef4ab3",
       "version": 1
     },
@@ -11825,7 +11825,7 @@
       ]
     }
   ],
-  "revision": 1549,
+  "revision": 1550,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13812,27 +13812,43 @@
       "title": "Restore fail-closed scanning of staged files before commit"
     },
     "task_325c4c7f29ef4ab3": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T03:54:04Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-1-continuous-50965598286"
+        },
+        "stage": "claimed",
+        "task_id": "task_325c4c7f29ef4ab3",
+        "version": 1
+      },
       "created_at": "2026-12-22T03:47:20Z",
       "description": "Engine errors, execution-event metadata, shift JSON/Markdown reports, durable reports, and notification bodies can persist raw exception, subprocess, or adapter text. Runtime errors are partially redacted, but other failure paths are not checked against configured environment secrets or secret patterns. Apply bounded redaction at persistence and output boundaries using agent/security.py and known configured secret values, including errors passed to _notify and data saved to local and durable reports. Add tests that inject a configured secret through a fake runtime/verification/notification failure and assert it never appears in reports, state events, notification files, or durable report output.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-1-continuous-50965598286",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T03:54:03Z"
+        }
+      ],
       "expected_result": "Persisted and emitted error surfaces remain useful but never contain configured secret values or recognized secret patterns, with regression tests covering reports, events, and notifications.",
       "goal_id": "goal-improvement",
       "id": "task_325c4c7f29ef4ab3",
       "idempotency_key": "plan:a6c6924f25d9692c70a63b55",
       "last_error": null,
-      "last_updated": "2026-12-22T03:47:20Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T03:54:03Z",
+      "lock_expires_at": "2026-12-22T04:09:03Z",
+      "lock_owner": "shift-2026-12-22-1-continuous-50965598286",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "security",
         "redaction",
@@ -19620,5 +19636,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T03:54:01Z"
+  "updated_at": "2026-12-22T03:54:04Z"
 }
