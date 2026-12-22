@@ -12745,7 +12745,7 @@
       ]
     }
   ],
-  "revision": 1666,
+  "revision": 1667,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17503,6 +17503,12 @@
           "owner": "shift-2026-12-22-3-continuous-51127377572",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-22T17:52:22Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Derived task lease duration from the configured task execution timeout plus a grace period, made ShiftEngine use its controlled clock consistently for task claiming and recovery, added controlled-clock recovery support to recover_owners, and added tests covering long-task lease validity, lock clearing on completion/failure, expired-lease recovery, and crashed-owner recovery.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-22T17:54:21Z"
         }
       ],
       "expected_result": "Active tasks cannot lose their lease before the configured execution timeout, expired or crashed owners are still recovered, and tests cover both paths.",
@@ -17510,16 +17516,16 @@
       "id": "task_89b3ad6ec2d94826",
       "idempotency_key": "plan:3c05ed306ed3823275b9c8ac",
       "last_error": null,
-      "last_updated": "2026-12-22T17:54:17Z",
-      "lock_expires_at": "2026-12-22T18:07:22Z",
-      "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
+      "last_updated": "2026-12-22T17:54:21Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Derived task lease duration from the configured task execution timeout plus a grace period, made ShiftEngine use its controlled clock consistently for task claiming and recovery, added controlled-clock recovery support to recover_owners, and added tests covering long-task lease validity, lock clearing on completion/failure, expired-lease recovery, and crashed-owner recovery.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "reliability",
         "leases",
@@ -21191,5 +21197,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:54:17Z"
+  "updated_at": "2026-12-22T17:54:21Z"
 }
