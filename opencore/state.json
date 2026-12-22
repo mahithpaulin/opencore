@@ -956,12 +956,15 @@
       "version": 62
     },
     "task_89b3ad6ec2d94826": {
-      "created_at": "2026-12-22T17:52:26Z",
+      "created_at": "2026-12-22T17:54:17Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
+        "shift_run_id": "shift-2026-12-22-3-continuous-51127377572",
+        "stage": "completed",
+        "task_id": "task_89b3ad6ec2d94826",
+        "version": 88
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_89b3ad6ec2d94826",
       "version": 87
     },
@@ -12742,7 +12745,7 @@
       ]
     }
   ],
-  "revision": 1665,
+  "revision": 1666,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -17480,12 +17483,15 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T17:52:26Z",
+        "created_at": "2026-12-22T17:54:17Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
+          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572",
+          "stage": "completed",
+          "task_id": "task_89b3ad6ec2d94826",
+          "version": 88
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_89b3ad6ec2d94826",
         "version": 87
       },
@@ -17504,7 +17510,7 @@
       "id": "task_89b3ad6ec2d94826",
       "idempotency_key": "plan:3c05ed306ed3823275b9c8ac",
       "last_error": null,
-      "last_updated": "2026-12-22T17:52:26Z",
+      "last_updated": "2026-12-22T17:54:17Z",
       "lock_expires_at": "2026-12-22T18:07:22Z",
       "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
@@ -21185,5 +21191,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:52:26Z"
+  "updated_at": "2026-12-22T17:54:17Z"
 }
