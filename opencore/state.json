@@ -383,12 +383,13 @@
       "version": 28
     },
     "task_37b079aba11042fa": {
-      "created_at": "2026-12-22T17:50:20Z",
+      "created_at": "2026-12-22T17:52:14Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
+        "model_reported_verification_handling": "unverified_evidence",
+        "stage": "completed",
+        "task_id": "task_37b079aba11042fa"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_37b079aba11042fa",
       "version": 87
     },
@@ -12741,7 +12742,7 @@
       ]
     }
   ],
-  "revision": 1661,
+  "revision": 1662,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -15173,12 +15174,13 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T17:50:20Z",
+        "created_at": "2026-12-22T17:52:14Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-22-3-continuous-51127377572"
+          "model_reported_verification_handling": "unverified_evidence",
+          "stage": "completed",
+          "task_id": "task_37b079aba11042fa"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_37b079aba11042fa",
         "version": 87
       },
@@ -15197,7 +15199,7 @@
       "id": "task_37b079aba11042fa",
       "idempotency_key": "plan:c9d249499c4a23c002e71f04",
       "last_error": null,
-      "last_updated": "2026-12-22T17:50:20Z",
+      "last_updated": "2026-12-22T17:52:14Z",
       "lock_expires_at": "2026-12-22T18:05:17Z",
       "lock_owner": "shift-2026-12-22-3-continuous-51127377572",
       "max_attempts": 3,
@@ -21162,5 +21164,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:50:20Z"
+  "updated_at": "2026-12-22T17:52:14Z"
 }
