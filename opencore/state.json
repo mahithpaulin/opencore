@@ -8315,6 +8315,19 @@
       "source": "task:task_f7e6081b916147e6",
       "updated_at": "2026-12-22T17:56:33Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Confirmed-empty output (0) is now distinguished from unknown/failed query results (indeterminate).",
+      "content_hash": "6ac7187b3ce820cc9c2818e9ea2e05b47b2f6e1f6bce5b9054282c875d62398b",
+      "created_at": "2026-12-22T17:56:36Z",
+      "expires_at": "2027-12-22T17:56:36Z",
+      "id": "memory_58d874d9ccce4258",
+      "metadata": {},
+      "source": "task:task_f7e6081b916147e6",
+      "updated_at": "2026-12-22T17:56:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12907,7 +12920,7 @@
       ]
     }
   ],
-  "revision": 1687,
+  "revision": 1688,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21407,5 +21420,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:56:34Z"
+  "updated_at": "2026-12-22T17:56:37Z"
 }
