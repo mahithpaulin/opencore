@@ -13055,7 +13055,7 @@
       ]
     }
   ],
-  "revision": 1707,
+  "revision": 1708,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21603,5 +21603,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:59:17Z"
+  "updated_at": "2026-12-22T17:59:20Z"
 }
