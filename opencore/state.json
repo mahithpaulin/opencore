@@ -285,6 +285,16 @@
       "task_id": "task_3148d58e0e7b4f1d",
       "version": 43
     },
+    "task_325c4c7f29ef4ab3": {
+      "created_at": "2026-12-22T03:47:20Z",
+      "data": {
+        "description": "Engine errors, execution-event metadata, shift JSON/Markdown reports, durable reports, and notification bodies can persist raw exception, subprocess, or adapter text. Runtime errors are partially redacted, but other failure paths are not checked against configured environment secrets or secret patterns. Apply bounded redaction at persistence and output boundaries using agent/security.py and known configured secret values, including errors passed to _notify and data saved to local and durable reports. Add tests that inject a configured secret through a fake runtime/verification/notification failure and assert it never appears in reports, state events, notification files, or durable report output.",
+        "expected_result": "Persisted and emitted error surfaces remain useful but never contain configured secret values or recognized secret patterns, with regression tests covering reports, events, and notifications."
+      },
+      "stage": "created",
+      "task_id": "task_325c4c7f29ef4ab3",
+      "version": 1
+    },
     "task_32f462dfe9fb48c9": {
       "created_at": "2026-12-17T20:21:01Z",
       "data": {
@@ -11671,7 +11681,7 @@
       ]
     }
   ],
-  "revision": 1529,
+  "revision": 1530,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -13656,6 +13666,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Restore fail-closed scanning of staged files before commit"
+    },
+    "task_325c4c7f29ef4ab3": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-22T03:47:20Z",
+      "description": "Engine errors, execution-event metadata, shift JSON/Markdown reports, durable reports, and notification bodies can persist raw exception, subprocess, or adapter text. Runtime errors are partially redacted, but other failure paths are not checked against configured environment secrets or secret patterns. Apply bounded redaction at persistence and output boundaries using agent/security.py and known configured secret values, including errors passed to _notify and data saved to local and durable reports. Add tests that inject a configured secret through a fake runtime/verification/notification failure and assert it never appears in reports, state events, notification files, or durable report output.",
+      "execution_history": [],
+      "expected_result": "Persisted and emitted error surfaces remain useful but never contain configured secret values or recognized secret patterns, with regression tests covering reports, events, and notifications.",
+      "goal_id": "goal-improvement",
+      "id": "task_325c4c7f29ef4ab3",
+      "idempotency_key": "plan:a6c6924f25d9692c70a63b55",
+      "last_error": null,
+      "last_updated": "2026-12-22T03:47:20Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 86,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "security",
+        "redaction",
+        "testing",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Redact secrets from persisted shift errors, events, reports, and notifications"
     },
     "task_32f462dfe9fb48c9": {
       "attempts": 1,
@@ -19317,5 +19357,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-22T03:47:16Z"
+  "updated_at": "2026-12-22T03:47:20Z"
 }
