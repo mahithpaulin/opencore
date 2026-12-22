@@ -533,6 +533,16 @@
       "task_id": "task_51534c6fee2c4225",
       "version": 43
     },
+    "task_54391c5a95f24e76": {
+      "created_at": "2026-12-22T03:47:16Z",
+      "data": {
+        "description": "ShiftEngine.run writes the shift report from a finally block, but _write_report performs local file writes and durable state mutations without protective handling. An unwritable reports directory, failing store.write_report call, or state-store error can escape finally, mask the original shift outcome, skip event/notification handling, and leave the shift_run marked RUNNING. Make finalization best-effort and non-throwing: capture finalization failures in the returned report, preserve earlier task errors, attempt durable status updates safely, and always emit a minimal serializable result. Cover local write, durable report write, and state mutation failures in tests.",
+        "expected_result": "Shift runs always return a report/status explaining any finalization failure instead of raising from finally, while preserving prior errors and completing durable state when the backend remains available."
+      },
+      "stage": "created",
+      "task_id": "task_54391c5a95f24e76",
+      "version": 1
+    },
     "task_5b8fe3583d2045e8": {
       "created_at": "2026-12-17T15:43:42Z",
       "data": {},
@@ -11661,7 +11671,7 @@
       ]
     }
   ],
-  "revision": 1528,
+  "revision": 1529,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -14678,6 +14688,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Restore durable state backup and Supabase CAS correctness"
+    },
+    "task_54391c5a95f24e76": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-22T03:47:16Z",
+      "description": "ShiftEngine.run writes the shift report from a finally block, but _write_report performs local file writes and durable state mutations without protective handling. An unwritable reports directory, failing store.write_report call, or state-store error can escape finally, mask the original shift outcome, skip event/notification handling, and leave the shift_run marked RUNNING. Make finalization best-effort and non-throwing: capture finalization failures in the returned report, preserve earlier task errors, attempt durable status updates safely, and always emit a minimal serializable result. Cover local write, durable report write, and state mutation failures in tests.",
+      "execution_history": [],
+      "expected_result": "Shift runs always return a report/status explaining any finalization failure instead of raising from finally, while preserving prior errors and completing durable state when the backend remains available.",
+      "goal_id": "goal-operational",
+      "id": "task_54391c5a95f24e76",
+      "idempotency_key": "plan:bd0d4cce1e03ad3ee00ca986",
+      "last_error": null,
+      "last_updated": "2026-12-22T03:47:16Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reliability",
+        "reports",
+        "testing",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Return a usable shift report when report or state persistence fails"
     },
     "task_5b8fe3583d2045e8": {
       "attempts": 1,
@@ -19277,5 +19317,5 @@
       "title": "Restrict GitHub CLI subprocess environments to required credentials"
     }
   },
-  "updated_at": "2026-12-22T03:47:13Z"
+  "updated_at": "2026-12-22T03:47:16Z"
 }
