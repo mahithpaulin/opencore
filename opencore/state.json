@@ -1760,12 +1760,12 @@
       "version": 28
     },
     "task_f042f78719ee4ece": {
-      "created_at": "2026-12-22T10:52:08Z",
+      "created_at": "2026-12-22T10:52:23Z",
       "data": {
-        "description": "In agent/engine.py, a task is marked COMPLETED whenever configured verification passes, even when the worktree has changes and auto_pull_requests is disabled, skipped, or PR preparation fails. On fresh runners those changes disappear while durable state claims completion. Detect workspace changes after a task and require a durable artifact, such as a successful prepared PR or stored patch with hash, before marking COMPLETED; otherwise retain a resumable checkpoint and record an error. Preserve completion for genuine no-op tasks.",
-        "expected_result": "Tests cover a dirty workspace with auto_pull_requests disabled or failed (task is not marked COMPLETED and a patch/checkpoint or explicit error is persisted), successful PR/branch preparation (task completes), and clean no-op completion; existing tests pass."
+        "attempt": 1,
+        "owner": "shift-2026-12-22-2-continuous-51038064826"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_f042f78719ee4ece",
       "version": 1
     },
@@ -12222,7 +12222,7 @@
       ]
     }
   ],
-  "revision": 1599,
+  "revision": 1600,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -19867,27 +19867,43 @@
       "title": "Bound durable memory context injected into planner and task prompts"
     },
     "task_f042f78719ee4ece": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-22T10:52:23Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-2-continuous-51038064826"
+        },
+        "stage": "claimed",
+        "task_id": "task_f042f78719ee4ece",
+        "version": 1
+      },
       "created_at": "2026-12-22T10:52:08Z",
       "description": "In agent/engine.py, a task is marked COMPLETED whenever configured verification passes, even when the worktree has changes and auto_pull_requests is disabled, skipped, or PR preparation fails. On fresh runners those changes disappear while durable state claims completion. Detect workspace changes after a task and require a durable artifact, such as a successful prepared PR or stored patch with hash, before marking COMPLETED; otherwise retain a resumable checkpoint and record an error. Preserve completion for genuine no-op tasks.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-22-2-continuous-51038064826",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-22T10:52:22Z"
+        }
+      ],
       "expected_result": "Tests cover a dirty workspace with auto_pull_requests disabled or failed (task is not marked COMPLETED and a patch/checkpoint or explicit error is persisted), successful PR/branch preparation (task completes), and clean no-op completion; existing tests pass.",
       "goal_id": "goal-operational",
       "id": "task_f042f78719ee4ece",
       "idempotency_key": "plan:68e30c60f0357b98863631b6",
       "last_error": null,
-      "last_updated": "2026-12-22T10:52:08Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-22T10:52:22Z",
+      "lock_expires_at": "2026-12-22T11:07:22Z",
+      "lock_owner": "shift-2026-12-22-2-continuous-51038064826",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 99,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "durability",
         "tasks",
@@ -20300,5 +20316,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T10:52:20Z"
+  "updated_at": "2026-12-22T10:52:23Z"
 }
