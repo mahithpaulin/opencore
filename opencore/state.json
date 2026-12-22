@@ -775,14 +775,14 @@
       "version": 35
     },
     "task_758ebd72c2144879": {
-      "created_at": "2026-12-22T11:09:16Z",
+      "created_at": "2026-12-22T11:09:18Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-22-2-continuous-51038064826"
+        "shift_run_id": "shift-2026-12-22-2-continuous-51038064826"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_758ebd72c2144879",
-      "version": 1
+      "version": 85
     },
     "task_7a6be2168ff04722": {
       "created_at": "2026-12-17T09:13:53Z",
@@ -12506,7 +12506,7 @@
       ]
     }
   ],
-  "revision": 1637,
+  "revision": 1638,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -16526,14 +16526,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-22T11:09:16Z",
+        "created_at": "2026-12-22T11:09:18Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-22-2-continuous-51038064826"
+          "shift_run_id": "shift-2026-12-22-2-continuous-51038064826"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_758ebd72c2144879",
-        "version": 1
+        "version": 85
       },
       "created_at": "2026-12-22T10:52:20Z",
       "description": "GoalService.create writes state.goals[goal.id] = goal, so passing an existing goal_id silently replaces stored progress, deadline, status, and history. Reject duplicate IDs before mutation, or make the operation explicitly idempotent without modifying the existing goal, and add regression coverage so seeding or creation cannot reset active goals.",
@@ -16550,7 +16550,7 @@
       "id": "task_758ebd72c2144879",
       "idempotency_key": "plan:74a70226f46b48e5262066c3",
       "last_error": null,
-      "last_updated": "2026-12-22T11:09:15Z",
+      "last_updated": "2026-12-22T11:09:18Z",
       "lock_expires_at": "2026-12-22T11:24:15Z",
       "lock_owner": "shift-2026-12-22-2-continuous-51038064826",
       "max_attempts": 3,
@@ -20715,5 +20715,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:09:16Z"
+  "updated_at": "2026-12-22T11:09:18Z"
 }
