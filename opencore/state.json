@@ -8234,6 +8234,19 @@
       "source": "task:task_89b3ad6ec2d94826",
       "updated_at": "2026-12-22T17:54:32Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ShiftEngine._verify returns (verified, results, configured_passed), with configured_passed=False when no configured repository/commands exist or any command fails.",
+      "content_hash": "4518825f09c465df0fb8968c69eb9c05cec1e4d2ebfd26e1f69bef911f4c8a3f",
+      "created_at": "2026-12-22T17:55:29Z",
+      "expires_at": "2027-12-22T17:55:29Z",
+      "id": "memory_ce12ef2c70034319",
+      "metadata": {},
+      "source": "task:task_37b079aba11042fa",
+      "updated_at": "2026-12-22T17:55:29Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12817,7 +12830,7 @@
       ]
     }
   ],
-  "revision": 1676,
+  "revision": 1677,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -21292,5 +21305,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T17:55:27Z"
+  "updated_at": "2026-12-22T17:55:30Z"
 }
