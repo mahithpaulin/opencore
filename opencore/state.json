@@ -7902,6 +7902,19 @@
       "source": "task:task_e93aef907ba4470d",
       "updated_at": "2026-12-22T11:03:25Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Staged secret scanning read working-tree UTF-8 files via --name-only and silently skipped oversized, binary, symlink, and uninspectable entries.",
+      "content_hash": "3be05ab9e2bdbdd38409132bc165bff209973d90b0344663b57d958a231f3003",
+      "created_at": "2026-12-22T11:03:28Z",
+      "expires_at": "2027-12-22T11:03:28Z",
+      "id": "memory_f1444d0826374522",
+      "metadata": {},
+      "source": "task:task_e93aef907ba4470d",
+      "updated_at": "2026-12-22T11:03:28Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -12320,7 +12333,7 @@
       ]
     }
   ],
-  "revision": 1614,
+  "revision": 1615,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-13-1": {
@@ -20453,5 +20466,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-22T11:03:26Z"
+  "updated_at": "2026-12-22T11:03:28Z"
 }
