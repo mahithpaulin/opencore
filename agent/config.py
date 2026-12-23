@@ -131,6 +131,10 @@ class AppConfig:
     def memory(self) -> dict[str, Any]:
         return dict(self.raw.get("memory", {}))
 
+    @property
+    def models(self) -> dict[str, Any]:
+        return dict(self.raw.get("models", {}))
+
 
 def _clock_minutes(value: str) -> int:
     try:

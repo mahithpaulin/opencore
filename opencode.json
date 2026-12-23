@@ -2,6 +2,21 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "{env:OPENCODE_MODEL}",
   "default_agent": "opencore",
+  "provider": {
+    "qwen4-colab": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen4 Colab (local uncensored)",
+      "options": {
+        "baseURL": "{env:OPENCORE_COLAB_BASE_URL}",
+        "apiKey": "{env:OPENCORE_COLAB_API_KEY}"
+      },
+      "models": {
+        "qwen4": {
+          "name": "Qwen4 35B local uncensored (Colab)"
+        }
+      }
+    }
+  },
   "permissions": [
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "read", "resource": "*.env*", "effect": "deny" },

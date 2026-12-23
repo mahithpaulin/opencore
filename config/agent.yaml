@@ -21,6 +21,25 @@ model:
   id: deepseek-v4.1-flash-free
   credential_env: OPENCODE_API_KEY
 
+# Selectable model profiles. The active profile is stored in durable state and
+# can be switched from the phone with a GitHub issue command (see README).
+models:
+  default_profile: auto
+  fallback_profile: deepseek
+  profiles:
+    deepseek:
+      label: "OpenCode free DeepSeek V4.1"
+      model: opencode/deepseek-v4.1-flash-free
+      credential_env: OPENCODE_API_KEY
+      aliases: [free, opencode, default]
+    colab:
+      label: "Local uncensored Qwen4 on Colab"
+      model: qwen4-colab/qwen4
+      credential_env: OPENCORE_COLAB_API_KEY
+      base_url_env: OPENCORE_COLAB_BASE_URL
+      health_path: /v1/models
+      aliases: [qwen, qwen4, local, uncensored]
+
 runtime:
   opencode_binary: opencode
   agent: opencore

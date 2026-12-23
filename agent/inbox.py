@@ -7,6 +7,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Iterable
 
+from agent.control import ControlService, issue_command_key, parse_command
 from agent.tasks.service import TaskService
 
 
@@ -102,17 +103,18 @@ def _label_names(issue: dict[str, Any]) -> set[str]:
 def request_from_issue(issue: Any) -> IncomingRequest | None:
     if not isinstance(issue, dict):
         return None
-    if REQUEST_LABEL not in _label_names(issue):
-        return None
     association = clean(str(issue.get("author_association", ""))).upper()
     if association and association not in TRUSTED_ASSOCIATIONS:
+        return None
+    text = clean(issue.get("body")) or clean(issue.get("title"))
+    if not text:
+        return None
+    is_command = parse_command(text) is not None
+    if REQUEST_LABEL not in _label_names(issue) and not is_command:
         return None
     try:
         number = int(issue.get("number"))
     except (TypeError, ValueError):
-        return None
-    text = clean(issue.get("body")) or clean(issue.get("title"))
-    if not text:
         return None
     title = clean(issue.get("title")) or first_line(text)
     return IncomingRequest(
@@ -185,6 +187,59 @@ def enqueue_requests(
             }
         )
     return results
+
+
+def handle_control_commands(
+    control: ControlService | None,
+    requests: Iterable[IncomingRequest],
+    *,
+    repo: str = "",
+) -> tuple[list[IncomingRequest], list[dict[str, Any]]]:
+    """Split slash-command requests from tasks, apply them, and reply on issues.
+
+    Returns ``(task_requests, command_results)``.
+    """
+    requests_list = list(requests)
+    if control is None:
+        return requests_list, []
+    task_requests: list[IncomingRequest] = []
+    results: list[dict[str, Any]] = []
+    for request in requests_list:
+        if parse_command(request.text) is None:
+            task_requests.append(request)
+            continue
+        dedupe_key = (
+            issue_command_key(request.issue_number, request.text)
+            if request.issue_number
+            else None
+        )
+        by = (
+            f"github_issue:{request.issue_number}"
+            if request.issue_number
+            else f"{request.source}:{request.key}"
+        )
+        try:
+            reply = control.handle(request.text, by=by, dedupe_key=dedupe_key)
+        except Exception as exc:  # never let a bad command break the inbox
+            reply = f"OpenCore command failed: {type(exc).__name__}: {exc}"
+        responded = False
+        if reply and repo and request.issue_number:
+            try:
+                responded = comment_on_issue(repo, int(request.issue_number), reply)
+            except (OSError, subprocess.SubprocessError, ValueError):
+                responded = False
+        results.append(
+            {
+                "command": True,
+                "key": request.key,
+                "source": request.source,
+                "issue_number": request.issue_number,
+                "handled": reply is not None,
+                "replied": responded,
+                "reply": reply,
+            }
+        )
+    return task_requests, results
 
 
 def _run_gh(args: list[str], *, timeout: int = 30) -> subprocess.CompletedProcess[str]:
@@ -287,6 +342,7 @@ def poll_requests(
     handled: set[str],
     *,
     allow_comment: bool = True,
+    control: ControlService | None = None,
 ) -> list[dict[str, Any]]:
     requests = [
         request
@@ -295,6 +351,20 @@ def poll_requests(
         )
         if request is not None and request.key not in handled
     ]
+    if not requests:
+        return []
+    command_keys = {
+        request.key for request in requests if parse_command(request.text) is not None
+    }
+    requests, command_results = handle_control_commands(
+        control,
+        requests,
+        repo=repo if allow_comment else "",
+    )
+    handled.update(command_keys)
+    for item in command_results:
+        if item.get("handled"):
+            handled.add(str(item["key"]))
     if not requests:
         return []
     results = enqueue_requests(tasks, requests)
@@ -323,6 +393,7 @@ def watch_requests(
     interval_seconds: float,
     ref: str = "main",
     emit=None,
+    control: ControlService | None = None,
 ) -> bool:
     output = emit or print
 
@@ -342,7 +413,7 @@ def watch_requests(
     )
     while True:
         try:
-            results = poll_requests(tasks, repo, handled)
+            results = poll_requests(tasks, repo, handled, control=control)
         except Exception as exc:
             log({"event": "watch_error", "error": f"{type(exc).__name__}: {exc}"})
             results = []

@@ -240,6 +240,7 @@ class AgentState:
     shift_runs: dict[str, ShiftRun] = field(default_factory=dict)
     notifications: list[Notification] = field(default_factory=list)
     reports: list[dict[str, Any]] = field(default_factory=list)
+    control: dict[str, Any] = field(default_factory=dict)
     updated_at: str = field(default_factory=utc_now)
 
     def to_dict(self) -> dict[str, Any]:
@@ -255,6 +256,7 @@ class AgentState:
             "shift_runs": {key: run.to_dict() for key, run in self.shift_runs.items()},
             "notifications": [item.to_dict() for item in self.notifications],
             "reports": list(self.reports),
+            "control": dict(self.control),
             "updated_at": self.updated_at,
         }
 
@@ -284,5 +286,6 @@ class AgentState:
                 Notification.from_dict(item) for item in value.get("notifications", [])
             ],
             reports=list(value.get("reports", [])),
+            control=dict(value.get("control", {}) or {}),
             updated_at=str(value.get("updated_at", utc_now())),
         )

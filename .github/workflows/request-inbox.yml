@@ -36,17 +36,47 @@ permissions:
   issues: write
 
 jobs:
+  # Scheduled watchdog: keep exactly one always-on light receiver alive without
+  # queuing duplicate 6-hour watch jobs every 10 minutes.
+  ensure-watch:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: opencore-request-watchdog
+      cancel-in-progress: false
+    permissions:
+      actions: write
+    steps:
+      - name: Ensure one request receiver is running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/request-inbox.yml/runs?per_page=50" --jq --argjson current "${GITHUB_RUN_ID}" '[.workflow_runs[] | select(.id != $current) | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested")] | length')" 2>/dev/null || active=0
+          if [ "${active:-0}" -gt 0 ]; then
+            printf '%s\n' "Request receiver already active; skipping dispatch."
+            exit 0
+          fi
+          gh workflow run request-inbox.yml --repo "$GITHUB_REPOSITORY" --ref main -f watch=true
+
   receive:
     if: >-
       github.event_name != 'schedule' &&
       !(github.event_name == 'workflow_dispatch' && inputs.watch) &&
       !(github.event_name == 'workflow_dispatch' && inputs.request == '') &&
-      (github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'opencore-request'))
+      (github.event_name != 'issues' ||
+        contains(github.event.issue.labels.*.name, 'opencore-request') ||
+        (github.event.issue.user.login == github.repository_owner &&
+         startsWith(github.event.issue.title, '/')))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
       group: opencore-request-inbox
       cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      actions: write
     env:
       GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}
       GITHUB_TOKEN: ${{ github.token }}
@@ -85,7 +115,7 @@ jobs:
           gh workflow run continuous.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   watch:
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.watch)
+    if: github.event_name == 'workflow_dispatch' && inputs.watch
     runs-on: ubuntu-latest
     timeout-minutes: 360
     concurrency:

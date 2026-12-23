@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from agent.config import ConfigurationError, load_config
+from agent.control import ControlService, ModelChoice
 from agent.domain import new_id
 from agent.engine import ShiftEngine
 from agent.github.service import GitHubService
@@ -18,11 +19,13 @@ from agent.inbox import (
     comment_on_issue,
     enqueue_requests,
     first_line,
+    handle_control_commands,
     list_labeled_issues,
     request_from_issue,
     watch_requests,
 )
 from agent.notifications.service import NotificationService
+from agent.runtime.fallback import FallbackRuntime
 from agent.runtime.opencode import DryRunRuntime, OpenCodeRuntime
 from agent.scheduler.service import SchedulerService
 from agent.security import environment_secrets
@@ -85,22 +88,56 @@ def _run(args: argparse.Namespace) -> int:
             }
         )
     else:
-        runtime = OpenCodeRuntime(
-            binary=str(config.runtime.get("opencode_binary", "opencode")),
-            model=config.model,
-            agent=str(config.runtime.get("agent", "opencore")),
-            credential_env=config.credential_env,
-            retries=int(config.runtime.get("model_retries", 3)),
-            backoff_seconds=float(config.runtime.get("model_backoff_seconds", 2)),
-        )
+        control = ControlService(store, config)
+        plan = control.resolve()
+        config.raw.setdefault("runtime", {})["model_plan"] = {
+            "profile": control.current_profile(),
+            **plan.to_dict(),
+        }
+
+        def build_runtime(choice: ModelChoice) -> OpenCodeRuntime:
+            return OpenCodeRuntime(
+                binary=str(config.runtime.get("opencode_binary", "opencode")),
+                model=choice.model,
+                agent=str(config.runtime.get("agent", "opencore")),
+                credential_env=choice.credential_env,
+                retries=int(config.runtime.get("model_retries", 3)),
+                backoff_seconds=float(config.runtime.get("model_backoff_seconds", 2)),
+                extra_env=choice.extra_env,
+            )
+
+        primary_runtime = build_runtime(plan.primary)
+        if plan.fallback is not None:
+            fallback_runtime = build_runtime(plan.fallback)
+            runtime = FallbackRuntime(
+                primary_runtime,
+                fallback_runtime,
+                primary_name=plan.primary.profile,
+                fallback_name=plan.fallback.profile,
+            )
+        else:
+            runtime = primary_runtime
         ready, version = runtime.check()
         if not ready:
             print("OpenCode runtime is unavailable", file=sys.stderr)
             return 2
         print(f"OpenCode runtime ready: {version}")
+        fallback_note = (
+            f", fallback={plan.fallback.profile} ({plan.fallback.model})"
+            if plan.fallback is not None
+            else ""
+        )
+        print(
+            f"Model profile {control.current_profile()}: "
+            f"{plan.primary.profile} ({plan.primary.model}){fallback_note}"
+        )
+        if plan.primary.downgraded:
+            print(f"Model profile downgraded: {plan.primary.reason}")
     known_secrets = environment_secrets(
         [
             config.credential_env,
+            "OPENCODE_API_KEY",
+            "OPENCORE_COLAB_API_KEY",
             "GITHUB_TOKEN",
             "GH_TOKEN",
             "SUPABASE_SERVICE_ROLE_KEY",
@@ -139,6 +176,7 @@ def _status(args: argparse.Namespace) -> int:
     config = load_config(Path(args.root))
     store = build_state_store(config)
     state = store.load()
+    control = ControlService(store, config)
     active_goals = [
         {"id": goal.id, "title": goal.title, "progress": goal.progress}
         for goal in state.goals.values()
@@ -160,6 +198,8 @@ def _status(args: argparse.Namespace) -> int:
         "active_goals": active_goals,
         "pending_tasks": pending_tasks,
         "shift_runs": len(state.shift_runs),
+        "model_profile": control.current_profile(),
+        "models": control.resolve().to_dict(),
     }, indent=2))
     return 0
 
@@ -197,6 +237,8 @@ def _receive(args: argparse.Namespace) -> int:
             payload,
             fallback_token=fallback_token,
         )
+    control = ControlService(store, config)
+    requests, command_results = handle_control_commands(control, requests, repo=repo)
     results = enqueue_requests(tasks, requests)
     if repo:
         for item in results:
@@ -213,9 +255,10 @@ def _receive(args: argparse.Namespace) -> int:
                 pass
     summary = {
         "event": event_name or "manual",
-        "received": len(requests),
+        "received": len(requests) + len(command_results),
         "enqueued": sum(1 for item in results if not item["duplicate"]),
         "tasks": results,
+        "commands": command_results,
     }
     print(json.dumps(summary, indent=2))
     output_path = os.environ.get("GITHUB_OUTPUT", "").strip()
@@ -259,6 +302,7 @@ def _watch(args: argparse.Namespace) -> int:
         interval_seconds=float(args.interval),
         ref=args.ref,
         emit=lambda payload: print(payload, flush=True),
+        control=ControlService(store, config),
     )
     return 0 if ok else 1
 

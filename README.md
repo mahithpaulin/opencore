@@ -26,7 +26,7 @@ The controller is deterministic Python; OpenCode is the actual model runtime and
 - `workflow_dispatch` with a `request` input (plus optional `title` and `priority`).
 - A GitHub issue labeled `opencore-request`. Only issues authored by the repository owner, a member, or a collaborator are accepted.
 
-Each request becomes a durable PENDING task with a `machine-request` tag and an idempotency key, so duplicate deliveries are ignored. The fast-path `receive` job wakes `continuous.yml` when a request is newly enqueued and no runner is active. A second `watch` job is the always-on light receiver: it polls labeled issues every 30 seconds for up to 345 minutes, dispatches `continuous.yml` when it finds a new request, and dispatches a fresh `request-inbox.yml` run (`watch=true`) before exiting so the receiver renews itself continuously. The 10-minute schedule and 15-minute supervisor remain as backups. To send a request from the phone:
+Each request becomes a durable PENDING task with a `machine-request` tag and an idempotency key, so duplicate deliveries are ignored. The fast-path `receive` job wakes `continuous.yml` when a request is newly enqueued and no runner is active. A second `watch` job is the always-on light receiver: it polls labeled issues every 30 seconds for up to 345 minutes, dispatches `continuous.yml` when it finds a new request, and dispatches a fresh `request-inbox.yml` run (`watch=true`) before exiting so the receiver renews itself continuously. A lightweight 10-minute scheduled watchdog (`ensure-watch`) checks whether a receiver run is already active and starts one only when none is running, so the old schedule no longer queues duplicate six-hour receivers. The `watch` job itself can only be started through `workflow_dispatch` with `watch=true` (used by the watchdog and its self-renewal). The 10-minute schedule and 15-minute supervisor remain as backups. To send a request from the phone:
 
 ```bash
 gh workflow run request-inbox.yml --repo mahithpaulin/opencore --ref main -f request="Fix the failing test" -f priority=90
@@ -35,6 +35,33 @@ gh workflow run request-inbox.yml --repo mahithpaulin/opencore --ref main -f wat
 ```
 
 Local enqueue works too: `python -m agent.cli request --text "Fix the failing test"`.
+
+## Phone control: model switching and messages
+
+OpenCore is the control centre and the active model profile is durable state, so it can be changed from the phone at any time. The simplest way from the GitHub mobile app is to open an issue whose title starts with a slash command (no label is needed for owner-authored command issues; other issues still need the `opencore-request` label). The request inbox replies in a comment:
+
+| Issue title / message | Effect |
+| --- | --- |
+| `/model` or `/model status` or `/status` | Show active profile, Colab endpoint health, pending tasks, available profiles |
+| `/model colab` (aliases `qwen`, `qwen4`, `local`, `uncensored`) | Use the local uncensored Qwen4 model on Colab |
+| `/model deepseek` (aliases `free`, `opencode`, `default`) | Use the OpenCode free model (`opencode/deepseek-v4.1-flash-free`) |
+| `/model auto` | Default: use Colab when its endpoint is healthy, otherwise DeepSeek |
+| `/help` | List commands |
+| Any other text | Enqueue a normal OpenCore task |
+
+Commands also work through `repository_dispatch` / `workflow_dispatch` by putting `/model colab` in the `request` field. Commands are deduplicated durably by issue number + text hash, so the always-on receiver never re-applies the same issue command or spams replies every time it restarts.
+
+The profile is resolved at the start of every shift: `colab` is used only when a health probe against its `/v1/models` endpoint succeeds; otherwise the shift automatically uses the fallback profile (`deepseek`) and says so in the reply and report log. When Colab is healthy, the shift also wraps it with a fallback runtime so a tunnel that dies mid-shift fails over to DeepSeek instead of ending the shift empty. Profile changes apply on the next shift (an active six-hour shift keeps the model it started with). Model profiles, aliases, labels, and env var names live in `config/agent.yaml` under `models:`.
+
+Secrets/variables for the Colab profile:
+
+- Repository secret `OPENCORE_COLAB_API_KEY`: the Bearer key of the Qwen4 Colab proxy.
+- Repository variable `OPENCORE_COLAB_BASE_URL`: the current public tunnel base URL (for example `https://xxxxx.tunnelmole.net`), without `/v1`.
+- `OPENCODE_API_KEY`: still required for the DeepSeek free profile.
+
+`opencode.json` declares the `qwen4-colab/qwen4` custom OpenAI-compatible provider using `{env:OPENCORE_COLAB_BASE_URL}` and `{env:OPENCORE_COLAB_API_KEY}`. Because the free Colab tunnel hostname rotates whenever the session restarts, keep `OPENCORE_COLAB_BASE_URL` updated (or point it at a stable gateway later); while it is stale or unset, `/model colab` safely downgrades to DeepSeek with the reason shown in `/status`.
+
+Inbox summaries now include `commands` alongside `tasks`; slash commands are never enqueued as tasks. Issue command replies are posted as comments on the issue, so the phone shows the result immediately without waiting for a runner.
 
 ## Persistence
 
@@ -72,7 +99,8 @@ The runtime adds `--pure` only when the installed CLI advertises support for it.
 Configure:
 
 - Secret `OPENCODE_API_KEY`: an OpenCode API key.
-- Optional repository variable `OPENCODE_MODEL`: defaults to `opencode/deepseek-v4.1-flash-free`.
+- Optional secret `OPENCORE_COLAB_API_KEY` and repository variable `OPENCORE_COLAB_BASE_URL` for the Colab profile (see Phone control above).
+- `config/agent.yaml` `models:` block selects the default and fallback profiles (`auto` defaults to Colab when healthy, otherwise DeepSeek). The old `OPENCODE_MODEL` workflow override was removed so the phone-controlled durable profile is authoritative.
 
 The sample free model is currently listed by OpenCode as free for a limited time, but an OpenCode account/key is still required. Free models have regional, quota, retention, and availability limitations. Other providers work by changing `config/agent.yaml` and supplying the provider's environment variable. GitHub Copilot device OAuth is not automated in CI. Local Ollama models are possible only when the selected runner provides sufficient CPU, RAM, and model storage.
 

@@ -29,8 +29,9 @@ jobs:
       OPENCORE_DRY_RUN: ${{ inputs.dry_run }}
       OPENCORE_CONTINUOUS: ${{ inputs.continuous }}
       OPENCORE_RUN_ATTEMPT: ${{ inputs.run_attempt }}
-      OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL || 'opencode/deepseek-v4.1-flash-free' }}
       OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      OPENCORE_COLAB_BASE_URL: ${{ vars.OPENCORE_COLAB_BASE_URL }}
+      OPENCORE_COLAB_API_KEY: ${{ secrets.OPENCORE_COLAB_API_KEY }}
       GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}
       GITHUB_TOKEN: ${{ github.token }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

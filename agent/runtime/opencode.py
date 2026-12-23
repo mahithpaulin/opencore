@@ -325,6 +325,7 @@ class OpenCodeRuntime:
         final_json_sentinel: str = "FINAL_JSON",
         check_timeout_seconds: float = 5,
         sleep: Callable[[float], None] = time.sleep,
+        extra_env: tuple[str, ...] | list[str] = (),
     ) -> None:
         if not binary.strip():
             raise ValueError("binary cannot be empty")
@@ -352,18 +353,24 @@ class OpenCodeRuntime:
         self.final_json_sentinel = final_json_sentinel
         self.check_timeout_seconds = check_timeout_seconds
         self.sleep = sleep
+        self.extra_env = tuple(str(name).strip() for name in extra_env if str(name).strip())
         self._supports_pure: bool | None = None
 
     def _environment(self) -> dict[str, str]:
         environment: dict[str, str] = {}
+        allowed_names = {name.upper() for name in self.extra_env}
         for name, value in os.environ.items():
             upper = name.upper()
             allowed = (
                 upper in _BASIC_ENV_NAMES
                 or upper.startswith("XDG_")
                 or upper.startswith("NODE_")
+                or upper in allowed_names
             )
-            if allowed and not _is_credential_name(upper, self.credential_env.upper()):
+            if allowed and (
+                upper in allowed_names
+                or not _is_credential_name(upper, self.credential_env.upper())
+            ):
                 environment[name] = value
         credential = os.environ.get(self.credential_env)
         if credential is not None:

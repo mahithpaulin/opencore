@@ -510,6 +510,7 @@ End with:
             "research_performed": self.research_count,
             "github_changes": self.github_changes,
             "errors": self.errors,
+            "model_plan": self.config.runtime.get("model_plan", {}),
             "model_usage": self.usage,
             "memory_updates": self.memory_updates,
             "remaining_tasks": remaining,
@@ -526,6 +527,7 @@ End with:
             f"- Tasks completed: `{len(completed)}`",
             f"- Research notes: `{self.research_count}`",
             f"- Memory updates: `{self.memory_updates}`",
+            f"- Model profile: `{self.config.runtime.get('model_plan', {}).get('primary', {}).get('profile', 'unknown')}`",
             "",
             "## Errors",
         ]
