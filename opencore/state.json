@@ -347,6 +347,16 @@
       "task_id": "task_82c9dc70a9bc46b1",
       "version": 81
     },
+    "task_8810d1834a954df7": {
+      "created_at": "2026-12-24T01:39:13Z",
+      "data": {
+        "description": "Treat planner proposals as untrusted input. Validate proposal structure, field types, and size limits, and allow repository targeting only through enabled repositories in the configured allowlist. Ignore invalid proposals without aborting the shift and add focused regression tests.",
+        "expected_result": "Malformed or unallowlisted planner proposals are safely rejected or ignored, valid proposals are normalized and created, and no planner task can target an arbitrary repository; tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_8810d1834a954df7",
+      "version": 1
+    },
     "task_89b3ad6ec2d94826": {
       "created_at": "2026-12-22T17:54:17Z",
       "data": {
@@ -9488,7 +9498,7 @@
       ]
     }
   ],
-  "revision": 1852,
+  "revision": 1853,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -11295,6 +11305,36 @@
       ],
       "title": "Fix Supabase state creation and optimistic-conflict retry handling"
     },
+    "task_8810d1834a954df7": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:39:13Z",
+      "description": "Treat planner proposals as untrusted input. Validate proposal structure, field types, and size limits, and allow repository targeting only through enabled repositories in the configured allowlist. Ignore invalid proposals without aborting the shift and add focused regression tests.",
+      "execution_history": [],
+      "expected_result": "Malformed or unallowlisted planner proposals are safely rejected or ignored, valid proposals are normalized and created, and no planner task can target an arbitrary repository; tests pass.",
+      "goal_id": "goal-improvement",
+      "id": "task_8810d1834a954df7",
+      "idempotency_key": "plan:2efe93f89858c779b4d3d780",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:39:13Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 90,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "planner",
+        "validation",
+        "security",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Enforce configured-repository allowlist and schema validation on planner-proposed tasks"
+    },
     "task_89b3ad6ec2d94826": {
       "attempts": 1,
       "branch": null,
@@ -12814,5 +12854,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:39:10Z"
+  "updated_at": "2026-12-24T01:39:13Z"
 }
