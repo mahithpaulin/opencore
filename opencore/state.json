@@ -603,12 +603,12 @@
       "version": 60
     },
     "task_db680f3bc4cd450c": {
-      "created_at": "2026-12-24T01:10:35Z",
+      "created_at": "2026-12-24T01:15:14Z",
       "data": {
-        "description": "trim_state removes old terminal tasks (default max_terminal_tasks=40), deleting their idempotency_key records. Because the always-on receiver polls every open labeled issue after each restart, an old open issue can be re-enqueued as a new task once its task is trimmed. Keep a bounded durable ledger of processed machine-request keys (or otherwise preserve idempotency separately from task history) and have enqueue_requests honor it.",
-        "expected_result": "A labeled issue request is never re-enqueued after its completed task is trimmed; tests cover trim_state plus enqueue_requests and bounding of the ledger."
+        "attempt": 1,
+        "owner": "shift-2026-12-24-1-continuous-51479277648"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_db680f3bc4cd450c",
       "version": 1
     },
@@ -9214,7 +9214,7 @@
       ]
     }
   ],
-  "revision": 1784,
+  "revision": 1785,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11961,27 +11961,43 @@
       "title": "Recover the checkpointed workspace patch onto OpenCore main"
     },
     "task_db680f3bc4cd450c": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-24T01:15:14Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-24-1-continuous-51479277648"
+        },
+        "stage": "claimed",
+        "task_id": "task_db680f3bc4cd450c",
+        "version": 1
+      },
       "created_at": "2026-12-24T01:10:35Z",
       "description": "trim_state removes old terminal tasks (default max_terminal_tasks=40), deleting their idempotency_key records. Because the always-on receiver polls every open labeled issue after each restart, an old open issue can be re-enqueued as a new task once its task is trimmed. Keep a bounded durable ledger of processed machine-request keys (or otherwise preserve idempotency separately from task history) and have enqueue_requests honor it.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-24-1-continuous-51479277648",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-24T01:15:13Z"
+        }
+      ],
       "expected_result": "A labeled issue request is never re-enqueued after its completed task is trimmed; tests cover trim_state plus enqueue_requests and bounding of the ledger.",
       "goal_id": "goal-improvement",
       "id": "task_db680f3bc4cd450c",
       "idempotency_key": "plan:500d6dfff01661b19a1d210c",
       "last_error": null,
-      "last_updated": "2026-12-24T01:10:35Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-24T01:15:13Z",
+      "lock_expires_at": "2026-12-24T01:30:13Z",
+      "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "inbox",
         "state",
@@ -12524,5 +12540,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:15:11Z"
+  "updated_at": "2026-12-24T01:15:14Z"
 }
