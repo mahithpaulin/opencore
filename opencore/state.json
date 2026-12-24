@@ -527,6 +527,16 @@
       "task_id": "task_ac9f57b9f3de459b",
       "version": 90
     },
+    "task_b57f0a76f1704a0b": {
+      "created_at": "2026-12-24T01:39:19Z",
+      "data": {
+        "description": "Enforce bounded sizes for model-supplied task checkpoints, execution metadata, summaries, errors, tags, and related state payloads. Truncate or reject oversized values while preserving recovery-critical information, and add regression tests for oversized inputs.",
+        "expected_result": "Oversized task checkpoints and metadata cannot grow durable state without bound, recovery-critical fields remain usable, and size-limit tests pass."
+      },
+      "stage": "created",
+      "task_id": "task_b57f0a76f1704a0b",
+      "version": 1
+    },
     "task_c786984606ce4b0c": {
       "created_at": "2026-12-21T16:27:06Z",
       "data": {
@@ -9508,7 +9518,7 @@
       ]
     }
   ],
-  "revision": 1854,
+  "revision": 1855,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -11911,6 +11921,36 @@
       ],
       "title": "Bound OpenCode retries and fallback failover by the remaining shift deadline"
     },
+    "task_b57f0a76f1704a0b": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:39:19Z",
+      "description": "Enforce bounded sizes for model-supplied task checkpoints, execution metadata, summaries, errors, tags, and related state payloads. Truncate or reject oversized values while preserving recovery-critical information, and add regression tests for oversized inputs.",
+      "execution_history": [],
+      "expected_result": "Oversized task checkpoints and metadata cannot grow durable state without bound, recovery-critical fields remain usable, and size-limit tests pass.",
+      "goal_id": "goal-operational",
+      "id": "task_b57f0a76f1704a0b",
+      "idempotency_key": "plan:74e83b48ee8432913f76634f",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:39:19Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 82,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "state",
+        "bounds",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Bound task checkpoint and metadata payloads written to durable state"
+    },
     "task_c786984606ce4b0c": {
       "attempts": 1,
       "branch": null,
@@ -12894,5 +12934,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:39:16Z"
+  "updated_at": "2026-12-24T01:39:19Z"
 }
