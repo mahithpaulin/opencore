@@ -117,12 +117,16 @@
       "version": 83
     },
     "task_3597cd2b9a9b4eda": {
-      "created_at": "2026-12-24T01:13:59Z",
+      "created_at": "2026-12-24T01:14:51Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
+        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648",
+        "stage": "completed",
+        "summary": "Slash-command issue titles now take precedence over non-empty bodies; tests added and full suite passes.",
+        "task_id": "task_3597cd2b9a9b4eda",
+        "version": 90
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_3597cd2b9a9b4eda",
       "version": 90
     },
@@ -9162,7 +9166,7 @@
       ]
     }
   ],
-  "revision": 1778,
+  "revision": 1779,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -10041,12 +10045,16 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:13:59Z",
+        "created_at": "2026-12-24T01:14:51Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
+          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648",
+          "stage": "completed",
+          "summary": "Slash-command issue titles now take precedence over non-empty bodies; tests added and full suite passes.",
+          "task_id": "task_3597cd2b9a9b4eda",
+          "version": 90
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_3597cd2b9a9b4eda",
         "version": 90
       },
@@ -10065,7 +10073,7 @@
       "id": "task_3597cd2b9a9b4eda",
       "idempotency_key": "plan:5cef9561005d405958c6b40c",
       "last_error": null,
-      "last_updated": "2026-12-24T01:13:59Z",
+      "last_updated": "2026-12-24T01:14:51Z",
       "lock_expires_at": "2026-12-24T01:28:55Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
       "max_attempts": 3,
@@ -12462,5 +12470,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:13:59Z"
+  "updated_at": "2026-12-24T01:14:51Z"
 }
