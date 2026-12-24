@@ -8195,6 +8195,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Bound OpenCode retries and fallback failover by the remaining shift deadline"
+    },
+    {
+      "body": "Updated request_from_issue to prefer a title that parses as a slash command over non-empty issue body text, while retaining body-first behavior for normal requests and title fallback when body is empty. Added tests for labeled and unlabeled command issues with non-empty bodies, command routing, and non-command body/title handling.",
+      "created_at": "2026-12-24T01:15:10Z",
+      "delivered_to": [],
+      "id": "notification_46919d7fa8be44f5",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Handle slash-command issue titles even when the issue body is non-empty"
     }
   ],
   "reports": [
@@ -9205,7 +9214,7 @@
       ]
     }
   ],
-  "revision": 1783,
+  "revision": 1784,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12515,5 +12524,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:15:04Z"
+  "updated_at": "2026-12-24T01:15:11Z"
 }
