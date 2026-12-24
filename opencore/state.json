@@ -25,6 +25,16 @@
       "task_id": "task_01a4b03faafd4cf6",
       "version": 89
     },
+    "task_08f3dfa3a697476b": {
+      "created_at": "2026-12-24T01:29:52Z",
+      "data": {
+        "description": "Issue command handling applies a command and records its dedupe key before comment delivery succeeds, so a failed comment_on_issue call is never retried while successful replies must not be duplicated. Persist reply delivery state keyed by issue and command dedupe key, retry only failed or pending comments across polls and receiver restarts, and keep command side effects idempotent.",
+        "expected_result": "Durable pending and sent reply records, idempotent retry logic around comment_on_issue, and tests for transient failure, successful recovery, receiver restart, and duplicate-reply prevention."
+      },
+      "stage": "created",
+      "task_id": "task_08f3dfa3a697476b",
+      "version": 1
+    },
     "task_16de8870f4734288": {
       "created_at": "2026-12-21T06:46:16Z",
       "data": {
@@ -9425,7 +9435,7 @@
       ]
     }
   ],
-  "revision": 1836,
+  "revision": 1837,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -9958,6 +9968,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Preserve known-good local state backups when recovering a corrupt primary snapshot"
+    },
+    "task_08f3dfa3a697476b": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:29:52Z",
+      "description": "Issue command handling applies a command and records its dedupe key before comment delivery succeeds, so a failed comment_on_issue call is never retried while successful replies must not be duplicated. Persist reply delivery state keyed by issue and command dedupe key, retry only failed or pending comments across polls and receiver restarts, and keep command side effects idempotent.",
+      "execution_history": [],
+      "expected_result": "Durable pending and sent reply records, idempotent retry logic around comment_on_issue, and tests for transient failure, successful recovery, receiver restart, and duplicate-reply prevention.",
+      "goal_id": "goal-operational",
+      "id": "task_08f3dfa3a697476b",
+      "idempotency_key": "plan:1f958e0b096795f93384cb2d",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:29:52Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 86,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "opencore",
+        "inbox",
+        "github",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Persist pending issue-command replies and retry failed GitHub comment delivery"
     },
     "task_16de8870f4734288": {
       "attempts": 1,
@@ -12594,5 +12635,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:29:50Z"
+  "updated_at": "2026-12-24T01:29:52Z"
 }
