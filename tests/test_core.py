@@ -211,9 +211,12 @@ def test_completed_task_changes_are_persisted_before_completion(tmp_path):
     report = engine.run(1)
     saved = TaskService(store).get(task.id)
     assert saved.status == "COMPLETED"
-    assert github.calls
+    assert len(github.calls) == 1
     assert report["github_changes"][0]["pull_request"] == result.url
     assert report["errors"] == []
+    assert not any(
+        event.get("event") == "no_changes" for event in saved.execution_history
+    )
 
 
 def test_completed_task_is_not_marked_when_persistence_fails(tmp_path):
@@ -237,6 +240,125 @@ def test_completed_no_change_task_does_not_require_persisted_changes(tmp_path):
     assert report["errors"] == []
 
 
+def test_repository_task_fails_closed_when_repo_is_not_configured(tmp_path):
+    config = engine_config()
+    store = local_store(tmp_path)
+    task = TaskService(store).create(
+        "unknown repo task",
+        "make a change",
+        priority=99,
+        tags=["repo:someone/unknown"],
+    )
+    runtime = FakeRuntime([
+        {"tasks": [], "next_shift_plan": []},
+        {"status": "COMPLETED", "summary": "implemented"},
+    ])
+    engine = ShiftEngine(
+        config, store, runtime, github=PersistingGitHub(result=None)
+    )
+    report = engine.run(1)
+    saved = TaskService(store).get(task.id)
+    assert saved.status == "PENDING"
+    assert "not configured" in saved.last_error
+    assert any("verification failed" in value for value in report["errors"])
+
+
+def test_repository_task_fails_closed_when_auto_pull_requests_disabled(tmp_path):
+    config = engine_config()
+    repository = next(
+        item for item in config.repositories if item.slug == "mahithpaulin/opencore"
+    )
+    repository.auto_pull_requests = False
+    repository.verification_commands = []
+    store = local_store(tmp_path)
+    task = TaskService(store).create(
+        "disabled persistence task",
+        "make a change",
+        priority=99,
+        tags=["repo:mahithpaulin/opencore"],
+    )
+    runtime = FakeRuntime([
+        {"tasks": [], "next_shift_plan": []},
+        {"status": "COMPLETED", "summary": "implemented"},
+    ])
+    github = PersistingGitHub(result=None)
+    engine = ShiftEngine(config, store, runtime, github=github)
+    report = engine.run(1)
+    saved = TaskService(store).get(task.id)
+    assert saved.status == "PENDING"
+    assert "auto_pull_requests is disabled" in saved.last_error
+    assert github.calls == []
+    assert report["errors"]
+
+
+def test_planner_payload_is_validated_and_repository_allowlisted(tmp_path):
+    config = engine_config()
+    repository = next(
+        item for item in config.repositories if item.slug == "mahithpaulin/opencore"
+    )
+    repository.verification_commands = []
+    store = local_store(tmp_path)
+    runtime = FakeRuntime([
+        {
+            "tasks": [
+                {
+                    "title": "Valid repo task",
+                    "description": "Do the work",
+                    "priority": "not-a-number",
+                    "goal_id": ["invalid"],
+                    "tags": "not-a-list",
+                    "repository": "mahithpaulin/opencore",
+                },
+                {
+                    "title": "Unknown repo task",
+                    "description": "Do the work",
+                    "priority": 120,
+                    "tags": ["clean"],
+                    "repository": "evil/repository",
+                },
+            ],
+            "next_shift_plan": "not-a-list",
+        },
+        {"status": "COMPLETED", "summary": "done"},
+        {"status": "COMPLETED", "summary": "done"},
+    ])
+    engine = ShiftEngine(
+        config, store, runtime, github=PersistingGitHub(result=None)
+    )
+    report = engine.run(1)
+    tasks = {
+        task.title: task for task in store.load().tasks.values()
+    }
+    valid = tasks["Valid repo task"]
+    assert valid.priority == 50
+    assert valid.goal_id is None
+    assert "repo:mahithpaulin/opencore" in valid.tags
+    unknown = tasks["Unknown repo task"]
+    assert unknown.priority == 100
+    assert "repo:evil/repository" not in unknown.tags
+    assert report["next_shift_plan"] == []
+    assert report["errors"] == []
+
+
+def test_checkpoint_payload_is_bounded_in_durable_state(tmp_path):
+    store = local_store(tmp_path)
+    service = TaskService(store)
+    task = service.create("large checkpoint", "work")
+    service.checkpoint(
+        task.id,
+        "model-result",
+        {
+            "blob": "x" * 100_000,
+            "items": ["y" * 5000 for _ in range(200)],
+            "nested": {"deep": {"a": {"b": {"c": {"d": {"e": "z" * 5000}}}}}},
+        },
+    )
+    stored = store.load().checkpoints[task.id]
+    encoded = json.dumps(stored.data)
+    assert len(encoded) <= 17_000
+    assert len(json.dumps(store.load().to_dict())) < 60_000
+
+
 def test_prepare_pull_request_returns_none_when_workspace_is_clean(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=tmp_path, check=True)
@@ -253,6 +375,54 @@ def test_prepare_pull_request_returns_none_when_workspace_is_clean(tmp_path):
         "summary",
     )
     assert result is None
+
+
+def test_prepare_pull_request_commits_pushes_and_reuses_open_pr(tmp_path):
+    origin = tmp_path / "origin.git"
+    work = tmp_path / "work"
+    subprocess.run(["git", "init", "--bare", "-q", str(origin)], check=True)
+    subprocess.run(["git", "init", "-q", str(work)], check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=work, check=True)
+    subprocess.run(["git", "config", "user.name", "Test"], cwd=work, check=True)
+    (work / "file.txt").write_text("hello\n", encoding="utf-8")
+    subprocess.run(["git", "add", "file.txt"], cwd=work, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "initial"], cwd=work, check=True)
+    subprocess.run(["git", "remote", "add", "origin", str(origin)], cwd=work, check=True)
+    subprocess.run(["git", "push", "-q", "-u", "origin", "HEAD"], cwd=work, check=True)
+    (work / "file.txt").write_text("changed\n", encoding="utf-8")
+
+    gh_calls = []
+
+    def runner(command, **kwargs):
+        if command[0] == "gh":
+            gh_calls.append(command)
+            return subprocess.CompletedProcess(
+                command,
+                0,
+                "https://github.com/mahithpaulin/opencore/pull/7\n",
+                "",
+            )
+        return subprocess.run(command, **kwargs)
+
+    service = GitHubService(runner=runner)
+    result = service.prepare_pull_request(
+        "mahithpaulin/opencore",
+        work,
+        "task-push",
+        "push change",
+        "summary",
+    )
+    assert result is not None
+    assert result.branch.startswith("opencore/task-task-push-")
+    assert result.commit
+    assert result.url == "https://github.com/mahithpaulin/opencore/pull/7"
+    branches = subprocess.run(
+        ["git", "branch", "-r"], cwd=work, capture_output=True, text=True, check=True
+    ).stdout
+    assert result.branch in branches
+    assert subprocess.run(
+        ["git", "status", "--porcelain"], cwd=work, capture_output=True, text=True, check=True
+    ).stdout.strip() == ""
 
 
 def test_notifications_are_generated(tmp_path):

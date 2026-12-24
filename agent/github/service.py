@@ -186,12 +186,13 @@ class GitHubService:
         arguments: list[str],
         workspace: Path,
         check: bool = True,
+        timeout: int | None = None,
     ) -> subprocess.CompletedProcess[str]:
         return self._run(
             ["git", *arguments],
             cwd=workspace,
             check=check,
-            timeout=self.timeout_seconds,
+            timeout=timeout or self.timeout_seconds,
         )
 
     def _scan_staged_files(self, workspace: Path) -> None:

@@ -15,7 +15,9 @@ from agent.state import StateStore
 CONTROL_PROFILE_KEY = "model_profile"
 HANDLED_COMMANDS_KEY = "handled_commands"
 HANDLED_COMMAND_LIMIT = 200
-HEALTH_TIMEOUT_SECONDS = 5.0
+PENDING_REPLIES_KEY = "pending_replies"
+PENDING_REPLY_LIMIT = 50
+HEALTH_TIMEOUT_SECONDS = 10.0
 COMMAND_NAMES = {"model": "model", "models": "model", "use": "model", "status": "status", "help": "help"}
 
 
@@ -143,6 +145,61 @@ class ControlService:
             return canonical
 
         return self.store.mutate(mutate)
+
+    def queue_reply(
+        self,
+        key: str,
+        issue_number: int,
+        body: str,
+        *,
+        repo: str = "",
+    ) -> None:
+        """Persist an issue reply that could not be delivered yet."""
+        entry = {
+            "key": key,
+            "issue_number": int(issue_number),
+            "repo": repo,
+            "body": body[:4000],
+            "created_at": utc_now(),
+        }
+
+        def mutate(state):
+            pending = dict(state.control.get(PENDING_REPLIES_KEY, {}) or {})
+            pending[key] = entry
+            if len(pending) > PENDING_REPLY_LIMIT:
+                ordered = sorted(
+                    pending.items(),
+                    key=lambda item: str(item[1].get("created_at", "")),
+                )
+                pending = dict(ordered[-PENDING_REPLY_LIMIT:])
+            state.control[PENDING_REPLIES_KEY] = pending
+
+        self.store.mutate(mutate)
+
+    def pending_replies(self, repo: str = "") -> list[dict[str, Any]]:
+        pending = self.store.load().control.get(PENDING_REPLIES_KEY, {}) or {}
+        entries: list[dict[str, Any]] = []
+        if isinstance(pending, dict):
+            for value in pending.values():
+                if not isinstance(value, dict):
+                    continue
+                item_repo = str(value.get("repo", ""))
+                if repo and item_repo and item_repo != repo:
+                    continue
+                entries.append(dict(value))
+        entries.sort(key=lambda item: str(item.get("created_at", "")))
+        return entries
+
+    def clear_reply(self, key: str) -> None:
+        def mutate(state):
+            pending = dict(state.control.get(PENDING_REPLIES_KEY, {}) or {})
+            pending.pop(key, None)
+            if pending:
+                state.control[PENDING_REPLIES_KEY] = pending
+            else:
+                state.control.pop(PENDING_REPLIES_KEY, None)
+
+        self.store.mutate(mutate)
 
     # -- health --------------------------------------------------------------
     def probe(self, profile: str, timeout: float = HEALTH_TIMEOUT_SECONDS) -> tuple[bool, str]:

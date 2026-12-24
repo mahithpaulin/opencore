@@ -19,6 +19,7 @@ from agent.inbox import (
     comment_on_issue,
     enqueue_requests,
     first_line,
+    flush_pending_replies,
     handle_control_commands,
     list_labeled_issues,
     request_from_issue,
@@ -238,6 +239,8 @@ def _receive(args: argparse.Namespace) -> int:
             fallback_token=fallback_token,
         )
     control = ControlService(store, config)
+    if repo:
+        flush_pending_replies(control, repo)
     requests, command_results = handle_control_commands(control, requests, repo=repo)
     results = enqueue_requests(tasks, requests)
     if repo:

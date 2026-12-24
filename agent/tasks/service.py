@@ -4,7 +4,7 @@ import copy
 from datetime import datetime, timedelta, timezone
 from typing import Any, Iterable
 
-from agent.domain import Checkpoint, Task, new_id, utc_now
+from agent.domain import Checkpoint, Task, bound_payload, new_id, utc_now
 from agent.state import StateStore
 
 
@@ -127,7 +127,7 @@ class TaskService:
             checkpoint = Checkpoint(
                 task_id=task_id,
                 stage=stage.strip(),
-                data=copy.deepcopy(data),
+                data=bound_payload(copy.deepcopy(data)),
                 version=len(state.events) + 1,
             )
             state.checkpoints[task_id] = checkpoint

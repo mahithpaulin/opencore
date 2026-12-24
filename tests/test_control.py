@@ -5,7 +5,13 @@ import subprocess
 
 from agent.config import load_config
 from agent.control import ControlService, issue_command_key, parse_command
-from agent.inbox import handle_control_commands, request_from_issue, REQUEST_LABEL
+from agent.inbox import (
+    REQUEST_LABEL,
+    flush_pending_replies,
+    handle_control_commands,
+    poll_requests,
+    request_from_issue,
+)
 from agent.runtime.base import RuntimeRequest, RuntimeResult
 from agent.runtime.fallback import FallbackRuntime
 from agent.runtime.opencode import OpenCodeRuntime
@@ -114,6 +120,64 @@ def test_inbox_routes_commands_without_creating_tasks(tmp_path, monkeypatch):
     )
     remaining, results = handle_control_commands(control, [normal])
     assert len(remaining) == 1 and results == []
+
+
+def test_failed_issue_command_reply_is_persisted_and_retried(tmp_path, monkeypatch):
+    from agent import inbox
+
+    store, control = _control(tmp_path, monkeypatch)
+    tasks = TaskService(store)
+    monkeypatch.setattr(control, "probe", lambda profile, timeout=10.0: (False, "tunnel down"))
+    issue = {
+        "number": 21,
+        "title": "/model colab",
+        "body": "",
+        "labels": [{"name": REQUEST_LABEL}],
+        "author_association": "OWNER",
+    }
+    request = request_from_issue(issue)
+    calls = []
+
+    def failing_comment(repo, number, body):
+        calls.append((repo, number, body))
+        return False
+
+    monkeypatch.setattr(inbox, "comment_on_issue", failing_comment)
+    remaining, results = handle_control_commands(control, [request], repo="owner/repo")
+    assert remaining == []
+    assert results[0]["replied"] is False
+    assert results[0]["queued_reply"] is True
+    pending = control.pending_replies("owner/repo")
+    assert len(pending) == 1
+    assert pending[0]["issue_number"] == 21
+    assert "set to `colab`" in pending[0]["body"]
+    # Replaying the same command must not overwrite the pending reply.
+    _, replay = handle_control_commands(control, [request], repo="owner/repo")
+    assert replay[0]["handled"] is False
+
+    monkeypatch.setattr(inbox, "comment_on_issue", lambda repo, number, body: True)
+    delivered = flush_pending_replies(control, "owner/repo")
+    assert delivered == [{"key": pending[0]["key"], "issue_number": 21, "replied": True}]
+    assert control.pending_replies("owner/repo") == []
+
+
+def test_poll_requests_flushes_pending_replies_before_polling(tmp_path, monkeypatch):
+    from agent import inbox
+
+    store, control = _control(tmp_path, monkeypatch)
+    control.queue_reply("issue-22:abc", 22, "Model profile set to `deepseek`.", repo="owner/repo")
+    posted = []
+    monkeypatch.setattr(
+        inbox,
+        "comment_on_issue",
+        lambda repo, number, body: posted.append((repo, number, body)) or True,
+    )
+    monkeypatch.setattr(inbox, "list_labeled_issues", lambda repo: [])
+    assert poll_requests(
+        TaskService(store), "owner/repo", set(), control=control
+    ) == []
+    assert posted == [("owner/repo", 22, "Model profile set to `deepseek`.")]
+    assert control.pending_replies("owner/repo") == []
 
 
 def test_fallback_runtime_switches_on_failure():

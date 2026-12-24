@@ -229,11 +229,23 @@ def handle_control_commands(
         except Exception as exc:  # never let a bad command break the inbox
             reply = f"OpenCore command failed: {type(exc).__name__}: {exc}"
         responded = False
+        queued_reply = False
         if reply and repo and request.issue_number:
             try:
                 responded = comment_on_issue(repo, int(request.issue_number), reply)
             except (OSError, subprocess.SubprocessError, ValueError):
                 responded = False
+            if not responded:
+                try:
+                    control.queue_reply(
+                        dedupe_key or request.key,
+                        int(request.issue_number),
+                        reply,
+                        repo=repo,
+                    )
+                    queued_reply = True
+                except Exception:
+                    queued_reply = False
         results.append(
             {
                 "command": True,
@@ -242,6 +254,7 @@ def handle_control_commands(
                 "issue_number": request.issue_number,
                 "handled": reply is not None,
                 "replied": responded,
+                "queued_reply": queued_reply,
                 "reply": reply,
             }
         )
@@ -342,6 +355,35 @@ def renew_receiver(repo: str, ref: str = "main") -> bool:
     return result.returncode == 0
 
 
+def flush_pending_replies(
+    control: ControlService | None,
+    repo: str,
+    *,
+    commenter: Any = None,
+) -> list[dict[str, Any]]:
+    if control is None or not repo:
+        return []
+    post = commenter or comment_on_issue
+    results: list[dict[str, Any]] = []
+    for entry in control.pending_replies(repo):
+        key = str(entry.get("key", ""))
+        number = entry.get("issue_number")
+        body = str(entry.get("body", ""))
+        delivered = False
+        if number and body:
+            try:
+                delivered = bool(post(repo, int(number), body))
+            except (OSError, subprocess.SubprocessError, ValueError, TypeError):
+                delivered = False
+        if delivered:
+            try:
+                control.clear_reply(key)
+            except Exception:
+                pass
+        results.append({"key": key, "issue_number": number, "replied": delivered})
+    return results
+
+
 def poll_requests(
     tasks: TaskService,
     repo: str,
@@ -350,6 +392,8 @@ def poll_requests(
     allow_comment: bool = True,
     control: ControlService | None = None,
 ) -> list[dict[str, Any]]:
+    if allow_comment and control is not None:
+        flush_pending_replies(control, repo)
     requests = [
         request
         for request in (

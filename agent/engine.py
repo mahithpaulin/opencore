@@ -258,6 +258,10 @@ End with the sentinel and JSON on its own line:
             return []
         created: list[str] = []
         limit = int(self.config.autonomy.get("max_new_tasks_per_shift", 5))
+        state = self.store.load()
+        allowed_repositories = {
+            item.slug for item in self.config.repositories if item.enabled
+        }
         for item in proposals[:limit]:
             if not isinstance(item, dict):
                 continue
@@ -265,15 +269,31 @@ End with the sentinel and JSON on its own line:
             description = str(item.get("description", "")).strip()[:6000]
             if not title or not description:
                 continue
-            priority = max(0, min(100, int(item.get("priority", 50))))
+            try:
+                priority_value = int(item.get("priority", 50))
+            except (TypeError, ValueError):
+                priority_value = 50
+            priority = max(0, min(100, priority_value))
             expected = str(item.get("expected_result", "")).strip()[:3000]
             goal_id = item.get("goal_id")
-            if goal_id is not None and goal_id not in self.store.load().goals:
+            if not isinstance(goal_id, str) or goal_id not in state.goals:
                 goal_id = None
-            tags = [str(value).strip() for value in item.get("tags", []) if str(value).strip()]
-            repository = str(item.get("repository", "")).strip()
-            if repository and "/" in repository:
-                tags.append(f"repo:{repository}")
+            raw_tags = item.get("tags", [])
+            if not isinstance(raw_tags, list):
+                raw_tags = []
+            tags: list[str] = []
+            for value in raw_tags[:20]:
+                if not isinstance(value, (str, int, float, bool)):
+                    continue
+                tag = str(value).strip()[:100]
+                if tag and tag not in tags:
+                    tags.append(tag)
+            repository = item.get("repository", "")
+            if (
+                isinstance(repository, str)
+                and repository.strip() in allowed_repositories
+            ):
+                tags.append(f"repo:{repository.strip()}")
             digest = hashlib.sha256(f"{shift_key}:{title.casefold()}".encode()).hexdigest()[:24]
             task = self.tasks.create(
                 title,
@@ -285,10 +305,13 @@ End with the sentinel and JSON on its own line:
                 idempotency_key=f"plan:{digest}",
             )
             created.append(task.id)
+        raw_plan = structured.get("next_shift_plan", [])
+        if not isinstance(raw_plan, list):
+            raw_plan = []
         self.next_plan = [
             str(value).strip()[:1000]
-            for value in structured.get("next_shift_plan", [])
-            if str(value).strip()
+            for value in raw_plan[:20]
+            if isinstance(value, (str, int, float)) and str(value).strip()
         ]
         return created
 
@@ -345,6 +368,8 @@ End with:
             None,
         )
         if repository is None:
+            if repository_slug:
+                return False, [f"repository {repository_slug!r} is not configured"]
             return True, []
         timeout = int(self.config.runtime.get("verification_timeout_minutes", 20)) * 60
         results: list[str] = []
@@ -372,10 +397,26 @@ End with:
         task = self.tasks.get(task_id)
         status = str(structured.get("status", "COMPLETED")).upper()
         summary = str(structured.get("summary", "")).strip()[:6000]
-        findings = [str(value).strip() for value in structured.get("findings", []) if str(value).strip()]
-        sources = [str(value).strip() for value in structured.get("sources", []) if str(value).strip()]
-        hypotheses = [str(value).strip() for value in structured.get("hypotheses", []) if str(value).strip()]
-        verification = [str(value).strip() for value in structured.get("verification", []) if str(value).strip()]
+        findings = [
+            str(value).strip()[:2000]
+            for value in structured.get("findings", [])
+            if str(value).strip()
+        ]
+        sources = [
+            str(value).strip()[:1000]
+            for value in structured.get("sources", [])
+            if str(value).strip()
+        ]
+        hypotheses = [
+            str(value).strip()[:1000]
+            for value in structured.get("hypotheses", [])
+            if str(value).strip()
+        ]
+        verification = [
+            str(value).strip()[:1000]
+            for value in structured.get("verification", [])
+            if str(value).strip()
+        ]
         checkpoint = structured.get("checkpoint", {})
         if not isinstance(checkpoint, dict):
             checkpoint = {"value": str(checkpoint)}
@@ -385,11 +426,11 @@ End with:
             verification.extend(verification_output)
             if not verified:
                 self._discard_task_workspace()
-                self.tasks.fail(
-                    task_id,
-                    "configured verification failed",
-                    retryable=True,
-                )
+                detail = "; ".join(verification_output)[-1000:] if verification_output else ""
+                message = "configured verification failed"
+                if detail:
+                    message = f"{message}: {detail}"
+                self.tasks.fail(task_id, message, retryable=True)
                 self.errors.append(f"{task.title}: verification failed")
                 return
             persisted, persistence_error = self._prepare_pull_request(task_id, summary)
@@ -447,16 +488,21 @@ End with:
             self.errors.append(f"workspace reset failed: {type(exc).__name__}: {exc}")
 
     def _prepare_pull_request(self, task_id: str, summary: str = "") -> tuple[bool, str | None]:
-        if self.github is None:
-            return True, None
         task = self.tasks.get(task_id)
         repository_slug = self._task_repository(task_id)
+        if not repository_slug:
+            # Planning, research, and other non-repository tasks do not persist edits.
+            return True, None
         repository = next(
             (item for item in self.config.repositories if item.slug == repository_slug),
             None,
         )
-        if repository is None or not repository.auto_pull_requests:
-            return True, None
+        if repository is None:
+            return False, f"repository {repository_slug!r} is not configured"
+        if not repository.auto_pull_requests:
+            return False, f"auto_pull_requests is disabled for {repository.slug}"
+        if self.github is None:
+            return False, "GitHub change persistence is unavailable"
         try:
             result = self.github.prepare_pull_request(
                 repository.slug,
@@ -700,7 +746,6 @@ End with:
                 structured = result.structured or {"status": "COMPLETED", "summary": result.text}
                 self._save_result(task.id, structured)
                 if self.tasks.get(task.id).status == "COMPLETED":
-                    self._prepare_pull_request(task.id)
                     self._notify(
                         "task_completed",
                         "important",

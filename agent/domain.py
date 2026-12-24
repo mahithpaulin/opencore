@@ -33,6 +33,51 @@ CONFIDENCE_LEVELS = frozenset({"verified", "assumption", "unverified", "correcte
 TERMINAL_TASK_STATUSES = frozenset({"COMPLETED", "CANCELLED"})
 
 
+def bound_payload(
+    value: Any,
+    *,
+    max_depth: int = 6,
+    max_items: int = 50,
+    max_string: int = 2000,
+    max_chars: int = 16000,
+) -> Any:
+    """Recursively bound untrusted payloads before storing them in durable state."""
+
+    def clean(item: Any, depth: int) -> Any:
+        if depth <= 0:
+            return "[truncated:depth]"
+        if item is None or isinstance(item, (bool, int, float)):
+            return item
+        if isinstance(item, str):
+            if len(item) <= max_string:
+                return item
+            return item[:max_string] + "...[truncated]"
+        if isinstance(item, dict):
+            result: dict[str, Any] = {}
+            for index, (key, nested) in enumerate(item.items()):
+                if index >= max_items:
+                    result["..."] = f"[{len(item) - max_items} more keys truncated]"
+                    break
+                result[str(key)[:200]] = clean(nested, depth - 1)
+            return result
+        if isinstance(item, (list, tuple, set)):
+            items = list(item)
+            result = [clean(entry, depth - 1) for entry in items[:max_items]]
+            if len(items) > max_items:
+                result.append(f"...[{len(items) - max_items} more items truncated]")
+            return result
+        return clean(str(item), depth)
+
+    bounded = clean(value, max_depth)
+    try:
+        encoded = json.dumps(bounded, sort_keys=True, default=str)
+    except (TypeError, ValueError):
+        return {"truncated": str(bounded)[:max_chars]}
+    if len(encoded) <= max_chars:
+        return bounded
+    return {"truncated": encoded[:max_chars]}
+
+
 def trim_state(
     state: "AgentState",
     *,
