@@ -223,6 +223,16 @@
       "task_id": "task_54391c5a95f24e76",
       "version": 83
     },
+    "task_57a6036a99b14907": {
+      "created_at": "2026-12-24T01:51:43Z",
+      "data": {
+        "description": "Planner deduplication currently ignores COMPLETED, CANCELLED, and FAILED task titles and hashes the shift run id into the idempotency key, so completed work can be proposed again on later shifts; duplicate pending titles also survive across shifts. Change planner task creation to compare normalized proposed titles against recent terminal task titles and durable processed keys while preserving an explicit reopening mechanism when reconciliation confirms a fix never landed, with regression tests.",
+        "expected_result": "Planner skips titles already represented by recent terminal tasks, preserves an explicit reopen path for unlanded work, and tests cover repeated shifts, duplicate pending tasks, and legitimate reopening."
+      },
+      "stage": "created",
+      "task_id": "task_57a6036a99b14907",
+      "version": 1
+    },
     "task_607c71f7627349f1": {
       "created_at": "2026-12-22T17:57:56Z",
       "data": {
@@ -9563,7 +9573,7 @@
       ]
     }
   ],
-  "revision": 1885,
+  "revision": 1886,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -10933,6 +10943,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Return a usable shift report when report or state persistence fails"
+    },
+    "task_57a6036a99b14907": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:51:43Z",
+      "description": "Planner deduplication currently ignores COMPLETED, CANCELLED, and FAILED task titles and hashes the shift run id into the idempotency key, so completed work can be proposed again on later shifts; duplicate pending titles also survive across shifts. Change planner task creation to compare normalized proposed titles against recent terminal task titles and durable processed keys while preserving an explicit reopening mechanism when reconciliation confirms a fix never landed, with regression tests.",
+      "execution_history": [],
+      "expected_result": "Planner skips titles already represented by recent terminal tasks, preserves an explicit reopen path for unlanded work, and tests cover repeated shifts, duplicate pending tasks, and legitimate reopening.",
+      "goal_id": "goal-operational",
+      "id": "task_57a6036a99b14907",
+      "idempotency_key": "plan:a426d809531e6f37906ad8b2",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:51:43Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "planner",
+        "deduplication",
+        "state",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
     },
     "task_607c71f7627349f1": {
       "attempts": 1,
@@ -13079,5 +13119,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:51:40Z"
+  "updated_at": "2026-12-24T01:51:43Z"
 }
