@@ -8298,6 +8298,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Keep durable idempotency for machine-request issues after terminal task trimming"
+    },
+    {
+      "body": "Planner-created tasks now use a stable title-based normalized equivalence key and are deduplicated against existing tasks across shift runs, while genuinely new titles continue to be created. Added regression tests and verified the full test suite passes.",
+      "created_at": "2026-12-24T01:18:28Z",
+      "delivered_to": [],
+      "id": "notification_85288a30482e4bba",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Deduplicate planner-created tasks across shift runs"
     }
   ],
   "reports": [
@@ -9308,7 +9317,7 @@
       ]
     }
   ],
-  "revision": 1799,
+  "revision": 1800,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12669,5 +12678,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:18:23Z"
+  "updated_at": "2026-12-24T01:18:29Z"
 }
