@@ -690,12 +690,12 @@
       "version": 85
     },
     "task_e9a3c25fc7264e5e": {
-      "created_at": "2026-12-24T01:37:57Z",
+      "created_at": "2026-12-24T01:39:22Z",
       "data": {
-        "attempts": 1,
-        "reason": "previous runner ended before task completion"
+        "attempt": 2,
+        "owner": "shift-2026-12-24-1-continuous-51483945713"
       },
-      "stage": "recovered",
+      "stage": "claimed",
       "task_id": "task_e9a3c25fc7264e5e",
       "version": 1
     },
@@ -9518,7 +9518,7 @@
       ]
     }
   ],
-  "revision": 1855,
+  "revision": 1856,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -12577,15 +12577,15 @@
       "title": "Reconcile completed task records with unlanded repository fixes"
     },
     "task_e9a3c25fc7264e5e": {
-      "attempts": 1,
+      "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:37:57Z",
+        "created_at": "2026-12-24T01:39:22Z",
         "data": {
-          "attempts": 1,
-          "reason": "previous runner ended before task completion"
+          "attempt": 2,
+          "owner": "shift-2026-12-24-1-continuous-51483945713"
         },
-        "stage": "recovered",
+        "stage": "claimed",
         "task_id": "task_e9a3c25fc7264e5e",
         "version": 1
       },
@@ -12603,6 +12603,12 @@
           "reason": "previous runner ended before task completion",
           "status": "PENDING",
           "timestamp": "2026-12-24T01:37:57Z"
+        },
+        {
+          "attempt": 2,
+          "owner": "shift-2026-12-24-1-continuous-51483945713",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-24T01:39:21Z"
         }
       ],
       "expected_result": "A repository-grounded reconciliation report with file and test evidence for each recent completed task, plus reopened tasks only for genuinely missing fixes.",
@@ -12610,16 +12616,16 @@
       "id": "task_e9a3c25fc7264e5e",
       "idempotency_key": "plan:6f7f34cd66924b13f03f83ca",
       "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-24T01:37:57Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-24T01:39:21Z",
+      "lock_expires_at": "2026-12-24T01:54:21Z",
+      "lock_owner": "shift-2026-12-24-1-continuous-51483945713",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 97,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-24T01:37:57Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "opencore",
         "reliability",
@@ -12934,5 +12940,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:39:19Z"
+  "updated_at": "2026-12-24T01:39:22Z"
 }
