@@ -406,6 +406,16 @@
       "task_id": "task_98cc1f74fcc6447c",
       "version": 89
     },
+    "task_9c92e542485349ad": {
+      "created_at": "2026-12-24T01:10:43Z",
+      "data": {
+        "description": "ControlService.probe only checks base_url_env presence and an HTTP 2xx from /v1/models; it sends an empty Bearer token when OPENCORE_COLAB_API_KEY is unset and can still mark the profile healthy. That lets auto or /model colab select a runtime that cannot authenticate and burn retries before fallback. Treat a missing configured credential_env value as unavailable in probe and status/resolution messages.",
+        "expected_result": "When the Colab credential_env is unset or blank, probe returns unavailable with a clear reason and resolve/status selects or reports the fallback instead; tests cover missing base URL, missing key, and successful key."
+      },
+      "stage": "created",
+      "task_id": "task_9c92e542485349ad",
+      "version": 1
+    },
     "task_a5a8e360dcfa43f6": {
       "created_at": "2026-12-21T16:24:50Z",
       "data": {
@@ -9094,7 +9104,7 @@
       ]
     }
   ],
-  "revision": 1767,
+  "revision": 1768,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11109,6 +11119,36 @@
       ],
       "title": "Validate and ignore malformed planner task proposals without aborting the shift"
     },
+    "task_9c92e542485349ad": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:10:43Z",
+      "description": "ControlService.probe only checks base_url_env presence and an HTTP 2xx from /v1/models; it sends an empty Bearer token when OPENCORE_COLAB_API_KEY is unset and can still mark the profile healthy. That lets auto or /model colab select a runtime that cannot authenticate and burn retries before fallback. Treat a missing configured credential_env value as unavailable in probe and status/resolution messages.",
+      "execution_history": [],
+      "expected_result": "When the Colab credential_env is unset or blank, probe returns unavailable with a clear reason and resolve/status selects or reports the fallback instead; tests cover missing base URL, missing key, and successful key.",
+      "goal_id": "goal-operational",
+      "id": "task_9c92e542485349ad",
+      "idempotency_key": "plan:3c6bd443256dd648d4c3b8be",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:10:43Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 80,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "control",
+        "models",
+        "bugfix",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Require a configured Colab credential before treating the Colab profile as healthy"
+    },
     "task_a5a8e360dcfa43f6": {
       "attempts": 1,
       "branch": null,
@@ -12316,5 +12356,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:10:39Z"
+  "updated_at": "2026-12-24T01:10:43Z"
 }
