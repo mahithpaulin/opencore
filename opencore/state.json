@@ -9606,7 +9606,7 @@
       ]
     }
   ],
-  "revision": 1920,
+  "revision": 1921,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -10098,15 +10098,17 @@
     "shift-2026-12-24-1-continuous-51489410817": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-24T02:34:48Z",
+      "errors": [
+        "previous runner ended before shift completion"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-24-1-continuous-51489410817",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-24T02:13:29Z",
-      "status": "RUNNING"
+      "status": "RECOVERED"
     }
   },
   "tasks": {
@@ -13330,5 +13332,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T02:35:08Z"
+  "updated_at": "2026-12-24T02:35:11Z"
 }
