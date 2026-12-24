@@ -116,6 +116,16 @@
       "task_id": "task_325c4c7f29ef4ab3",
       "version": 83
     },
+    "task_3597cd2b9a9b4eda": {
+      "created_at": "2026-12-24T01:10:32Z",
+      "data": {
+        "description": "agent/inbox.py request_from_issue selects text = body or title, so an owner issue titled '/model colab' with any body text is parsed from the body instead, fails parse_command, and either becomes a normal task (with a label) or is dropped entirely (without a label), contradicting README phone-control behavior and the request-inbox workflow trigger. Prefer a title that parses as a slash command, fall back to body otherwise, and preserve body text for non-command requests.",
+        "expected_result": "Title slash commands work with empty and non-empty bodies, non-command issue requests still use body/title as tasks, and tests cover both labeled and unlabeled command issues."
+      },
+      "stage": "created",
+      "task_id": "task_3597cd2b9a9b4eda",
+      "version": 1
+    },
     "task_37b079aba11042fa": {
       "created_at": "2026-12-22T17:55:22Z",
       "data": {
@@ -9064,7 +9074,7 @@
       ]
     }
   ],
-  "revision": 1764,
+  "revision": 1765,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -9938,6 +9948,36 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Redact secrets from persisted shift errors, events, reports, and notifications"
+    },
+    "task_3597cd2b9a9b4eda": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:10:32Z",
+      "description": "agent/inbox.py request_from_issue selects text = body or title, so an owner issue titled '/model colab' with any body text is parsed from the body instead, fails parse_command, and either becomes a normal task (with a label) or is dropped entirely (without a label), contradicting README phone-control behavior and the request-inbox workflow trigger. Prefer a title that parses as a slash command, fall back to body otherwise, and preserve body text for non-command requests.",
+      "execution_history": [],
+      "expected_result": "Title slash commands work with empty and non-empty bodies, non-command issue requests still use body/title as tasks, and tests cover both labeled and unlabeled command issues.",
+      "goal_id": "goal-improvement",
+      "id": "task_3597cd2b9a9b4eda",
+      "idempotency_key": "plan:5cef9561005d405958c6b40c",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:10:32Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "inbox",
+        "phone-control",
+        "bugfix",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Handle slash-command issue titles even when the issue body is non-empty"
     },
     "task_37b079aba11042fa": {
       "attempts": 2,
@@ -12194,5 +12234,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:10:28Z"
+  "updated_at": "2026-12-24T01:10:32Z"
 }
