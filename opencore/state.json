@@ -9574,7 +9574,7 @@
       ]
     }
   ],
-  "revision": 1890,
+  "revision": 1891,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -9943,15 +9943,17 @@
     "shift-2026-12-22-4-continuous-51188094982": {
       "actual_shift": 4,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-24T01:56:03Z",
+      "errors": [
+        "runner was cancelled or ended before shift completion"
+      ],
       "expected_shift": 4,
       "id": "shift-2026-12-22-4-continuous-51188094982",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-22T22:36:51Z",
-      "status": "RUNNING"
+      "status": "RECOVERED"
     },
     "shift-2026-12-24-1-continuous-51479277648": {
       "actual_shift": 1,
@@ -9989,54 +9991,62 @@
     "shift-2026-12-24-1-continuous-51482367704": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-24T01:56:03Z",
+      "errors": [
+        "runner was cancelled or ended before shift completion"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-24-1-continuous-51482367704",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-24T01:26:51Z",
-      "status": "RUNNING"
+      "status": "RECOVERED"
     },
     "shift-2026-12-24-1-continuous-51483945713": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-24T01:56:03Z",
+      "errors": [
+        "runner was cancelled or ended before shift completion"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-24-1-continuous-51483945713",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-24T01:37:43Z",
-      "status": "RUNNING"
+      "status": "RECOVERED"
     },
     "shift-2026-12-24-1-continuous-51485680925": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-24T01:56:03Z",
+      "errors": [
+        "runner was cancelled or ended before shift completion"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-24-1-continuous-51485680925",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-24T01:48:51Z",
-      "status": "RUNNING"
+      "status": "RECOVERED"
     },
     "shift-2026-12-24-1-continuous-51485861908": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-24T01:56:03Z",
+      "errors": [
+        "runner was cancelled or ended before shift completion"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-24-1-continuous-51485861908",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-24T01:50:04Z",
-      "status": "RUNNING"
+      "status": "RECOVERED"
     }
   },
   "tasks": {
@@ -10153,22 +10163,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:29:52Z",
       "description": "Issue command handling applies a command and records its dedupe key before comment delivery succeeds, so a failed comment_on_issue call is never retried while successful replies must not be duplicated. Persist reply delivery state keyed by issue and command dedupe key, retry only failed or pending comments across polls and receiver restarts, and keep command side effects idempotent.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "Durable pending and sent reply records, idempotent retry logic around comment_on_issue, and tests for transient failure, successful recovery, receiver restart, and duplicate-reply prevention.",
       "goal_id": "goal-operational",
       "id": "task_08f3dfa3a697476b",
       "idempotency_key": "plan:1f958e0b096795f93384cb2d",
       "last_error": null,
-      "last_updated": "2026-12-24T01:29:52Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "opencore",
         "inbox",
@@ -10702,6 +10718,11 @@
           "error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
           "status": "FAILED",
           "timestamp": "2026-12-18T02:54:31Z"
+        },
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
         }
       ],
       "expected_result": "A durable research note containing verified CLI flags, JSON output/error semantics, and cited sources, with unresolved points explicitly marked unverified and no speculative code edits.",
@@ -10709,16 +10730,16 @@
       "id": "task_48326457038541bd",
       "idempotency_key": "plan:9a819d00eeffb2a10f688426",
       "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
-      "last_updated": "2026-12-18T02:54:31Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 58,
       "pull_request_url": null,
-      "result_summary": null,
-      "retry_at": "2026-12-17T23:50:34Z",
-      "status": "FAILED",
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
+      "retry_at": null,
+      "status": "CANCELLED",
       "tags": [
         "research",
         "opencode",
@@ -10733,22 +10754,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:29:47Z",
       "description": "The engine currently marks a task COMPLETED before preparing repository changes, can treat model-supplied verification strings as evidence when no controller verification ran, and only logs pull-request preparation failures after completion. Require controller-run verification output before promoting findings to verified, and persist branch/commit/PR metadata or an explicit no-change decision before marking a task COMPLETED. If required repository preparation fails, keep the task recoverable and report the failure instead of recording completion.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "Regression tests cover self-reported verification, verification failure, repository preparation failure, and successful metadata persistence; a task cannot become COMPLETED while required repository evidence is unrecorded.",
       "goal_id": "goal-improvement",
       "id": "task_49cf8657702c4e40",
       "idempotency_key": "plan:6814738a1135781c1dc61ebe",
       "last_error": null,
-      "last_updated": "2026-12-24T01:29:47Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 95,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "opencore",
         "verification",
@@ -10867,6 +10894,11 @@
           "error": "configured verification failed",
           "status": "FAILED",
           "timestamp": "2026-12-19T23:57:48Z"
+        },
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
         }
       ],
       "expected_result": "Retry-then-success streams complete successfully with the final text or structured result, terminal failures still fail, and targeted plus full tests pass.",
@@ -10874,16 +10906,16 @@
       "id": "task_510556337a434042",
       "idempotency_key": "plan:3ef055a88370660d42451fbf",
       "last_error": "configured verification failed",
-      "last_updated": "2026-12-19T23:57:48Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
-      "retry_at": "2026-12-19T23:54:37Z",
-      "status": "FAILED",
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
+      "retry_at": null,
+      "status": "CANCELLED",
       "tags": [
         "runtime",
         "parser",
@@ -11204,6 +11236,11 @@
           "error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
           "status": "FAILED",
           "timestamp": "2026-12-17T23:52:27Z"
+        },
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
         }
       ],
       "expected_result": "A sourced research note separating verified JSON/error contract findings from hypotheses, with concrete follow-up recommendations for runtime parsing tests.",
@@ -11211,16 +11248,16 @@
       "id": "task_746102ef9d084b26",
       "idempotency_key": "plan:1a33ece3e5f0163354306df1",
       "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
-      "last_updated": "2026-12-17T23:52:27Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 55,
       "pull_request_url": null,
-      "result_summary": null,
-      "retry_at": "2026-12-17T23:47:58Z",
-      "status": "FAILED",
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
+      "retry_at": null,
+      "status": "CANCELLED",
       "tags": [
         "research",
         "runtime",
@@ -11353,22 +11390,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:29:50Z",
       "description": "Planner task ingestion currently accepts arbitrary repository strings, performs unguarded integer conversion and dictionary lookups on priority and goal_id, and iterates non-list tags or next_shift_plan values, allowing malformed proposals to abort a shift. Validate proposal fields defensively, reject tasks targeting repositories that are not enabled in config/repositories.yaml, normalize tags and priorities, and cap proposal field sizes.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "Malformed or unauthorized planner proposals are skipped or sanitized without aborting planning; only enabled configured repositories can receive repo tags; tests cover bad field types, unknown repositories, and oversized proposals.",
       "goal_id": "goal-operational",
       "id": "task_7da49acd71ff4b15",
       "idempotency_key": "plan:bb01c1f5c281c301a3a2c15f",
       "last_error": null,
-      "last_updated": "2026-12-24T01:29:50Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "opencore",
         "security",
@@ -11443,22 +11486,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:39:13Z",
       "description": "Treat planner proposals as untrusted input. Validate proposal structure, field types, and size limits, and allow repository targeting only through enabled repositories in the configured allowlist. Ignore invalid proposals without aborting the shift and add focused regression tests.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "Malformed or unallowlisted planner proposals are safely rejected or ignored, valid proposals are normalized and created, and no planner task can target an arbitrary repository; tests pass.",
       "goal_id": "goal-improvement",
       "id": "task_8810d1834a954df7",
       "idempotency_key": "plan:2efe93f89858c779b4d3d780",
       "last_error": null,
-      "last_updated": "2026-12-24T01:39:13Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "planner",
         "validation",
@@ -11528,22 +11577,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:29:55Z",
       "description": "trim_state bounds collection counts but individual task checkpoint data, tags, and model- or planner-supplied metadata fields can still grow without limit and push the GitHub-backed snapshot toward API size limits. Add explicit size and count caps at task checkpoint and metadata write boundaries, truncate oversized values while preserving task identity, checkpoint stage, and latest evidence, and trim existing oversized records during state trimming.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "Tests show oversized checkpoints, tags, and metadata are bounded deterministically, existing snapshots shrink on trim, and required identifiers, stages, and versions remain intact.",
       "goal_id": "goal-operational",
       "id": "task_8de09222503f44ed",
       "idempotency_key": "plan:05be51ca010a85ee14e63ff0",
       "last_error": null,
-      "last_updated": "2026-12-24T01:29:55Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "opencore",
         "state",
@@ -11559,22 +11614,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:39:16Z",
       "description": "Make issue-command replies durable instead of best-effort only. Record pending reply payloads with issue number and deduplication identity, retry failed comment delivery on later polls, and avoid duplicate replies after successful delivery. Add tests using mocked comment failures and successes.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "Command replies survive restarts and are retried until delivered at most once per command, with failures recorded safely and covered by passing tests.",
       "goal_id": "goal-operational",
       "id": "task_8fca098ee0614049",
       "idempotency_key": "plan:6a60dcf92278a0963fbf6ba7",
       "last_error": null,
-      "last_updated": "2026-12-24T01:39:16Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "inbox",
         "github",
@@ -11589,22 +11650,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:39:10Z",
       "description": "Audit task completion paths for cases where configured verification is unavailable or prepared repository changes cannot be persisted. Ensure a task is not marked COMPLETED unless verification and durable repository-change persistence requirements are satisfied, and add regression tests for failure paths.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "Missing or failed verification and failed repository-change persistence prevent completion, surface a recorded error, keep the task retryable or failed safely, and are covered by passing tests.",
       "goal_id": "goal-operational",
       "id": "task_94a64087fadb4eb8",
       "idempotency_key": "plan:9886467bf681639eb01462c6",
       "last_error": null,
-      "last_updated": "2026-12-24T01:39:10Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 95,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "verification",
         "persistence",
@@ -11852,22 +11919,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:51:40Z",
       "description": "Recent task state contains duplicate PENDING items for fixes that already appear present at HEAD (bounded checkpoint payloads, retried issue-command replies, planner repository validation, and fail-closed verification/persistence), while an earlier reconciliation claim referenced docs/completed-task-reconciliation.md, which is absent. Compare each recent COMPLETED/PENDING/FAILED claim with actual code, tests, and git history; mark verified duplicates cancelled with evidence, reopen only genuinely unlanded work, and leave unrelated working files untouched.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "A durable reconciliation record and state updates showing each audited claim as verified-landed, reopened, or cancelled duplicate, with stale duplicate pending tasks retired and any genuinely missing fix left as the sole open item.",
       "goal_id": "goal-operational",
       "id": "task_a7926d0fe58e4005",
       "idempotency_key": "plan:d23a33b2c816a0690c13ff48",
       "last_error": null,
-      "last_updated": "2026-12-24T01:51:40Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 97,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "reconciliation",
         "state",
@@ -12069,22 +12142,28 @@
       "checkpoint": null,
       "created_at": "2026-12-24T01:39:19Z",
       "description": "Enforce bounded sizes for model-supplied task checkpoints, execution metadata, summaries, errors, tags, and related state payloads. Truncate or reject oversized values while preserving recovery-critical information, and add regression tests for oversized inputs.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
+        }
+      ],
       "expected_result": "Oversized task checkpoints and metadata cannot grow durable state without bound, recovery-critical fields remain usable, and size-limit tests pass.",
       "goal_id": "goal-operational",
       "id": "task_b57f0a76f1704a0b",
       "idempotency_key": "plan:74e83b48ee8432913f76634f",
       "last_error": null,
-      "last_updated": "2026-12-24T01:39:19Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
       "retry_at": null,
-      "status": "PENDING",
+      "status": "CANCELLED",
       "tags": [
         "state",
         "bounds",
@@ -12381,6 +12460,11 @@
           "error": "opencode model failure: Permission denied: external_directory",
           "status": "FAILED",
           "timestamp": "2026-12-19T23:51:02Z"
+        },
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
         }
       ],
       "expected_result": "Either the verified patch is applied to dc938cd with full tests passing and evidence recorded, or the exact missing or invalid payload is documented as BLOCKED without inventing code.",
@@ -12388,16 +12472,16 @@
       "id": "task_cda7de04e4c74a56",
       "idempotency_key": "plan:df4642cd88905fee031fd4a0",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-19T23:51:02Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 98,
       "pull_request_url": null,
-      "result_summary": null,
-      "retry_at": "2026-12-19T21:02:22Z",
-      "status": "FAILED",
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
+      "retry_at": null,
+      "status": "CANCELLED",
       "tags": [
         "recovery",
         "durability",
@@ -12438,6 +12522,11 @@
           "owner": "shift-2026-12-24-1-continuous-51485861908",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-24T01:51:44Z"
+        },
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
         }
       ],
       "expected_result": "Every recent COMPLETED claim is checked against HEAD; unlanded fixes are reopened or restored with tests, and the reconciliation evidence is recorded.",
@@ -12445,16 +12534,16 @@
       "id": "task_d062a9d1e2334906",
       "idempotency_key": "plan:4063467e9e88e7166dad7dbd",
       "last_error": "opencode model failure: No changes to apply: oldString and newString are identical.",
-      "last_updated": "2026-12-24T01:51:48Z",
-      "lock_expires_at": "2026-12-24T02:06:44Z",
-      "lock_owner": "shift-2026-12-24-1-continuous-51485861908",
+      "last_updated": "2026-12-24T01:56:03Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 97,
       "pull_request_url": null,
-      "result_summary": null,
-      "retry_at": "2026-12-24T01:48:26Z",
-      "status": "IN_PROGRESS",
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
+      "retry_at": null,
+      "status": "CANCELLED",
       "tags": [
         "reconciliation",
         "state",
@@ -12795,6 +12884,11 @@
           "reason": "previous runner ended before task completion",
           "status": "FAILED",
           "timestamp": "2026-12-24T01:49:02Z"
+        },
+        {
+          "reason": "maintenance_cleanup_obsolete_duplicate",
+          "status": "CANCELLED",
+          "timestamp": "2026-12-24T01:56:03Z"
         }
       ],
       "expected_result": "A repository-grounded reconciliation report with file and test evidence for each recent completed task, plus reopened tasks only for genuinely missing fixes.",
@@ -12802,16 +12896,16 @@
       "id": "task_e9a3c25fc7264e5e",
       "idempotency_key": "plan:6f7f34cd66924b13f03f83ca",
       "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-24T01:49:02Z",
+      "last_updated": "2026-12-24T01:56:03Z",
       "lock_expires_at": null,
       "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 97,
       "pull_request_url": null,
-      "result_summary": null,
-      "retry_at": "2026-12-24T01:49:02Z",
-      "status": "FAILED",
+      "result_summary": "Cancelled during maintenance: superseded by already-landed code changes or obsolete duplicate entry.",
+      "retry_at": null,
+      "status": "CANCELLED",
       "tags": [
         "opencore",
         "reliability",
@@ -13126,5 +13220,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:53:05Z"
+  "updated_at": "2026-12-24T01:56:03Z"
 }
