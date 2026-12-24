@@ -640,14 +640,14 @@
       "version": 85
     },
     "task_e9a3c25fc7264e5e": {
-      "created_at": "2026-12-24T01:30:00Z",
+      "created_at": "2026-12-24T01:37:57Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-24-1-continuous-51482367704"
+        "attempts": 1,
+        "reason": "previous runner ended before task completion"
       },
-      "stage": "executing",
+      "stage": "recovered",
       "task_id": "task_e9a3c25fc7264e5e",
-      "version": 92
+      "version": 1
     },
     "task_f042f78719ee4ece": {
       "created_at": "2026-12-22T10:57:58Z",
@@ -9445,7 +9445,7 @@
       ]
     }
   ],
-  "revision": 1845,
+  "revision": 1846,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -12344,14 +12344,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:30:00Z",
+        "created_at": "2026-12-24T01:37:57Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-24-1-continuous-51482367704"
+          "attempts": 1,
+          "reason": "previous runner ended before task completion"
         },
-        "stage": "executing",
+        "stage": "recovered",
         "task_id": "task_e9a3c25fc7264e5e",
-        "version": 92
+        "version": 1
       },
       "created_at": "2026-12-24T01:29:44Z",
       "description": "Compare the latest COMPLETED tasks and checkpoints with the current source and tests on main. The checked-out tree still lacks code for several claimed fixes, including non-empty credential enforcement in ControlService.probe, atomic issue-command deduplication, stable planner idempotency, durable inbox deduplication after trimming, per-adapter notification deduplication, and webhook SSRF hardening. Produce a bounded reconciliation table mapping each recent COMPLETED task to file/test evidence, reopen or requeue only fixes whose implementation is genuinely absent, and explicitly record tasks already satisfied so work is not duplicated.",
@@ -12361,23 +12361,29 @@
           "owner": "shift-2026-12-24-1-continuous-51482367704",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-24T01:29:57Z"
+        },
+        {
+          "previous_owner": "shift-2026-12-24-1-continuous-51482367704",
+          "reason": "previous runner ended before task completion",
+          "status": "PENDING",
+          "timestamp": "2026-12-24T01:37:57Z"
         }
       ],
       "expected_result": "A repository-grounded reconciliation report with file and test evidence for each recent completed task, plus reopened tasks only for genuinely missing fixes.",
       "goal_id": "goal-operational",
       "id": "task_e9a3c25fc7264e5e",
       "idempotency_key": "plan:6f7f34cd66924b13f03f83ca",
-      "last_error": null,
-      "last_updated": "2026-12-24T01:30:00Z",
-      "lock_expires_at": "2026-12-24T01:44:57Z",
-      "lock_owner": "shift-2026-12-24-1-continuous-51482367704",
+      "last_error": "previous runner ended before task completion",
+      "last_updated": "2026-12-24T01:37:57Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 97,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-24T01:37:57Z",
+      "status": "PENDING",
       "tags": [
         "opencore",
         "reliability",
@@ -12692,5 +12698,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:37:54Z"
+  "updated_at": "2026-12-24T01:37:57Z"
 }
