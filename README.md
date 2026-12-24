@@ -36,6 +36,8 @@ gh workflow run request-inbox.yml --repo mahithpaulin/opencore --ref main -f wat
 
 Local enqueue works too: `python -m agent.cli request --text "Fix the failing test"`.
 
+Completed tasks must persist their workspace changes before OpenCore marks them `COMPLETED`: with `auto_pull_requests: true` in `config/repositories.yaml`, changes are committed to an `opencore/…` branch, pushed, and tracked in one pull request per shift branch. If persistence fails (push/PR error), the task is retried instead of being marked complete, and failed task edits are discarded so they cannot leak into the next task. No-change tasks still complete without opening a pull request.
+
 ## Phone control: model switching and messages
 
 OpenCore is the control centre and the active model profile is durable state, so it can be changed from the phone at any time. The simplest way from the GitHub mobile app is to open an issue whose title starts with a slash command (no label is needed for owner-authored command issues; other issues still need the `opencore-request` label). The request inbox replies in a comment:

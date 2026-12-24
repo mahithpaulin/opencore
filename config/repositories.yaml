@@ -9,4 +9,4 @@ repositories:
       - secure tool execution
     verification_commands:
       - python -m pytest -q
-    auto_pull_requests: false
+    auto_pull_requests: true

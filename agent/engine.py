@@ -384,12 +384,20 @@ End with:
             verified, verification_output = self._verify(task_id)
             verification.extend(verification_output)
             if not verified:
+                self._discard_task_workspace()
                 self.tasks.fail(
                     task_id,
                     "configured verification failed",
                     retryable=True,
                 )
                 self.errors.append(f"{task.title}: verification failed")
+                return
+            persisted, persistence_error = self._prepare_pull_request(task_id, summary)
+            if not persisted:
+                self._discard_task_workspace()
+                message = persistence_error or "completed task changes could not be saved"
+                self.tasks.fail(task_id, message, retryable=True)
+                self.errors.append(f"{task.title}: {message}")
                 return
             self.tasks.complete(task_id, summary or "Task completed")
             for finding in findings[:20]:
@@ -413,6 +421,8 @@ End with:
             )
         else:
             self.tasks.fail(task_id, summary or "Task failed", retryable=True)
+        if status != "COMPLETED":
+            self._discard_task_workspace()
         if "research" in task.tags:
             note = self.research.record_note(
                 task.title,
@@ -427,9 +437,18 @@ End with:
             if note.confidence != "verified":
                 self.errors.append(f"research note remains {note.confidence}: {task.title}")
 
-    def _prepare_pull_request(self, task_id: str) -> None:
-        if self.github is None:
+    def _discard_task_workspace(self) -> None:
+        reset = getattr(self.github, "reset_workspace", None)
+        if reset is None:
             return
+        try:
+            reset(self.config.root)
+        except Exception as exc:
+            self.errors.append(f"workspace reset failed: {type(exc).__name__}: {exc}")
+
+    def _prepare_pull_request(self, task_id: str, summary: str = "") -> tuple[bool, str | None]:
+        if self.github is None:
+            return True, None
         task = self.tasks.get(task_id)
         repository_slug = self._task_repository(task_id)
         repository = next(
@@ -437,19 +456,21 @@ End with:
             None,
         )
         if repository is None or not repository.auto_pull_requests:
-            return
+            return True, None
         try:
             result = self.github.prepare_pull_request(
                 repository.slug,
                 self.config.root,
                 task.id,
                 task.title,
-                task.result_summary or task.description,
+                task.result_summary or summary or task.description,
                 repository.base_branch,
             )
         except Exception as exc:
-            self.errors.append(f"pull request preparation failed: {type(exc).__name__}: {exc}")
-            return
+            return False, f"pull request preparation failed: {type(exc).__name__}: {exc}"
+        if result is None:
+            self.tasks.append_execution(task_id, {"event": "no_changes"})
+            return True, None
         self.github_changes.append(
             {
                 "task_id": task.id,
@@ -465,8 +486,10 @@ End with:
                 "event": "pull_request_prepared",
                 "branch": result.branch,
                 "url": result.url,
+                "commit": result.commit,
             },
         )
+        return True, None
 
     def _write_report(self, context: ShiftContext, run: ShiftRun, moment: datetime) -> dict[str, Any]:
         state = self.store.load()

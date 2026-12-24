@@ -8,7 +8,7 @@ from pathlib import Path
 from agent.config import load_config
 from agent.domain import Notification
 from agent.engine import ShiftEngine
-from agent.github.service import GitHubService
+from agent.github.service import GitHubError, GitHubService, PullRequestResult
 from agent.memory.service import MemoryService
 from agent.notifications.service import NotificationService
 from agent.runtime.base import RuntimeResult
@@ -46,6 +46,23 @@ class FakeGitHub:
 
     def prepare_pull_request(self, *args, **kwargs):
         raise AssertionError("pull requests are disabled in tests")
+
+
+class PersistingGitHub(FakeGitHub):
+    def __init__(self, result=None, error=None):
+        self.result = result
+        self.error = error
+        self.calls = []
+        self.resets = 0
+
+    def prepare_pull_request(self, *args, **kwargs):
+        self.calls.append((args, kwargs))
+        if self.error is not None:
+            raise self.error
+        return self.result
+
+    def reset_workspace(self, workspace):
+        self.resets += 1
 
 
 def local_store(tmp_path):
@@ -162,6 +179,80 @@ def test_next_shift_resumes_unfinished_task(tmp_path):
     report = engine.run(2)
     assert tasks.get(task.id).status == "COMPLETED"
     assert task.id in report["tasks_completed"]
+
+
+def _repo_task_engine(tmp_path, github):
+    config = engine_config()
+    repository = next(item for item in config.repositories if item.slug == "mahithpaulin/opencore")
+    repository.auto_pull_requests = True
+    repository.verification_commands = []
+    store = local_store(tmp_path)
+    task = TaskService(store).create(
+        "persist task changes",
+        "make a code change",
+        priority=99,
+        tags=["repo:mahithpaulin/opencore"],
+    )
+    runtime = FakeRuntime([
+        {"tasks": [], "next_shift_plan": []},
+        {"status": "COMPLETED", "summary": "implemented the change"},
+    ])
+    return ShiftEngine(config, store, runtime, github=github), store, task
+
+
+def test_completed_task_changes_are_persisted_before_completion(tmp_path):
+    result = PullRequestResult(
+        branch="opencore/task-abc",
+        url="https://github.com/mahithpaulin/opencore/pull/99",
+        commit="deadbeef",
+    )
+    github = PersistingGitHub(result=result)
+    engine, store, task = _repo_task_engine(tmp_path, github)
+    report = engine.run(1)
+    saved = TaskService(store).get(task.id)
+    assert saved.status == "COMPLETED"
+    assert github.calls
+    assert report["github_changes"][0]["pull_request"] == result.url
+    assert report["errors"] == []
+
+
+def test_completed_task_is_not_marked_when_persistence_fails(tmp_path):
+    github = PersistingGitHub(error=GitHubError("push denied"))
+    engine, store, task = _repo_task_engine(tmp_path, github)
+    report = engine.run(1)
+    saved = TaskService(store).get(task.id)
+    assert saved.status == "PENDING"
+    assert "push denied" in saved.last_error
+    assert any("push denied" in value for value in report["errors"])
+    assert github.resets == 1
+
+
+def test_completed_no_change_task_does_not_require_persisted_changes(tmp_path):
+    github = PersistingGitHub(result=None)
+    engine, store, task = _repo_task_engine(tmp_path, github)
+    report = engine.run(1)
+    saved = TaskService(store).get(task.id)
+    assert saved.status == "COMPLETED"
+    assert report["github_changes"] == []
+    assert report["errors"] == []
+
+
+def test_prepare_pull_request_returns_none_when_workspace_is_clean(tmp_path):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "config", "user.name", "Test"], cwd=tmp_path, check=True)
+    (tmp_path / "file.txt").write_text("hello\n", encoding="utf-8")
+    subprocess.run(["git", "add", "file.txt"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "initial"], cwd=tmp_path, check=True)
+    service = GitHubService()
+    result = service.prepare_pull_request(
+        "mahithpaulin/opencore",
+        tmp_path,
+        "task-clean",
+        "no change task",
+        "summary",
+    )
+    assert result is None
 
 
 def test_notifications_are_generated(tmp_path):

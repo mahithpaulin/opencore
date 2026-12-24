@@ -208,6 +208,39 @@ class GitHubService:
             if contains_secret(content, self.known_secrets):
                 raise GitHubError(f"possible secret detected in staged file: {relative}")
 
+    def reset_workspace(self, workspace: Path | str) -> None:
+        """Discard uncommitted task edits while keeping the current branch HEAD."""
+        root = Path(workspace).resolve()
+        self._git(["reset", "--hard", "HEAD"], root)
+        self._git(["clean", "-fd"], root)
+
+    def _existing_pull_request_url(self, repo_slug: str, branch: str, root: Path) -> str | None:
+        listed = self._run(
+            [
+                self.executable,
+                "pr",
+                "list",
+                "--repo",
+                repo_slug,
+                "--head",
+                branch,
+                "--state",
+                "open",
+                "--json",
+                "url",
+                "--jq",
+                ".[0].url // empty",
+            ],
+            cwd=root,
+            check=False,
+            timeout=60,
+        )
+        if listed.returncode == 0:
+            lines = [line.strip() for line in listed.stdout.splitlines() if line.strip()]
+            if lines:
+                return lines[0]
+        return None
+
     def prepare_pull_request(
         self,
         repo_slug: str,
@@ -217,45 +250,47 @@ class GitHubService:
         body: str,
         base_branch: str = "main",
         allow_push: bool = True,
-    ) -> PullRequestResult:
+    ) -> PullRequestResult | None:
         root = Path(workspace).resolve()
-        status = self._git(["status", "--porcelain"], root)
-        if not status.stdout.strip():
-            raise GitHubError("no changes to prepare")
+        self._git(["add", "-A"], root)
+        staged = self._git(["diff", "--cached", "--quiet"], root, check=False)
+        if staged.returncode == 0:
+            # Nothing changed (for example a research or no-change decision task).
+            return None
+        self._scan_staged_files(root)
         current = self._git(["rev-parse", "--abbrev-ref", "HEAD"], root).stdout.strip()
         safe_task = re.sub(r"[^a-zA-Z0-9._-]+", "-", task_id).strip("-")[:60] or "task"
         branch = current if current.startswith("opencore/") else f"opencore/task-{safe_task}-{int(time.time())}"
         if current != branch:
             self._git(["checkout", "-b", branch], root)
-        self._git(["add", "-A"], root)
-        self._scan_staged_files(root)
         self._git(["commit", "-m", f"opencore: {title[:100]}"], root)
         commit = self._git(["rev-parse", "HEAD"], root).stdout.strip()
         if allow_push:
             self._git(["push", "--set-upstream", "origin", branch], root, timeout=120)
         else:
             return PullRequestResult(branch=branch, url=None, commit=commit)
-        created = self._run(
-            [
-                self.executable,
-                "pr",
-                "create",
-                "--repo",
-                repo_slug,
-                "--base",
-                base_branch,
-                "--head",
-                branch,
-                "--title",
-                title[:200],
-                "--body",
-                body[:6000],
-            ],
-            cwd=root,
-            timeout=60,
-        )
-        url = None
-        match = re.search(r"https://\S+/pull/\d+", created.stdout)
-        if match:
-            url = match.group(0)
+        url = self._existing_pull_request_url(repo_slug, branch, root)
+        if not url:
+            created = self._run(
+                [
+                    self.executable,
+                    "pr",
+                    "create",
+                    "--repo",
+                    repo_slug,
+                    "--base",
+                    base_branch,
+                    "--head",
+                    branch,
+                    "--title",
+                    title[:200],
+                    "--body",
+                    body[:6000],
+                ],
+                cwd=root,
+                timeout=60,
+            )
+            match = re.search(r"https://\S+/pull/\d+", created.stdout)
+            if match:
+                url = match.group(0)
         return PullRequestResult(branch=branch, url=url, commit=commit)
