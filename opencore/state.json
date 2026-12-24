@@ -8362,6 +8362,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 1 had errors"
+    },
+    {
+      "body": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798081011967,\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"part\":{\"id\":\"prt_2a5fae0ff001JImorSy64FSeV7\",\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"messageID\":\"msg_2a5fae022001fWfFM7sihekUKc\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f...\nPrevent planner from re-enqueueing terminal task titles unless explicitly reopened: pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+      "created_at": "2026-12-24T03:00:52Z",
+      "delivered_to": [],
+      "id": "notification_25e76ed3cdb742a3",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 1 had errors"
     }
   ],
   "reports": [
@@ -9482,7 +9491,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1970,
+  "revision": 1971,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-21-4-continuous-50920525743": {
@@ -12127,5 +12136,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T03:00:50Z"
+  "updated_at": "2026-12-24T03:00:54Z"
 }
