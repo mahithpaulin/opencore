@@ -30,6 +30,52 @@ TASK_STATUSES = frozenset(
     }
 )
 CONFIDENCE_LEVELS = frozenset({"verified", "assumption", "unverified", "corrected"})
+TERMINAL_TASK_STATUSES = frozenset({"COMPLETED", "CANCELLED"})
+
+
+def trim_state(
+    state: "AgentState",
+    *,
+    max_memory: int = 700,
+    max_terminal_tasks: int = 40,
+    max_reports: int = 10,
+    max_notifications: int = 80,
+    max_shift_runs: int = 15,
+    max_events: int = 500,
+) -> None:
+    """Keep durable state bounded so the Git-backed snapshot stays small."""
+    identity = [record for record in state.memory if record.category == "identity"]
+    others = [record for record in state.memory if record.category != "identity"]
+    if len(others) > max_memory:
+        others = sorted(others, key=lambda item: item.updated_at)[-max_memory:]
+    state.memory = identity + others
+
+    terminal = sorted(
+        (task for task in state.tasks.values() if task.status in TERMINAL_TASK_STATUSES),
+        key=lambda item: item.last_updated,
+    )
+    excess = len(terminal) - max_terminal_tasks
+    for task in terminal[: max(0, excess)]:
+        state.tasks.pop(task.id, None)
+        state.checkpoints.pop(task.id, None)
+    live_ids = set(state.tasks)
+    for key in list(state.checkpoints):
+        if key not in live_ids:
+            state.checkpoints.pop(key, None)
+
+    state.reports = list(state.reports)[-max_reports:]
+    state.notifications = list(state.notifications)[-max_notifications:]
+    state.events = list(state.events)[-max_events:]
+
+    runs = list(state.shift_runs.items())
+    if len(runs) > max_shift_runs:
+        runs.sort(key=lambda item: (item[1].status == "RUNNING", item[1].started_at))
+        keep = dict(runs[-max_shift_runs:])
+        # Never drop an actively running shift record.
+        for run_id, run in state.shift_runs.items():
+            if run.status == "RUNNING":
+                keep[run_id] = run
+        state.shift_runs = keep
 
 
 def utc_now() -> str:

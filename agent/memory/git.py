@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import time
+import urllib.request
 from dataclasses import dataclass
 from typing import Any, Callable, TypeVar
 
@@ -85,17 +86,38 @@ class GitHubContentsAPI:
         if status != 0 or payload is None:
             raise StateStoreUnavailable(f"cannot read GitHub state: {error or status}")
         encoded = payload.get("content")
-        if not isinstance(encoded, str):
-            raise CorruptStateError("GitHub state response has no content")
-        try:
-            content = base64.b64decode(encoded)
-        except (ValueError, TypeError) as exc:
-            raise CorruptStateError("GitHub state content is not valid base64") from exc
+        encoding = str(payload.get("encoding", "base64"))
+        if isinstance(encoded, str) and encoded.strip() and encoding != "none":
+            try:
+                content = base64.b64decode(encoded)
+            except (ValueError, TypeError) as exc:
+                raise CorruptStateError("GitHub state content is not valid base64") from exc
+        else:
+            # The JSON contents API omits content for files larger than 1 MB
+            # (encoding "none"); fetch the raw bytes instead.
+            download_url = payload.get("download_url")
+            if not isinstance(download_url, str) or not download_url:
+                raise CorruptStateError("GitHub state response has no content")
+            content = self._download_raw(download_url)
         return RemoteFile(
             content=content,
             sha=str(payload.get("sha", "")),
-            encoding=str(payload.get("encoding", "base64")),
+            encoding=encoding,
         )
+
+    def _download_raw(self, url: str) -> bytes:
+        headers = {"User-Agent": "opencore-agent"}
+        token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        try:
+            request = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                return response.read()
+        except (OSError, ValueError) as exc:
+            raise StateStoreUnavailable(
+                f"cannot download large GitHub state: {type(exc).__name__}: {exc}"
+            ) from exc
 
     def write(
         self,

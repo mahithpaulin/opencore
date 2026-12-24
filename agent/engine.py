@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from agent.config import AppConfig
-from agent.domain import ExecutionEvent, Notification, ShiftRun, new_id, utc_now
+from agent.domain import ExecutionEvent, Notification, ShiftRun, new_id, trim_state, utc_now
 from agent.github.service import GitHubService
 from agent.goals.service import GoalService
 from agent.memory.service import MemoryService
@@ -566,6 +566,7 @@ End with:
             shift_run.planned_tasks = attempted
             shift_run.errors = list(self.errors)
             shift_run.next_shift_plan = list(self.next_plan)
+            trim_state(state)
             return stored_report
 
         self.store.mutate(save_report)

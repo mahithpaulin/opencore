@@ -133,6 +133,54 @@ def test_fallback_runtime_switches_on_failure():
     assert runtime.fallback_events
 
 
+def test_trim_state_bounds_snapshot_and_keeps_active_work():
+    from agent.domain import AgentState, trim_state
+
+    state = AgentState(agent_id="opencore")
+    from agent.domain import Task, ShiftRun
+
+    for index in range(80):
+        state.tasks[f"t{index}"] = Task(
+            id=f"t{index}",
+            title=f"task {index}",
+            description="d",
+            priority=50,
+            status="COMPLETED",
+            created_at="2026-01-01T00:00:00Z",
+            last_updated=f"2026-01-01T00:{index:02d}:00Z",
+            goal_id=None,
+            execution_history=[],
+            checkpoint=None,
+            expected_result="",
+        )
+    state.tasks["active"] = Task(
+        id="active",
+        title="active",
+        description="d",
+        priority=50,
+        status="PENDING",
+        created_at="2026-01-01T00:00:00Z",
+        last_updated="2026-01-01T00:00:00Z",
+        goal_id=None,
+        execution_history=[],
+        checkpoint=None,
+        expected_result="",
+    )
+    for index in range(20):
+        run_id = f"r{index}"
+        state.shift_runs[run_id] = ShiftRun(
+            id=run_id,
+            expected_shift=1,
+            actual_shift=1,
+            status="RUNNING" if run_id == "r0" else "COMPLETED",
+            started_at=f"2026-01-01T{index:02d}:00:00Z",
+        )
+    trim_state(state, max_terminal_tasks=5, max_shift_runs=3)
+    assert len(state.tasks) == 6 and "active" in state.tasks
+    assert "r0" in state.shift_runs
+    assert len(state.shift_runs) <= 4
+
+
 def test_opencode_runtime_passes_provider_env_only(monkeypatch):
     monkeypatch.setenv("OPENCORE_COLAB_BASE_URL", "https://example.invalid")
     monkeypatch.setenv("OPENCORE_COLAB_API_KEY", "colab-secret")
