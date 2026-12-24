@@ -9374,7 +9374,7 @@
       ]
     }
   ],
-  "revision": 1811,
+  "revision": 1812,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11439,6 +11439,12 @@
           "owner": "shift-2026-12-24-1-continuous-51479277648",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-24T01:22:32Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Required a configured, non-empty credential value in ControlService.probe before treating a profile with a health endpoint as healthy. Missing base URL, credential declaration, or credential value now returns unavailable with a clear reason, so resolve/status fall back and report it. Added tests for missing key, blank key, fallback resolution/status, and successful authenticated probe.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-24T01:23:34Z"
         }
       ],
       "expected_result": "When the Colab credential_env is unset or blank, probe returns unavailable with a clear reason and resolve/status selects or reports the fallback instead; tests cover missing base URL, missing key, and successful key.",
@@ -11446,16 +11452,16 @@
       "id": "task_9c92e542485349ad",
       "idempotency_key": "plan:3c6bd443256dd648d4c3b8be",
       "last_error": null,
-      "last_updated": "2026-12-24T01:23:30Z",
-      "lock_expires_at": "2026-12-24T01:37:32Z",
-      "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
+      "last_updated": "2026-12-24T01:23:34Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 80,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Required a configured, non-empty credential value in ControlService.probe before treating a profile with a health endpoint as healthy. Missing base URL, credential declaration, or credential value now returns unavailable with a clear reason, so resolve/status fall back and report it. Added tests for missing key, blank key, fallback resolution/status, and successful authenticated probe.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "control",
         "models",
@@ -12782,5 +12788,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:23:30Z"
+  "updated_at": "2026-12-24T01:23:34Z"
 }
