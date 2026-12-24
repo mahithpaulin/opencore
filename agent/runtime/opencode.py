@@ -361,6 +361,8 @@ class OpenCodeRuntime:
         self.sleep = sleep
         self.extra_env = tuple(str(name).strip() for name in extra_env if str(name).strip())
         self._supports_pure: bool | None = None
+        self._supports_standalone: bool | None = None
+        self._supports_title: bool | None = None
 
     def _environment(self) -> dict[str, str]:
         environment: dict[str, str] = {}
@@ -404,6 +406,8 @@ class OpenCodeRuntime:
             if int(help_result.returncode) != 0:
                 return False, ""
             self._supports_pure = "--pure" in _as_text(help_result.stdout)
+            self._supports_standalone = "--standalone" in _as_text(help_result.stdout)
+            self._supports_title = "--title" in _as_text(help_result.stdout)
         except (OSError, subprocess.SubprocessError, TypeError, ValueError):
             return False, ""
         version = _as_text(version_result.stdout).strip().splitlines()
@@ -444,6 +448,8 @@ class OpenCodeRuntime:
             ]
             if self._supports_pure:
                 command.append("--pure")
+            if self._supports_standalone:
+                command.append("--standalone")
             agent = (
                 self.planner_agent
                 if request.purpose == "planning" and self.planner_agent
@@ -454,8 +460,11 @@ class OpenCodeRuntime:
                 self.model,
                 "--agent",
                 agent,
-                request.prompt,
             ])
+            if self._supports_title:
+                title = "OpenCore planning" if request.purpose == "planning" else "OpenCore task"
+                command.extend(["--title", title])
+            command.append(request.prompt)
             retryable = False
             try:
                 result = self._invoke(

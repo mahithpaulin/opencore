@@ -90,13 +90,13 @@ No extra setup is required for the public OpenCore repository. The workflow toke
 
 ## OpenCode setup
 
-The workflow installs pinned `@opencode/cli@2.5.1` and verifies `opencode run --help`. The runtime uses the documented non-interactive interface:
+The workflow installs pinned `@opencode/cli@2.6.4` and verifies `opencode run --help`. The runtime uses the documented non-interactive interface:
 
 ```bash
-opencode run --format json --model provider/model --agent opencore "prompt"
+opencode run --format json --standalone --title "OpenCore task" --model provider/model --agent opencore "prompt"
 ```
 
-The runtime adds `--pure` only when the installed CLI advertises support for it. It never uses `--auto`. The child environment omits GitHub, Supabase, and unrelated credentials; only the configured model credential and provider URL are retained.
+The runtime adds `--pure` and `--standalone` only when the installed CLI advertises support for them. `--standalone` gives each task invocation a private server in the ephemeral runner instead of relying on a background service. It also supplies an explicit `--title` (when supported) so OpenCode does not spend an extra, unbounded model request generating a session title; reasoning models without a token cap otherwise keep generating a title until the server's full output limit and block the single-slot Colab backend. It never uses `--auto`. The child environment omits GitHub, Supabase, and unrelated credentials; only the configured model credential and provider URL are retained.
 
 Configure:
 
@@ -106,7 +106,7 @@ Configure:
 
 The sample free model is currently listed by OpenCode as free for a limited time, but an OpenCode account/key is still required. Free models have regional, quota, retention, and availability limitations. Other providers work by changing `config/agent.yaml` and supplying the provider's environment variable. GitHub Copilot device OAuth is not automated in CI. Local Ollama models are possible only when the selected runner provides sufficient CPU, RAM, and model storage.
 
-The project-level `opencode.json` uses current OpenCode V2 `permissions`; `.opencode/agents/opencore.md` defines the persistent primary agent, and `.opencode/agents/planner.md` is a one-shot, no-tools planner used for the shift planning request so slow local models do not spend their step budget exploring the repository.
+The project-level `opencode.json` uses the OpenCode V2 `providers` schema with `@opencode/ai/providers/openai-compatible`, a bounded `8192`-token output limit for the slow local Colab model, and `reasoning_content` compatibility. It also uses current OpenCode V2 `permissions`; `.opencode/agents/opencore.md` defines the persistent primary agent, and `.opencode/agents/planner.md` is a one-shot, no-tools planner used for the shift planning request so slow local models do not spend their step budget exploring the repository.
 
 ## Repository registry
 

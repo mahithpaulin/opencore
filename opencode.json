@@ -2,17 +2,35 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "{env:OPENCODE_MODEL}",
   "default_agent": "opencore",
-  "provider": {
+  "providers": {
     "qwen4-colab": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "Qwen4 Colab (local uncensored)",
-      "options": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
         "baseURL": "{env:OPENCORE_COLAB_BASE_URL}",
-        "apiKey": "{env:OPENCORE_COLAB_API_KEY}"
+        "apiKey": "{env:OPENCORE_COLAB_API_KEY}",
+        "headerTimeout": 1800000,
+        "chunkTimeout": 900000
       },
       "models": {
         "qwen4-35b-a3b-uncensored": {
-          "name": "Qwen4 35B local uncensored (Colab)"
+          "name": "Qwen4 35B A3B Uncensored (Colab T4)",
+          "modelID": "qwen4-35b-a3b-uncensored",
+          "limit": {
+            "context": 196608,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          }
         }
       }
     }

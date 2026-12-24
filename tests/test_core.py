@@ -526,6 +526,39 @@ def test_opencode_cli_check_uses_supported_interface():
     assert calls[1][1:3] == ["run", "--help"]
 
 
+def test_opencode_runtime_uses_standalone_when_supported():
+    import subprocess
+
+    from agent.runtime.base import RuntimeRequest
+
+    calls = []
+
+    def runner(command, **kwargs):
+        calls.append(command)
+        if command[1] == "--version":
+            return subprocess.CompletedProcess(command, 0, stdout="2.6.4\n", stderr="")
+        if command[1:3] == ["run", "--help"]:
+            return subprocess.CompletedProcess(
+                command, 0, stdout="--pure\n--standalone\n--title <title>\n", stderr=""
+            )
+        return subprocess.CompletedProcess(
+            command,
+            0,
+            stdout='{"type":"text","part":{"type":"text","text":"FINAL_JSON\\n{}"}}',
+            stderr="",
+        )
+
+    runtime = OpenCodeRuntime(model="opencode/test", runner=runner)
+    result = runtime.run(
+        RuntimeRequest(prompt="task", workspace=".", timeout_seconds=30)
+    )
+    assert result.success
+    run_calls = [command for command in calls if command[1:2] == ["run"] and "--help" not in command]
+    assert "--standalone" in run_calls[0]
+    assert "--pure" in run_calls[0]
+    assert run_calls[0][run_calls[0].index("--title") + 1] == "OpenCore task"
+
+
 def test_json_event_parser_accepts_trailing_json_without_sentinel():
     event = json.dumps({
         "type": "text",
