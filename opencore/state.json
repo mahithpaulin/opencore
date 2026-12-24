@@ -8352,6 +8352,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Deduplicate planner-created tasks across shift runs"
+    },
+    {
+      "body": "Made ControlService.handle check the dedupe key, execute the command's state mutation, and record the dedupe key within one state transaction. poll_requests no longer pre-marks failed command keys as handled, so transient failures are retried while successful or duplicate commands are suppressed in memory. Added tests for concurrent delivery and failed-command retry; full pytest passes (46 passed).",
+      "created_at": "2026-12-24T01:22:29Z",
+      "delivered_to": [],
+      "id": "notification_ead9629230a44053",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Make issue slash-command deduplication atomic and failed commands retryable"
     }
   ],
   "reports": [
@@ -9362,7 +9371,7 @@
       ]
     }
   ],
-  "revision": 1807,
+  "revision": 1808,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12751,5 +12760,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:22:24Z"
+  "updated_at": "2026-12-24T01:22:30Z"
 }
