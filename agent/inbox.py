@@ -106,7 +106,13 @@ def request_from_issue(issue: Any) -> IncomingRequest | None:
     association = clean(str(issue.get("author_association", ""))).upper()
     if association and association not in TRUSTED_ASSOCIATIONS:
         return None
-    text = clean(issue.get("body")) or clean(issue.get("title"))
+    title = clean(issue.get("title")) or "Machine request"
+    body = clean(issue.get("body"))
+    # A slash command in the title wins over any body text the mobile app adds.
+    if parse_command(title) is not None:
+        text = title
+    else:
+        text = body or title
     if not text:
         return None
     is_command = parse_command(text) is not None

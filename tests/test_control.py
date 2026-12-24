@@ -105,6 +105,10 @@ def test_inbox_routes_commands_without_creating_tasks(tmp_path, monkeypatch):
     assert results[0]["issue_number"] == 9
     assert store.load().control["model_profile"] == "colab"
     assert list(store.load().tasks.values()) == []
+    titled = request_from_issue(
+        {**issue, "number": 11, "title": "/status", "body": "Phone status check"}
+    )
+    assert titled is not None and parse_command(titled.text) == ("status", "")
     normal = request_from_issue(
         {**issue, "number": 10, "title": "Normal task", "body": "Do the thing"}
     )
