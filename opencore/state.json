@@ -7438,6 +7438,19 @@
       "source": "task:task_3597cd2b9a9b4eda",
       "updated_at": "2026-12-24T01:14:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "parse_command already validates supported slash commands and returns None for normal text, so title-command detection can reuse it directly.",
+      "content_hash": "f5454ea45805d16c63009662e3a84c4b99632ca2a13d7bbd7103c70229f6c26d",
+      "created_at": "2026-12-24T01:15:00Z",
+      "expires_at": "2027-12-24T01:15:00Z",
+      "id": "memory_1ad07621bb97472d",
+      "metadata": {},
+      "source": "task:task_3597cd2b9a9b4eda",
+      "updated_at": "2026-12-24T01:15:00Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9179,7 +9192,7 @@
       ]
     }
   ],
-  "revision": 1781,
+  "revision": 1782,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12489,5 +12502,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:14:58Z"
+  "updated_at": "2026-12-24T01:15:01Z"
 }
