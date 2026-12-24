@@ -617,14 +617,14 @@
       "version": 90
     },
     "task_dcbdc3fe53b541c3": {
-      "created_at": "2026-12-24T01:17:11Z",
+      "created_at": "2026-12-24T01:17:14Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-24-1-continuous-51479277648"
+        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_dcbdc3fe53b541c3",
-      "version": 1
+      "version": 90
     },
     "task_e2e06a64a95e4f07": {
       "created_at": "2026-12-21T06:44:52Z",
@@ -9266,7 +9266,7 @@
       ]
     }
   ],
-  "revision": 1793,
+  "revision": 1794,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12073,14 +12073,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:17:11Z",
+        "created_at": "2026-12-24T01:17:14Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-24-1-continuous-51479277648"
+          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_dcbdc3fe53b541c3",
-        "version": 1
+        "version": 90
       },
       "created_at": "2026-12-22T22:39:00Z",
       "description": "Planner task idempotency keys currently include the shift run id, so the same planned title creates a new task on every shift even when an equivalent task already exists. Deduplicate proposals against existing tasks using a stable normalized equivalence key, while still allowing genuinely new tasks. Add tests showing repeated planner output across shifts does not create duplicates and new titles are still accepted.",
@@ -12097,7 +12097,7 @@
       "id": "task_dcbdc3fe53b541c3",
       "idempotency_key": "plan:eae3a6ac1e74a64f739373a8",
       "last_error": null,
-      "last_updated": "2026-12-24T01:17:10Z",
+      "last_updated": "2026-12-24T01:17:14Z",
       "lock_expires_at": "2026-12-24T01:32:10Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
       "max_attempts": 3,
@@ -12618,5 +12618,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:17:11Z"
+  "updated_at": "2026-12-24T01:17:14Z"
 }
