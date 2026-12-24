@@ -7856,6 +7856,19 @@
       "source": "task:task_22656a7b1b6143ec",
       "updated_at": "2026-12-24T02:52:58Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "State persistence is configured with backend `auto`, repo `mahithpaulin/opencore`, branch `opencore-state`, path `opencore/state.json`, base branch `main`, Supabase table `opencore_agent_state`, and local path `state/opencore-state.json`.",
+      "content_hash": "09b0019f6ef83a8caa187d5e7cd90971cecb9521c414c14e6593754b85c0a119",
+      "created_at": "2026-12-24T02:53:00Z",
+      "expires_at": "2027-12-24T02:53:00Z",
+      "id": "memory_eafb03570ca94cee",
+      "metadata": {},
+      "source": "task:task_22656a7b1b6143ec",
+      "updated_at": "2026-12-24T02:53:00Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9680,7 +9693,7 @@
       ]
     }
   ],
-  "revision": 1947,
+  "revision": 1948,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -13483,5 +13496,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T02:52:59Z"
+  "updated_at": "2026-12-24T02:53:01Z"
 }
