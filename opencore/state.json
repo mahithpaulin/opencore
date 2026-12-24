@@ -808,9 +808,9 @@
       "issue-5:e52248798161",
       "issue-6:ae4267a01f12"
     ],
-    "model_profile": "auto",
-    "model_profile_updated_at": "2026-12-24T01:28:42Z",
-    "model_profile_updated_by": "github_issue:5"
+    "model_profile": "colab",
+    "model_profile_updated_at": "2026-12-24T01:53:00Z",
+    "model_profile_updated_by": "github_issue:7"
   },
   "events": [
     {
@@ -9573,7 +9573,7 @@
       ]
     }
   ],
-  "revision": 1888,
+  "revision": 1889,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -13125,5 +13125,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:51:48Z"
+  "updated_at": "2026-12-24T01:53:01Z"
 }
