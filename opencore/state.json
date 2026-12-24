@@ -8403,6 +8403,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Make issue slash-command deduplication atomic and failed commands retryable"
+    },
+    {
+      "body": "Required a configured, non-empty credential value in ControlService.probe before treating a profile with a health endpoint as healthy. Missing base URL, credential declaration, or credential value now returns unavailable with a clear reason, so resolve/status fall back and report it. Added tests for missing key, blank key, fallback resolution/status, and successful authenticated probe.",
+      "created_at": "2026-12-24T01:23:49Z",
+      "delivered_to": [],
+      "id": "notification_5c6ca486c1174adf",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Require a configured Colab credential before treating the Colab profile as healthy"
     }
   ],
   "reports": [
@@ -9413,7 +9422,7 @@
       ]
     }
   ],
-  "revision": 1815,
+  "revision": 1816,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12827,5 +12836,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:23:44Z"
+  "updated_at": "2026-12-24T01:23:50Z"
 }
