@@ -7536,6 +7536,19 @@
       "source": "task:task_dcbdc3fe53b541c3",
       "updated_at": "2026-12-24T01:18:19Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "TaskService.create_once records planner keys in processed_request_keys, preserving deduplication after terminal-task trimming.",
+      "content_hash": "ecc97816686c12ea17d95fbeece40f13f2b4bf7c48f9d5168aa8c7d6ee76005f",
+      "created_at": "2026-12-24T01:18:22Z",
+      "expires_at": "2027-12-24T01:18:22Z",
+      "id": "memory_c95bfcac9f3142af",
+      "metadata": {},
+      "source": "task:task_dcbdc3fe53b541c3",
+      "updated_at": "2026-12-24T01:18:22Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9295,7 +9308,7 @@
       ]
     }
   ],
-  "revision": 1798,
+  "revision": 1799,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12656,5 +12669,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:18:20Z"
+  "updated_at": "2026-12-24T01:18:23Z"
 }
