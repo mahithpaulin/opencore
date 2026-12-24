@@ -163,6 +163,16 @@
       "task_id": "task_48326457038541bd",
       "version": 37
     },
+    "task_49cf8657702c4e40": {
+      "created_at": "2026-12-24T01:29:47Z",
+      "data": {
+        "description": "The engine currently marks a task COMPLETED before preparing repository changes, can treat model-supplied verification strings as evidence when no controller verification ran, and only logs pull-request preparation failures after completion. Require controller-run verification output before promoting findings to verified, and persist branch/commit/PR metadata or an explicit no-change decision before marking a task COMPLETED. If required repository preparation fails, keep the task recoverable and report the failure instead of recording completion.",
+        "expected_result": "Regression tests cover self-reported verification, verification failure, repository preparation failure, and successful metadata persistence; a task cannot become COMPLETED while required repository evidence is unrecorded."
+      },
+      "stage": "created",
+      "task_id": "task_49cf8657702c4e40",
+      "version": 1
+    },
     "task_4cf9942b6eaa4c00": {
       "created_at": "2026-12-21T16:17:50Z",
       "data": {
@@ -9405,7 +9415,7 @@
       ]
     }
   ],
-  "revision": 1834,
+  "revision": 1835,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -10487,6 +10497,37 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+    },
+    "task_49cf8657702c4e40": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:29:47Z",
+      "description": "The engine currently marks a task COMPLETED before preparing repository changes, can treat model-supplied verification strings as evidence when no controller verification ran, and only logs pull-request preparation failures after completion. Require controller-run verification output before promoting findings to verified, and persist branch/commit/PR metadata or an explicit no-change decision before marking a task COMPLETED. If required repository preparation fails, keep the task recoverable and report the failure instead of recording completion.",
+      "execution_history": [],
+      "expected_result": "Regression tests cover self-reported verification, verification failure, repository preparation failure, and successful metadata persistence; a task cannot become COMPLETED while required repository evidence is unrecorded.",
+      "goal_id": "goal-improvement",
+      "id": "task_49cf8657702c4e40",
+      "idempotency_key": "plan:6814738a1135781c1dc61ebe",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:29:47Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 95,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "opencore",
+        "verification",
+        "reliability",
+        "security",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Fail closed when controller verification or repository change persistence is missing"
     },
     "task_4cf9942b6eaa4c00": {
       "attempts": 1,
@@ -12512,5 +12553,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:29:44Z"
+  "updated_at": "2026-12-24T01:29:47Z"
 }
