@@ -101,6 +101,7 @@ def _run(args: argparse.Namespace) -> int:
                 binary=str(config.runtime.get("opencode_binary", "opencode")),
                 model=choice.model,
                 agent=str(config.runtime.get("agent", "opencore")),
+                planner_agent=str(config.runtime.get("planner_agent", "planner")),
                 credential_env=choice.credential_env,
                 retries=int(config.runtime.get("model_retries", 3)),
                 backoff_seconds=float(config.runtime.get("model_backoff_seconds", 2)),

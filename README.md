@@ -106,7 +106,7 @@ Configure:
 
 The sample free model is currently listed by OpenCode as free for a limited time, but an OpenCode account/key is still required. Free models have regional, quota, retention, and availability limitations. Other providers work by changing `config/agent.yaml` and supplying the provider's environment variable. GitHub Copilot device OAuth is not automated in CI. Local Ollama models are possible only when the selected runner provides sufficient CPU, RAM, and model storage.
 
-The project-level `opencode.json` uses current OpenCode V2 `permissions`; `.opencode/agents/opencore.md` defines the persistent primary agent.
+The project-level `opencode.json` uses current OpenCode V2 `permissions`; `.opencode/agents/opencore.md` defines the persistent primary agent, and `.opencode/agents/planner.md` is a one-shot, no-tools planner used for the shift planning request so slow local models do not spend their step budget exploring the repository.
 
 ## Repository registry
 

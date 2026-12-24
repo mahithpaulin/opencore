@@ -249,6 +249,51 @@ def test_trim_state_bounds_snapshot_and_keeps_active_work():
     assert len(state.shift_runs) <= 4
 
 
+def test_opencode_runtime_uses_one_shot_planner_agent():
+    import json
+    import subprocess
+
+    from agent.runtime.base import RuntimeRequest
+
+    calls = []
+
+    def runner(command, **kwargs):
+        calls.append(command)
+        payload = json.dumps(
+            {
+                "type": "text",
+                "part": {
+                    "type": "text",
+                    "text": 'FINAL_JSON\n{"tasks": [], "next_shift_plan": []}',
+                },
+            }
+        )
+        return subprocess.CompletedProcess(command, 0, stdout=payload, stderr="")
+
+    runtime = OpenCodeRuntime(
+        model="qwen4-colab/qwen4",
+        agent="opencore",
+        planner_agent="planner",
+        runner=runner,
+    )
+    planner = runtime.run(
+        RuntimeRequest(
+            prompt="plan",
+            workspace=".",
+            timeout_seconds=30,
+            purpose="planning",
+        )
+    )
+    task = runtime.run(
+        RuntimeRequest(prompt="task", workspace=".", timeout_seconds=30, purpose="task")
+    )
+    assert planner.success and task.success
+    runs = [command for command in calls if command[1:2] == ["run"] and command[2:4] == ["--format", "json"]]
+    assert len(runs) == 2
+    assert runs[0][runs[0].index("--agent") + 1] == "planner"
+    assert runs[1][runs[1].index("--agent") + 1] == "opencore"
+
+
 def test_opencode_runtime_passes_provider_env_only(monkeypatch):
     monkeypatch.setenv("OPENCORE_COLAB_BASE_URL", "https://example.invalid")
     monkeypatch.setenv("OPENCORE_COLAB_API_KEY", "colab-secret")

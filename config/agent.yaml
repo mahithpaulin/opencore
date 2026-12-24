@@ -43,6 +43,7 @@ models:
 runtime:
   opencode_binary: opencode
   agent: opencore
+  planner_agent: planner
   planner_timeout_minutes: 20
   task_timeout_minutes: 90
   verification_timeout_minutes: 20

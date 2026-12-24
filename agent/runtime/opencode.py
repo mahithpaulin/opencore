@@ -318,6 +318,7 @@ class OpenCodeRuntime:
         binary: str = "opencode",
         model: str | None = None,
         agent: str = "opencore",
+        planner_agent: str = "",
         credential_env: str = "OPENCODE_API_KEY",
         retries: int = 3,
         backoff_seconds: float = 2,
@@ -333,6 +334,10 @@ class OpenCodeRuntime:
             raise ValueError("model cannot be empty")
         if not agent.strip():
             raise ValueError("agent cannot be empty")
+        if planner_agent is None:
+            planner_agent = ""
+        if not isinstance(planner_agent, str):
+            raise ValueError("planner_agent must be a string")
         if not credential_env.strip():
             raise ValueError("credential_env cannot be empty")
         if not final_json_sentinel:
@@ -346,6 +351,7 @@ class OpenCodeRuntime:
         self.binary = binary
         self.model = model
         self.agent = agent
+        self.planner_agent = planner_agent.strip()
         self.credential_env = credential_env
         self.retries = retries
         self.backoff_seconds = backoff_seconds
@@ -438,11 +444,16 @@ class OpenCodeRuntime:
             ]
             if self._supports_pure:
                 command.append("--pure")
+            agent = (
+                self.planner_agent
+                if request.purpose == "planning" and self.planner_agent
+                else self.agent
+            )
             command.extend([
                 "--model",
                 self.model,
                 "--agent",
-                self.agent,
+                agent,
                 request.prompt,
             ])
             retryable = False
