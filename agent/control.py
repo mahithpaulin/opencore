@@ -157,7 +157,7 @@ class ControlService:
         if not base_url:
             return False, f"{base_url_env} is not set"
         key = os.environ.get(credential_env, "").strip() if credential_env else ""
-        health_path = str(spec.get("health_path", "/v1/models")).strip() or "/v1/models"
+        health_path = str(spec.get("health_path", "/models")).strip() or "/models"
         if not health_path.startswith("/"):
             health_path = "/" + health_path
         request = urllib.request.Request(

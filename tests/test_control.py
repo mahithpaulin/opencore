@@ -50,7 +50,7 @@ def test_auto_prefers_healthy_colab_and_keeps_fallback(tmp_path, monkeypatch):
     monkeypatch.setattr(control, "probe", lambda profile, timeout=5.0: (True, "healthy"))
     plan = control.resolve()
     assert plan.primary.profile == "colab"
-    assert plan.primary.model == "qwen4-colab/qwen4"
+    assert plan.primary.model == "qwen4-colab/qwen4-35b-a3b-uncensored"
     assert plan.primary.credential_env == "OPENCORE_COLAB_API_KEY"
     assert "OPENCORE_COLAB_BASE_URL" in plan.primary.extra_env
     assert plan.fallback is not None and plan.fallback.profile == "deepseek"

@@ -11,7 +11,7 @@
         "apiKey": "{env:OPENCORE_COLAB_API_KEY}"
       },
       "models": {
-        "qwen4": {
+        "qwen4-35b-a3b-uncensored": {
           "name": "Qwen4 35B local uncensored (Colab)"
         }
       }

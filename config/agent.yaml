@@ -34,10 +34,10 @@ models:
       aliases: [free, opencode, default]
     colab:
       label: "Local uncensored Qwen4 on Colab"
-      model: qwen4-colab/qwen4
+      model: qwen4-colab/qwen4-35b-a3b-uncensored
       credential_env: OPENCORE_COLAB_API_KEY
       base_url_env: OPENCORE_COLAB_BASE_URL
-      health_path: /v1/models
+      health_path: /models
       aliases: [qwen, qwen4, local, uncensored]
 
 runtime:

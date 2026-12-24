@@ -51,15 +51,15 @@ OpenCore is the control centre and the active model profile is durable state, so
 
 Commands also work through `repository_dispatch` / `workflow_dispatch` by putting `/model colab` in the `request` field. Commands are deduplicated durably by issue number + text hash, so the always-on receiver never re-applies the same issue command or spams replies every time it restarts.
 
-The profile is resolved at the start of every shift: `colab` is used only when a health probe against its `/v1/models` endpoint succeeds; otherwise the shift automatically uses the fallback profile (`deepseek`) and says so in the reply and report log. When Colab is healthy, the shift also wraps it with a fallback runtime so a tunnel that dies mid-shift fails over to DeepSeek instead of ending the shift empty. Profile changes apply on the next shift (an active six-hour shift keeps the model it started with). Model profiles, aliases, labels, and env var names live in `config/agent.yaml` under `models:`.
+The profile is resolved at the start of every shift: `colab` is used only when a health probe against its `/models` endpoint (relative to the `/v1` base URL) succeeds; otherwise the shift automatically uses the fallback profile (`deepseek`) and says so in the reply and report log. When Colab is healthy, the shift also wraps it with a fallback runtime so a tunnel that dies mid-shift fails over to DeepSeek instead of ending the shift empty. Profile changes apply on the next shift (an active six-hour shift keeps the model it started with). Model profiles, aliases, labels, and env var names live in `config/agent.yaml` under `models:`.
 
 Secrets/variables for the Colab profile:
 
 - Repository secret `OPENCORE_COLAB_API_KEY`: the Bearer key of the Qwen4 Colab proxy.
-- Repository variable `OPENCORE_COLAB_BASE_URL`: the current public tunnel base URL (for example `https://xxxxx.tunnelmole.net`), without `/v1`.
+- Repository variable `OPENCORE_COLAB_BASE_URL`: the current public tunnel base URL including `/v1` (for example `https://xxxxx.tunnelmole.net/v1`), matching the Colab proxy's OpenAI-compatible base.
 - `OPENCODE_API_KEY`: still required for the DeepSeek free profile.
 
-`opencode.json` declares the `qwen4-colab/qwen4` custom OpenAI-compatible provider using `{env:OPENCORE_COLAB_BASE_URL}` and `{env:OPENCORE_COLAB_API_KEY}`. Because the free Colab tunnel hostname rotates whenever the session restarts, keep `OPENCORE_COLAB_BASE_URL` updated (or point it at a stable gateway later); while it is stale or unset, `/model colab` safely downgrades to DeepSeek with the reason shown in `/status`.
+`opencode.json` declares the `qwen4-colab/qwen4-35b-a3b-uncensored` custom OpenAI-compatible provider using `{env:OPENCORE_COLAB_BASE_URL}` and `{env:OPENCORE_COLAB_API_KEY}`. Because the free Colab tunnel hostname rotates whenever the session restarts, keep `OPENCORE_COLAB_BASE_URL` updated (or point it at a stable gateway later); while it is stale or unset, `/model colab` safely downgrades to DeepSeek with the reason shown in `/status`.
 
 Inbox summaries now include `commands` alongside `tasks`; slash commands are never enqueued as tasks. Issue command replies are posted as comments on the issue, so the phone shows the result immediately without waiting for a runner.
 
