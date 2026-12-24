@@ -9218,7 +9218,7 @@
       ]
     }
   ],
-  "revision": 1787,
+  "revision": 1788,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11989,6 +11989,12 @@
           "owner": "shift-2026-12-24-1-continuous-51479277648",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-24T01:15:13Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Added a bounded durable ledger of processed machine-request keys to AgentState. trim_state now preserves idempotency keys when trimming terminal tasks and bounds the ledger; enqueue_requests creates tasks atomically via TaskService.create_once, which honors both live task keys and the persisted ledger.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-24T01:16:53Z"
         }
       ],
       "expected_result": "A labeled issue request is never re-enqueued after its completed task is trimmed; tests cover trim_state plus enqueue_requests and bounding of the ledger.",
@@ -11996,16 +12002,16 @@
       "id": "task_db680f3bc4cd450c",
       "idempotency_key": "plan:500d6dfff01661b19a1d210c",
       "last_error": null,
-      "last_updated": "2026-12-24T01:16:48Z",
-      "lock_expires_at": "2026-12-24T01:30:13Z",
-      "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
+      "last_updated": "2026-12-24T01:16:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Added a bounded durable ledger of processed machine-request keys to AgentState. trim_state now preserves idempotency keys when trimming terminal tasks and bounds the ledger; enqueue_requests creates tasks atomically via TaskService.create_once, which honors both live task keys and the persisted ledger.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "inbox",
         "state",
@@ -12548,5 +12554,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:16:48Z"
+  "updated_at": "2026-12-24T01:16:53Z"
 }
