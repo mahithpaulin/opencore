@@ -640,12 +640,12 @@
       "version": 85
     },
     "task_e9a3c25fc7264e5e": {
-      "created_at": "2026-12-24T01:29:44Z",
+      "created_at": "2026-12-24T01:29:58Z",
       "data": {
-        "description": "Compare the latest COMPLETED tasks and checkpoints with the current source and tests on main. The checked-out tree still lacks code for several claimed fixes, including non-empty credential enforcement in ControlService.probe, atomic issue-command deduplication, stable planner idempotency, durable inbox deduplication after trimming, per-adapter notification deduplication, and webhook SSRF hardening. Produce a bounded reconciliation table mapping each recent COMPLETED task to file/test evidence, reopen or requeue only fixes whose implementation is genuinely absent, and explicitly record tasks already satisfied so work is not duplicated.",
-        "expected_result": "A repository-grounded reconciliation report with file and test evidence for each recent completed task, plus reopened tasks only for genuinely missing fixes."
+        "attempt": 1,
+        "owner": "shift-2026-12-24-1-continuous-51482367704"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_e9a3c25fc7264e5e",
       "version": 1
     },
@@ -9445,7 +9445,7 @@
       ]
     }
   ],
-  "revision": 1838,
+  "revision": 1839,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -12341,27 +12341,43 @@
       "title": "Reconcile completed task records with unlanded repository fixes"
     },
     "task_e9a3c25fc7264e5e": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-24T01:29:58Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-24-1-continuous-51482367704"
+        },
+        "stage": "claimed",
+        "task_id": "task_e9a3c25fc7264e5e",
+        "version": 1
+      },
       "created_at": "2026-12-24T01:29:44Z",
       "description": "Compare the latest COMPLETED tasks and checkpoints with the current source and tests on main. The checked-out tree still lacks code for several claimed fixes, including non-empty credential enforcement in ControlService.probe, atomic issue-command deduplication, stable planner idempotency, durable inbox deduplication after trimming, per-adapter notification deduplication, and webhook SSRF hardening. Produce a bounded reconciliation table mapping each recent COMPLETED task to file/test evidence, reopen or requeue only fixes whose implementation is genuinely absent, and explicitly record tasks already satisfied so work is not duplicated.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-24-1-continuous-51482367704",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-24T01:29:57Z"
+        }
+      ],
       "expected_result": "A repository-grounded reconciliation report with file and test evidence for each recent completed task, plus reopened tasks only for genuinely missing fixes.",
       "goal_id": "goal-operational",
       "id": "task_e9a3c25fc7264e5e",
       "idempotency_key": "plan:6f7f34cd66924b13f03f83ca",
       "last_error": null,
-      "last_updated": "2026-12-24T01:29:44Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-24T01:29:57Z",
+      "lock_expires_at": "2026-12-24T01:44:57Z",
+      "lock_owner": "shift-2026-12-24-1-continuous-51482367704",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 97,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "opencore",
         "reliability",
@@ -12676,5 +12692,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:29:55Z"
+  "updated_at": "2026-12-24T01:29:58Z"
 }
