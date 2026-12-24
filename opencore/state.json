@@ -8143,6 +8143,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Validate and ignore malformed planner task proposals without aborting the shift"
+    },
+    {
+      "body": "Bounded OpenCode retries and fallback failover by the request's overall monotonic deadline/remaining budget. Added RuntimeRequest deadline helpers, capped each OpenCode attempt and probe by remaining time, stopped retries once budget is exhausted, and prevented fallback execution after deadline exhaustion while shrinking fallback timeout to remaining budget. Added fake-clock tests without sleeping; all tests pass.",
+      "created_at": "2026-12-24T01:13:53Z",
+      "delivered_to": [],
+      "id": "notification_2638754c48a14749",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Bound OpenCode retries and fallback failover by the remaining shift deadline"
     }
   ],
   "reports": [
@@ -9153,7 +9162,7 @@
       ]
     }
   ],
-  "revision": 1775,
+  "revision": 1776,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12437,5 +12446,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:13:48Z"
+  "updated_at": "2026-12-24T01:13:54Z"
 }
