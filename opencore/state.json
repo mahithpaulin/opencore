@@ -470,6 +470,16 @@
       "task_id": "task_ac5607ac2daa45c8",
       "version": 81
     },
+    "task_ac9f57b9f3de459b": {
+      "created_at": "2026-12-24T01:10:28Z",
+      "data": {
+        "description": "OpenCodeRuntime.run retries up to model_retries using the full request.timeout_seconds on every attempt, and FallbackRuntime.run then grants the fallback runtime the same full timeout. A hanging primary or slow fallback can therefore exceed the engine's shift deadline (agent/engine.py), risking loss of the final checkpoint and report. Make RuntimeRequest, FallbackRuntime, and OpenCodeRuntime honor an overall deadline or remaining budget, stop retrying and skip failover once it is exhausted, and cover the behavior with fake runners that do not sleep.",
+        "expected_result": "Runtime attempts and fallback failover cannot exceed the supplied timeout budget; tests verify per-attempt capping, no fallback after deadline exhaustion, and all existing tests still pass."
+      },
+      "stage": "created",
+      "task_id": "task_ac9f57b9f3de459b",
+      "version": 1
+    },
     "task_c786984606ce4b0c": {
       "created_at": "2026-12-21T16:27:06Z",
       "data": {
@@ -9054,7 +9064,7 @@
       ]
     }
   ],
-  "revision": 1763,
+  "revision": 1764,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11280,6 +11290,36 @@
       ],
       "title": "Bound shift-run and per-task execution history in durable state"
     },
+    "task_ac9f57b9f3de459b": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:10:28Z",
+      "description": "OpenCodeRuntime.run retries up to model_retries using the full request.timeout_seconds on every attempt, and FallbackRuntime.run then grants the fallback runtime the same full timeout. A hanging primary or slow fallback can therefore exceed the engine's shift deadline (agent/engine.py), risking loss of the final checkpoint and report. Make RuntimeRequest, FallbackRuntime, and OpenCodeRuntime honor an overall deadline or remaining budget, stop retrying and skip failover once it is exhausted, and cover the behavior with fake runners that do not sleep.",
+      "execution_history": [],
+      "expected_result": "Runtime attempts and fallback failover cannot exceed the supplied timeout budget; tests verify per-attempt capping, no fallback after deadline exhaustion, and all existing tests still pass.",
+      "goal_id": "goal-operational",
+      "id": "task_ac9f57b9f3de459b",
+      "idempotency_key": "plan:58caa415f0baa89f13c4540d",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:10:28Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 90,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "runtime",
+        "fallback",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Bound OpenCode retries and fallback failover by the remaining shift deadline"
+    },
     "task_c786984606ce4b0c": {
       "attempts": 1,
       "branch": null,
@@ -12154,5 +12194,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:10:16Z"
+  "updated_at": "2026-12-24T01:10:28Z"
 }
