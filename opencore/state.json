@@ -9269,7 +9269,7 @@
       ]
     }
   ],
-  "revision": 1795,
+  "revision": 1796,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12096,6 +12096,12 @@
           "owner": "shift-2026-12-24-1-continuous-51479277648",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-24T01:17:10Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Planner-created tasks now use a stable title-based normalized equivalence key and are deduplicated against existing tasks across shift runs, while genuinely new titles continue to be created. Added regression tests and verified the full test suite passes.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-24T01:18:14Z"
         }
       ],
       "expected_result": "Repeated planner proposals reuse or skip existing equivalent tasks instead of creating duplicates across shifts, with regression tests and the full test suite passing.",
@@ -12103,16 +12109,16 @@
       "id": "task_dcbdc3fe53b541c3",
       "idempotency_key": "plan:eae3a6ac1e74a64f739373a8",
       "last_error": null,
-      "last_updated": "2026-12-24T01:18:10Z",
-      "lock_expires_at": "2026-12-24T01:32:10Z",
-      "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
+      "last_updated": "2026-12-24T01:18:14Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 84,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Planner-created tasks now use a stable title-based normalized equivalence key and are deduplicated against existing tasks across shift runs, while genuinely new titles continue to be created. Added regression tests and verified the full test suite passes.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "planning",
         "dedupe",
@@ -12624,5 +12630,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:18:10Z"
+  "updated_at": "2026-12-24T01:18:14Z"
 }
