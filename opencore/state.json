@@ -360,6 +360,16 @@
       "task_id": "task_89b3ad6ec2d94826",
       "version": 87
     },
+    "task_8de09222503f44ed": {
+      "created_at": "2026-12-24T01:29:55Z",
+      "data": {
+        "description": "trim_state bounds collection counts but individual task checkpoint data, tags, and model- or planner-supplied metadata fields can still grow without limit and push the GitHub-backed snapshot toward API size limits. Add explicit size and count caps at task checkpoint and metadata write boundaries, truncate oversized values while preserving task identity, checkpoint stage, and latest evidence, and trim existing oversized records during state trimming.",
+        "expected_result": "Tests show oversized checkpoints, tags, and metadata are bounded deterministically, existing snapshots shrink on trim, and required identifiers, stages, and versions remain intact."
+      },
+      "stage": "created",
+      "task_id": "task_8de09222503f44ed",
+      "version": 1
+    },
     "task_980b7f7849714f98": {
       "created_at": "2026-12-21T06:55:00Z",
       "data": {
@@ -9435,7 +9445,7 @@
       ]
     }
   ],
-  "revision": 1837,
+  "revision": 1838,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -11284,6 +11294,37 @@
       ],
       "title": "Keep task leases valid for the full task execution timeout"
     },
+    "task_8de09222503f44ed": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:29:55Z",
+      "description": "trim_state bounds collection counts but individual task checkpoint data, tags, and model- or planner-supplied metadata fields can still grow without limit and push the GitHub-backed snapshot toward API size limits. Add explicit size and count caps at task checkpoint and metadata write boundaries, truncate oversized values while preserving task identity, checkpoint stage, and latest evidence, and trim existing oversized records during state trimming.",
+      "execution_history": [],
+      "expected_result": "Tests show oversized checkpoints, tags, and metadata are bounded deterministically, existing snapshots shrink on trim, and required identifiers, stages, and versions remain intact.",
+      "goal_id": "goal-operational",
+      "id": "task_8de09222503f44ed",
+      "idempotency_key": "plan:05be51ca010a85ee14e63ff0",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:29:55Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 82,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "opencore",
+        "state",
+        "durability",
+        "limits",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Bound task checkpoint and metadata payloads written to durable state"
+    },
     "task_980b7f7849714f98": {
       "attempts": 1,
       "branch": null,
@@ -12635,5 +12676,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:29:52Z"
+  "updated_at": "2026-12-24T01:29:55Z"
 }
