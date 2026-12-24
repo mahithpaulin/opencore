@@ -7555,6 +7555,19 @@
       "source": "task:task_dcbdc3fe53b541c3",
       "updated_at": "2026-12-24T01:18:22Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ControlService.handle previously read handled_commands, called set_profile in a separate mutation, and then recorded the dedupe key in another mutation, allowing concurrent callers to both reply.",
+      "content_hash": "37192479c912c4264a2e1e409bfa7f70ca619a7159ecfca7cb071118ba09a108",
+      "created_at": "2026-12-24T01:22:17Z",
+      "expires_at": "2027-12-24T01:22:17Z",
+      "id": "memory_7b7cdd5141644652",
+      "metadata": {},
+      "source": "task:task_f796e9c9a757433f",
+      "updated_at": "2026-12-24T01:22:17Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9323,7 +9336,7 @@
       ]
     }
   ],
-  "revision": 1804,
+  "revision": 1805,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12712,5 +12725,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:22:15Z"
+  "updated_at": "2026-12-24T01:22:18Z"
 }
