@@ -9478,7 +9478,7 @@
       ]
     }
   ],
-  "revision": 1966,
+  "revision": 1967,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-21-3-continuous-50843220349": {
@@ -10566,6 +10566,11 @@
           "owner": "shift-2026-12-24-1-continuous-51495764473",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-24T02:56:54Z"
+        },
+        {
+          "error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "status": "FAILED",
+          "timestamp": "2026-12-24T03:00:36Z"
         }
       ],
       "expected_result": "Planner skips titles already represented by recent terminal tasks, preserves an explicit reopen path for unlanded work, and tests cover repeated shifts, duplicate pending tasks, and legitimate reopening.",
@@ -10573,16 +10578,16 @@
       "id": "task_57a6036a99b14907",
       "idempotency_key": "plan:a426d809531e6f37906ad8b2",
       "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
-      "last_updated": "2026-12-24T03:00:28Z",
-      "lock_expires_at": "2026-12-24T03:11:54Z",
-      "lock_owner": "shift-2026-12-24-1-continuous-51495764473",
+      "last_updated": "2026-12-24T03:00:36Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-24T02:54:21Z",
-      "status": "IN_PROGRESS",
+      "status": "FAILED",
       "tags": [
         "planner",
         "deduplication",
@@ -12145,5 +12150,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T03:00:28Z"
+  "updated_at": "2026-12-24T03:00:36Z"
 }
