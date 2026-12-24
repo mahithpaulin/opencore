@@ -7494,6 +7494,19 @@
       "source": "task:task_db680f3bc4cd450c",
       "updated_at": "2026-12-24T01:16:58Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "enqueue_requests previously checked task keys in a separate load before creation; TaskService.create_once now performs duplicate checking and task creation atomically.",
+      "content_hash": "e574fe9bf1c9dba54dc1fc04042edaf6fb76f289d441804858f1d467cac775c6",
+      "created_at": "2026-12-24T01:17:01Z",
+      "expires_at": "2027-12-24T01:17:01Z",
+      "id": "memory_3f04793c5a8b4e63",
+      "metadata": {},
+      "source": "task:task_db680f3bc4cd450c",
+      "updated_at": "2026-12-24T01:17:01Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9244,7 +9257,7 @@
       ]
     }
   ],
-  "revision": 1790,
+  "revision": 1791,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12580,5 +12593,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:16:59Z"
+  "updated_at": "2026-12-24T01:17:02Z"
 }
