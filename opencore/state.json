@@ -7481,6 +7481,19 @@
       "source": "task:task_db680f3bc4cd450c",
       "updated_at": "2026-12-24T01:16:55Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing states need migration, so trim_state backfills keys from terminal tasks before removing them.",
+      "content_hash": "4bf79dfb8c1c114904e4b85e8fde360a450c011eab0fd3aef548e84b18685204",
+      "created_at": "2026-12-24T01:16:58Z",
+      "expires_at": "2027-12-24T01:16:58Z",
+      "id": "memory_dea5aae160ad475a",
+      "metadata": {},
+      "source": "task:task_db680f3bc4cd450c",
+      "updated_at": "2026-12-24T01:16:58Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9231,7 +9244,7 @@
       ]
     }
   ],
-  "revision": 1789,
+  "revision": 1790,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12567,5 +12580,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:16:56Z"
+  "updated_at": "2026-12-24T01:16:59Z"
 }
