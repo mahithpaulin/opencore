@@ -7382,6 +7382,19 @@
       "source": "task:task_2cc8a90985044f91",
       "updated_at": "2026-12-22T22:43:55Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "OpenCodeRuntime previously reused full request.timeout_seconds for every retry, allowing retries to multiply total runtime beyond the shift deadline.",
+      "content_hash": "a719da8d9add630d4a26bef3c964c5271f41bcb9f3e751c73147e18de78565e4",
+      "created_at": "2026-12-24T01:13:40Z",
+      "expires_at": "2027-12-24T01:13:40Z",
+      "id": "memory_2a91a4943e2d420d",
+      "metadata": {},
+      "source": "task:task_ac9f57b9f3de459b",
+      "updated_at": "2026-12-24T01:13:40Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9114,7 +9127,7 @@
       ]
     }
   ],
-  "revision": 1772,
+  "revision": 1773,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12398,5 +12411,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:13:38Z"
+  "updated_at": "2026-12-24T01:13:41Z"
 }
