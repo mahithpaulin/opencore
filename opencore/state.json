@@ -7597,6 +7597,19 @@
       "source": "task:task_f796e9c9a757433f",
       "updated_at": "2026-12-24T01:22:23Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "ControlService.probe previously sent an empty Bearer token when the profile's credential_env value was unset or blank and could still mark the profile healthy.",
+      "content_hash": "02a124fcfb4b8d9c45a05ce846668be91e650296debafb11028d11f7b20adca2",
+      "created_at": "2026-12-24T01:23:36Z",
+      "expires_at": "2027-12-24T01:23:36Z",
+      "id": "memory_7ed658b177094348",
+      "metadata": {},
+      "source": "task:task_9c92e542485349ad",
+      "updated_at": "2026-12-24T01:23:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9374,7 +9387,7 @@
       ]
     }
   ],
-  "revision": 1812,
+  "revision": 1813,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12788,5 +12801,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:23:34Z"
+  "updated_at": "2026-12-24T01:23:38Z"
 }
