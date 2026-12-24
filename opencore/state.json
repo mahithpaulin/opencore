@@ -370,6 +370,16 @@
       "task_id": "task_8de09222503f44ed",
       "version": 1
     },
+    "task_94a64087fadb4eb8": {
+      "created_at": "2026-12-24T01:39:10Z",
+      "data": {
+        "description": "Audit task completion paths for cases where configured verification is unavailable or prepared repository changes cannot be persisted. Ensure a task is not marked COMPLETED unless verification and durable repository-change persistence requirements are satisfied, and add regression tests for failure paths.",
+        "expected_result": "Missing or failed verification and failed repository-change persistence prevent completion, surface a recorded error, keep the task retryable or failed safely, and are covered by passing tests."
+      },
+      "stage": "created",
+      "task_id": "task_94a64087fadb4eb8",
+      "version": 1
+    },
     "task_980b7f7849714f98": {
       "created_at": "2026-12-21T06:55:00Z",
       "data": {
@@ -9478,7 +9488,7 @@
       ]
     }
   ],
-  "revision": 1851,
+  "revision": 1852,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -11371,6 +11381,36 @@
       ],
       "title": "Bound task checkpoint and metadata payloads written to durable state"
     },
+    "task_94a64087fadb4eb8": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:39:10Z",
+      "description": "Audit task completion paths for cases where configured verification is unavailable or prepared repository changes cannot be persisted. Ensure a task is not marked COMPLETED unless verification and durable repository-change persistence requirements are satisfied, and add regression tests for failure paths.",
+      "execution_history": [],
+      "expected_result": "Missing or failed verification and failed repository-change persistence prevent completion, surface a recorded error, keep the task retryable or failed safely, and are covered by passing tests.",
+      "goal_id": "goal-operational",
+      "id": "task_94a64087fadb4eb8",
+      "idempotency_key": "plan:9886467bf681639eb01462c6",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:39:10Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 95,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "verification",
+        "persistence",
+        "fail-closed",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Fail closed when controller verification or repository change persistence is missing"
+    },
     "task_980b7f7849714f98": {
       "attempts": 1,
       "branch": null,
@@ -12774,5 +12814,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:39:07Z"
+  "updated_at": "2026-12-24T01:39:10Z"
 }
