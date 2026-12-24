@@ -684,7 +684,10 @@
     "handled_commands": [
       "issue-2:ae4267a01f12",
       "issue-3:ae4267a01f12"
-    ]
+    ],
+    "model_profile": "deepseek",
+    "model_profile_updated_at": "2026-12-24T01:28:16Z",
+    "model_profile_updated_by": "github_issue:4"
   },
   "events": [
     {
@@ -9390,7 +9393,7 @@
       ]
     }
   ],
-  "revision": 1829,
+  "revision": 1830,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -12466,5 +12469,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:27:10Z"
+  "updated_at": "2026-12-24T01:28:17Z"
 }
