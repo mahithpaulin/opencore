@@ -411,12 +411,15 @@
       "version": 89
     },
     "task_9c92e542485349ad": {
-      "created_at": "2026-12-24T01:22:36Z",
+      "created_at": "2026-12-24T01:23:30Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
+        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648",
+        "stage": "completed",
+        "summary": "Probe requires a non-empty configured credential before reporting healthy; tests and full suite pass.",
+        "task_id": "task_9c92e542485349ad"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_9c92e542485349ad",
       "version": 90
     },
@@ -9371,7 +9374,7 @@
       ]
     }
   ],
-  "revision": 1810,
+  "revision": 1811,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11416,12 +11419,15 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:22:36Z",
+        "created_at": "2026-12-24T01:23:30Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
+          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648",
+          "stage": "completed",
+          "summary": "Probe requires a non-empty configured credential before reporting healthy; tests and full suite pass.",
+          "task_id": "task_9c92e542485349ad"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_9c92e542485349ad",
         "version": 90
       },
@@ -11440,7 +11446,7 @@
       "id": "task_9c92e542485349ad",
       "idempotency_key": "plan:3c6bd443256dd648d4c3b8be",
       "last_error": null,
-      "last_updated": "2026-12-24T01:22:36Z",
+      "last_updated": "2026-12-24T01:23:30Z",
       "lock_expires_at": "2026-12-24T01:37:32Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
       "max_attempts": 3,
@@ -12776,5 +12782,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:22:36Z"
+  "updated_at": "2026-12-24T01:23:30Z"
 }
