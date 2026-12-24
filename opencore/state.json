@@ -603,12 +603,16 @@
       "version": 60
     },
     "task_db680f3bc4cd450c": {
-      "created_at": "2026-12-24T01:15:16Z",
+      "created_at": "2026-12-24T01:16:48Z",
       "data": {
         "attempt": 1,
-        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
+        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648",
+        "stage": "completed",
+        "task_id": "task_db680f3bc4cd450c",
+        "verification": "42 passed",
+        "version": 91
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_db680f3bc4cd450c",
       "version": 90
     },
@@ -9214,7 +9218,7 @@
       ]
     }
   ],
-  "revision": 1786,
+  "revision": 1787,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11964,12 +11968,16 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:15:16Z",
+        "created_at": "2026-12-24T01:16:48Z",
         "data": {
           "attempt": 1,
-          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
+          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648",
+          "stage": "completed",
+          "task_id": "task_db680f3bc4cd450c",
+          "verification": "42 passed",
+          "version": 91
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_db680f3bc4cd450c",
         "version": 90
       },
@@ -11988,7 +11996,7 @@
       "id": "task_db680f3bc4cd450c",
       "idempotency_key": "plan:500d6dfff01661b19a1d210c",
       "last_error": null,
-      "last_updated": "2026-12-24T01:15:16Z",
+      "last_updated": "2026-12-24T01:16:48Z",
       "lock_expires_at": "2026-12-24T01:30:13Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
       "max_attempts": 3,
@@ -12540,5 +12548,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:15:16Z"
+  "updated_at": "2026-12-24T01:16:48Z"
 }
