@@ -7728,15 +7728,6 @@
   ],
   "notifications": [
     {
-      "body": "Added a controller-side ProtectedPathGuard that snapshots opencode.json, .opencode/agents/**, .github/workflows/**, and scripts/install-opencode.sh before each task runtime call, detects unauthorized additions/modifications/deletions afterward, restores exact snapshot bytes, retains attempted paths in task checkpoint/execution history/events, marks the task WAITING_FOR_APPROVAL, emits an important notification, and skips result saving and PR preparation. Normal edits continue to complete and prepare PRs as before.",
-      "created_at": "2026-12-19T13:55:41Z",
-      "delivered_to": [],
-      "id": "notification_bd293c60b54745dd",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Enforce approval gate for runtime permission and workflow edits"
-    },
-    {
       "body": "Hardened planner and task prompts with escaped payloads, collision-resistant nonce-tagged boundaries, explicit separation of verified memory from unverified/model-derived memory, and bounded prompt block sizes; added 6 tests covering delimiter injection and size limits.",
       "created_at": "2026-12-19T13:59:27Z",
       "delivered_to": [],
@@ -8458,128 +8449,6 @@
     }
   ],
   "reports": [
-    {
-      "actual_shift": 3,
-      "agent_id": "opencore",
-      "delayed": true,
-      "ended_at": "2026-12-21T16:27:26Z",
-      "errors": [
-        "research note remains assumption: Apply research memory retention and deduplication through MemoryService"
-      ],
-      "expected_shift": 3,
-      "github_changes": [],
-      "memory_updates": 18,
-      "model_usage": {
-        "planning": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 13981,
-          "output": 359,
-          "reasoning": 77
-        },
-        "task:task_4cf9942b6eaa4c00": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 5891,
-          "output": 82,
-          "reasoning": 15
-        },
-        "task:task_7c4b6dbb72324da0": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 5843,
-          "output": 76,
-          "reasoning": 16
-        },
-        "task:task_a5a8e360dcfa43f6": {
-          "cache": {
-            "read": 4096,
-            "write": 0
-          },
-          "input": 1778,
-          "output": 76,
-          "reasoning": 14
-        },
-        "task:task_c786984606ce4b0c": {
-          "cache": {
-            "read": 4096,
-            "write": 0
-          },
-          "input": 1731,
-          "output": 82,
-          "reasoning": 16
-        },
-        "task:task_c9cd98e93cac47e1": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 5883,
-          "output": 109,
-          "reasoning": 22
-        }
-      },
-      "next_shift_plan": [
-        "Verify whether the checked-out workspace contains the fixes recorded by recent completed tasks; if those files are absent, diagnose and recover durable workspace state before layering on new edits.",
-        "Implement the approval-resolution CLI first so waiting tasks have a durable operator escape hatch.",
-        "Then harden pull-request staging scope, notification deduplication, and research-memory retention.",
-        "Verify each change with targeted tests and the full pytest suite before recording a checkpoint."
-      ],
-      "path": "reports/shift-2026-12-21-3-continuous-50843220349.md",
-      "remaining_tasks": [
-        {
-          "id": "task_cda7de04e4c74a56",
-          "last_error": "opencode model failure: Permission denied: external_directory",
-          "priority": 98,
-          "status": "FAILED",
-          "title": "Recover the checkpointed workspace patch onto OpenCore main"
-        },
-        {
-          "id": "task_510556337a434042",
-          "last_error": "configured verification failed",
-          "priority": 90,
-          "status": "FAILED",
-          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
-        },
-        {
-          "id": "task_48326457038541bd",
-          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
-          "priority": 58,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        },
-        {
-          "id": "task_746102ef9d084b26",
-          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
-          "priority": 55,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        }
-      ],
-      "research_performed": 1,
-      "shift_run_id": "shift-2026-12-21-3-continuous-50843220349",
-      "started_at": "2026-12-21T16:13:44Z",
-      "tasks_attempted": [
-        "task_4cf9942b6eaa4c00",
-        "task_7c4b6dbb72324da0",
-        "task_a5a8e360dcfa43f6",
-        "task_c786984606ce4b0c",
-        "task_c9cd98e93cac47e1"
-      ],
-      "tasks_completed": [
-        "task_4cf9942b6eaa4c00",
-        "task_7c4b6dbb72324da0",
-        "task_a5a8e360dcfa43f6",
-        "task_c786984606ce4b0c",
-        "task_c9cd98e93cac47e1"
-      ]
-    },
     {
       "actual_shift": 4,
       "agent_id": "opencore",
@@ -9418,41 +9287,54 @@
       "started_at": "2026-12-24T15:24:46Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 4,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-24T20:47:53Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798145269078,\"sessionID\":\"ses_d5630a6acffesBva7NsqsLxaje\",\"part\":{\"id\":\"prt_2a9cf5d56001I9Ue9pVluzXNRN\",\"sessionID\":\"ses_d5630a6acffesBva7NsqsLxaje\",\"messageID\":\"msg_2a9cf5cf1001fUFMHXHKqHY4Ii\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
+      "expected_shift": 4,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": false,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": ""
+        },
+        "profile": "deepseek"
+      },
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-24-4-continuous-51664255850.md",
+      "remaining_tasks": [
+        {
+          "id": "task_57a6036a99b14907",
+          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "priority": 88,
+          "status": "FAILED",
+          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-24-4-continuous-51664255850",
+      "started_at": "2026-12-24T20:47:10Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 2011,
+  "revision": 2012,
   "schema_version": 1,
   "shift_runs": {
-    "shift-2026-12-22-2-continuous-51038064826": {
-      "actual_shift": 2,
-      "completed_tasks": [
-        "task_66cf2cd6eefb4140",
-        "task_758ebd72c2144879",
-        "task_c8c157a82aeb4f02",
-        "task_e93aef907ba4470d",
-        "task_f042f78719ee4ece"
-      ],
-      "ended_at": "2026-12-22T11:10:16Z",
-      "errors": [],
-      "expected_shift": 2,
-      "id": "shift-2026-12-22-2-continuous-51038064826",
-      "next_shift_plan": [
-        "Run the full test suite and perform the reconciliation audit to quantify completed-but-unlanded fixes before starting new code changes.",
-        "Implement the durable completion/persistence guard so future task work cannot be recorded COMPLETED while disappearing on fresh runners.",
-        "Restore the highest-risk missing fixes identified by reconciliation, then complete the repository-workspace fail-closed check and notification delivery audit.",
-        "Re-run verification, update memory and checkpoints with exact evidence, and leave any unmerged work as concrete resumable follow-up tasks."
-      ],
-      "planned_tasks": [
-        "task_66cf2cd6eefb4140",
-        "task_758ebd72c2144879",
-        "task_c8c157a82aeb4f02",
-        "task_e93aef907ba4470d",
-        "task_f042f78719ee4ece"
-      ],
-      "report_path": null,
-      "started_at": "2026-12-22T10:48:34Z",
-      "status": "COMPLETED"
-    },
     "shift-2026-12-22-3-continuous-51127377572": {
       "actual_shift": 3,
       "completed_tasks": [
@@ -9709,15 +9591,17 @@
     "shift-2026-12-24-4-continuous-51664255850": {
       "actual_shift": 4,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-24T20:47:53Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798145269078,\"sessionID\":\"ses_d5630a6acffesBva7NsqsLxaje\",\"part\":{\"id\":\"prt_2a9cf5d56001I9Ue9pVluzXNRN\",\"sessionID\":\"ses_d5630a6acffesBva7NsqsLxaje\",\"messageID\":\"msg_2a9cf5cf1001fUFMHXHKqHY4Ii\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
       "expected_shift": 4,
       "id": "shift-2026-12-24-4-continuous-51664255850",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-24T20:47:10Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -12042,5 +11926,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T20:47:52Z"
+  "updated_at": "2026-12-24T20:47:55Z"
 }
