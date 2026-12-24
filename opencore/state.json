@@ -1856,6 +1856,18 @@
         "shift": 1
       },
       "timestamp": "2026-12-24T02:13:49Z"
+    },
+    {
+      "action": "tasks_recovered",
+      "actor": "opencore",
+      "category": "recovery",
+      "id": "event_354d6bc2828e434e",
+      "metadata": {
+        "task_ids": [
+          "task_57a6036a99b14907"
+        ]
+      },
+      "timestamp": "2026-12-24T02:35:17Z"
     }
   ],
   "goals": {
@@ -9606,7 +9618,7 @@
       ]
     }
   ],
-  "revision": 1922,
+  "revision": 1923,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -13332,5 +13344,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T02:35:15Z"
+  "updated_at": "2026-12-24T02:35:18Z"
 }
