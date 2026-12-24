@@ -673,6 +673,16 @@
       "task_id": "task_f042f78719ee4ece",
       "version": 85
     },
+    "task_f796e9c9a757433f": {
+      "created_at": "2026-12-24T01:10:39Z",
+      "data": {
+        "description": "ControlService.handle checks handled_commands and records the dedupe key in separate state transactions, so concurrent request-inbox receive and watch jobs can both execute a command and post duplicate comments. Also poll_requests adds every command key to the in-memory handled set even when handling failed, suppressing retries until the receiver restarts. Make the dedupe check/reservation atomic with command execution and keep failed commands retryable.",
+        "expected_result": "Concurrent or repeated deliveries of the same issue command produce one state change and one reply; a command that fails before being recorded retries on a later poll; tests cover both cases and full pytest passes."
+      },
+      "stage": "created",
+      "task_id": "task_f796e9c9a757433f",
+      "version": 1
+    },
     "task_f7e6081b916147e6": {
       "created_at": "2026-12-22T17:56:26Z",
       "data": {
@@ -9084,7 +9094,7 @@
       ]
     }
   ],
-  "revision": 1766,
+  "revision": 1767,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12088,6 +12098,37 @@
       ],
       "title": "Fail closed when completed task changes cannot be persisted"
     },
+    "task_f796e9c9a757433f": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:10:39Z",
+      "description": "ControlService.handle checks handled_commands and records the dedupe key in separate state transactions, so concurrent request-inbox receive and watch jobs can both execute a command and post duplicate comments. Also poll_requests adds every command key to the in-memory handled set even when handling failed, suppressing retries until the receiver restarts. Make the dedupe check/reservation atomic with command execution and keep failed commands retryable.",
+      "execution_history": [],
+      "expected_result": "Concurrent or repeated deliveries of the same issue command produce one state change and one reply; a command that fails before being recorded retries on a later poll; tests cover both cases and full pytest passes.",
+      "goal_id": "goal-operational",
+      "id": "task_f796e9c9a757433f",
+      "idempotency_key": "plan:1894aa18a1b7b578c5834777",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:10:39Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 82,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "control",
+        "inbox",
+        "reliability",
+        "bugfix",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Make issue slash-command deduplication atomic and failed commands retryable"
+    },
     "task_f7e6081b916147e6": {
       "attempts": 1,
       "branch": null,
@@ -12275,5 +12316,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:10:35Z"
+  "updated_at": "2026-12-24T01:10:39Z"
 }
