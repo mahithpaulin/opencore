@@ -36,7 +36,7 @@ gh workflow run request-inbox.yml --repo mahithpaulin/opencore --ref main -f wat
 
 Local enqueue works too: `python -m agent.cli request --text "Fix the failing test"`.
 
-Completed tasks must persist their workspace changes before OpenCore marks them `COMPLETED`: with `auto_pull_requests: true` in `config/repositories.yaml`, changes are committed to an `opencore/…` branch, pushed, and tracked in one pull request per shift branch. If persistence fails (push/PR error), the task is retried instead of being marked complete, and failed task edits are discarded so they cannot leak into the next task. No-change tasks still complete without opening a pull request.
+Completed tasks must persist their workspace changes before OpenCore marks them `COMPLETED`: with `auto_pull_requests: true` in `config/repositories.yaml`, changes are committed to an `opencore/...` branch, pushed, and tracked in one pull request per shift branch. If persistence fails (push/PR error), the task is retried instead of being marked complete, and failed task edits are discarded so they cannot leak into the next task. No-change tasks still complete without opening a pull request. Repository-tagged tasks fail closed when their repository is not configured or persistence is disabled.
 
 ## Phone control: model switching and messages
 
@@ -63,7 +63,7 @@ Secrets/variables for the Colab profile:
 
 `opencode.json` declares the `qwen4-colab/qwen4-35b-a3b-uncensored` custom OpenAI-compatible provider using `{env:OPENCORE_COLAB_BASE_URL}` and `{env:OPENCORE_COLAB_API_KEY}`. Because the free Colab tunnel hostname rotates whenever the session restarts, keep `OPENCORE_COLAB_BASE_URL` updated (or point it at a stable gateway later); while it is stale or unset, `/model colab` safely downgrades to DeepSeek with the reason shown in `/status`.
 
-Inbox summaries now include `commands` alongside `tasks`; slash commands are never enqueued as tasks. Issue command replies are posted as comments on the issue, so the phone shows the result immediately without waiting for a runner.
+Inbox summaries now include `commands` alongside `tasks`; slash commands are never enqueued as tasks. Issue command replies are posted as comments on the issue, so the phone shows the result immediately without waiting for a runner. If a reply comment cannot be delivered, it is stored durably in control state and retried by the inbox and always-on receiver on the next poll.
 
 ## Persistence
 
@@ -96,7 +96,7 @@ The workflow installs pinned `@opencode/cli@2.5.1` and verifies `opencode run --
 opencode run --format json --model provider/model --agent opencore "prompt"
 ```
 
-The runtime adds `--pure` only when the installed CLI advertises support for it. It never uses `--auto`. The child environment omits GitHub, Supabase, and unrelated credentials; only the configured model credential is retained.
+The runtime adds `--pure` only when the installed CLI advertises support for it. It never uses `--auto`. The child environment omits GitHub, Supabase, and unrelated credentials; only the configured model credential and provider URL are retained.
 
 Configure:
 
@@ -110,7 +110,7 @@ The project-level `opencode.json` uses current OpenCode V2 `permissions`; `.open
 
 ## Repository registry
 
-Edit `config/repositories.yaml` to authorize repositories, branches, interests, verification commands, and optional pull-request automation. The default enables only OpenCore. `auto_pull_requests: false` is the safe default; enabling it permits creating a feature branch and opening a PR, never merging.
+Edit `config/repositories.yaml` to authorize repositories, branches, interests, verification commands, and pull-request automation. The repository enables only OpenCore with `auto_pull_requests: true`, so completed task edits are pushed to a feature branch and opened as a PR, never merged. Keep other repositories at `auto_pull_requests: false` until you want their task edits persisted as PRs; repository-tagged tasks fail closed when persistence is disabled or the repository is not configured.
 
 Use `AGENT_GITHUB_TOKEN` when access to other private repositories is required. Otherwise the workflow's repository-scoped `github.token` is used. Keep its scopes minimal.
 
@@ -163,7 +163,7 @@ A dry run does not invoke a model or make repository changes. The local state fi
 ## Deployment
 
 1. Create or use a public repository and push this project after auditing all tracked history and the state branch.
-2. Add `OPENCODE_API_KEY`; optionally add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AGENT_GITHUB_TOKEN`, and the `OPENCODE_MODEL` repository variable.
+2. Add `OPENCODE_API_KEY`; optionally add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AGENT_GITHUB_TOKEN`, and the Colab profile settings (`OPENCORE_COLAB_API_KEY` secret and `OPENCORE_COLAB_BASE_URL` variable). The active model profile is controlled from the phone, not a repository variable.
 3. If using Supabase, apply the migration and verify the service-role health check.
 4. Review `config/agent.yaml`, `config/schedule.yaml`, and `config/repositories.yaml`.
 5. Run `.github/workflows/ci.yml` manually and require it to pass.
