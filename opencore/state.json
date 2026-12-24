@@ -603,14 +603,14 @@
       "version": 60
     },
     "task_db680f3bc4cd450c": {
-      "created_at": "2026-12-24T01:15:14Z",
+      "created_at": "2026-12-24T01:15:16Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-24-1-continuous-51479277648"
+        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_db680f3bc4cd450c",
-      "version": 1
+      "version": 90
     },
     "task_dcbdc3fe53b541c3": {
       "created_at": "2026-12-22T22:39:00Z",
@@ -9214,7 +9214,7 @@
       ]
     }
   ],
-  "revision": 1785,
+  "revision": 1786,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11964,14 +11964,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:15:14Z",
+        "created_at": "2026-12-24T01:15:16Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-24-1-continuous-51479277648"
+          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_db680f3bc4cd450c",
-        "version": 1
+        "version": 90
       },
       "created_at": "2026-12-24T01:10:35Z",
       "description": "trim_state removes old terminal tasks (default max_terminal_tasks=40), deleting their idempotency_key records. Because the always-on receiver polls every open labeled issue after each restart, an old open issue can be re-enqueued as a new task once its task is trimmed. Keep a bounded durable ledger of processed machine-request keys (or otherwise preserve idempotency separately from task history) and have enqueue_requests honor it.",
@@ -11988,7 +11988,7 @@
       "id": "task_db680f3bc4cd450c",
       "idempotency_key": "plan:500d6dfff01661b19a1d210c",
       "last_error": null,
-      "last_updated": "2026-12-24T01:15:13Z",
+      "last_updated": "2026-12-24T01:15:16Z",
       "lock_expires_at": "2026-12-24T01:30:13Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
       "max_attempts": 3,
@@ -12540,5 +12540,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:15:14Z"
+  "updated_at": "2026-12-24T01:15:16Z"
 }
