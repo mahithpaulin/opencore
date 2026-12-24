@@ -609,14 +609,14 @@
       "version": 60
     },
     "task_d062a9d1e2334906": {
-      "created_at": "2026-12-24T01:41:41Z",
+      "created_at": "2026-12-24T01:41:44Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-24-1-continuous-51483945713"
+        "shift_run_id": "shift-2026-12-24-1-continuous-51483945713"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_d062a9d1e2334906",
-      "version": 1
+      "version": 94
     },
     "task_db680f3bc4cd450c": {
       "created_at": "2026-12-24T01:16:48Z",
@@ -9540,7 +9540,7 @@
       ]
     }
   ],
-  "revision": 1860,
+  "revision": 1861,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -12290,14 +12290,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:41:41Z",
+        "created_at": "2026-12-24T01:41:44Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-24-1-continuous-51483945713"
+          "shift_run_id": "shift-2026-12-24-1-continuous-51483945713"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_d062a9d1e2334906",
-        "version": 1
+        "version": 94
       },
       "created_at": "2026-12-24T01:39:07Z",
       "description": "Audit recent COMPLETED task claims against the code and tests at repository HEAD. For each claim, verify whether the claimed behavior is actually present; reopen or recreate tasks for fixes that did not land and record concise reconciliation evidence. Avoid disturbing unrelated work.",
@@ -12314,7 +12314,7 @@
       "id": "task_d062a9d1e2334906",
       "idempotency_key": "plan:4063467e9e88e7166dad7dbd",
       "last_error": null,
-      "last_updated": "2026-12-24T01:41:40Z",
+      "last_updated": "2026-12-24T01:41:44Z",
       "lock_expires_at": "2026-12-24T01:56:40Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51483945713",
       "max_attempts": 3,
@@ -13005,5 +13005,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:41:41Z"
+  "updated_at": "2026-12-24T01:41:44Z"
 }
