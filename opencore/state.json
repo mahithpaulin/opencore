@@ -9114,7 +9114,7 @@
       ]
     }
   ],
-  "revision": 1771,
+  "revision": 1772,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11431,6 +11431,12 @@
           "owner": "shift-2026-12-24-1-continuous-51479277648",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-24T01:10:45Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Bounded OpenCode retries and fallback failover by the request's overall monotonic deadline/remaining budget. Added RuntimeRequest deadline helpers, capped each OpenCode attempt and probe by remaining time, stopped retries once budget is exhausted, and prevented fallback execution after deadline exhaustion while shrinking fallback timeout to remaining budget. Added fake-clock tests without sleeping; all tests pass.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-24T01:13:38Z"
         }
       ],
       "expected_result": "Runtime attempts and fallback failover cannot exceed the supplied timeout budget; tests verify per-attempt capping, no fallback after deadline exhaustion, and all existing tests still pass.",
@@ -11438,16 +11444,16 @@
       "id": "task_ac9f57b9f3de459b",
       "idempotency_key": "plan:58caa415f0baa89f13c4540d",
       "last_error": null,
-      "last_updated": "2026-12-24T01:13:34Z",
-      "lock_expires_at": "2026-12-24T01:25:45Z",
-      "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
+      "last_updated": "2026-12-24T01:13:38Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Bounded OpenCode retries and fallback failover by the request's overall monotonic deadline/remaining budget. Added RuntimeRequest deadline helpers, capped each OpenCode attempt and probe by remaining time, stopped retries once budget is exhausted, and prevented fallback execution after deadline exhaustion while shrinking fallback timeout to remaining budget. Added fake-clock tests without sleeping; all tests pass.",
       "retry_at": null,
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "runtime",
         "fallback",
@@ -12392,5 +12398,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:13:34Z"
+  "updated_at": "2026-12-24T01:13:38Z"
 }
