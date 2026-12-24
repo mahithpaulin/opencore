@@ -491,14 +491,14 @@
       "version": 81
     },
     "task_ac9f57b9f3de459b": {
-      "created_at": "2026-12-24T01:10:46Z",
+      "created_at": "2026-12-24T01:10:49Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-24-1-continuous-51479277648"
+        "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_ac9f57b9f3de459b",
-      "version": 1
+      "version": 90
     },
     "task_c786984606ce4b0c": {
       "created_at": "2026-12-21T16:27:06Z",
@@ -9104,7 +9104,7 @@
       ]
     }
   ],
-  "revision": 1769,
+  "revision": 1770,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -11394,14 +11394,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:10:46Z",
+        "created_at": "2026-12-24T01:10:49Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-24-1-continuous-51479277648"
+          "shift_run_id": "shift-2026-12-24-1-continuous-51479277648"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_ac9f57b9f3de459b",
-        "version": 1
+        "version": 90
       },
       "created_at": "2026-12-24T01:10:28Z",
       "description": "OpenCodeRuntime.run retries up to model_retries using the full request.timeout_seconds on every attempt, and FallbackRuntime.run then grants the fallback runtime the same full timeout. A hanging primary or slow fallback can therefore exceed the engine's shift deadline (agent/engine.py), risking loss of the final checkpoint and report. Make RuntimeRequest, FallbackRuntime, and OpenCodeRuntime honor an overall deadline or remaining budget, stop retrying and skip failover once it is exhausted, and cover the behavior with fake runners that do not sleep.",
@@ -11418,7 +11418,7 @@
       "id": "task_ac9f57b9f3de459b",
       "idempotency_key": "plan:58caa415f0baa89f13c4540d",
       "last_error": null,
-      "last_updated": "2026-12-24T01:10:45Z",
+      "last_updated": "2026-12-24T01:10:49Z",
       "lock_expires_at": "2026-12-24T01:25:45Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
       "max_attempts": 3,
@@ -12372,5 +12372,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:10:46Z"
+  "updated_at": "2026-12-24T01:10:49Z"
 }
