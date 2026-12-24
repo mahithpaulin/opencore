@@ -682,7 +682,8 @@
   },
   "control": {
     "handled_commands": [
-      "issue-2:ae4267a01f12"
+      "issue-2:ae4267a01f12",
+      "issue-3:ae4267a01f12"
     ]
   },
   "events": [
@@ -9378,7 +9379,7 @@
       ]
     }
   ],
-  "revision": 1819,
+  "revision": 1820,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -12441,5 +12442,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:24:02Z"
+  "updated_at": "2026-12-24T01:25:07Z"
 }
