@@ -690,36 +690,14 @@
       "version": 85
     },
     "task_e9a3c25fc7264e5e": {
-      "created_at": "2026-12-24T01:41:33Z",
+      "created_at": "2026-12-24T01:47:28Z",
       "data": {
-        "attempt": 2,
-        "created_at": "2026-12-24T01:45:00Z",
-        "durable_state_reason": "State store/checkpoints are not present on main and remote writes/pushes are prohibited in this bounded task.",
-        "durable_state_updated": false,
-        "head_commit": "6f28c5bd1b60df2e1ed201a3c9045990d795c8e8",
-        "missing_claims_to_requeue": [
-          "per-adapter notification deduplication",
-          "webhook SSRF hardening"
-        ],
-        "missing_task_ids_to_reopen": [
-          "task_9c92e542485349ad",
-          "task_f796e9c9a757433f",
-          "task_dcbdc3fe53b541c3",
-          "task_db680f3bc4cd450c"
-        ],
-        "report_path": "docs/reconciliation-2026-12-24.md",
-        "satisfied_do_not_duplicate": [
-          "PR persistence before COMPLETED (engine.py:395-402; tests/test_core.py:203-237)",
-          "Colab credential_env/base_url_env declarations (config/agent.yaml:35-40)",
-          "trim_state bounding (agent/domain.py:36-78; tests/test_control.py:140-185)"
-        ],
-        "shift_run_id": "shift-2026-12-24-1-continuous-51483945713",
-        "stage": "completed",
-        "task_id": "task_e9a3c25fc7264e5e"
+        "attempt": 3,
+        "owner": "shift-2026-12-24-1-continuous-51483945713"
       },
-      "stage": "model-result",
+      "stage": "claimed",
       "task_id": "task_e9a3c25fc7264e5e",
-      "version": 94
+      "version": 1
     },
     "task_f042f78719ee4ece": {
       "created_at": "2026-12-22T10:57:58Z",
@@ -9540,7 +9518,7 @@
       ]
     }
   ],
-  "revision": 1862,
+  "revision": 1863,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -12620,39 +12598,17 @@
       "title": "Reconcile completed task records with unlanded repository fixes"
     },
     "task_e9a3c25fc7264e5e": {
-      "attempts": 2,
+      "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T01:41:33Z",
+        "created_at": "2026-12-24T01:47:28Z",
         "data": {
-          "attempt": 2,
-          "created_at": "2026-12-24T01:45:00Z",
-          "durable_state_reason": "State store/checkpoints are not present on main and remote writes/pushes are prohibited in this bounded task.",
-          "durable_state_updated": false,
-          "head_commit": "6f28c5bd1b60df2e1ed201a3c9045990d795c8e8",
-          "missing_claims_to_requeue": [
-            "per-adapter notification deduplication",
-            "webhook SSRF hardening"
-          ],
-          "missing_task_ids_to_reopen": [
-            "task_9c92e542485349ad",
-            "task_f796e9c9a757433f",
-            "task_dcbdc3fe53b541c3",
-            "task_db680f3bc4cd450c"
-          ],
-          "report_path": "docs/reconciliation-2026-12-24.md",
-          "satisfied_do_not_duplicate": [
-            "PR persistence before COMPLETED (engine.py:395-402; tests/test_core.py:203-237)",
-            "Colab credential_env/base_url_env declarations (config/agent.yaml:35-40)",
-            "trim_state bounding (agent/domain.py:36-78; tests/test_control.py:140-185)"
-          ],
-          "shift_run_id": "shift-2026-12-24-1-continuous-51483945713",
-          "stage": "completed",
-          "task_id": "task_e9a3c25fc7264e5e"
+          "attempt": 3,
+          "owner": "shift-2026-12-24-1-continuous-51483945713"
         },
-        "stage": "model-result",
+        "stage": "claimed",
         "task_id": "task_e9a3c25fc7264e5e",
-        "version": 94
+        "version": 1
       },
       "created_at": "2026-12-24T01:29:44Z",
       "description": "Compare the latest COMPLETED tasks and checkpoints with the current source and tests on main. The checked-out tree still lacks code for several claimed fixes, including non-empty credential enforcement in ControlService.probe, atomic issue-command deduplication, stable planner idempotency, durable inbox deduplication after trimming, per-adapter notification deduplication, and webhook SSRF hardening. Produce a bounded reconciliation table mapping each recent COMPLETED task to file/test evidence, reopen or requeue only fixes whose implementation is genuinely absent, and explicitly record tasks already satisfied so work is not duplicated.",
@@ -12679,6 +12635,12 @@
           "error": "pull request preparation failed: TypeError: GitHubService._git() got an unexpected keyword argument 'timeout'",
           "status": "FAILED",
           "timestamp": "2026-12-24T01:41:38Z"
+        },
+        {
+          "attempt": 3,
+          "owner": "shift-2026-12-24-1-continuous-51483945713",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-24T01:47:27Z"
         }
       ],
       "expected_result": "A repository-grounded reconciliation report with file and test evidence for each recent completed task, plus reopened tasks only for genuinely missing fixes.",
@@ -12686,16 +12648,16 @@
       "id": "task_e9a3c25fc7264e5e",
       "idempotency_key": "plan:6f7f34cd66924b13f03f83ca",
       "last_error": "pull request preparation failed: TypeError: GitHubService._git() got an unexpected keyword argument 'timeout'",
-      "last_updated": "2026-12-24T01:41:38Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-24T01:47:27Z",
+      "lock_expires_at": "2026-12-24T02:02:27Z",
+      "lock_owner": "shift-2026-12-24-1-continuous-51483945713",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 97,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-24T01:43:38Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "opencore",
         "reliability",
@@ -13010,5 +12972,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:47:26Z"
+  "updated_at": "2026-12-24T01:47:28Z"
 }
