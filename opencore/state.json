@@ -8339,6 +8339,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Summarize configured OpenCore profiles and persistence settings"
+    },
+    {
+      "body": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798080499054,\"sessionID\":\"ses_d5a0cf6baffei1sIYpB9e8dgJi\",\"part\":{\"id\":\"prt_2a5f30d6d001qymnTXTV1okzjg\",\"sessionID\":\"ses_d5a0cf6baffei1sIYpB9e8dgJi\",\"messageID\":\"msg_2a5f30d48001V8zbE1wqiHoBnw\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f...\nPrevent planner from re-enqueueing terminal task titles unless explicitly reopened: pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+      "created_at": "2026-12-24T02:53:17Z",
+      "delivered_to": [],
+      "id": "notification_47a7ae81f0bb48f1",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 1 had errors"
     }
   ],
   "reports": [
@@ -9456,7 +9465,7 @@
       ]
     }
   ],
-  "revision": 1953,
+  "revision": 1954,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-21-3-continuous-50843220349": {
@@ -12112,5 +12121,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T02:53:16Z"
+  "updated_at": "2026-12-24T02:53:18Z"
 }
