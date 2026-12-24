@@ -58,22 +58,6 @@
       "task_id": "task_1eca3af129314baf",
       "version": 81
     },
-    "task_2021c0b1820c47cb": {
-      "created_at": "2026-12-21T00:54:17Z",
-      "data": {
-        "created_at": "2026-12-21T00:53:36Z",
-        "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
-        },
-        "stage": "executing",
-        "task_id": "task_2021c0b1820c47cb",
-        "version": 75
-      },
-      "stage": "model-result",
-      "task_id": "task_2021c0b1820c47cb",
-      "version": 75
-    },
     "task_2662677cc9c447ed": {
       "created_at": "2026-12-21T06:49:26Z",
       "data": {
@@ -152,23 +136,6 @@
       "task_id": "task_37b079aba11042fa",
       "version": 87
     },
-    "task_40f509c1b733403f": {
-      "created_at": "2026-12-21T01:00:27Z",
-      "data": {
-        "files_changed": [
-          "agent/inbox.py",
-          "agent/cli.py",
-          "README.md",
-          "tests/test_inbox.py"
-        ],
-        "stage": "completed",
-        "task_id": "task_40f509c1b733403f",
-        "tests_passed": 33
-      },
-      "stage": "model-result",
-      "task_id": "task_40f509c1b733403f",
-      "version": 75
-    },
     "task_4695502bcbd84ddc": {
       "created_at": "2026-12-21T06:53:24Z",
       "data": {
@@ -235,19 +202,6 @@
       "stage": "model-result",
       "task_id": "task_54391c5a95f24e76",
       "version": 83
-    },
-    "task_5f3300db1ab44e46": {
-      "created_at": "2026-12-21T00:58:23Z",
-      "data": {
-        "attempt": 1,
-        "stage": "executing",
-        "summary": "Notification retention cap implemented and verified.",
-        "task_id": "task_5f3300db1ab44e46",
-        "version": 76
-      },
-      "stage": "model-result",
-      "task_id": "task_5f3300db1ab44e46",
-      "version": 75
     },
     "task_607c71f7627349f1": {
       "created_at": "2026-12-22T17:57:56Z",
@@ -442,20 +396,6 @@
       "task_id": "task_a5a8e360dcfa43f6",
       "version": 79
     },
-    "task_a7160eabf6144cea": {
-      "created_at": "2026-12-21T00:56:03Z",
-      "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-21-1-continuous-50703550305",
-        "stage": "completed",
-        "task_id": "task_a7160eabf6144cea",
-        "tests": "19 passed",
-        "verified": true
-      },
-      "stage": "model-result",
-      "task_id": "task_a7160eabf6144cea",
-      "version": 75
-    },
     "task_ab58e4af5ed04ea1": {
       "created_at": "2026-12-22T22:40:46Z",
       "data": {
@@ -532,23 +472,6 @@
       "stage": "model-result",
       "task_id": "task_c786984606ce4b0c",
       "version": 79
-    },
-    "task_c7dc893aa274486a": {
-      "created_at": "2026-12-20T08:20:40Z",
-      "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-20-2-continuous-50599382351",
-        "stage": "completed",
-        "task_id": "task_c7dc893aa274486a",
-        "test_status": "50 passed",
-        "verified_changes": [
-          "agent/engine.py",
-          "tests/test_core.py"
-        ]
-      },
-      "stage": "model-result",
-      "task_id": "task_c7dc893aa274486a",
-      "version": 64
     },
     "task_c8c157a82aeb4f02": {
       "created_at": "2026-12-22T11:08:56Z",
@@ -647,21 +570,6 @@
       "stage": "model-result",
       "task_id": "task_e2e06a64a95e4f07",
       "version": 77
-    },
-    "task_e5685a18b318450f": {
-      "created_at": "2026-12-21T00:56:55Z",
-      "data": {
-        "changes": [
-          "agent/inbox.py",
-          "tests/test_inbox.py"
-        ],
-        "stage": "executing",
-        "status": "completed",
-        "task_id": "task_e5685a18b318450f"
-      },
-      "stage": "model-result",
-      "task_id": "task_e5685a18b318450f",
-      "version": 75
     },
     "task_e6fd7ee946f64231": {
       "created_at": "2026-12-21T23:08:05Z",
@@ -7640,60 +7548,6 @@
   ],
   "notifications": [
     {
-      "body": "Separated controller-run verification from model self-reported verification in ShiftEngine. Findings now become verified only from successfully executed configured verification commands; model claims are preserved as unverified evidence in task execution history. Research notes are verified only through validated independent sources via ResearchService.independently_checkable. Added four tests covering model-only claims, passing/failing configured commands, and source-backed research; full suite passes (34 tests).",
-      "created_at": "2026-12-19T02:24:12Z",
-      "delivered_to": [],
-      "id": "notification_a190ec8746e24a7a",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Distinguish controller-run verification from model-reported verification claims"
-    },
-    {
-      "body": "Hardened MemoryService.update so invalid updates are validated against a candidate record before any durable mutation, and added regression tests covering valid reloads and rejected updates.",
-      "created_at": "2026-12-19T02:26:43Z",
-      "delivered_to": [],
-      "id": "notification_bf9d0bb268ca43c4",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Validate memory record updates before durable mutation"
-    },
-    {
-      "body": "Added strict configuration validation for schedule, runtime, autonomy, and repository settings, with startup re-validation in ShiftEngine.run before any state access or mutation, plus malformed and boundary-value tests.",
-      "created_at": "2026-12-19T02:33:27Z",
-      "delivered_to": [],
-      "id": "notification_95934da1669b4627",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Validate runtime, autonomy, and schedule configuration before starting a shift"
-    },
-    {
-      "body": "Normalized GitHub Contents API create/stale-SHA conflicts into retryable StateStoreUnavailable errors, while keeping auth, rate-limit, and validation failures fatal. GitStateStore.mutate now retries using the normalized classifier, re-reading and reapplying mutations on each bounded attempt. Added fake-API coverage for concurrent create, stale-SHA update, persistent-conflict exhaustion, and fatal write errors.",
-      "created_at": "2026-12-19T07:55:46Z",
-      "delivered_to": [],
-      "id": "notification_31a75b3b0c334721",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Retry GitHub state creation and stale-SHA conflicts safely"
-    },
-    {
-      "body": "Added deterministic retention and payload caps for durable shift-run state. Terminal shift runs are pruned to a bounded history while preserving non-terminal/recoverable runs, explicitly protected runs, and runs referenced by checkpoints. Per-run collections and report payloads are bounded, and reports referencing pruned runs are removed. Wired pruning into shift start, duplicate-shift, and report-save paths with configurable limits and added pruning/recovery/report-reference tests.",
-      "created_at": "2026-12-19T08:04:12Z",
-      "delivered_to": [],
-      "id": "notification_6fee5d9687ba445f",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Bound shift-run retention and per-run payloads"
-    },
-    {
-      "body": "Added bounded terminal-task and checkpoint retention with dependency-safe pruning, recent idempotency-key preservation, and engine integration at report completion. Verified active work, lease recovery, repeated-shift bounds, report output, task lookup, and duplicate machine-request deduplication with tests.",
-      "created_at": "2026-12-19T08:08:28Z",
-      "delivered_to": [],
-      "id": "notification_34f057a30e3f4bff",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Bound terminal task retention without losing resume or idempotency safety"
-    },
-    {
       "body": "Research persistence now validates, bounds, deduplicates, expires, and cardinality-limits memory records. Added tests covering repeated research updates and all limits.",
       "created_at": "2026-12-19T08:12:20Z",
       "delivered_to": [],
@@ -8415,58 +8269,6 @@
     }
   ],
   "reports": [
-    {
-      "actual_shift": 3,
-      "agent_id": "opencore",
-      "delayed": true,
-      "ended_at": "2026-12-20T14:14:52Z",
-      "errors": [
-        "planning failed: opencode model failure: Permission denied: external_directory"
-      ],
-      "expected_shift": 3,
-      "github_changes": [],
-      "memory_updates": 0,
-      "model_usage": {
-        "planning": {}
-      },
-      "next_shift_plan": [],
-      "path": "reports/shift-2026-12-20-3-continuous-50635078410.md",
-      "remaining_tasks": [
-        {
-          "id": "task_cda7de04e4c74a56",
-          "last_error": "opencode model failure: Permission denied: external_directory",
-          "priority": 98,
-          "status": "FAILED",
-          "title": "Recover the checkpointed workspace patch onto OpenCore main"
-        },
-        {
-          "id": "task_510556337a434042",
-          "last_error": "configured verification failed",
-          "priority": 90,
-          "status": "FAILED",
-          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
-        },
-        {
-          "id": "task_48326457038541bd",
-          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
-          "priority": 58,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        },
-        {
-          "id": "task_746102ef9d084b26",
-          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
-          "priority": 55,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        }
-      ],
-      "research_performed": 0,
-      "shift_run_id": "shift-2026-12-20-3-continuous-50635078410",
-      "started_at": "2026-12-20T14:11:53Z",
-      "tasks_attempted": [],
-      "tasks_completed": []
-    },
     {
       "actual_shift": 4,
       "agent_id": "opencore",
@@ -9420,41 +9222,155 @@
         "task_89b3ad6ec2d94826",
         "task_f7e6081b916147e6"
       ]
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-24T01:23:54Z",
+      "errors": [],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 18,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": true,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": "colab unavailable: OPENCORE_COLAB_BASE_URL is not set"
+        },
+        "profile": "auto"
+      },
+      "model_usage": {
+        "planning": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 14034,
+          "output": 148,
+          "reasoning": 140
+        },
+        "task:task_3597cd2b9a9b4eda": {
+          "cache": {
+            "read": 4096,
+            "write": 0
+          },
+          "input": 1783,
+          "output": 95,
+          "reasoning": 34
+        },
+        "task:task_9c92e542485349ad": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5913,
+          "output": 79,
+          "reasoning": 36
+        },
+        "task:task_ac9f57b9f3de459b": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5877,
+          "output": 104,
+          "reasoning": 45
+        },
+        "task:task_db680f3bc4cd450c": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5836,
+          "output": 89,
+          "reasoning": 10
+        },
+        "task:task_dcbdc3fe53b541c3": {
+          "cache": {
+            "read": 4736,
+            "write": 0
+          },
+          "input": 1068,
+          "output": 77,
+          "reasoning": 23
+        },
+        "task:task_f796e9c9a757433f": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 5898,
+          "output": 96,
+          "reasoning": 32
+        }
+      },
+      "next_shift_plan": [
+        "Restore durable state and claim the highest-priority PENDING task (runtime timeout/fallback budget), implement with focused tests, then run python -m pytest -q.",
+        "Complete the slash-command title/body fix and test labeled and unlabeled issue command cases.",
+        "Add durable machine-request idempotency across trim_state, then address atomic/retry-safe command dedupe.",
+        "Require the Colab credential during probe and verify /status and resolve downgrade behavior.",
+        "Keep the existing PENDING task_dcbdc3fe53b541c3 (planner-created task deduplication) queued and compatible with the new durable request-key ledger; update memory, checkpoints, and the shift report after each task."
+      ],
+      "path": "reports/shift-2026-12-24-1-continuous-51479277648.md",
+      "remaining_tasks": [
+        {
+          "id": "task_cda7de04e4c74a56",
+          "last_error": "opencode model failure: Permission denied: external_directory",
+          "priority": 98,
+          "status": "FAILED",
+          "title": "Recover the checkpointed workspace patch onto OpenCore main"
+        },
+        {
+          "id": "task_510556337a434042",
+          "last_error": "configured verification failed",
+          "priority": 90,
+          "status": "FAILED",
+          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
+        },
+        {
+          "id": "task_48326457038541bd",
+          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
+          "priority": 58,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        },
+        {
+          "id": "task_746102ef9d084b26",
+          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
+          "priority": 55,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-24-1-continuous-51479277648",
+      "started_at": "2026-12-24T01:07:04Z",
+      "tasks_attempted": [
+        "task_3597cd2b9a9b4eda",
+        "task_9c92e542485349ad",
+        "task_ac9f57b9f3de459b",
+        "task_db680f3bc4cd450c",
+        "task_dcbdc3fe53b541c3",
+        "task_f796e9c9a757433f"
+      ],
+      "tasks_completed": [
+        "task_3597cd2b9a9b4eda",
+        "task_9c92e542485349ad",
+        "task_ac9f57b9f3de459b",
+        "task_db680f3bc4cd450c",
+        "task_dcbdc3fe53b541c3",
+        "task_f796e9c9a757433f"
+      ]
     }
   ],
-  "revision": 1817,
+  "revision": 1818,
   "schema_version": 1,
   "shift_runs": {
-    "shift-2026-12-19-4-continuous-50537212184": {
-      "actual_shift": 4,
-      "completed_tasks": [
-        "task_d48d538c97564774"
-      ],
-      "ended_at": "2026-12-19T21:01:18Z",
-      "errors": [
-        "Recover the checkpointed workspace patch onto OpenCore main: opencode model failure: Permission denied: external_directory",
-        "Recover the checkpointed workspace patch onto OpenCore main: opencode model failure: Permission denied: external_directory",
-        "Ignore non-terminal retry errors when a later OpenCode event succeeds: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714050234,\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"part\":{\"id\":\"prt_2901b7cba001DVfVPcNCzp8CSA\",\"sessionID\":\"ses_d6fe4872effeNi6TSAP8Qa2EBD\",\"messageID\":\"msg_2901b7bb90015XUsGHShJijn7G\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733...",
-        "Persist report-writer errors and late shift failures in durable state: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797714073497,\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"part\":{\"id\":\"prt_2901bd799001zAJigTsJvc8rcV\",\"sessionID\":\"ses_d6fe42cdeffe9b40gn2AI5FOAQ\",\"messageID\":\"msg_2901bd62d001WTwpyR42kp10Ml\",\"type\":\"step-start\",\"snapshot\":\"099007930d984c44363a0e0866f58675c9733..."
-      ],
-      "expected_shift": 4,
-      "id": "shift-2026-12-19-4-continuous-50537212184",
-      "next_shift_plan": [
-        "Start with the recovery task: confirm the checkout is dc938cd and locate the BOOTSTRAP_WORKSPACE_PATCH payload before making new edits; if unavailable, record the exact blocker instead of recreating code from summaries.",
-        "Immediately verify or implement automatic workspace diff capture and replay so recovered changes survive the next runner handoff; test with a simulated fresh checkout and durable state backend.",
-        "Then fix retry-event precedence in the OpenCode JSON parser and persist report-writer failures, running targeted tests and the full pytest suite.",
-        "Checkpoint any new workspace diff in durable state and report exact commands, outputs, and remaining blockers."
-      ],
-      "planned_tasks": [
-        "task_510556337a434042",
-        "task_cda7de04e4c74a56",
-        "task_d22bd6c8b9a84e54",
-        "task_d48d538c97564774"
-      ],
-      "report_path": null,
-      "started_at": "2026-12-19T20:41:44Z",
-      "status": "COMPLETED"
-    },
     "shift-2026-12-19-4-continuous-50554118123": {
       "actual_shift": 4,
       "completed_tasks": [
@@ -9833,16 +9749,36 @@
     },
     "shift-2026-12-24-1-continuous-51479277648": {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": null,
+      "completed_tasks": [
+        "task_3597cd2b9a9b4eda",
+        "task_9c92e542485349ad",
+        "task_ac9f57b9f3de459b",
+        "task_db680f3bc4cd450c",
+        "task_dcbdc3fe53b541c3",
+        "task_f796e9c9a757433f"
+      ],
+      "ended_at": "2026-12-24T01:23:54Z",
       "errors": [],
       "expected_shift": 1,
       "id": "shift-2026-12-24-1-continuous-51479277648",
-      "next_shift_plan": [],
-      "planned_tasks": [],
+      "next_shift_plan": [
+        "Restore durable state and claim the highest-priority PENDING task (runtime timeout/fallback budget), implement with focused tests, then run python -m pytest -q.",
+        "Complete the slash-command title/body fix and test labeled and unlabeled issue command cases.",
+        "Add durable machine-request idempotency across trim_state, then address atomic/retry-safe command dedupe.",
+        "Require the Colab credential during probe and verify /status and resolve downgrade behavior.",
+        "Keep the existing PENDING task_dcbdc3fe53b541c3 (planner-created task deduplication) queued and compatible with the new durable request-key ledger; update memory, checkpoints, and the shift report after each task."
+      ],
+      "planned_tasks": [
+        "task_3597cd2b9a9b4eda",
+        "task_9c92e542485349ad",
+        "task_ac9f57b9f3de459b",
+        "task_db680f3bc4cd450c",
+        "task_dcbdc3fe53b541c3",
+        "task_f796e9c9a757433f"
+      ],
       "report_path": null,
       "started_at": "2026-12-24T01:07:04Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -10070,64 +10006,6 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Harden webhook notifications against private-network SSRF and unsafe redirects"
-    },
-    "task_2021c0b1820c47cb": {
-      "attempts": 1,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-21T00:54:17Z",
-        "data": {
-          "created_at": "2026-12-21T00:53:36Z",
-          "data": {
-            "attempt": 1,
-            "shift_run_id": "shift-2026-12-21-1-continuous-50703550305"
-          },
-          "stage": "executing",
-          "task_id": "task_2021c0b1820c47cb",
-          "version": 75
-        },
-        "stage": "model-result",
-        "task_id": "task_2021c0b1820c47cb",
-        "version": 75
-      },
-      "created_at": "2026-12-21T00:53:19Z",
-      "description": "LocalStateStore._write rotates the current primary file into the .bak slot before replacing it. When load() recovers a corrupt primary from .bak, the next mutate() overwrites that known-good backup with the corrupt primary, eliminating the last recoverable snapshot. Preserve the last known-good backup when the primary is corrupt, while repairing the primary and keeping normal backup rotation for healthy writes.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-21-1-continuous-50703550305",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-21T00:53:33Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Updated LocalStateStore._write so a corrupt primary state file is never rotated into the .bak slot, preserving the last known-good backup during recovery while still repairing the primary and rotating backups normally for healthy writes. Added regression tests for both recovery and healthy backup rotation; full test suite passes.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-21T00:54:21Z"
-        }
-      ],
-      "expected_result": "A corrupt primary with a valid backup can be loaded, mutated, and reloaded; the .bak file remains valid and contains the last known-good snapshot, with regression tests covering both recovery and normal backup rotation.",
-      "goal_id": "goal-operational",
-      "id": "task_2021c0b1820c47cb",
-      "idempotency_key": "plan:3078eb8f31c3f5e51b357c79",
-      "last_error": null,
-      "last_updated": "2026-12-21T00:54:21Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 94,
-      "pull_request_url": null,
-      "result_summary": "Updated LocalStateStore._write so a corrupt primary state file is never rotated into the .bak slot, preserving the last known-good backup during recovery while still repairing the primary and rotating backups normally for healthy writes. Added regression tests for both recovery and healthy backup rotation; full test suite passes.",
-      "retry_at": null,
-      "status": "COMPLETED",
-      "tags": [
-        "state",
-        "recovery",
-        "reliability",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Preserve last known-good local state backup during corrupt-primary recovery"
     },
     "task_2662677cc9c447ed": {
       "attempts": 1,
@@ -10427,65 +10305,6 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Require real verification before marking task findings verified"
-    },
-    "task_40f509c1b733403f": {
-      "attempts": 1,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-21T01:00:27Z",
-        "data": {
-          "files_changed": [
-            "agent/inbox.py",
-            "agent/cli.py",
-            "README.md",
-            "tests/test_inbox.py"
-          ],
-          "stage": "completed",
-          "task_id": "task_40f509c1b733403f",
-          "tests_passed": 33
-        },
-        "stage": "model-result",
-        "task_id": "task_40f509c1b733403f",
-        "version": 75
-      },
-      "created_at": "2026-12-21T00:53:31Z",
-      "description": "Machine requests from repository_dispatch, workflow_dispatch, issues, and CLI are persisted with unbounded description and title text. Large external payloads can bloat the durable state snapshot and exceed GitHub Contents API or state limits. Enforce documented maximum lengths before creating tasks, truncating safely without breaking idempotency keys or existing deduplication.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-21-1-continuous-50703550305",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-21T00:58:41Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Bounded machine-request titles to 200 characters and request text/descriptions to 6,000 characters before task persistence across repository_dispatch, workflow_dispatch, issue, and CLI paths. Idempotency keys and deduplication remain based on the original request key, normal requests are unchanged, and the limits are documented in README.md.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-21T01:00:31Z"
-        }
-      ],
-      "expected_result": "Oversized requests are bounded before persistence, normal requests are unchanged, and tests cover dispatch, issue, and CLI request paths.",
-      "goal_id": "goal-improvement",
-      "id": "task_40f509c1b733403f",
-      "idempotency_key": "plan:2bb07fd8a62ab99b9d6817da",
-      "last_error": null,
-      "last_updated": "2026-12-21T01:00:31Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 82,
-      "pull_request_url": null,
-      "result_summary": "Bounded machine-request titles to 200 characters and request text/descriptions to 6,000 characters before task persistence across repository_dispatch, workflow_dispatch, issue, and CLI paths. Idempotency keys and deduplication remain based on the original request key, normal requests are unchanged, and the limits are documented in README.md.",
-      "retry_at": null,
-      "status": "COMPLETED",
-      "tags": [
-        "inbox",
-        "validation",
-        "state-size",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Bound machine-request payload sizes before persisting tasks"
     },
     "task_4695502bcbd84ddc": {
       "attempts": 1,
@@ -10805,60 +10624,6 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Return a usable shift report when report or state persistence fails"
-    },
-    "task_5f3300db1ab44e46": {
-      "attempts": 1,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-21T00:58:23Z",
-        "data": {
-          "attempt": 1,
-          "stage": "executing",
-          "summary": "Notification retention cap implemented and verified.",
-          "task_id": "task_5f3300db1ab44e46",
-          "version": 76
-        },
-        "stage": "model-result",
-        "task_id": "task_5f3300db1ab44e46",
-        "version": 75
-      },
-      "created_at": "2026-12-21T00:53:28Z",
-      "description": "ShiftEngine._notify appends every notification to durable state, but state.notifications has no retention cap unlike events, reports, shift runs, and terminal tasks. Over continuous operation this can grow the state snapshot indefinitely. Bound retained notifications with a deterministic cap while keeping the most recent entries and preserving notification behavior.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-21-1-continuous-50703550305",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-21T00:57:12Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Bounded durable notification history in ShiftEngine._notify to the most recent 500 entries on append, preserving existing notification delivery and adding regression tests for cap enforcement and delivery behavior.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-21T00:58:27Z"
-        }
-      ],
-      "expected_result": "Durable notification history is bounded on append without losing recent notifications; regression tests cover cap enforcement and normal notification delivery.",
-      "goal_id": "goal-operational",
-      "id": "task_5f3300db1ab44e46",
-      "idempotency_key": "plan:45692af9f49ef3a5f5c29177",
-      "last_error": null,
-      "last_updated": "2026-12-21T00:58:27Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 84,
-      "pull_request_url": null,
-      "result_summary": "Bounded durable notification history in ShiftEngine._notify to the most recent 500 entries on append, preserving existing notification delivery and adding regression tests for cap enforcement and delivery behavior.",
-      "retry_at": null,
-      "status": "COMPLETED",
-      "tags": [
-        "notifications",
-        "state-retention",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Bound durable notification history retention"
     },
     "task_607c71f7627349f1": {
       "attempts": 1,
@@ -11579,61 +11344,6 @@
       ],
       "title": "Apply research memory retention and deduplication through MemoryService"
     },
-    "task_a7160eabf6144cea": {
-      "attempts": 1,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-21T00:56:03Z",
-        "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-21-1-continuous-50703550305",
-          "stage": "completed",
-          "task_id": "task_a7160eabf6144cea",
-          "tests": "19 passed",
-          "verified": true
-        },
-        "stage": "model-result",
-        "task_id": "task_a7160eabf6144cea",
-        "version": 75
-      },
-      "created_at": "2026-12-21T00:53:22Z",
-      "description": "ShiftEngine._create_planned_tasks assumes planner proposals contain integer priorities and well-formed list fields. A non-numeric priority, string tags, or malformed next_shift_plan can raise and abort the entire shift after planning. Validate or skip malformed task entries and coerce bounded fields safely so one bad proposal does not fail the shift.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-21-1-continuous-50703550305",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-21T00:54:35Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Hardened ShiftEngine._create_planned_tasks so malformed planner proposals are skipped or safely normalized instead of raising and aborting the shift. Added bounded coercion helpers for priority and text fields, defensive handling of non-dict proposals, string/dict tags, unhashable goal_id, and malformed next_shift_plan shapes, plus regression tests including a full shift run with malformed planner output.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-21T00:56:07Z"
-        }
-      ],
-      "expected_result": "Malformed planner proposals are skipped or safely normalized without terminating the shift; valid proposals are still created and next_shift_plan is parsed defensively, verified by regression tests.",
-      "goal_id": "goal-operational",
-      "id": "task_a7160eabf6144cea",
-      "idempotency_key": "plan:736116d9c3902d35cea244d5",
-      "last_error": null,
-      "last_updated": "2026-12-21T00:56:07Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 92,
-      "pull_request_url": null,
-      "result_summary": "Hardened ShiftEngine._create_planned_tasks so malformed planner proposals are skipped or safely normalized instead of raising and aborting the shift. Added bounded coercion helpers for priority and text fields, defensive handling of non-dict proposals, string/dict tags, unhashable goal_id, and malformed next_shift_plan shapes, plus regression tests including a full shift run with malformed planner output.",
-      "retry_at": null,
-      "status": "COMPLETED",
-      "tags": [
-        "planner",
-        "robustness",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Ignore malformed planner proposals without aborting the shift"
-    },
     "task_ab58e4af5ed04ea1": {
       "attempts": 1,
       "branch": null,
@@ -11878,65 +11588,6 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Add bounded retry and backoff for transient GitHub API failures"
-    },
-    "task_c7dc893aa274486a": {
-      "attempts": 1,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-20T08:20:40Z",
-        "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-20-2-continuous-50599382351",
-          "stage": "completed",
-          "task_id": "task_c7dc893aa274486a",
-          "test_status": "50 passed",
-          "verified_changes": [
-            "agent/engine.py",
-            "tests/test_core.py"
-          ]
-        },
-        "stage": "model-result",
-        "task_id": "task_c7dc893aa274486a",
-        "version": 64
-      },
-      "created_at": "2026-12-20T08:04:26Z",
-      "description": "In ShiftEngine._save_result, model-supplied `verification` strings are merged with controller verification output, and findings/research notes are marked confidence 'verified' whenever that combined list is non-empty or when no repository/commands are configured. Track controller verification results separately from model self-reports: only mark findings/research verified when the controller actually ran configured verification commands and they passed; keep model claims as unverified self-report metadata. Add tests for model-claimed verification with no configured commands and for controller pass/fail paths.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-20-2-continuous-50599382351",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-20T08:18:49Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Separated controller verification from model-reported verification claims in ShiftEngine._save_result. Findings and research notes now receive confidence 'verified' only when configured verification commands were actually run by the controller and all passed; model verification claims are stored as metadata/execution-event data and do not confer verified confidence when no controller commands ran.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-20T08:20:44Z"
-        }
-      ],
-      "expected_result": "Only controller-run passing verification produces verified confidence; model claims are recorded separately; tests cover pass, fail, and unconfigured-repository cases.",
-      "goal_id": "goal-improvement",
-      "id": "task_c7dc893aa274486a",
-      "idempotency_key": "plan:678fea6018afca6396526ead",
-      "last_error": null,
-      "last_updated": "2026-12-20T08:20:44Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 88,
-      "pull_request_url": null,
-      "result_summary": "Separated controller verification from model-reported verification claims in ShiftEngine._save_result. Findings and research notes now receive confidence 'verified' only when configured verification commands were actually run by the controller and all passed; model verification claims are stored as metadata/execution-event data and do not confer verified confidence when no controller commands ran.",
-      "retry_at": null,
-      "status": "COMPLETED",
-      "tags": [
-        "repo:mahithpaulin/opencore",
-        "verification",
-        "trust",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Distinguish controller verification from model-reported verification claims"
     },
     "task_c8c157a82aeb4f02": {
       "attempts": 1,
@@ -12362,62 +12013,6 @@
       ],
       "title": "Validate mutable domain fields before persisting durable state"
     },
-    "task_e5685a18b318450f": {
-      "attempts": 1,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-21T00:56:55Z",
-        "data": {
-          "changes": [
-            "agent/inbox.py",
-            "tests/test_inbox.py"
-          ],
-          "stage": "executing",
-          "status": "completed",
-          "task_id": "task_e5685a18b318450f"
-        },
-        "stage": "model-result",
-        "task_id": "task_e5685a18b318450f",
-        "version": 75
-      },
-      "created_at": "2026-12-21T00:53:25Z",
-      "description": "request_from_issue currently accepts an issue when author_association is absent or empty because it only rejects non-empty untrusted values. Since issue payloads and API responses are untrusted input, fail closed unless the author association is explicitly OWNER, MEMBER, or COLLABORATOR, and add tests for missing and blank associations.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-21-1-continuous-50703550305",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-21T00:56:19Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Changed request_from_issue to fail closed: issues are now rejected unless author_association is explicitly OWNER, MEMBER, or COLLABORATOR. Added regression coverage for missing, blank, whitespace, and None associations while confirming trusted associations still enqueue requests. Full test suite passes (28 tests).",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-21T00:56:59Z"
-        }
-      ],
-      "expected_result": "Issues with missing, blank, or untrusted author_association are rejected; trusted associations still enqueue requests, covered by regression tests.",
-      "goal_id": "goal-improvement",
-      "id": "task_e5685a18b318450f",
-      "idempotency_key": "plan:d1018aec3194991fe0fa753c",
-      "last_error": null,
-      "last_updated": "2026-12-21T00:56:59Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 86,
-      "pull_request_url": null,
-      "result_summary": "Changed request_from_issue to fail closed: issues are now rejected unless author_association is explicitly OWNER, MEMBER, or COLLABORATOR. Added regression coverage for missing, blank, whitespace, and None associations while confirming trusted associations still enqueue requests. Full test suite passes (28 tests).",
-      "retry_at": null,
-      "status": "COMPLETED",
-      "tags": [
-        "inbox",
-        "security",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Fail closed when GitHub issue author association is missing"
-    },
     "task_e6fd7ee946f64231": {
       "attempts": 1,
       "branch": null,
@@ -12836,5 +12431,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:23:53Z"
+  "updated_at": "2026-12-24T01:23:57Z"
 }
