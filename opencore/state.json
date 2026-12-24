@@ -7634,15 +7634,6 @@
   ],
   "notifications": [
     {
-      "body": "research note remains assumption: Deduplicate and expire research-backed memory records\nVerify OpenCode 2.5.1 JSON event and error contracts locally: opencode model failure: Permission denied: external_directory",
-      "created_at": "2026-12-19T08:17:00Z",
-      "delivered_to": [],
-      "id": "notification_f1a1c6dbe4d34df8",
-      "kind": "execution_error",
-      "severity": "critical",
-      "title": "OpenCore shift 2 had errors"
-    },
-    {
       "body": "Added a Git Blob API fallback in GitHubContentsAPI.read for large state files that GitHub returns with encoding \"none\" and no inline content. The fallback preserves the original blob SHA used by GitStateStore for optimistic CAS writes, enforces a configurable content-size bound, and keeps existing conflict retry behavior intact. Added tests covering direct large non-inline reads, state load/mutation with content preservation, CAS conflict retries, inline reads, and oversized-content rejection.",
       "created_at": "2026-12-19T13:51:52Z",
       "delivered_to": [],
@@ -8364,58 +8355,6 @@
     }
   ],
   "reports": [
-    {
-      "actual_shift": 4,
-      "agent_id": "opencore",
-      "delayed": true,
-      "ended_at": "2026-12-20T21:53:56Z",
-      "errors": [
-        "planning failed: opencode model failure: Permission denied: external_directory"
-      ],
-      "expected_shift": 4,
-      "github_changes": [],
-      "memory_updates": 0,
-      "model_usage": {
-        "planning": {}
-      },
-      "next_shift_plan": [],
-      "path": "reports/shift-2026-12-20-4-continuous-50684643814.md",
-      "remaining_tasks": [
-        {
-          "id": "task_cda7de04e4c74a56",
-          "last_error": "opencode model failure: Permission denied: external_directory",
-          "priority": 98,
-          "status": "FAILED",
-          "title": "Recover the checkpointed workspace patch onto OpenCore main"
-        },
-        {
-          "id": "task_510556337a434042",
-          "last_error": "configured verification failed",
-          "priority": 90,
-          "status": "FAILED",
-          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
-        },
-        {
-          "id": "task_48326457038541bd",
-          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
-          "priority": 58,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        },
-        {
-          "id": "task_746102ef9d084b26",
-          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
-          "priority": 55,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        }
-      ],
-      "research_performed": 0,
-      "shift_run_id": "shift-2026-12-20-4-continuous-50684643814",
-      "started_at": "2026-12-20T21:51:20Z",
-      "tasks_attempted": [],
-      "tasks_completed": []
-    },
     {
       "actual_shift": 1,
       "agent_id": "opencore",
@@ -9476,43 +9415,66 @@
       "tasks_completed": [
         "task_22656a7b1b6143ec"
       ]
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-24T03:00:42Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798081011967,\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"part\":{\"id\":\"prt_2a5fae0ff001JImorSy64FSeV7\",\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"messageID\":\"msg_2a5fae022001fWfFM7sihekUKc\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f...",
+        "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened: pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py"
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": false,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": ""
+        },
+        "profile": "deepseek"
+      },
+      "model_usage": {
+        "planning": {},
+        "task:task_57a6036a99b14907": {
+          "cache": {
+            "read": 5888,
+            "write": 0
+          },
+          "input": 1362,
+          "output": 226,
+          "reasoning": 64
+        }
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-24-1-continuous-51495764473.md",
+      "remaining_tasks": [
+        {
+          "id": "task_57a6036a99b14907",
+          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "priority": 88,
+          "status": "FAILED",
+          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-24-1-continuous-51495764473",
+      "started_at": "2026-12-24T02:56:02Z",
+      "tasks_attempted": [
+        "task_57a6036a99b14907"
+      ],
+      "tasks_completed": []
     }
   ],
-  "revision": 1968,
+  "revision": 1969,
   "schema_version": 1,
   "shift_runs": {
-    "shift-2026-12-21-3-continuous-50843220349": {
-      "actual_shift": 3,
-      "completed_tasks": [
-        "task_4cf9942b6eaa4c00",
-        "task_7c4b6dbb72324da0",
-        "task_a5a8e360dcfa43f6",
-        "task_c786984606ce4b0c",
-        "task_c9cd98e93cac47e1"
-      ],
-      "ended_at": "2026-12-21T16:27:26Z",
-      "errors": [
-        "research note remains assumption: Apply research memory retention and deduplication through MemoryService"
-      ],
-      "expected_shift": 3,
-      "id": "shift-2026-12-21-3-continuous-50843220349",
-      "next_shift_plan": [
-        "Verify whether the checked-out workspace contains the fixes recorded by recent completed tasks; if those files are absent, diagnose and recover durable workspace state before layering on new edits.",
-        "Implement the approval-resolution CLI first so waiting tasks have a durable operator escape hatch.",
-        "Then harden pull-request staging scope, notification deduplication, and research-memory retention.",
-        "Verify each change with targeted tests and the full pytest suite before recording a checkpoint."
-      ],
-      "planned_tasks": [
-        "task_4cf9942b6eaa4c00",
-        "task_7c4b6dbb72324da0",
-        "task_a5a8e360dcfa43f6",
-        "task_c786984606ce4b0c",
-        "task_c9cd98e93cac47e1"
-      ],
-      "report_path": null,
-      "started_at": "2026-12-21T16:13:44Z",
-      "status": "COMPLETED"
-    },
     "shift-2026-12-21-4-continuous-50920525743": {
       "actual_shift": 4,
       "completed_tasks": [
@@ -9817,15 +9779,20 @@
     "shift-2026-12-24-1-continuous-51495764473": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-24T03:00:42Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798081011967,\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"part\":{\"id\":\"prt_2a5fae0ff001JImorSy64FSeV7\",\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"messageID\":\"msg_2a5fae022001fWfFM7sihekUKc\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f...",
+        "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened: pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py"
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-24-1-continuous-51495764473",
       "next_shift_plan": [],
-      "planned_tasks": [],
+      "planned_tasks": [
+        "task_57a6036a99b14907"
+      ],
       "report_path": null,
       "started_at": "2026-12-24T02:56:02Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -12150,5 +12117,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T03:00:41Z"
+  "updated_at": "2026-12-24T03:00:45Z"
 }
