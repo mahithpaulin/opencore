@@ -7843,6 +7843,19 @@
       "source": "task:task_9c92e542485349ad",
       "updated_at": "2026-12-24T01:23:43Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Model profiles: default `auto`, fallback `deepseek`; `deepseek` is labeled \"OpenCode free DeepSeek V4.1\" with aliases `free`, `opencode`, and `default`; `colab` is labeled \"Local uncensored Qwen4 on Colab\" with aliases `qwen`, `qwen4`, `local`, and `uncensored`.",
+      "content_hash": "a4dc8a6548dd617ea39313d3549d05a1f0a1b951517af5e2621b2a435672a380",
+      "created_at": "2026-12-24T02:52:58Z",
+      "expires_at": "2027-12-24T02:52:58Z",
+      "id": "memory_41685e4cc4dc4c2c",
+      "metadata": {},
+      "source": "task:task_22656a7b1b6143ec",
+      "updated_at": "2026-12-24T02:52:58Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9667,7 +9680,7 @@
       ]
     }
   ],
-  "revision": 1946,
+  "revision": 1947,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -13470,5 +13483,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T02:52:57Z"
+  "updated_at": "2026-12-24T02:52:59Z"
 }
