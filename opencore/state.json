@@ -380,6 +380,16 @@
       "task_id": "task_8de09222503f44ed",
       "version": 1
     },
+    "task_8fca098ee0614049": {
+      "created_at": "2026-12-24T01:39:16Z",
+      "data": {
+        "description": "Make issue-command replies durable instead of best-effort only. Record pending reply payloads with issue number and deduplication identity, retry failed comment delivery on later polls, and avoid duplicate replies after successful delivery. Add tests using mocked comment failures and successes.",
+        "expected_result": "Command replies survive restarts and are retried until delivered at most once per command, with failures recorded safely and covered by passing tests."
+      },
+      "stage": "created",
+      "task_id": "task_8fca098ee0614049",
+      "version": 1
+    },
     "task_94a64087fadb4eb8": {
       "created_at": "2026-12-24T01:39:10Z",
       "data": {
@@ -9498,7 +9508,7 @@
       ]
     }
   ],
-  "revision": 1853,
+  "revision": 1854,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -11421,6 +11431,36 @@
       ],
       "title": "Bound task checkpoint and metadata payloads written to durable state"
     },
+    "task_8fca098ee0614049": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:39:16Z",
+      "description": "Make issue-command replies durable instead of best-effort only. Record pending reply payloads with issue number and deduplication identity, retry failed comment delivery on later polls, and avoid duplicate replies after successful delivery. Add tests using mocked comment failures and successes.",
+      "execution_history": [],
+      "expected_result": "Command replies survive restarts and are retried until delivered at most once per command, with failures recorded safely and covered by passing tests.",
+      "goal_id": "goal-operational",
+      "id": "task_8fca098ee0614049",
+      "idempotency_key": "plan:6a60dcf92278a0963fbf6ba7",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:39:16Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 86,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "inbox",
+        "github",
+        "durability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Persist pending issue-command replies and retry failed GitHub comment delivery"
+    },
     "task_94a64087fadb4eb8": {
       "attempts": 0,
       "branch": null,
@@ -12854,5 +12894,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:39:13Z"
+  "updated_at": "2026-12-24T01:39:16Z"
 }
