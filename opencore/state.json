@@ -466,6 +466,16 @@
       "task_id": "task_a5a8e360dcfa43f6",
       "version": 79
     },
+    "task_a7926d0fe58e4005": {
+      "created_at": "2026-12-24T01:51:40Z",
+      "data": {
+        "description": "Recent task state contains duplicate PENDING items for fixes that already appear present at HEAD (bounded checkpoint payloads, retried issue-command replies, planner repository validation, and fail-closed verification/persistence), while an earlier reconciliation claim referenced docs/completed-task-reconciliation.md, which is absent. Compare each recent COMPLETED/PENDING/FAILED claim with actual code, tests, and git history; mark verified duplicates cancelled with evidence, reopen only genuinely unlanded work, and leave unrelated working files untouched.",
+        "expected_result": "A durable reconciliation record and state updates showing each audited claim as verified-landed, reopened, or cancelled duplicate, with stale duplicate pending tasks retired and any genuinely missing fix left as the sole open item."
+      },
+      "stage": "created",
+      "task_id": "task_a7926d0fe58e4005",
+      "version": 1
+    },
     "task_ab58e4af5ed04ea1": {
       "created_at": "2026-12-22T22:40:46Z",
       "data": {
@@ -9553,7 +9563,7 @@
       ]
     }
   ],
-  "revision": 1884,
+  "revision": 1885,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -11795,6 +11805,36 @@
       ],
       "title": "Apply research memory retention and deduplication through MemoryService"
     },
+    "task_a7926d0fe58e4005": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:51:40Z",
+      "description": "Recent task state contains duplicate PENDING items for fixes that already appear present at HEAD (bounded checkpoint payloads, retried issue-command replies, planner repository validation, and fail-closed verification/persistence), while an earlier reconciliation claim referenced docs/completed-task-reconciliation.md, which is absent. Compare each recent COMPLETED/PENDING/FAILED claim with actual code, tests, and git history; mark verified duplicates cancelled with evidence, reopen only genuinely unlanded work, and leave unrelated working files untouched.",
+      "execution_history": [],
+      "expected_result": "A durable reconciliation record and state updates showing each audited claim as verified-landed, reopened, or cancelled duplicate, with stale duplicate pending tasks retired and any genuinely missing fix left as the sole open item.",
+      "goal_id": "goal-operational",
+      "id": "task_a7926d0fe58e4005",
+      "idempotency_key": "plan:d23a33b2c816a0690c13ff48",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:51:40Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 97,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reconciliation",
+        "state",
+        "audit",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Audit task records against repository HEAD and retire stale duplicate pending entries"
+    },
     "task_ab58e4af5ed04ea1": {
       "attempts": 1,
       "branch": null,
@@ -13039,5 +13079,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:51:31Z"
+  "updated_at": "2026-12-24T01:51:40Z"
 }
