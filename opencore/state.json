@@ -234,14 +234,14 @@
       "version": 83
     },
     "task_57a6036a99b14907": {
-      "created_at": "2026-12-24T02:48:21Z",
+      "created_at": "2026-12-24T02:48:24Z",
       "data": {
         "attempt": 2,
-        "owner": "shift-2026-12-24-1-continuous-51494425133"
+        "shift_run_id": "shift-2026-12-24-1-continuous-51494425133"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_57a6036a99b14907",
-      "version": 1
+      "version": 103
     },
     "task_607c71f7627349f1": {
       "created_at": "2026-12-22T17:57:56Z",
@@ -9651,7 +9651,7 @@
       ]
     }
   ],
-  "revision": 1939,
+  "revision": 1940,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -11144,14 +11144,14 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T02:48:21Z",
+        "created_at": "2026-12-24T02:48:24Z",
         "data": {
           "attempt": 2,
-          "owner": "shift-2026-12-24-1-continuous-51494425133"
+          "shift_run_id": "shift-2026-12-24-1-continuous-51494425133"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_57a6036a99b14907",
-        "version": 1
+        "version": 103
       },
       "created_at": "2026-12-24T01:51:43Z",
       "description": "Planner deduplication currently ignores COMPLETED, CANCELLED, and FAILED task titles and hashes the shift run id into the idempotency key, so completed work can be proposed again on later shifts; duplicate pending titles also survive across shifts. Change planner task creation to compare normalized proposed titles against recent terminal task titles and durable processed keys while preserving an explicit reopening mechanism when reconciliation confirms a fix never landed, with regression tests.",
@@ -11180,7 +11180,7 @@
       "id": "task_57a6036a99b14907",
       "idempotency_key": "plan:a426d809531e6f37906ad8b2",
       "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-24T02:48:21Z",
+      "last_updated": "2026-12-24T02:48:24Z",
       "lock_expires_at": "2026-12-24T03:03:21Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51494425133",
       "max_attempts": 3,
@@ -13411,5 +13411,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T02:48:21Z"
+  "updated_at": "2026-12-24T02:48:24Z"
 }
