@@ -7523,6 +7523,19 @@
       "source": "task:task_dcbdc3fe53b541c3",
       "updated_at": "2026-12-24T01:18:16Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing tasks may have unrelated idempotency keys, so deduplication against normalized existing task titles is needed in addition to a stable planner key.",
+      "content_hash": "7679c82ff94620c257063bef736575e0cec4654a79411335d99617f3ab96efb2",
+      "created_at": "2026-12-24T01:18:19Z",
+      "expires_at": "2027-12-24T01:18:19Z",
+      "id": "memory_a07c75004e1245a6",
+      "metadata": {},
+      "source": "task:task_dcbdc3fe53b541c3",
+      "updated_at": "2026-12-24T01:18:19Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9282,7 +9295,7 @@
       ]
     }
   ],
-  "revision": 1797,
+  "revision": 1798,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12643,5 +12656,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:18:17Z"
+  "updated_at": "2026-12-24T01:18:20Z"
 }
