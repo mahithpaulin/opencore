@@ -68,6 +68,16 @@
       "task_id": "task_1eca3af129314baf",
       "version": 81
     },
+    "task_22656a7b1b6143ec": {
+      "created_at": "2026-12-24T02:20:00Z",
+      "data": {
+        "description": "Read config/agent.yaml and config/repositories.yaml and report the configured model profiles and repository persistence settings in two concise sentences. Do not modify any files.",
+        "expected_result": "Complete the requested work, run proportionate verification, and report the evidence."
+      },
+      "stage": "created",
+      "task_id": "task_22656a7b1b6143ec",
+      "version": 1
+    },
     "task_2662677cc9c447ed": {
       "created_at": "2026-12-21T06:49:26Z",
       "data": {
@@ -9596,7 +9606,7 @@
       ]
     }
   ],
-  "revision": 1911,
+  "revision": 1912,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -10361,6 +10371,34 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Harden webhook notifications against private-network SSRF and unsafe redirects"
+    },
+    "task_22656a7b1b6143ec": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T02:20:00Z",
+      "description": "Read config/agent.yaml and config/repositories.yaml and report the configured model profiles and repository persistence settings in two concise sentences. Do not modify any files.",
+      "execution_history": [],
+      "expected_result": "Complete the requested work, run proportionate verification, and report the evidence.",
+      "goal_id": null,
+      "id": "task_22656a7b1b6143ec",
+      "idempotency_key": "machine-request:issue-8",
+      "last_error": null,
+      "last_updated": "2026-12-24T02:20:00Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 2,
+      "parent_task_id": null,
+      "priority": 85,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "machine-request",
+        "source:github_issue"
+      ],
+      "title": "Summarize configured OpenCore profiles and persistence settings"
     },
     "task_2662677cc9c447ed": {
       "attempts": 1,
@@ -13286,5 +13324,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T02:16:38Z"
+  "updated_at": "2026-12-24T02:20:00Z"
 }
