@@ -568,6 +568,16 @@
       "task_id": "task_cda7de04e4c74a56",
       "version": 60
     },
+    "task_d062a9d1e2334906": {
+      "created_at": "2026-12-24T01:39:07Z",
+      "data": {
+        "description": "Audit recent COMPLETED task claims against the code and tests at repository HEAD. For each claim, verify whether the claimed behavior is actually present; reopen or recreate tasks for fixes that did not land and record concise reconciliation evidence. Avoid disturbing unrelated work.",
+        "expected_result": "Every recent COMPLETED claim is checked against HEAD; unlanded fixes are reopened or restored with tests, and the reconciliation evidence is recorded."
+      },
+      "stage": "created",
+      "task_id": "task_d062a9d1e2334906",
+      "version": 1
+    },
     "task_db680f3bc4cd450c": {
       "created_at": "2026-12-24T01:16:48Z",
       "data": {
@@ -9468,7 +9478,7 @@
       ]
     }
   ],
-  "revision": 1850,
+  "revision": 1851,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -12094,6 +12104,36 @@
       ],
       "title": "Recover the checkpointed workspace patch onto OpenCore main"
     },
+    "task_d062a9d1e2334906": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-24T01:39:07Z",
+      "description": "Audit recent COMPLETED task claims against the code and tests at repository HEAD. For each claim, verify whether the claimed behavior is actually present; reopen or recreate tasks for fixes that did not land and record concise reconciliation evidence. Avoid disturbing unrelated work.",
+      "execution_history": [],
+      "expected_result": "Every recent COMPLETED claim is checked against HEAD; unlanded fixes are reopened or restored with tests, and the reconciliation evidence is recorded.",
+      "goal_id": "goal-operational",
+      "id": "task_d062a9d1e2334906",
+      "idempotency_key": "plan:4063467e9e88e7166dad7dbd",
+      "last_error": null,
+      "last_updated": "2026-12-24T01:39:07Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 97,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "reconciliation",
+        "state",
+        "reliability",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Reconcile recent COMPLETED task claims with repository HEAD and reopen unlanded fixes"
+    },
     "task_db680f3bc4cd450c": {
       "attempts": 1,
       "branch": null,
@@ -12734,5 +12774,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:38:08Z"
+  "updated_at": "2026-12-24T01:39:07Z"
 }
