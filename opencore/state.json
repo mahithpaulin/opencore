@@ -7568,6 +7568,19 @@
       "source": "task:task_f796e9c9a757433f",
       "updated_at": "2026-12-24T01:22:17Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "poll_requests previously added all command keys to the in-memory handled set before checking whether handling succeeded, preventing retries during the same watch process.",
+      "content_hash": "7da4f64af6a109b0fce15bc317d4819c51550bb0a7f59e980da780fcf1c4a3b5",
+      "created_at": "2026-12-24T01:22:20Z",
+      "expires_at": "2027-12-24T01:22:20Z",
+      "id": "memory_cda401bba3194701",
+      "metadata": {},
+      "source": "task:task_f796e9c9a757433f",
+      "updated_at": "2026-12-24T01:22:20Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9336,7 +9349,7 @@
       ]
     }
   ],
-  "revision": 1805,
+  "revision": 1806,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12725,5 +12738,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:22:18Z"
+  "updated_at": "2026-12-24T01:22:21Z"
 }
