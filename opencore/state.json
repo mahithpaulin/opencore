@@ -7395,6 +7395,19 @@
       "source": "task:task_ac9f57b9f3de459b",
       "updated_at": "2026-12-24T01:13:40Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "FallbackRuntime previously passed the original full-timeout request to the fallback, so primary and fallback could each consume the full budget.",
+      "content_hash": "9667834a5394dc6c7e67bc4e10e80d8ec78e074498cf10af948e1558a50f3f46",
+      "created_at": "2026-12-24T01:13:44Z",
+      "expires_at": "2027-12-24T01:13:44Z",
+      "id": "memory_1bea843ec3614f60",
+      "metadata": {},
+      "source": "task:task_ac9f57b9f3de459b",
+      "updated_at": "2026-12-24T01:13:44Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9127,7 +9140,7 @@
       ]
     }
   ],
-  "revision": 1773,
+  "revision": 1774,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12411,5 +12424,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:13:41Z"
+  "updated_at": "2026-12-24T01:13:45Z"
 }
