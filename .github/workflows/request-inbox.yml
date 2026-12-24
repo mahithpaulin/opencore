@@ -80,6 +80,9 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}
       GITHUB_TOKEN: ${{ github.token }}
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      OPENCORE_COLAB_BASE_URL: ${{ vars.OPENCORE_COLAB_BASE_URL }}
+      OPENCORE_COLAB_API_KEY: ${{ secrets.OPENCORE_COLAB_API_KEY }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -124,6 +127,9 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN || github.token }}
       GITHUB_TOKEN: ${{ github.token }}
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      OPENCORE_COLAB_BASE_URL: ${{ vars.OPENCORE_COLAB_BASE_URL }}
+      OPENCORE_COLAB_API_KEY: ${{ secrets.OPENCORE_COLAB_API_KEY }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
