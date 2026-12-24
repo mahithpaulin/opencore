@@ -7610,6 +7610,19 @@
       "source": "task:task_9c92e542485349ad",
       "updated_at": "2026-12-24T01:23:36Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Colab profile declares credential_env OPENCORE_COLAB_API_KEY and base_url_env OPENCORE_COLAB_BASE_URL in config/agent.yaml.",
+      "content_hash": "41fc862bf41ff7f2b80512896ec4faaae87c7f60b68ccc92d36855c1df58e25d",
+      "created_at": "2026-12-24T01:23:40Z",
+      "expires_at": "2027-12-24T01:23:40Z",
+      "id": "memory_7f13db7c103649f9",
+      "metadata": {},
+      "source": "task:task_9c92e542485349ad",
+      "updated_at": "2026-12-24T01:23:40Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9387,7 +9400,7 @@
       ]
     }
   ],
-  "revision": 1813,
+  "revision": 1814,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12801,5 +12814,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:23:38Z"
+  "updated_at": "2026-12-24T01:23:41Z"
 }
