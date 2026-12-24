@@ -7623,6 +7623,19 @@
       "source": "task:task_9c92e542485349ad",
       "updated_at": "2026-12-24T01:23:40Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Existing uncommitted changes elsewhere in the working tree were left untouched; only agent/control.py and tests/test_control.py were modified.",
+      "content_hash": "bd4ec0467e98b26c9dfa8ef927fd09c57374890f4e0e363d9e6a4775269670cc",
+      "created_at": "2026-12-24T01:23:43Z",
+      "expires_at": "2027-12-24T01:23:43Z",
+      "id": "memory_a2a57d2c2a4e4b5e",
+      "metadata": {},
+      "source": "task:task_9c92e542485349ad",
+      "updated_at": "2026-12-24T01:23:43Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9400,7 +9413,7 @@
       ]
     }
   ],
-  "revision": 1814,
+  "revision": 1815,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12814,5 +12827,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:23:41Z"
+  "updated_at": "2026-12-24T01:23:44Z"
 }
