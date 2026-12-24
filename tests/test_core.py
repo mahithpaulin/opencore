@@ -340,6 +340,42 @@ def test_planner_payload_is_validated_and_repository_allowlisted(tmp_path):
     assert report["errors"] == []
 
 
+def test_planner_skips_tasks_that_duplicate_active_titles(tmp_path):
+    config = engine_config()
+    store = local_store(tmp_path)
+    service = TaskService(store)
+    existing = service.create("Keep this task unique", "existing work", priority=80)
+    runtime = FakeRuntime([
+        {
+            "tasks": [
+                {
+                    "title": "  keep this task UNIQUE ",
+                    "description": "duplicate of active task",
+                },
+                {
+                    "title": "Fresh task",
+                    "description": "new work",
+                },
+                {
+                    "title": "fresh TASK",
+                    "description": "duplicate within same plan",
+                },
+            ],
+            "next_shift_plan": [],
+        },
+        {"status": "COMPLETED", "summary": "done"},
+    ])
+    engine = ShiftEngine(
+        config, store, runtime, github=PersistingGitHub(result=None)
+    )
+    report = engine.run(1)
+    titles = [task.title for task in store.load().tasks.values()]
+    assert titles.count(existing.title) == 1
+    assert titles.count("Fresh task") == 1
+    assert service.get(existing.id).status == "COMPLETED"
+    assert report["errors"] == []
+
+
 def test_checkpoint_payload_is_bounded_in_durable_state(tmp_path):
     store = local_store(tmp_path)
     service = TaskService(store)

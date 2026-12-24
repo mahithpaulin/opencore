@@ -262,6 +262,13 @@ End with the sentinel and JSON on its own line:
         allowed_repositories = {
             item.slug for item in self.config.repositories if item.enabled
         }
+        existing_titles = {
+            task.title.strip().casefold()
+            for task in state.tasks.values()
+            if task.status not in {"COMPLETED", "CANCELLED"}
+            and task.title.strip()
+        }
+        proposed_titles: set[str] = set()
         for item in proposals[:limit]:
             if not isinstance(item, dict):
                 continue
@@ -269,6 +276,10 @@ End with the sentinel and JSON on its own line:
             description = str(item.get("description", "")).strip()[:6000]
             if not title or not description:
                 continue
+            title_key = title.casefold()
+            if title_key in existing_titles or title_key in proposed_titles:
+                continue
+            proposed_titles.add(title_key)
             try:
                 priority_value = int(item.get("priority", 50))
             except (TypeError, ValueError):
