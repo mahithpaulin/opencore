@@ -69,12 +69,18 @@
       "version": 81
     },
     "task_22656a7b1b6143ec": {
-      "created_at": "2026-12-24T02:52:26Z",
+      "created_at": "2026-12-24T02:52:53Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-24-1-continuous-51494425133"
+        "created_at": "2026-12-24T02:52:26Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-24-1-continuous-51494425133"
+        },
+        "stage": "completed",
+        "task_id": "task_22656a7b1b6143ec",
+        "version": 104
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_22656a7b1b6143ec",
       "version": 103
     },
@@ -9661,7 +9667,7 @@
       ]
     }
   ],
-  "revision": 1944,
+  "revision": 1945,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50554118123": {
@@ -10461,12 +10467,18 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-24T02:52:26Z",
+        "created_at": "2026-12-24T02:52:53Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-24-1-continuous-51494425133"
+          "created_at": "2026-12-24T02:52:26Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-24-1-continuous-51494425133"
+          },
+          "stage": "completed",
+          "task_id": "task_22656a7b1b6143ec",
+          "version": 104
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_22656a7b1b6143ec",
         "version": 103
       },
@@ -10485,7 +10497,7 @@
       "id": "task_22656a7b1b6143ec",
       "idempotency_key": "machine-request:issue-8",
       "last_error": null,
-      "last_updated": "2026-12-24T02:52:26Z",
+      "last_updated": "2026-12-24T02:52:53Z",
       "lock_expires_at": "2026-12-24T03:07:23Z",
       "lock_owner": "shift-2026-12-24-1-continuous-51494425133",
       "max_attempts": 2,
@@ -13452,5 +13464,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T02:52:26Z"
+  "updated_at": "2026-12-24T02:52:53Z"
 }
