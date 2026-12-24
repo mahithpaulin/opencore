@@ -1687,6 +1687,16 @@
         "shift": 2
       },
       "timestamp": "2026-12-24T08:01:01Z"
+    },
+    {
+      "action": "planning_failed",
+      "actor": "opencore",
+      "category": "model",
+      "id": "event_50980e2e08f24ae1",
+      "metadata": {
+        "error": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798099286263,\"sessionID\":\"ses_d58ee4ad6ffeRXQXUEvKsJ6LXR\",\"part\":{\"id\":\"prt_2a711b8f7001sFEyidmwJsV6VB\",\"sessionID\":\"ses_d58ee4ad6ffeRXQXUEvKsJ6LXR\",\"messageID\":\"msg_2a711b832001fGRpSkkZ7PhnKc\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      },
+      "timestamp": "2026-12-24T08:01:26Z"
     }
   ],
   "goals": {
@@ -9503,7 +9513,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 1980,
+  "revision": 1981,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-21-4-continuous-50920525743": {
@@ -12161,5 +12171,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T08:01:02Z"
+  "updated_at": "2026-12-24T08:01:27Z"
 }
