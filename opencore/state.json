@@ -705,12 +705,12 @@
       "version": 85
     },
     "task_f796e9c9a757433f": {
-      "created_at": "2026-12-24T01:10:39Z",
+      "created_at": "2026-12-24T01:18:32Z",
       "data": {
-        "description": "ControlService.handle checks handled_commands and records the dedupe key in separate state transactions, so concurrent request-inbox receive and watch jobs can both execute a command and post duplicate comments. Also poll_requests adds every command key to the in-memory handled set even when handling failed, suppressing retries until the receiver restarts. Make the dedupe check/reservation atomic with command execution and keep failed commands retryable.",
-        "expected_result": "Concurrent or repeated deliveries of the same issue command produce one state change and one reply; a command that fails before being recorded retries on a later poll; tests cover both cases and full pytest passes."
+        "attempt": 1,
+        "owner": "shift-2026-12-24-1-continuous-51479277648"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_f796e9c9a757433f",
       "version": 1
     },
@@ -9317,7 +9317,7 @@
       ]
     }
   ],
-  "revision": 1800,
+  "revision": 1801,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12461,27 +12461,43 @@
       "title": "Fail closed when completed task changes cannot be persisted"
     },
     "task_f796e9c9a757433f": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-24T01:18:32Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-24-1-continuous-51479277648"
+        },
+        "stage": "claimed",
+        "task_id": "task_f796e9c9a757433f",
+        "version": 1
+      },
       "created_at": "2026-12-24T01:10:39Z",
       "description": "ControlService.handle checks handled_commands and records the dedupe key in separate state transactions, so concurrent request-inbox receive and watch jobs can both execute a command and post duplicate comments. Also poll_requests adds every command key to the in-memory handled set even when handling failed, suppressing retries until the receiver restarts. Make the dedupe check/reservation atomic with command execution and keep failed commands retryable.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-24-1-continuous-51479277648",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-24T01:18:31Z"
+        }
+      ],
       "expected_result": "Concurrent or repeated deliveries of the same issue command produce one state change and one reply; a command that fails before being recorded retries on a later poll; tests cover both cases and full pytest passes.",
       "goal_id": "goal-operational",
       "id": "task_f796e9c9a757433f",
       "idempotency_key": "plan:1894aa18a1b7b578c5834777",
       "last_error": null,
-      "last_updated": "2026-12-24T01:10:39Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-24T01:18:31Z",
+      "lock_expires_at": "2026-12-24T01:33:31Z",
+      "lock_owner": "shift-2026-12-24-1-continuous-51479277648",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 82,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "control",
         "inbox",
@@ -12678,5 +12694,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:18:29Z"
+  "updated_at": "2026-12-24T01:18:32Z"
 }
