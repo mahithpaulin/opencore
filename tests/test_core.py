@@ -132,6 +132,39 @@ def test_continuous_run_ids_are_unique_per_runner_attempt(tmp_path):
     assert first.endswith("-continuous-runner-a")
 
 
+def test_continuous_shift_recovers_abandoned_runner_records(tmp_path):
+    from agent.domain import ShiftRun
+
+    store = local_store(tmp_path)
+    old_run_id = "shift-2026-12-24-1-continuous-old"
+    store.mutate(
+        lambda state: state.shift_runs.__setitem__(
+            old_run_id,
+            ShiftRun(
+                id=old_run_id,
+                expected_shift=1,
+                actual_shift=1,
+                status="RUNNING",
+                started_at="2026-12-24T01:00:00Z",
+            ),
+        )
+    )
+    tasks = TaskService(store)
+    task = tasks.create("handoff", "work")
+    tasks.claim_next(old_run_id)
+    config = engine_config()
+    config.raw.setdefault("runtime", {}).update(
+        continuous=True,
+        run_attempt="runner-b",
+    )
+    engine = ShiftEngine(config, store, FakeRuntime(), github=FakeGitHub())
+    engine.run(1)
+    state = store.load()
+    assert state.shift_runs[old_run_id].status == "RECOVERED"
+    assert state.shift_runs[old_run_id].ended_at
+    assert tasks.get(task.id).status == "COMPLETED"
+
+
 def test_checkpoint_is_recoverable(tmp_path):
     store = local_store(tmp_path)
     service = TaskService(store)

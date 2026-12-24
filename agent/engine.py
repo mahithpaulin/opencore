@@ -179,6 +179,26 @@ class ShiftEngine:
 
         return self.store.mutate(mutate)
 
+    def _recover_abandoned_shifts(
+        self, owners: list[str], moment: datetime
+    ) -> None:
+        if not owners:
+            return
+        timestamp = moment.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+        def mutate(state):
+            for run_id in owners:
+                record = state.shift_runs.get(run_id)
+                if record is None or record.status != "RUNNING":
+                    continue
+                record.status = "RECOVERED"
+                record.ended_at = timestamp
+                message = "previous runner ended before shift completion"
+                if message not in record.errors:
+                    record.errors.append(message)
+
+        self.store.mutate(mutate)
+
     def _observe_repositories(self) -> dict[str, Any]:
         observations: dict[str, Any] = {}
         if self.github is None:
@@ -685,6 +705,7 @@ End with:
                 if run.status == "RUNNING" and "-continuous-" in run_id
             ]
             recovered = self.tasks.recover_owners(previous_owners)
+            self._recover_abandoned_shifts(previous_owners, moment)
         else:
             recovered = []
         recovered.extend(self.tasks.recover_expired(moment))
