@@ -7510,6 +7510,19 @@
       "source": "task:task_db680f3bc4cd450c",
       "updated_at": "2026-12-24T01:17:01Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Planner task idempotency keys previously hashed the shift run id together with the title, so identical proposals created new tasks on every shift.",
+      "content_hash": "c430808ab7d93260993ba735ec693e78063c635cb1712569b92e8291d3c8a556",
+      "created_at": "2026-12-24T01:18:16Z",
+      "expires_at": "2027-12-24T01:18:16Z",
+      "id": "memory_edb4e7a157994756",
+      "metadata": {},
+      "source": "task:task_dcbdc3fe53b541c3",
+      "updated_at": "2026-12-24T01:18:16Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9269,7 +9282,7 @@
       ]
     }
   ],
-  "revision": 1796,
+  "revision": 1797,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-19-4-continuous-50537212184": {
@@ -12630,5 +12643,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-24T01:18:14Z"
+  "updated_at": "2026-12-24T01:18:17Z"
 }
