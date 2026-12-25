@@ -7821,15 +7821,6 @@
   ],
   "notifications": [
     {
-      "body": "Finalize orphaned continuous shift runs during runner handoff: opencode model failure: File not found: /home/runner/work/opencore/opencore/agent/retention.py\nVerify OpenCode 2.5.1 JSON event and error contracts locally: opencode model failure: Permission denied: shell",
-      "created_at": "2026-12-19T14:06:03Z",
-      "delivered_to": [],
-      "id": "notification_5823c5e643de4b74",
-      "kind": "execution_error",
-      "severity": "critical",
-      "title": "OpenCore shift 3 had errors"
-    },
-    {
       "body": "Refactored ShiftEngine to use a single injectable clock for scheduler context, task deadlines, task claiming, recovery, and report timestamps. Updated the boundary-sensitive resume test to a fixed time inside shift 2 and added regression coverage for expired deadlines, recovery grace periods, injected-clock lease/owner recovery, and fixed report timestamps.",
       "created_at": "2026-12-19T18:02:09Z",
       "delivered_to": [],
@@ -8552,126 +8543,6 @@
   ],
   "reports": [
     {
-      "actual_shift": 2,
-      "agent_id": "opencore",
-      "delayed": true,
-      "ended_at": "2026-12-22T11:10:16Z",
-      "errors": [],
-      "expected_shift": 2,
-      "github_changes": [],
-      "memory_updates": 19,
-      "model_usage": {
-        "planning": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 13982,
-          "output": 197,
-          "reasoning": 160
-        },
-        "task:task_66cf2cd6eefb4140": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 5781,
-          "output": 98,
-          "reasoning": 108
-        },
-        "task:task_758ebd72c2144879": {
-          "cache": {
-            "read": 4736,
-            "write": 0
-          },
-          "input": 993,
-          "output": 81,
-          "reasoning": 15
-        },
-        "task:task_c8c157a82aeb4f02": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 5767,
-          "output": 114,
-          "reasoning": 18
-        },
-        "task:task_e93aef907ba4470d": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 5871,
-          "output": 98,
-          "reasoning": 13
-        },
-        "task:task_f042f78719ee4ece": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 5875,
-          "output": 95,
-          "reasoning": 36
-        }
-      },
-      "next_shift_plan": [
-        "Run the full test suite and perform the reconciliation audit to quantify completed-but-unlanded fixes before starting new code changes.",
-        "Implement the durable completion/persistence guard so future task work cannot be recorded COMPLETED while disappearing on fresh runners.",
-        "Restore the highest-risk missing fixes identified by reconciliation, then complete the repository-workspace fail-closed check and notification delivery audit.",
-        "Re-run verification, update memory and checkpoints with exact evidence, and leave any unmerged work as concrete resumable follow-up tasks."
-      ],
-      "path": "reports/shift-2026-12-22-2-continuous-51038064826.md",
-      "remaining_tasks": [
-        {
-          "id": "task_cda7de04e4c74a56",
-          "last_error": "opencode model failure: Permission denied: external_directory",
-          "priority": 98,
-          "status": "FAILED",
-          "title": "Recover the checkpointed workspace patch onto OpenCore main"
-        },
-        {
-          "id": "task_510556337a434042",
-          "last_error": "configured verification failed",
-          "priority": 90,
-          "status": "FAILED",
-          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
-        },
-        {
-          "id": "task_48326457038541bd",
-          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
-          "priority": 58,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        },
-        {
-          "id": "task_746102ef9d084b26",
-          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
-          "priority": 55,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        }
-      ],
-      "research_performed": 0,
-      "shift_run_id": "shift-2026-12-22-2-continuous-51038064826",
-      "started_at": "2026-12-22T10:48:34Z",
-      "tasks_attempted": [
-        "task_66cf2cd6eefb4140",
-        "task_758ebd72c2144879",
-        "task_c8c157a82aeb4f02",
-        "task_e93aef907ba4470d",
-        "task_f042f78719ee4ece"
-      ],
-      "tasks_completed": [
-        "task_66cf2cd6eefb4140",
-        "task_758ebd72c2144879",
-        "task_c8c157a82aeb4f02",
-        "task_e93aef907ba4470d",
-        "task_f042f78719ee4ece"
-      ]
-    },
-    {
       "actual_shift": 3,
       "agent_id": "opencore",
       "delayed": true,
@@ -9272,44 +9143,54 @@
       "started_at": "2026-12-25T07:12:26Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 3,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-25T14:45:59Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798209954627,\"sessionID\":\"ses_d5255a177ffeAxX3sBpfcgpxUu\",\"part\":{\"id\":\"prt_2adaa6343001qwgDOLucXdl9X3\",\"sessionID\":\"ses_d5255a177ffeAxX3sBpfcgpxUu\",\"messageID\":\"msg_2adaa61fb001iA8zWUlGVuwwdw\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
+      "expected_shift": 3,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": false,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": ""
+        },
+        "profile": "deepseek"
+      },
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-25-3-continuous-51801748311.md",
+      "remaining_tasks": [
+        {
+          "id": "task_57a6036a99b14907",
+          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "priority": 88,
+          "status": "FAILED",
+          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-25-3-continuous-51801748311",
+      "started_at": "2026-12-25T14:45:15Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 2053,
+  "revision": 2054,
   "schema_version": 1,
   "shift_runs": {
-    "shift-2026-12-24-1-continuous-51479277648": {
-      "actual_shift": 1,
-      "completed_tasks": [
-        "task_3597cd2b9a9b4eda",
-        "task_9c92e542485349ad",
-        "task_ac9f57b9f3de459b",
-        "task_db680f3bc4cd450c",
-        "task_dcbdc3fe53b541c3",
-        "task_f796e9c9a757433f"
-      ],
-      "ended_at": "2026-12-24T01:23:54Z",
-      "errors": [],
-      "expected_shift": 1,
-      "id": "shift-2026-12-24-1-continuous-51479277648",
-      "next_shift_plan": [
-        "Restore durable state and claim the highest-priority PENDING task (runtime timeout/fallback budget), implement with focused tests, then run python -m pytest -q.",
-        "Complete the slash-command title/body fix and test labeled and unlabeled issue command cases.",
-        "Add durable machine-request idempotency across trim_state, then address atomic/retry-safe command dedupe.",
-        "Require the Colab credential during probe and verify /status and resolve downgrade behavior.",
-        "Keep the existing PENDING task_dcbdc3fe53b541c3 (planner-created task deduplication) queued and compatible with the new durable request-key ledger; update memory, checkpoints, and the shift report after each task."
-      ],
-      "planned_tasks": [
-        "task_3597cd2b9a9b4eda",
-        "task_9c92e542485349ad",
-        "task_ac9f57b9f3de459b",
-        "task_db680f3bc4cd450c",
-        "task_dcbdc3fe53b541c3",
-        "task_f796e9c9a757433f"
-      ],
-      "report_path": null,
-      "started_at": "2026-12-24T01:07:04Z",
-      "status": "COMPLETED"
-    },
     "shift-2026-12-24-1-continuous-51482367704": {
       "actual_shift": 1,
       "completed_tasks": [],
@@ -9532,15 +9413,17 @@
     "shift-2026-12-25-3-continuous-51801748311": {
       "actual_shift": 3,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-25T14:45:59Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798209954627,\"sessionID\":\"ses_d5255a177ffeAxX3sBpfcgpxUu\",\"part\":{\"id\":\"prt_2adaa6343001qwgDOLucXdl9X3\",\"sessionID\":\"ses_d5255a177ffeAxX3sBpfcgpxUu\",\"messageID\":\"msg_2adaa61fb001iA8zWUlGVuwwdw\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
       "expected_shift": 3,
       "id": "shift-2026-12-25-3-continuous-51801748311",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-25T14:45:15Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -11865,5 +11748,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-25T14:45:58Z"
+  "updated_at": "2026-12-25T14:46:01Z"
 }
