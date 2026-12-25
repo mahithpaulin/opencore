@@ -7759,15 +7759,6 @@
   ],
   "notifications": [
     {
-      "body": "Hardened planner and task prompts with escaped payloads, collision-resistant nonce-tagged boundaries, explicit separation of verified memory from unverified/model-derived memory, and bounded prompt block sizes; added 6 tests covering delimiter injection and size limits.",
-      "created_at": "2026-12-19T13:59:27Z",
-      "delivered_to": [],
-      "id": "notification_2ad714b9fcdb4e62",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Harden planner and task prompts against untrusted-content delimiter breakout"
-    },
-    {
       "body": "Released task lease metadata on all non-running transitions: TaskService.update_status now clears lock_owner and lock_expires_at whenever status is not IN_PROGRESS, and TaskService.split clears the parent lease when blocking it. Added regression tests covering PENDING, BLOCKED, WAITING_FOR_APPROVAL, COMPLETED, FAILED, CANCELLED, wrapper helpers, split, and retryable/non-retryable fail while preserving attempts and execution history.",
       "created_at": "2026-12-19T14:00:29Z",
       "delivered_to": [],
@@ -8489,128 +8480,6 @@
     }
   ],
   "reports": [
-    {
-      "actual_shift": 4,
-      "agent_id": "opencore",
-      "delayed": true,
-      "ended_at": "2026-12-21T23:13:51Z",
-      "errors": [],
-      "expected_shift": 4,
-      "github_changes": [],
-      "memory_updates": 20,
-      "model_usage": {
-        "planning": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 13920,
-          "output": 97,
-          "reasoning": 51
-        },
-        "task:task_1eca3af129314baf": {
-          "cache": {
-            "read": 4736,
-            "write": 0
-          },
-          "input": 1155,
-          "output": 115,
-          "reasoning": 19
-        },
-        "task:task_82c9dc70a9bc46b1": {
-          "cache": {
-            "read": 4224,
-            "write": 0
-          },
-          "input": 1655,
-          "output": 125,
-          "reasoning": 12
-        },
-        "task:task_ac5607ac2daa45c8": {
-          "cache": {
-            "read": 4736,
-            "write": 0
-          },
-          "input": 1138,
-          "output": 95,
-          "reasoning": 14
-        },
-        "task:task_e6fd7ee946f64231": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 5900,
-          "output": 82,
-          "reasoning": 17
-        },
-        "task:task_fef06197e4fc4818": {
-          "cache": {
-            "read": 4736,
-            "write": 0
-          },
-          "input": 1156,
-          "output": 96,
-          "reasoning": 0
-        }
-      },
-      "next_shift_plan": [
-        "Run the current pytest baseline and inspect agent/memory/supabase.py, agent/engine.py, agent/runtime/opencode.py, agent/state.py, agent/memory/git.py, and agent/notifications/service.py before editing.",
-        "Implement and test the SupabaseStateStore create/conflict fix first; verify no duplicate mutator application with a fake opener.",
-        "Enforce the shift deadline budget through planner, runtime retries, and verification using an injectable clock.",
-        "Add agent_id mismatch checks to all state backends and tests proving mismatched state fails closed without writes.",
-        "Bound shift_runs and per-task execution_history, then harden webhook URL/redirect validation.",
-        "Run the full pytest suite after each change, preserve unrelated dirty files, and checkpoint only task-owned changes with evidence."
-      ],
-      "path": "reports/shift-2026-12-21-4-continuous-50920525743.md",
-      "remaining_tasks": [
-        {
-          "id": "task_cda7de04e4c74a56",
-          "last_error": "opencode model failure: Permission denied: external_directory",
-          "priority": 98,
-          "status": "FAILED",
-          "title": "Recover the checkpointed workspace patch onto OpenCore main"
-        },
-        {
-          "id": "task_510556337a434042",
-          "last_error": "configured verification failed",
-          "priority": 90,
-          "status": "FAILED",
-          "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
-        },
-        {
-          "id": "task_48326457038541bd",
-          "last_error": "opencode model failure: File not found: /home/runner/work/opencore/opencore/docs/research/opencode-cli-2.5.1-json-contracts.md",
-          "priority": 58,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        },
-        {
-          "id": "task_746102ef9d084b26",
-          "last_error": "opencode model failure: StatusCode: non 2xx status code (404 GET https://opencode.ai/docs/build/api.md)",
-          "priority": 55,
-          "status": "FAILED",
-          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-        }
-      ],
-      "research_performed": 0,
-      "shift_run_id": "shift-2026-12-21-4-continuous-50920525743",
-      "started_at": "2026-12-21T23:01:49Z",
-      "tasks_attempted": [
-        "task_1eca3af129314baf",
-        "task_82c9dc70a9bc46b1",
-        "task_ac5607ac2daa45c8",
-        "task_e6fd7ee946f64231",
-        "task_fef06197e4fc4818"
-      ],
-      "tasks_completed": [
-        "task_1eca3af129314baf",
-        "task_82c9dc70a9bc46b1",
-        "task_ac5607ac2daa45c8",
-        "task_e6fd7ee946f64231",
-        "task_fef06197e4fc4818"
-      ]
-    },
     {
       "actual_shift": 1,
       "agent_id": "opencore",
@@ -9370,42 +9239,54 @@
       "started_at": "2026-12-24T20:47:10Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-25T00:51:46Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798159901373,\"sessionID\":\"ses_d55516193ffepq3jgbBvr7sPd5\",\"part\":{\"id\":\"prt_2aaaea2bd001tGmYIXUA80f5j4\",\"sessionID\":\"ses_d55516193ffepq3jgbBvr7sPd5\",\"messageID\":\"msg_2aaaea1eb001YMZtfgujwuZBa5\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": false,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": ""
+        },
+        "profile": "deepseek"
+      },
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-25-1-continuous-51696978417.md",
+      "remaining_tasks": [
+        {
+          "id": "task_57a6036a99b14907",
+          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "priority": 88,
+          "status": "FAILED",
+          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-25-1-continuous-51696978417",
+      "started_at": "2026-12-25T00:51:03Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 2024,
+  "revision": 2025,
   "schema_version": 1,
   "shift_runs": {
-    "shift-2026-12-22-3-continuous-51127377572": {
-      "actual_shift": 3,
-      "completed_tasks": [
-        "task_00dace6a0f8c4cb5",
-        "task_37b079aba11042fa",
-        "task_607c71f7627349f1",
-        "task_89b3ad6ec2d94826",
-        "task_f7e6081b916147e6"
-      ],
-      "ended_at": "2026-12-22T17:59:22Z",
-      "errors": [
-        "Require real verification before marking task findings verified: verification failed"
-      ],
-      "expected_shift": 3,
-      "id": "shift-2026-12-22-3-continuous-51127377572",
-      "next_shift_plan": [
-        "Execute the verification-confidence fix first, then the task-lease renewal fix, and verify both with focused tests plus python -m pytest -q.",
-        "Implement the fail-closed dispatcher check and pull request metadata persistence with regression tests.",
-        "Confirm whether recent completed task changes actually landed in the repository before re-planning similar work, and record verified evidence in checkpoints."
-      ],
-      "planned_tasks": [
-        "task_00dace6a0f8c4cb5",
-        "task_37b079aba11042fa",
-        "task_607c71f7627349f1",
-        "task_89b3ad6ec2d94826",
-        "task_f7e6081b916147e6"
-      ],
-      "report_path": null,
-      "started_at": "2026-12-22T17:47:51Z",
-      "status": "COMPLETED"
-    },
     "shift-2026-12-22-4-continuous-51188094982": {
       "actual_shift": 4,
       "completed_tasks": [],
@@ -9646,15 +9527,17 @@
     "shift-2026-12-25-1-continuous-51696978417": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-25T00:51:46Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798159901373,\"sessionID\":\"ses_d55516193ffepq3jgbBvr7sPd5\",\"part\":{\"id\":\"prt_2aaaea2bd001tGmYIXUA80f5j4\",\"sessionID\":\"ses_d55516193ffepq3jgbBvr7sPd5\",\"messageID\":\"msg_2aaaea1eb001YMZtfgujwuZBa5\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-25-1-continuous-51696978417",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-25T00:51:03Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -11979,5 +11862,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-25T00:51:44Z"
+  "updated_at": "2026-12-25T00:51:47Z"
 }
