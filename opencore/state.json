@@ -1883,6 +1883,16 @@
         "error": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798229475455,\"sessionID\":\"ses_d512bc3ffffemxZXvMv3Q8OCeg\",\"part\":{\"id\":\"prt_2aed4407f001MpHWXkkLLavf4f\",\"sessionID\":\"ses_d512bc3ffffemxZXvMv3Q8OCeg\",\"messageID\":\"msg_2aed43fe30010tzrOI3jlOJT3F\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
       },
       "timestamp": "2026-12-25T20:11:15Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_a121f67ad9564bb6",
+      "metadata": {
+        "report": "reports/shift-2026-12-25-4-continuous-51841395493.md"
+      },
+      "timestamp": "2026-12-25T20:11:25Z"
     }
   ],
   "goals": {
@@ -9141,7 +9151,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2068,
+  "revision": 2069,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-24-1-continuous-51483945713": {
@@ -11701,5 +11711,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-25T20:11:22Z"
+  "updated_at": "2026-12-25T20:11:26Z"
 }
