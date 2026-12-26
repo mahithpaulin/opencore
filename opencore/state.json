@@ -7914,15 +7914,6 @@
   ],
   "notifications": [
     {
-      "body": "Classified runtime failures as transient or terminal so deterministic permission and configuration errors stop consuming task attempts, while transient timeout/network/rate-limit failures remain retryable with backoff. Added explicit RuntimeResult classification and a bounded error classifier, recorded checkpoint/event evidence in ShiftEngine, and added regression tests covering both failure classes.",
-      "created_at": "2026-12-19T18:07:46Z",
-      "delivered_to": [],
-      "id": "notification_a622e1628b8f4084",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Avoid task-level retries for deterministic runtime permission and configuration failures"
-    },
-    {
       "body": "Created a source-backed local research note documenting OpenCode 2.5.1 CLI/JSON output contracts, observed exit and error behavior, embedded retry classification rules, repository parser implications, and explicit unknowns. Live model-stream behavior remains explicitly blocked because no provider call was made.",
       "created_at": "2026-12-19T18:11:28Z",
       "delivered_to": [],
@@ -8648,73 +8639,6 @@
       "actual_shift": 1,
       "agent_id": "opencore",
       "delayed": true,
-      "ended_at": "2026-12-24T02:53:10Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798080499054,\"sessionID\":\"ses_d5a0cf6baffei1sIYpB9e8dgJi\",\"part\":{\"id\":\"prt_2a5f30d6d001qymnTXTV1okzjg\",\"sessionID\":\"ses_d5a0cf6baffei1sIYpB9e8dgJi\",\"messageID\":\"msg_2a5f30d48001V8zbE1wqiHoBnw\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f...",
-        "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened: pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py"
-      ],
-      "expected_shift": 1,
-      "github_changes": [],
-      "memory_updates": 3,
-      "model_plan": {
-        "fallback": null,
-        "primary": {
-          "credential_env": "OPENCODE_API_KEY",
-          "downgraded": false,
-          "label": "OpenCode free DeepSeek V4.1",
-          "model": "opencode/deepseek-v4.1-flash-free",
-          "profile": "deepseek",
-          "reason": ""
-        },
-        "profile": "deepseek"
-      },
-      "model_usage": {
-        "planning": {},
-        "task:task_22656a7b1b6143ec": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 6972,
-          "output": 71,
-          "reasoning": 109
-        },
-        "task:task_57a6036a99b14907": {
-          "cache": {
-            "read": 0,
-            "write": 0
-          },
-          "input": 7129,
-          "output": 112,
-          "reasoning": 51
-        }
-      },
-      "next_shift_plan": [],
-      "path": "reports/shift-2026-12-24-1-continuous-51494425133.md",
-      "remaining_tasks": [
-        {
-          "id": "task_57a6036a99b14907",
-          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
-          "priority": 88,
-          "status": "PENDING",
-          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
-        }
-      ],
-      "research_performed": 0,
-      "shift_run_id": "shift-2026-12-24-1-continuous-51494425133",
-      "started_at": "2026-12-24T02:47:37Z",
-      "tasks_attempted": [
-        "task_22656a7b1b6143ec",
-        "task_57a6036a99b14907"
-      ],
-      "tasks_completed": [
-        "task_22656a7b1b6143ec"
-      ]
-    },
-    {
-      "actual_shift": 1,
-      "agent_id": "opencore",
-      "delayed": true,
       "ended_at": "2026-12-24T03:00:42Z",
       "errors": [
         "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798081011967,\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"part\":{\"id\":\"prt_2a5fae0ff001JImorSy64FSeV7\",\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"messageID\":\"msg_2a5fae022001fWfFM7sihekUKc\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f...",
@@ -9109,26 +9033,54 @@
       "started_at": "2026-12-25T23:57:24Z",
       "tasks_attempted": [],
       "tasks_completed": []
-    }
-  ],
-  "revision": 2094,
-  "schema_version": 1,
-  "shift_runs": {
-    "shift-2026-12-24-1-continuous-51485680925": {
+    },
+    {
       "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": "2026-12-24T01:56:03Z",
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-26T03:38:14Z",
       "errors": [
-        "runner was cancelled or ended before shift completion"
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798256287925,\"sessionID\":\"ses_d4f92a2d0ffeI7jsOGyIc2Y193\",\"part\":{\"id\":\"prt_2b06d60b4001MJQPg48dwLDhp0\",\"sessionID\":\"ses_d4f92a2d0ffeI7jsOGyIc2Y193\",\"messageID\":\"msg_2b06d6061001ly2fjsulXtiQMV\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
       ],
       "expected_shift": 1,
-      "id": "shift-2026-12-24-1-continuous-51485680925",
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": false,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": ""
+        },
+        "profile": "deepseek"
+      },
+      "model_usage": {
+        "planning": {}
+      },
       "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-24T01:48:51Z",
-      "status": "RECOVERED"
-    },
+      "path": "reports/shift-2026-12-26-1-continuous-51891388484.md",
+      "remaining_tasks": [
+        {
+          "id": "task_57a6036a99b14907",
+          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "priority": 88,
+          "status": "FAILED",
+          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-26-1-continuous-51891388484",
+      "started_at": "2026-12-26T03:37:34Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
+    }
+  ],
+  "revision": 2095,
+  "schema_version": 1,
+  "shift_runs": {
     "shift-2026-12-24-1-continuous-51485861908": {
       "actual_shift": 1,
       "completed_tasks": [],
@@ -9351,15 +9303,17 @@
     "shift-2026-12-26-1-continuous-51891388484": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-26T03:38:14Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798256287925,\"sessionID\":\"ses_d4f92a2d0ffeI7jsOGyIc2Y193\",\"part\":{\"id\":\"prt_2b06d60b4001MJQPg48dwLDhp0\",\"sessionID\":\"ses_d4f92a2d0ffeI7jsOGyIc2Y193\",\"messageID\":\"msg_2b06d6061001ly2fjsulXtiQMV\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-26-1-continuous-51891388484",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-26T03:37:34Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -11684,5 +11638,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-26T03:38:13Z"
+  "updated_at": "2026-12-26T03:38:15Z"
 }
