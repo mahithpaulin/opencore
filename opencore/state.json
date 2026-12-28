@@ -2265,6 +2265,17 @@
         "report": "reports/shift-2026-12-28-2-continuous-52252895081.md"
       },
       "timestamp": "2026-12-28T08:03:34Z"
+    },
+    {
+      "action": "started",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_75104c0c56f84e70",
+      "metadata": {
+        "delayed": true,
+        "shift": 4
+      },
+      "timestamp": "2026-12-28T18:43:32Z"
     }
   ],
   "goals": {
@@ -9395,7 +9406,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2245,
+  "revision": 2246,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-25-2-continuous-51745347502": {
@@ -11959,5 +11970,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-28T18:43:30Z"
+  "updated_at": "2026-12-28T18:43:33Z"
 }
