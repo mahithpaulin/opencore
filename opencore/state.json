@@ -8224,15 +8224,6 @@
   ],
   "notifications": [
     {
-      "body": "Diagnosed the missing workspace-patch recovery path: the checkout contained no pending patch payload and no implementation for restoring staged durable workspace changes. Added a bounded, in-workspace patch recovery module, wired it into shift startup and a recover-patch CLI command, preserved bounded unknown state metadata, prevented external-directory access, and recorded applied/rejected changes in durable events and shift reports. All 36 tests pass.",
-      "created_at": "2026-12-20T02:20:30Z",
-      "delivered_to": [],
-      "id": "notification_5b043d6fc87940e4",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Recover staged workspace changes onto main without external-directory access"
-    },
-    {
       "body": "Completed the OpenCode runtime output parser fix so later valid assistant responses supersede non-terminal retry diagnostics, while error-only and terminal-failure runs fail closed. Strengthened regression coverage and verified targeted plus full test suites pass.",
       "created_at": "2026-12-20T02:28:02Z",
       "delivered_to": [],
@@ -8955,49 +8946,6 @@
   ],
   "reports": [
     {
-      "actual_shift": 1,
-      "agent_id": "opencore",
-      "delayed": true,
-      "ended_at": "2026-12-26T03:38:14Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798256287925,\"sessionID\":\"ses_d4f92a2d0ffeI7jsOGyIc2Y193\",\"part\":{\"id\":\"prt_2b06d60b4001MJQPg48dwLDhp0\",\"sessionID\":\"ses_d4f92a2d0ffeI7jsOGyIc2Y193\",\"messageID\":\"msg_2b06d6061001ly2fjsulXtiQMV\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 1,
-      "github_changes": [],
-      "memory_updates": 0,
-      "model_plan": {
-        "fallback": null,
-        "primary": {
-          "credential_env": "OPENCODE_API_KEY",
-          "downgraded": false,
-          "label": "OpenCode free DeepSeek V4.1",
-          "model": "opencode/deepseek-v4.1-flash-free",
-          "profile": "deepseek",
-          "reason": ""
-        },
-        "profile": "deepseek"
-      },
-      "model_usage": {
-        "planning": {}
-      },
-      "next_shift_plan": [],
-      "path": "reports/shift-2026-12-26-1-continuous-51891388484.md",
-      "remaining_tasks": [
-        {
-          "id": "task_57a6036a99b14907",
-          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
-          "priority": 88,
-          "status": "FAILED",
-          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
-        }
-      ],
-      "research_performed": 0,
-      "shift_run_id": "shift-2026-12-26-1-continuous-51891388484",
-      "started_at": "2026-12-26T03:37:34Z",
-      "tasks_attempted": [],
-      "tasks_completed": []
-    },
-    {
       "actual_shift": 2,
       "agent_id": "opencore",
       "delayed": true,
@@ -9383,26 +9331,54 @@
       "started_at": "2026-12-28T01:04:22Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 2,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-28T08:03:29Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798445005187,\"sessionID\":\"ses_d44530bbfffe5SQlxMhZx5I40a\",\"part\":{\"id\":\"prt_2bbacf983001159fiCAZ18d4cQ\",\"sessionID\":\"ses_d44530bbfffe5SQlxMhZx5I40a\",\"messageID\":\"msg_2bbacf8b4001gPnh5rweAMTO4P\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
+      "expected_shift": 2,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": false,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": ""
+        },
+        "profile": "deepseek"
+      },
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-28-2-continuous-52252895081.md",
+      "remaining_tasks": [
+        {
+          "id": "task_57a6036a99b14907",
+          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "priority": 88,
+          "status": "FAILED",
+          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-28-2-continuous-52252895081",
+      "started_at": "2026-12-28T08:02:48Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 2233,
+  "revision": 2234,
   "schema_version": 1,
   "shift_runs": {
-    "shift-2026-12-25-1-continuous-51696978417": {
-      "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": "2026-12-25T00:51:46Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798159901373,\"sessionID\":\"ses_d55516193ffepq3jgbBvr7sPd5\",\"part\":{\"id\":\"prt_2aaaea2bd001tGmYIXUA80f5j4\",\"sessionID\":\"ses_d55516193ffepq3jgbBvr7sPd5\",\"messageID\":\"msg_2aaaea1eb001YMZtfgujwuZBa5\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 1,
-      "id": "shift-2026-12-25-1-continuous-51696978417",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-25T00:51:03Z",
-      "status": "COMPLETED"
-    },
     "shift-2026-12-25-2-continuous-51745347502": {
       "actual_shift": 2,
       "completed_tasks": [],
@@ -9616,15 +9592,17 @@
     "shift-2026-12-28-2-continuous-52252895081": {
       "actual_shift": 2,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-28T08:03:29Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798445005187,\"sessionID\":\"ses_d44530bbfffe5SQlxMhZx5I40a\",\"part\":{\"id\":\"prt_2bbacf983001159fiCAZ18d4cQ\",\"sessionID\":\"ses_d44530bbfffe5SQlxMhZx5I40a\",\"messageID\":\"msg_2bbacf8b4001gPnh5rweAMTO4P\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      ],
       "expected_shift": 2,
       "id": "shift-2026-12-28-2-continuous-52252895081",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-28T08:02:48Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -11949,5 +11927,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-28T08:03:28Z"
+  "updated_at": "2026-12-28T08:03:31Z"
 }
