@@ -8778,6 +8778,19 @@
       "source": "task:task_df7bc99bd9684bf0",
       "updated_at": "2026-12-30T07:14:31Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "HEAD d8821fb implements queue-before-delivery in agent/inbox.py handle_control_commands; entries persist attempts, last_attempt_at, next_attempt_at, last_error in agent/control.py.",
+      "content_hash": "88b5f3eaf54471c98e5305c5761dbff25ac1d1b8ac5478d8c09ac479806287b8",
+      "created_at": "2026-12-30T07:20:15Z",
+      "expires_at": "2027-12-30T07:20:15Z",
+      "id": "memory_c03a92f4afd941e9",
+      "metadata": {},
+      "source": "task:task_90b50ee69cee41c4",
+      "updated_at": "2026-12-30T07:20:15Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9965,7 +9978,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2459,
+  "revision": 2460,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12965,5 +12978,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:20:13Z"
+  "updated_at": "2026-12-30T07:20:16Z"
 }
