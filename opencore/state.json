@@ -8691,6 +8691,19 @@
       "source": "task:task_f40f2643064746ce",
       "updated_at": "2026-12-30T07:13:02Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Current main uses the newer persistence design landed in 6f28c5b and 6a904d3: completed tasks must persist changes through PR branches and failed persistence retries and discards task edits. The old workspace_patch snapshot predates later hardening and is stale/superseded.",
+      "content_hash": "1410fed830877c1452c0a223e0e0d1129c9937a765509740a714d835e1db4ec3",
+      "created_at": "2026-12-30T07:13:04Z",
+      "expires_at": "2027-12-30T07:13:04Z",
+      "id": "memory_2d9b3231eef24a80",
+      "metadata": {},
+      "source": "task:task_f40f2643064746ce",
+      "updated_at": "2026-12-30T07:13:04Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9860,7 +9873,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2433,
+  "revision": 2434,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12777,5 +12790,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:13:03Z"
+  "updated_at": "2026-12-30T07:13:05Z"
 }
