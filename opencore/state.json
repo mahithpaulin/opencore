@@ -592,11 +592,14 @@
       "version": 87
     },
     "task_f9bab7b7de4347d9": {
-      "created_at": "2026-12-30T07:22:18Z",
-      "data": {},
-      "stage": "model-result",
+      "created_at": "2026-12-30T07:24:38Z",
+      "data": {
+        "attempt": 3,
+        "owner": "shift-2026-12-30-2-continuous-52700440260"
+      },
+      "stage": "claimed",
       "task_id": "task_f9bab7b7de4347d9",
-      "version": 196
+      "version": 1
     },
     "task_ff918962900a4c86": {
       "created_at": "2026-12-22T04:02:39Z",
@@ -10096,7 +10099,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2474,
+  "revision": 2475,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12978,14 +12981,17 @@
       "title": "Fail closed when checking for an active continuous runner fails"
     },
     "task_f9bab7b7de4347d9": {
-      "attempts": 2,
+      "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T07:22:18Z",
-        "data": {},
-        "stage": "model-result",
+        "created_at": "2026-12-30T07:24:38Z",
+        "data": {
+          "attempt": 3,
+          "owner": "shift-2026-12-30-2-continuous-52700440260"
+        },
+        "stage": "claimed",
         "task_id": "task_f9bab7b7de4347d9",
-        "version": 196
+        "version": 1
       },
       "created_at": "2026-12-30T03:10:47Z",
       "description": "Two prior attempts (task_48326457038541bd, task_746102ef9d084b26) were cancelled: one 404 on https://opencode.ai/docs/build/api.md and one missing docs/research file. Write docs/research/opencode-cli-json-contracts.md covering non-interactive invocation, sentinel-first JSON output expectations, error event shapes on non-zero exit, and quota/auth failure classification, recording source URLs and fetch status for each claim and marking unverified items as hypotheses. Keep the file path consistent with what the task records so the missing-file failure does not recur.",
@@ -13011,6 +13017,12 @@
           "error": "pull request preparation failed: GitHubRateLimitError: GitHub API rate limit exceeded",
           "status": "FAILED",
           "timestamp": "2026-12-30T07:22:24Z"
+        },
+        {
+          "attempt": 3,
+          "owner": "shift-2026-12-30-2-continuous-52700440260",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-30T07:24:36Z"
         }
       ],
       "expected_result": "docs/research/opencode-cli-json-contracts.md exists with cited sources and a clear verified-vs-hypothesis split, supporting the runtime error-classification work landed in d300686.",
@@ -13018,16 +13030,16 @@
       "id": "task_f9bab7b7de4347d9",
       "idempotency_key": "plan:feb5c6ae4d4bd5ff3de7e079",
       "last_error": "pull request preparation failed: GitHubRateLimitError: GitHub API rate limit exceeded",
-      "last_updated": "2026-12-30T07:22:24Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-30T07:24:36Z",
+      "lock_expires_at": "2026-12-30T07:39:36Z",
+      "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 60,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-30T07:24:24Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "research",
         "documentation",
@@ -13107,5 +13119,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:22:52Z"
+  "updated_at": "2026-12-30T07:24:38Z"
 }
