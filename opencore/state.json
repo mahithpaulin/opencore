@@ -292,26 +292,14 @@
       "version": 1
     },
     "task_90b50ee69cee41c4": {
-      "created_at": "2026-12-30T07:16:44Z",
+      "created_at": "2026-12-30T07:19:28Z",
       "data": {
-        "created_at": "2026-12-30T07:14:41Z",
-        "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
-        },
-        "stage": "completed",
-        "task_id": "task_90b50ee69cee41c4",
-        "version": 196,
-        "workspace_changes": [
-          "README.md",
-          "agent/control.py",
-          "agent/inbox.py",
-          "tests/test_control.py"
-        ]
+        "attempt": 2,
+        "owner": "shift-2026-12-30-2-continuous-52700440260"
       },
-      "stage": "model-result",
+      "stage": "claimed",
       "task_id": "task_90b50ee69cee41c4",
-      "version": 196
+      "version": 1
     },
     "task_94a64087fadb4eb8": {
       "created_at": "2026-12-24T01:39:10Z",
@@ -9969,7 +9957,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2454,
+  "revision": 2455,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -11579,29 +11567,17 @@
       "title": "Persist pending issue-command replies and retry failed GitHub comment delivery"
     },
     "task_90b50ee69cee41c4": {
-      "attempts": 1,
+      "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T07:16:44Z",
+        "created_at": "2026-12-30T07:19:28Z",
         "data": {
-          "created_at": "2026-12-30T07:14:41Z",
-          "data": {
-            "attempt": 1,
-            "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
-          },
-          "stage": "completed",
-          "task_id": "task_90b50ee69cee41c4",
-          "version": 196,
-          "workspace_changes": [
-            "README.md",
-            "agent/control.py",
-            "agent/inbox.py",
-            "tests/test_control.py"
-          ]
+          "attempt": 2,
+          "owner": "shift-2026-12-30-2-continuous-52700440260"
         },
-        "stage": "model-result",
+        "stage": "claimed",
         "task_id": "task_90b50ee69cee41c4",
-        "version": 196
+        "version": 1
       },
       "created_at": "2026-12-30T03:10:45Z",
       "description": "task_8fca098ee0614049 / task_08f3dfa3a697476b were cancelled without a checkpoint. Implement durable persistence of pending issue-command replies: queue the intended comment text in durable state before attempting delivery, mark it delivered only on a confirmed 2xx, and retry undelivered entries on a later shift with bounded attempts and backoff so a transient GitHub failure no longer loses the reply. Add regression tests for send failure, retry, and no-duplicate-delivery.",
@@ -11616,6 +11592,12 @@
           "error": "pull request preparation failed: GitHubError: pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)",
           "status": "FAILED",
           "timestamp": "2026-12-30T07:16:53Z"
+        },
+        {
+          "attempt": 2,
+          "owner": "shift-2026-12-30-2-continuous-52700440260",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-30T07:19:27Z"
         }
       ],
       "expected_result": "Reply delivery is durable and idempotent across runner restarts; transient GitHub comment failures are retried instead of dropped, with tests passing under `python -m pytest -q`.",
@@ -11623,16 +11605,16 @@
       "id": "task_90b50ee69cee41c4",
       "idempotency_key": "plan:93baeb03682d2d3983d32e10",
       "last_error": "pull request preparation failed: GitHubError: pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)",
-      "last_updated": "2026-12-30T07:16:53Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-30T07:19:27Z",
+      "lock_expires_at": "2026-12-30T07:34:27Z",
+      "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-30T07:17:53Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "issues",
         "delivery",
@@ -12957,5 +12939,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:19:24Z"
+  "updated_at": "2026-12-30T07:19:28Z"
 }
