@@ -9707,7 +9707,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2364,
+  "revision": 2365,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -10859,23 +10859,28 @@
           "owner": "shift-2026-12-30-1-continuous-52668523298",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-30T03:10:49Z"
+        },
+        {
+          "error": "pull request preparation failed: GitHubError: possible secret detected in staged file: agent/cli.py",
+          "status": "FAILED",
+          "timestamp": "2026-12-30T04:44:27Z"
         }
       ],
       "expected_result": "A written reconciliation report plus corrected task states, so COMPLETED status matches what is actually at repository HEAD and unlanded fixes are requeued.",
       "goal_id": "goal-operational",
       "id": "task_68c4b456663740e0",
       "idempotency_key": "plan:c5d8a1002ee7f7503796a54c",
-      "last_error": null,
-      "last_updated": "2026-12-30T04:44:20Z",
-      "lock_expires_at": "2026-12-30T03:25:49Z",
-      "lock_owner": "shift-2026-12-30-1-continuous-52668523298",
+      "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: agent/cli.py",
+      "last_updated": "2026-12-30T04:44:27Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 95,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-30T04:45:27Z",
+      "status": "PENDING",
       "tags": [
         "audit",
         "reconciliation",
@@ -12448,5 +12453,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T04:44:20Z"
+  "updated_at": "2026-12-30T04:44:27Z"
 }
