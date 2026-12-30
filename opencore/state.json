@@ -10096,7 +10096,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2477,
+  "revision": 2478,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13017,6 +13017,11 @@
           "owner": "shift-2026-12-30-2-continuous-52700440260",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-30T07:24:36Z"
+        },
+        {
+          "error": "pull request preparation failed: GitHubRateLimitError: GitHub API rate limit exceeded",
+          "status": "FAILED",
+          "timestamp": "2026-12-30T07:31:09Z"
         }
       ],
       "expected_result": "docs/research/opencode-cli-json-contracts.md exists with cited sources and a clear verified-vs-hypothesis split, supporting the runtime error-classification work landed in d300686.",
@@ -13024,16 +13029,16 @@
       "id": "task_f9bab7b7de4347d9",
       "idempotency_key": "plan:feb5c6ae4d4bd5ff3de7e079",
       "last_error": "pull request preparation failed: GitHubRateLimitError: GitHub API rate limit exceeded",
-      "last_updated": "2026-12-30T07:31:02Z",
-      "lock_expires_at": "2026-12-30T07:39:36Z",
-      "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
+      "last_updated": "2026-12-30T07:31:09Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 60,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-30T07:24:24Z",
-      "status": "IN_PROGRESS",
+      "status": "FAILED",
       "tags": [
         "research",
         "documentation",
@@ -13113,5 +13118,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:31:02Z"
+  "updated_at": "2026-12-30T07:31:09Z"
 }
