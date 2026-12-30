@@ -44,9 +44,9 @@
         "chunkTimeout": 300000
       },
       "models": {
-        "auto": {
-          "name": "OmniRoute Auto-Combo",
-          "modelID": "auto",
+        "default": {
+          "name": "OmniRoute Default Combo",
+          "modelID": "default",
           "limit": {
             "context": 128000,
             "output": 8192
