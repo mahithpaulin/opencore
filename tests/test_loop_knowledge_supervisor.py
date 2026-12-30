@@ -108,6 +108,10 @@ def test_continuous_loop_scans_plans_executes_and_persists_knowledge(tmp_path):
     assert len(planner_prompts) >= 2
     assert "TRUSTED_INCOMPLETE_WORK" in planner_prompts[0]
     assert "RUN_KNOWLEDGE" in planner_prompts[0]
+    task_prompts = [request.prompt for request in runtime.requests if request.purpose == "task"]
+    assert task_prompts
+    assert "knowledge/memory.md" in task_prompts[0]
+    assert "Skip any of those files if missing" in task_prompts[0]
     # Knowledge folder exists inside the run workspace and records the loop.
     knowledge = tmp_path / "knowledge"
     for name in ("README.md", "memory.md", "open-work.md", "journal.md", "index.json"):
