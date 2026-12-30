@@ -8747,6 +8747,19 @@
       "source": "task:task_df7bc99bd9684bf0",
       "updated_at": "2026-12-30T07:14:26Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Commit 73dd5e3 (#17) is later hardening and does not regress these fixes.",
+      "content_hash": "37d92c22256fb67a56b49db7934aa66a7d532310666cb0660a21076241e5f3b0",
+      "created_at": "2026-12-30T07:14:28Z",
+      "expires_at": "2027-12-30T07:14:28Z",
+      "id": "memory_be5f8bf7b47642f1",
+      "metadata": {},
+      "source": "task:task_df7bc99bd9684bf0",
+      "updated_at": "2026-12-30T07:14:28Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9925,7 +9938,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2443,
+  "revision": 2444,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12862,5 +12875,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:14:27Z"
+  "updated_at": "2026-12-30T07:14:29Z"
 }
