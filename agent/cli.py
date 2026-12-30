@@ -163,7 +163,7 @@ def _run(args: argparse.Namespace) -> int:
         primary_label = plan.primary.profile
         fallback_label = plan.fallback.profile if plan.fallback else None
         if use_colab_supervisor:
-            colab_ok, colab_reason = control.probe("colab")
+            colab_ok, colab_reason = probe_profile("colab")
             if not colab_ok:
                 try:
                     control.request_colab_recovery(colab_reason, by="shift-startup")

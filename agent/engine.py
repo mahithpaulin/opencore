@@ -325,6 +325,11 @@ Finish with the sentinel on its own line followed immediately by the JSON object
             if task.status not in {"COMPLETED", "CANCELLED"}
             and task.title.strip()
         }
+        existing_keys = {
+            task.idempotency_key
+            for task in state.tasks.values()
+            if task.idempotency_key
+        }
         proposed_titles: set[str] = set()
         for item in proposals[:limit]:
             if not isinstance(item, dict):
@@ -363,6 +368,13 @@ Finish with the sentinel on its own line followed immediately by the JSON object
             ):
                 tags.append(f"repo:{repository.strip()}")
             digest = hashlib.sha256(f"{shift_key}:{title.casefold()}".encode()).hexdigest()[:24]
+            idempotency_key = f"plan:{digest}"
+            # A planner can repeat a title it already scheduled earlier in this
+            # continuous run (for example after the task completed). Treat that
+            # as a duplicate instead of reporting a fresh task, which would
+            # immediately re-plan in a tight loop.
+            if idempotency_key in existing_keys:
+                continue
             task = self.tasks.create(
                 title,
                 description,
@@ -370,8 +382,9 @@ Finish with the sentinel on its own line followed immediately by the JSON object
                 goal_id=goal_id,
                 expected_result=expected,
                 tags=tags,
-                idempotency_key=f"plan:{digest}",
+                idempotency_key=idempotency_key,
             )
+            existing_keys.add(idempotency_key)
             created.append(task.id)
         raw_plan = structured.get("next_shift_plan", [])
         if not isinstance(raw_plan, list):
@@ -888,6 +901,8 @@ Finish with the sentinel on its own line followed immediately by exactly one JSO
 
             executed = 0
             for _ in range(max_tasks_per_cycle):
+                if not scan["tasks"]["pending_ready"]:
+                    break
                 remaining = int((deadline - datetime.now(timezone.utc)).total_seconds())
                 if remaining <= 120:
                     break

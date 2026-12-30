@@ -262,6 +262,110 @@ def test_request_colab_recovery_is_coalesced(tmp_path):
     assert "colab_recovery_reason" in state
 
 
+def test_knowledge_ingest_is_idempotent_and_does_not_rewrite_state(tmp_path):
+    from agent.knowledge import KnowledgeBase
+    from agent.memory.service import MemoryService
+
+    config = _config(tmp_path)
+    store = LocalStateStore(tmp_path / "state.json", "opencore")
+    memory = MemoryService(store)
+    knowledge = KnowledgeBase(tmp_path, str(config.runtime.get("knowledge_dir", "knowledge")))
+    note = tmp_path / "knowledge" / "notes" / "finding.md"
+    note.parent.mkdir(parents=True)
+    note.write_text("Durable finding worth keeping.", encoding="utf-8")
+    assert knowledge.ingest_notes(memory) == 1
+    first = store.load()
+    assert len(first.memory) == 1
+    # A second sync with the same note must not add a record or bump state.
+    assert knowledge.ingest_notes(memory) == 0
+    second = store.load()
+    assert second.revision == first.revision
+    assert len(second.memory) == 1
+    assert second.memory[0].category == "knowledge"
+
+
+def test_planner_repeating_completed_title_is_not_created_or_mutated(tmp_path):
+    config = _config(tmp_path)
+    store = LocalStateStore(tmp_path / "state.json", "opencore")
+    tasks = TaskService(store)
+    engine = ShiftEngine(config, store, ScriptedRuntime([]), github=FakeGitHub())
+    plan = {
+        "tasks": [
+            {
+                "title": "Repeat me",
+                "description": "Do the thing",
+                "priority": 80,
+            }
+        ],
+        "next_shift_plan": [],
+    }
+    created = engine._create_planned_tasks(plan, "run-1")
+    assert len(created) == 1
+    task_id = created[0]
+    tasks.update_status(task_id, "COMPLETED", result_summary="done")
+    before = store.load().revision
+    # The planner suggesting the same terminal title again in the same run
+    # must not count as a new task or write durable state.
+    assert engine._create_planned_tasks(plan, "run-1") == []
+    assert store.load().revision == before
+    assert len(store.load().tasks) == 1
+
+
+def test_continuous_loop_does_not_spin_when_planner_repeats_terminal_title(tmp_path):
+    config = _config(
+        tmp_path,
+        continuous=True,
+        run_attempt="repeat",
+        continuous_max_cycles=5,
+        continuous_poll_seconds=1,
+        continuous_observe_seconds=1,
+        continuous_replan_minutes=1,
+    )
+    store = LocalStateStore(tmp_path / "state.json", "opencore")
+    duplicate_plan = {
+        "tasks": [{"title": "Repeat task", "description": "Do once", "priority": 80}],
+        "next_shift_plan": [],
+    }
+    runtime = ScriptedRuntime(
+        [
+            duplicate_plan,
+            {"status": "COMPLETED", "summary": "finished"},
+            duplicate_plan,
+        ]
+    )
+    engine = ShiftEngine(
+        config,
+        store,
+        runtime,
+        github=FakeGitHub(),
+        sleep=lambda _: None,
+    )
+    report = engine.run(1)
+    assert report["cycles"] == 5
+    planner_calls = [r for r in runtime.requests if r.purpose == "planning"]
+    assert len(planner_calls) == 2
+    assert len(store.load().tasks) == 1
+
+
+def test_idle_task_operations_do_not_mutate_state(tmp_path):
+    store = LocalStateStore(tmp_path / "state.json", "opencore")
+    service = TaskService(store)
+    task = service.create("only task", "work", 90)
+    claimed = service.claim_next("worker")
+    assert claimed.id == task.id
+    revision = store.load().revision
+    # Nothing expired yet, and nothing else is claimable.
+    assert service.recover_expired(datetime.now(timezone.utc)) == []
+    assert service.claim_next("worker-2") is None
+    assert store.load().revision == revision
+    # Creating an existing idempotency key is also a no-op.
+    created = service.create("only task", "work", 90, idempotency_key="only-key")
+    revision = store.load().revision
+    again = service.create("different text", "work", 10, idempotency_key="only-key")
+    assert again.id == created.id
+    assert store.load().revision == revision
+
+
 def test_colab_endpoint_watcher_updates_base_url_env(monkeypatch):
     monkeypatch.setenv("GH_TOKEN", "test-token")
     monkeypatch.setenv("OPENCORE_COLAB_BASE_URL", "https://old-tunnel.example/v1")

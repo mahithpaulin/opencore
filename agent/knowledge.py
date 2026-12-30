@@ -125,6 +125,11 @@ class KnowledgeBase:
             content = _clip(content, limit_chars)
             source = f"knowledge/notes/{path.relative_to(self.notes_dir)}"
             key = ("knowledge", content.strip(), source.strip())
+            # Memory records are keyed by (category, content, source); skip notes
+            # already ingested so a steady knowledge folder does not write state
+            # on every loop cycle.
+            if key in existing:
+                continue
             try:
                 memory.remember(
                     "knowledge",
@@ -135,9 +140,8 @@ class KnowledgeBase:
                 )
             except (ValueError, OSError):
                 continue
-            if key not in existing:
-                existing.add(key)
-                added += 1
+            existing.add(key)
+            added += 1
         return added
 
     def sync_state(
