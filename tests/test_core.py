@@ -629,6 +629,68 @@ def test_json_event_parser_accepts_trailing_json_without_sentinel():
     assert parsed.structured == {"tasks": [], "next_shift_plan": []}
 
 
+def test_json_event_parser_ignores_recoverable_tool_errors():
+    events = "\n".join([
+        json.dumps({
+            "type": "tool_use",
+            "part": {
+                "type": "tool",
+                "state": {
+                    "status": "error",
+                    "error": {"type": "tool.execution", "message": "File not found: memory.md"},
+                },
+            },
+        }),
+        json.dumps({
+            "type": "text",
+            "part": {
+                "type": "text",
+                "text": 'FINAL_JSON\n{"status":"COMPLETED","summary":"done"}',
+            },
+        }),
+    ])
+    parsed = _parse_output(events, "FINAL_JSON")
+    assert parsed.error is None
+    assert parsed.structured == {"status": "COMPLETED", "summary": "done"}
+
+
+def test_opencode_runtime_succeeds_after_tool_error_event():
+    import subprocess
+
+    from agent.runtime.base import RuntimeRequest
+
+    def runner(command, **kwargs):
+        if command[1] == "--version":
+            return subprocess.CompletedProcess(command, 0, stdout="2.6.4\n", stderr="")
+        if command[1:3] == ["run", "--help"]:
+            return subprocess.CompletedProcess(command, 0, stdout="--standalone\n", stderr="")
+        payload = "\n".join([
+            json.dumps({
+                "type": "tool_use",
+                "part": {
+                    "type": "tool",
+                    "state": {
+                        "status": "error",
+                        "error": {"type": "tool.execution", "message": "File not found: memory.md"},
+                    },
+                },
+            }),
+            json.dumps({
+                "type": "text",
+                "part": {
+                    "type": "text",
+                    "text": 'FINAL_JSON\n{"status":"COMPLETED","summary":"done"}',
+                },
+            }),
+        ])
+        return subprocess.CompletedProcess(command, 0, stdout=payload, stderr="")
+
+    runtime = OpenCodeRuntime(model="opencode/test", runner=runner, retries=1)
+    result = runtime.run(RuntimeRequest(prompt="task", workspace=".", timeout_seconds=30))
+    assert result.success is True
+    assert result.structured == {"status": "COMPLETED", "summary": "done"}
+
+
 def test_opencode_runtime_surfaces_json_error_event_on_nonzero_exit():
     import subprocess
 

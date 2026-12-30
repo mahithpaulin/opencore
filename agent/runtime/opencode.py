@@ -266,25 +266,54 @@ def _is_retryable_error(detail: str) -> bool:
     return _TRANSIENT_ERROR.search(detail) is not None
 
 
+def _is_tool_error(value: Any) -> bool:
+    if not isinstance(value, dict):
+        return False
+    kind = value.get("type")
+    return isinstance(kind, str) and kind.lower().startswith("tool.")
+
+
 def _extract_error(event: Any) -> str | None:
+    """Return the run-level error from an OpenCode JSON event.
+
+    OpenCode reports recoverable tool failures (for example reading a missing
+    file) inside tool events. The model sees those and can continue, so they
+    must not fail an otherwise successful run. Only explicit error events and
+    root/wrapper error fields count as run failures.
+    """
+    if isinstance(event, list):
+        result: str | None = None
+        for item in event:
+            message = _extract_error(item)
+            if message:
+                result = message
+        return result
+    if not isinstance(event, dict):
+        return None
+    event_type = str(event.get("type", "")).lower()
+    candidates: list[Any] = []
+    if "error" in event_type:
+        candidates.append(event.get("error"))
+        candidates.append(event.get("message"))
+    if "error" in event:
+        candidates.append(event.get("error"))
+    # Some events wrap payload fields under properties/data/info.
+    for key in ("properties", "data", "info"):
+        nested = event.get(key)
+        if isinstance(nested, dict):
+            nested_type = str(nested.get("type", "")).lower()
+            if "error" in nested_type:
+                candidates.append(nested.get("error"))
+                candidates.append(nested.get("message"))
+            if "error" in nested:
+                candidates.append(nested.get("error"))
     result: str | None = None
-    stack: list[Any] = [event]
-    while stack:
-        item = stack.pop()
-        if isinstance(item, dict):
-            event_type = str(item.get("type", "")).lower()
-            if "error" in event_type:
-                message = _describe_error_value(item.get("error")) or _describe_error_value(item.get("message"))
-                if message:
-                    result = message
-            for key, value in item.items():
-                if key.lower() == "error":
-                    message = _describe_error_value(value)
-                    if message:
-                        result = message
-                stack.append(value)
-        elif isinstance(item, list):
-            stack.extend(item)
+    for candidate in candidates:
+        if _is_tool_error(candidate):
+            continue
+        message = _describe_error_value(candidate)
+        if message:
+            result = message
     return result
 
 
