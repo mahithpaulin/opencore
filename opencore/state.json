@@ -566,6 +566,16 @@
       "task_id": "task_f7e6081b916147e6",
       "version": 87
     },
+    "task_f9bab7b7de4347d9": {
+      "created_at": "2026-12-30T03:10:47Z",
+      "data": {
+        "description": "Two prior attempts (task_48326457038541bd, task_746102ef9d084b26) were cancelled: one 404 on https://opencode.ai/docs/build/api.md and one missing docs/research file. Write docs/research/opencode-cli-json-contracts.md covering non-interactive invocation, sentinel-first JSON output expectations, error event shapes on non-zero exit, and quota/auth failure classification, recording source URLs and fetch status for each claim and marking unverified items as hypotheses. Keep the file path consistent with what the task records so the missing-file failure does not recur.",
+        "expected_result": "docs/research/opencode-cli-json-contracts.md exists with cited sources and a clear verified-vs-hypothesis split, supporting the runtime error-classification work landed in d300686."
+      },
+      "stage": "created",
+      "task_id": "task_f9bab7b7de4347d9",
+      "version": 1
+    },
     "task_ff918962900a4c86": {
       "created_at": "2026-12-22T04:02:39Z",
       "data": {
@@ -9689,7 +9699,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2360,
+  "revision": 2361,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12305,6 +12315,37 @@
       ],
       "title": "Fail closed when checking for an active continuous runner fails"
     },
+    "task_f9bab7b7de4347d9": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-30T03:10:47Z",
+      "description": "Two prior attempts (task_48326457038541bd, task_746102ef9d084b26) were cancelled: one 404 on https://opencode.ai/docs/build/api.md and one missing docs/research file. Write docs/research/opencode-cli-json-contracts.md covering non-interactive invocation, sentinel-first JSON output expectations, error event shapes on non-zero exit, and quota/auth failure classification, recording source URLs and fetch status for each claim and marking unverified items as hypotheses. Keep the file path consistent with what the task records so the missing-file failure does not recur.",
+      "execution_history": [],
+      "expected_result": "docs/research/opencode-cli-json-contracts.md exists with cited sources and a clear verified-vs-hypothesis split, supporting the runtime error-classification work landed in d300686.",
+      "goal_id": "goal-research",
+      "id": "task_f9bab7b7de4347d9",
+      "idempotency_key": "plan:feb5c6ae4d4bd5ff3de7e079",
+      "last_error": null,
+      "last_updated": "2026-12-30T03:10:47Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 60,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "research",
+        "documentation",
+        "opencode",
+        "cli",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+    },
     "task_ff918962900a4c86": {
       "attempts": 2,
       "branch": null,
@@ -12375,5 +12416,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T03:10:45Z"
+  "updated_at": "2026-12-30T03:10:47Z"
 }
