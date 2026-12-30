@@ -49,8 +49,17 @@ runtime:
   verification_timeout_minutes: 20
   model_retries: 3
   model_backoff_seconds: 2
+  model_primary_retry_seconds: 300
+  colab_endpoint_sync: true
   lease_seconds: 900
+  knowledge_dir: knowledge
   continuous_runtime_minutes: 345
+  continuous_poll_seconds: 30
+  continuous_observe_seconds: 120
+  continuous_replan_minutes: 15
+  continuous_planner_retry_seconds: 90
+  continuous_max_cycles: 0
+  continuous_idle_rounds: 0
 
 state:
   backend: auto

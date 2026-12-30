@@ -134,6 +134,8 @@ class GitHubService:
                         for label in issue.get("labels", [])
                         if isinstance(label, dict)
                     ],
+                    "is_pull_request": bool(issue.get("pull_request")),
+                    "draft": bool(issue.get("draft", False)),
                     "created_at": issue.get("created_at"),
                     "url": issue.get("html_url"),
                 }

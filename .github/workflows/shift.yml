@@ -75,5 +75,6 @@ jobs:
           name: opencore-shift-${{ inputs.shift }}-${{ github.run_id }}
           path: |
             reports/
+            knowledge/
           if-no-files-found: ignore
           retention-days: 30

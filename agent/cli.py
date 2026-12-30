@@ -26,8 +26,9 @@ from agent.inbox import (
     watch_requests,
 )
 from agent.notifications.service import NotificationService
-from agent.runtime.fallback import FallbackRuntime
+from agent.runtime.endpoint import ColabEndpointWatcher
 from agent.runtime.opencode import DryRunRuntime, OpenCodeRuntime
+from agent.runtime.supervisor import ModelSupervisor
 from agent.scheduler.service import SchedulerService
 from agent.security import environment_secrets
 from agent.storage import build_state_store
@@ -108,30 +109,109 @@ def _run(args: argparse.Namespace) -> int:
                 extra_env=choice.extra_env,
             )
 
-        primary_runtime = build_runtime(plan.primary)
-        if plan.fallback is not None:
-            fallback_runtime = build_runtime(plan.fallback)
-            runtime = FallbackRuntime(
-                primary_runtime,
-                fallback_runtime,
-                primary_name=plan.primary.profile,
-                fallback_name=plan.fallback.profile,
+        active_profile = control.current_profile()
+        profiles = control.profiles()
+        fallback_name = control.fallback_profile()
+        retry_seconds = float(config.runtime.get("model_primary_retry_seconds", 300))
+
+        def request_recovery(profile_name: str, reason: str) -> None:
+            if profile_name == "colab" and "colab" in profiles:
+                try:
+                    control.request_colab_recovery(
+                        reason,
+                        by=f"model-supervisor:{active_profile}",
+                    )
+                except Exception:
+                    pass
+
+        watcher: ColabEndpointWatcher | None = None
+        if "colab" in profiles and bool(config.runtime.get("colab_endpoint_sync", True)):
+            state_config = config.state
+            state_path = str(state_config.get("path", "opencore/state.json"))
+            base_path = state_path.rsplit("/", 1)[0] if "/" in state_path else ""
+            endpoint_path = f"{base_path}/colab_endpoint.json" if base_path else "colab_endpoint.json"
+            colab_spec = profiles.get("colab", {})
+            base_url_env = (
+                str(colab_spec.get("base_url_env", "OPENCORE_COLAB_BASE_URL")).strip()
+                if isinstance(colab_spec, dict)
+                else "OPENCORE_COLAB_BASE_URL"
+            ) or "OPENCORE_COLAB_BASE_URL"
+            watcher = ColabEndpointWatcher(
+                repo=os.environ.get("GITHUB_REPOSITORY", "").strip()
+                or str(state_config.get("repo", "")).strip(),
+                branch=str(state_config.get("branch", "opencore-state")),
+                path=endpoint_path,
+                base_url_env=base_url_env,
+            )
+
+        def probe_profile(profile_name: str) -> tuple[bool, str]:
+            if profile_name == "colab" and watcher is not None:
+                changed, note = watcher.refresh()
+                if changed:
+                    print(f"Colab endpoint updated from durable state: {note}", flush=True)
+            return control.probe(profile_name)
+
+        # In auto/colab mode the supervisor always holds both runtimes so a dead
+        # Colab can fail over to DeepSeek immediately and a later Colab recovery
+        # (background restart + published endpoint) is picked up automatically.
+        use_colab_supervisor = (
+            active_profile in {"auto", "colab"}
+            and "colab" in profiles
+            and fallback_name in profiles
+            and fallback_name != "colab"
+        )
+        primary_label = plan.primary.profile
+        fallback_label = plan.fallback.profile if plan.fallback else None
+        if use_colab_supervisor:
+            colab_ok, colab_reason = control.probe("colab")
+            if not colab_ok:
+                try:
+                    control.request_colab_recovery(colab_reason, by="shift-startup")
+                except Exception:
+                    pass
+            runtime = ModelSupervisor(
+                {
+                    "colab": build_runtime(control.profile_choice("colab")),
+                    fallback_name: build_runtime(control.profile_choice(fallback_name)),
+                },
+                primary="colab",
+                fallback=fallback_name,
+                probe=probe_profile,
+                on_primary_failure=request_recovery,
+                primary_retry_seconds=retry_seconds,
+                initial_down_reason=None if colab_ok else colab_reason,
+            )
+            primary_label = "colab"
+            fallback_label = fallback_name
+        elif plan.fallback is not None:
+            runtime = ModelSupervisor(
+                {
+                    plan.primary.profile: build_runtime(plan.primary),
+                    plan.fallback.profile: build_runtime(plan.fallback),
+                },
+                primary=plan.primary.profile,
+                fallback=plan.fallback.profile,
+                probe=probe_profile,
+                on_primary_failure=request_recovery,
+                primary_retry_seconds=retry_seconds,
             )
         else:
-            runtime = primary_runtime
+            runtime = build_runtime(plan.primary)
         ready, version = runtime.check()
         if not ready:
             print("OpenCode runtime is unavailable", file=sys.stderr)
             return 2
         print(f"OpenCode runtime ready: {version}")
-        fallback_note = (
-            f", fallback={plan.fallback.profile} ({plan.fallback.model})"
-            if plan.fallback is not None
-            else ""
-        )
+        primary_model = plan.primary.model
+        if use_colab_supervisor:
+            try:
+                primary_model = control.profile_choice("colab").model
+            except Exception:
+                pass
+        fallback_note = f", fallback={fallback_label}" if fallback_label else ""
         print(
-            f"Model profile {control.current_profile()}: "
-            f"{plan.primary.profile} ({plan.primary.model}){fallback_note}"
+            f"Model profile {active_profile}: "
+            f"{primary_label} ({primary_model}){fallback_note}"
         )
         if plan.primary.downgraded:
             print(f"Model profile downgraded: {plan.primary.reason}")
