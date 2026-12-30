@@ -25,9 +25,27 @@ def test_devcontainer_json_is_valid_and_wires_codespace_agent():
     assert "postCreateCommand" in cfg
     assert "postStartCommand" in cfg
     assert "scripts/codespace-agent.sh start-if-enabled" in cfg["postStartCommand"]
+    assert "scripts/install-omniroute.sh" in cfg["postCreateCommand"]
+    assert 20128 in cfg.get("forwardPorts", [])
     assert "ghcr.io/devcontainers/features/node:1" in cfg["features"]
     assert "ghcr.io/devcontainers/features/github-cli:1" in cfg["features"]
     assert "ghcr.io/devcontainers/features/sshd:1" in cfg["features"]
+
+
+def test_omniroute_provider_and_profile_are_configured():
+    oc = json.loads((REPO_ROOT / "opencode.json").read_text(encoding="utf-8"))
+    assert "omniroute" in oc["providers"]
+    assert oc["providers"]["omniroute"]["settings"]["baseURL"] == "{env:OMNIROUTE_BASE_URL}"
+    assert "auto" in oc["providers"]["omniroute"]["models"]
+    agent_cfg = yaml.safe_load((REPO_ROOT / "config" / "agent.yaml").read_text(encoding="utf-8"))
+    assert "omniroute" in agent_cfg["models"]["profiles"]
+    assert agent_cfg["models"]["profiles"]["omniroute"]["model"] == "omniroute/auto"
+    script = REPO_ROOT / "scripts" / "install-omniroute.sh"
+    assert b"\r\n" not in script.read_bytes()
+    bash = shutil.which("bash")
+    if bash is not None:
+        res = subprocess.run([bash, "-n", str(script)], capture_output=True, text=True, check=False)
+        assert res.returncode == 0, res.stderr
 
 
 def test_codespace_agent_script_uses_lf_and_valid_bash_syntax():

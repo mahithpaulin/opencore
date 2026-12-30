@@ -31,6 +31,13 @@ One-time Codespaces secret: add `OPENCODE_API_KEY` under repository **Settings -
 
 Note: GitHub Codespaces auto-stops after `idle_timeout_minutes` (max `240` min / 4 hrs) with no interactive client attached and counts against monthly free core-hours (120 core-hours/month, i.e., ~60 hours on 2-core `basicLinux32gb`).
 
+### OmniRoute gateway in Codespaces
+
+- `scripts/install-omniroute.sh` installs `omniroute@3.8.56` globally during devcontainer creation.
+- `scripts/codespace-agent.sh` starts OmniRoute detached on `http://127.0.0.1:20128` (logs/PID under `~/.local/state/omniroute/`, outside the repo) and exports `OMNIROUTE_BASE_URL=http://127.0.0.1:20128/v1` and `OMNIROUTE_API_KEY` (defaulting to `sk_omniroute` for keyless local routing).
+- Port `20128` is forwarded by `.devcontainer/devcontainer.json` so you can open the OmniRoute dashboard from your browser to connect upstream providers.
+- Switch OpenCore to OmniRoute anytime with `/model omniroute` (aliases `router`, `omni`, `gateway`).
+
 ## Machine requests (inbox)
 
 `.github/workflows/request-inbox.yml` is the lightweight receiver for requests sent from your machine. It accepts three channels:

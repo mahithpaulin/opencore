@@ -11,12 +11,16 @@ PID_FILE="$STATE_DIR/agent.pid"
 LOCK_FILE="$STATE_DIR/agent.lock"
 LOG_FILE="$STATE_DIR/agent.log"
 STOP_FILE="$STATE_DIR/stop.flag"
+OMNI_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/omniroute"
+OMNI_PID_FILE="$OMNI_DIR/omniroute.pid"
+OMNI_LOG_FILE="$OMNI_DIR/omniroute.log"
+OMNI_PORT="${OMNIROUTE_PORT:-20128}"
 STATE_BRANCH="${OPENCORE_STATE_BRANCH:-opencore-state}"
 STATE_PATH="${OPENCORE_STATE_PATH:-opencore/state.json}"
 ENDPOINT_PATH="${OPENCORE_ENDPOINT_PATH:-opencore/colab_endpoint.json}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 
-mkdir -p "$STATE_DIR"
+mkdir -p "$STATE_DIR" "$OMNI_DIR"
 
 resolve_github_env() {
     if [ -z "${GH_TOKEN:-}" ]; then
@@ -185,7 +189,63 @@ sync_main_if_clean() {
     git -C "$REPO_ROOT" merge --ff-only --quiet origin/main || true
 }
 
+is_omniroute_running() {
+    if [ ! -f "$OMNI_PID_FILE" ]; then
+        return 1
+    fi
+    local pid=""
+    pid="$(cat "$OMNI_PID_FILE" 2>/dev/null || true)"
+    [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null
+}
+
+start_omniroute() {
+    if ! command -v omniroute >/dev/null 2>&1; then
+        printf 'omniroute CLI not installed; skipping gateway startup.\n'
+        return 0
+    fi
+    if is_omniroute_running; then
+        printf 'OmniRoute is already running (pid=%s, port=%s).\n' "$(cat "$OMNI_PID_FILE")" "$OMNI_PORT"
+    else
+        export OMNIROUTE_BASE_URL="${OMNIROUTE_BASE_URL:-http://127.0.0.1:${OMNI_PORT}/v1}"
+        export OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
+        if command -v setsid >/dev/null 2>&1; then
+            PORT="$OMNI_PORT" nohup setsid omniroute --port "$OMNI_PORT" </dev/null >>"$OMNI_LOG_FILE" 2>&1 &
+        else
+            PORT="$OMNI_PORT" nohup omniroute --port "$OMNI_PORT" </dev/null >>"$OMNI_LOG_FILE" 2>&1 &
+        fi
+        local opid=$!
+        printf '%s\n' "$opid" >"$OMNI_PID_FILE"
+        printf 'Started OmniRoute gateway (pid=%s, port=%s, log=%s).\n' "$opid" "$OMNI_PORT" "$OMNI_LOG_FILE"
+    fi
+    export OMNIROUTE_BASE_URL="${OMNIROUTE_BASE_URL:-http://127.0.0.1:${OMNI_PORT}/v1}"
+    export OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
+}
+
+stop_omniroute() {
+    if ! is_omniroute_running; then
+        rm -f "$OMNI_PID_FILE"
+        printf 'OmniRoute is not running.\n'
+        return 0
+    fi
+    local pid=""
+    pid="$(cat "$OMNI_PID_FILE")"
+    printf 'Stopping OmniRoute (pid=%s)...\n' "$pid"
+    kill -TERM "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
+    for _ in $(seq 1 10); do
+        if ! kill -0 "$pid" 2>/dev/null; then
+            break
+        fi
+        sleep 1
+    done
+    if kill -0 "$pid" 2>/dev/null; then
+        kill -KILL "-$pid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null || true
+    fi
+    rm -f "$OMNI_PID_FILE"
+    printf 'OmniRoute stopped.\n'
+}
+
 start_loop() {
+    start_omniroute
     if is_running; then
         printf 'OpenCore Codespace agent is already running (pid=%s).\n' "$(cat "$PID_FILE")"
         return 0
@@ -230,6 +290,7 @@ stop_loop() {
     fi
     rm -f "$PID_FILE"
     printf 'Stopped.\n'
+    stop_omniroute
 }
 
 run_loop() {
@@ -243,6 +304,8 @@ run_loop() {
     cd "$REPO_ROOT"
     resolve_github_env
     configure_git
+    export OMNIROUTE_BASE_URL="${OMNIROUTE_BASE_URL:-http://127.0.0.1:${OMNI_PORT}/v1}"
+    export OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
 
     if ! command -v opencode >/dev/null 2>&1; then
         printf '[%s] installing opencode CLI...\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -298,6 +361,11 @@ show_status() {
     else
         printf 'stopped (log=%s)\n' "$LOG_FILE"
     fi
+    if is_omniroute_running; then
+        printf 'omniroute: running (pid=%s, port=%s, log=%s)\n' "$(cat "$OMNI_PID_FILE")" "$OMNI_PORT" "$OMNI_LOG_FILE"
+    else
+        printf 'omniroute: stopped (log=%s)\n' "$OMNI_LOG_FILE"
+    fi
     if [ -f "$LOG_FILE" ]; then
         tail -n 15 "$LOG_FILE"
     fi
@@ -325,11 +393,17 @@ case "${1:-status}" in
     status)
         show_status
         ;;
+    start-omniroute)
+        start_omniroute
+        ;;
+    stop-omniroute)
+        stop_omniroute
+        ;;
     _loop)
         run_loop
         ;;
     *)
-        printf 'Usage: %s {start-if-enabled|start|stop|status}\n' "$0" >&2
+        printf 'Usage: %s {start-if-enabled|start|stop|status|start-omniroute|stop-omniroute}\n' "$0" >&2
         exit 2
         ;;
 esac
