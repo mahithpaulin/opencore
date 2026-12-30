@@ -36,10 +36,10 @@ def test_omniroute_provider_and_profile_are_configured():
     oc = json.loads((REPO_ROOT / "opencode.json").read_text(encoding="utf-8"))
     assert "omniroute" in oc["providers"]
     assert oc["providers"]["omniroute"]["settings"]["baseURL"] == "{env:OMNIROUTE_BASE_URL}"
-    assert "auto" in oc["providers"]["omniroute"]["models"]
+    assert "default" in oc["providers"]["omniroute"]["models"]
     agent_cfg = yaml.safe_load((REPO_ROOT / "config" / "agent.yaml").read_text(encoding="utf-8"))
     assert "omniroute" in agent_cfg["models"]["profiles"]
-    assert agent_cfg["models"]["profiles"]["omniroute"]["model"] == "omniroute/auto"
+    assert agent_cfg["models"]["profiles"]["omniroute"]["model"] == "omniroute/default"
     script = REPO_ROOT / "scripts" / "install-omniroute.sh"
     assert b"\r\n" not in script.read_bytes()
     bash = shutil.which("bash")

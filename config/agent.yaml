@@ -40,8 +40,8 @@ models:
       health_path: /models
       aliases: [qwen, qwen4, local, uncensored]
     omniroute:
-      label: "OmniRoute local AI gateway (Auto-Combo)"
-      model: omniroute/auto
+      label: "OmniRoute local AI gateway (default combo)"
+      model: omniroute/default
       credential_env: OMNIROUTE_API_KEY
       base_url_env: OMNIROUTE_BASE_URL
       health_path: /models

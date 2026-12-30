@@ -219,6 +219,24 @@ start_omniroute() {
     fi
     export OMNIROUTE_BASE_URL="${OMNIROUTE_BASE_URL:-http://127.0.0.1:${OMNI_PORT}/v1}"
     export OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
+    ensure_omniroute_combo
+}
+
+ensure_omniroute_combo() {
+    command -v omniroute >/dev/null 2>&1 || return 0
+    for _ in $(seq 1 15); do
+        if curl -fsS "http://127.0.0.1:${OMNI_PORT}/api/health" >/dev/null 2>&1; then
+            break
+        fi
+        sleep 1
+    done
+    local has_default=""
+    has_default="$(curl -fsS "http://127.0.0.1:${OMNI_PORT}/api/combos" 2>/dev/null | "$PYTHON_BIN" -c 'import json,sys; d=json.load(sys.stdin); print("yes" if any(c.get("name")=="default" for c in (d.get("combos") or [])) else "no")' 2>/dev/null || echo "")"
+    if [ "$has_default" = "no" ]; then
+        omniroute combo create default --strategy priority \
+            --models "aihorde/koboldcpp/Llama-3.2-3B-Instruct,aihorde/koboldcpp/Apertus-v1.5-8B" \
+            >/dev/null 2>&1 || true
+    fi
 }
 
 stop_omniroute() {
