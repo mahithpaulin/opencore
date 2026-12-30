@@ -477,14 +477,14 @@
       "version": 90
     },
     "task_df7bc99bd9684bf0": {
-      "created_at": "2026-12-30T07:06:47Z",
+      "created_at": "2026-12-30T07:09:39Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-30-2-continuous-52692198845"
+        "attempts": 1,
+        "reason": "previous runner ended before task completion"
       },
-      "stage": "executing",
+      "stage": "recovered",
       "task_id": "task_df7bc99bd9684bf0",
-      "version": 194
+      "version": 1
     },
     "task_e93aef907ba4470d": {
       "created_at": "2026-12-22T11:03:16Z",
@@ -9772,7 +9772,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2419,
+  "revision": 2420,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12120,14 +12120,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T07:06:47Z",
+        "created_at": "2026-12-30T07:09:39Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-30-2-continuous-52692198845"
+          "attempts": 1,
+          "reason": "previous runner ended before task completion"
         },
-        "stage": "executing",
+        "stage": "recovered",
         "task_id": "task_df7bc99bd9684bf0",
-        "version": 194
+        "version": 1
       },
       "created_at": "2026-12-30T03:10:39Z",
       "description": "task_57a6036a99b14907 (priority 88) reached the completed stage on attempt 3 but the pull request preparation failed with 'GitHubError: possible secret detected in staged file: tests/test_core.py'. Finish this unfinished work: inspect the current working tree and staged diff, determine whether the planner re-enqueue guard change is still present and correct, add regression tests that do not embed token-looking literals (for example construct synthetic secret-shaped strings at runtime instead of hardcoding them, or relax/annotate the secret scanner false positive with a documented allowlist entry), rerun `python -m pytest -q`, then commit on a fresh feature branch and prepare the pull request metadata on the task record. Verify against repository HEAD before claiming completion so the fix is not reported as landed without evidence.",
@@ -12137,23 +12137,29 @@
           "owner": "shift-2026-12-30-2-continuous-52692198845",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-30T07:06:42Z"
+        },
+        {
+          "previous_owner": "shift-2026-12-30-2-continuous-52692198845",
+          "reason": "previous runner ended before task completion",
+          "status": "PENDING",
+          "timestamp": "2026-12-30T07:09:38Z"
         }
       ],
       "expected_result": "The secret-scanner false positive is resolved, tests pass, and the planner terminal-title re-enqueue guard is landed on main or has a prepared PR whose metadata is persisted on the task record.",
       "goal_id": "goal-operational",
       "id": "task_df7bc99bd9684bf0",
       "idempotency_key": "plan:86901d09e0efaa95c67e0a22",
-      "last_error": null,
-      "last_updated": "2026-12-30T07:06:47Z",
-      "lock_expires_at": "2026-12-30T07:21:42Z",
-      "lock_owner": "shift-2026-12-30-2-continuous-52692198845",
+      "last_error": "previous runner ended before task completion",
+      "last_updated": "2026-12-30T07:09:38Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 88,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-30T07:09:38Z",
+      "status": "PENDING",
       "tags": [
         "unfinished-work",
         "pull-request",
@@ -12639,5 +12645,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:09:36Z"
+  "updated_at": "2026-12-30T07:09:39Z"
 }
