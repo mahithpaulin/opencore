@@ -528,14 +528,14 @@
       "version": 85
     },
     "task_f40f2643064746ce": {
-      "created_at": "2026-12-30T07:09:57Z",
+      "created_at": "2026-12-30T07:10:00Z",
       "data": {
         "attempt": 3,
-        "owner": "shift-2026-12-30-2-continuous-52700440260"
+        "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_f40f2643064746ce",
-      "version": 1
+      "version": 196
     },
     "task_f796e9c9a757433f": {
       "created_at": "2026-12-24T01:22:10Z",
@@ -9795,7 +9795,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2425,
+  "revision": 2426,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12408,14 +12408,14 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T07:09:57Z",
+        "created_at": "2026-12-30T07:10:00Z",
         "data": {
           "attempt": 3,
-          "owner": "shift-2026-12-30-2-continuous-52700440260"
+          "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_f40f2643064746ce",
-        "version": 1
+        "version": 196
       },
       "created_at": "2026-12-30T03:10:43Z",
       "description": "task_cda7de04e4c74a56 (priority 98) failed with 'opencode model failure: Permission denied: external_directory'. Determine whether the checkpointed workspace patch still exists and whether it is needed, then either reapply it inside the approved workspace root or /tmp/opencode, or record a precise superseded/stale verdict. This must finish inside a single bounded checkpoint so it can be re-tried if interrupted.",
@@ -12455,7 +12455,7 @@
       "id": "task_f40f2643064746ce",
       "idempotency_key": "plan:9090ae255fabfc5c290df371",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-30T07:09:56Z",
+      "last_updated": "2026-12-30T07:10:00Z",
       "lock_expires_at": "2026-12-30T07:24:56Z",
       "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
@@ -12689,5 +12689,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:09:57Z"
+  "updated_at": "2026-12-30T07:10:00Z"
 }
