@@ -8830,6 +8830,21 @@
       "source": "task:task_90b50ee69cee41c4",
       "updated_at": "2026-12-30T07:20:23Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "unverified",
+      "content": "# OpenCode CLI JSON/error contracts research (task_f9bab7b7de4347d9)\n\nCompleted 2026-12-30 (attempt 2). Deliverable now exists in the repository working tree at\n`docs/research/opencode-cli-json-contracts.md` (17 KB), ready for the harness PR persistence step.\n\n## Verification performed this attempt\n- Live HEAD/GET checks: docs/build/api 200, docs/build/api.md 404, docs/cli/ 200, docs/troubleshooting 200,\n  GitHub tag v2.6.4 200 (commit a448ad5c1c124f63b3395a2099a9f19269282247), and all six raw v2.6.4 source\n  URLs cited in the document 200.\n- Local CLI: `opencode v2.6.4`; `opencode run --help` lists `--format default|json`, `--standalone`,\n  `--title`, `--auto`, and no `--pure`.\n- Targeted tests: `python -m pytest -q tests/test_core.py -k \"opencode or json_event\" tests/test_control.py`\n  => 10 passed, 41 deselected. Full suite result recorded in task FINAL_JSON.\n\n## Key findings\n- `opencode run --format json` emits NDJSON events: step_start, step_finish, text, reasoning, tool_use,\n  retry, background_wait, error. Text/reasoning are delta slices; tool failures live inside\n  tool_use.part.state.status=error, not run-level error events.\n- JSON-mode non-zero failures exit 1 and write a final `type:\"error\"` line to stdout with\n  timestamp/sessionID/error; setup errors use type unknown and empty sessionID. Session error schema:\n  type, message, optional status (100-599), optional response.body, optional retryAfterMs.\n- `FINAL_JSON` is an OpenCore prompt/parser contract, not an OpenCode CLI feature; OpenCore prefers the\n  last sentinel-delimited JSON object and requires structured JSON for planning.\n- Provider classifier order: media/payload/context/invalid-reasoning/content-filter, then quota\n  (402, quota codes, 429+quota text), then auth (401/403, auth codes, 400 invalid key), then rate-limit\n  (remaining 429/codes/rate-limit text), then server/internal, invalid-request, fallback unknown.\n  Session types include provider.free-limit, provider.quota, provider.auth, provider.rate-limit,\n  provider.transport, provider.internal, provider.go-access/go-limit/budget-limit.\n- OpenCore d300686 renders `type (HTTP status): message`, fails fast on quota/auth text, retries transient\n  text with exponential backoff; tests cover free-limit fail-fast and 502 transient retry.\n\n## Remaining hypotheses / next actions\n- H1: `_join_chunks` newline insertion could corrupt JSON split mid-token across text deltas; needs captured\n  NDJSON fixture test.\n- H2: regex classifier ignores structured error.type and retryAfterMs; could misclassify unusual messages\n  and doesn't honor upstream retry delays.\n- H3: OpenCode internal retry exhaustion vs terminal error timing not fully traced.\n- H4: stderr behavior for crashes/signals not observed live.\n- Next: add captured stream fixture / structured-type classification only if prioritized.",
+      "content_hash": "6e5910a23dcb4e767cbba83a7e2c292bb6123bd805beb2892ff413a4f0173efb",
+      "created_at": "2026-12-30T07:22:28Z",
+      "expires_at": "2027-12-30T07:22:28Z",
+      "id": "memory_a2acc27f5b8f4e3f",
+      "metadata": {
+        "file": "task_f9bab7b7de4347d9-opencode-cli-json-contracts.md"
+      },
+      "source": "knowledge/notes/task_f9bab7b7de4347d9-opencode-cli-json-contracts.md",
+      "updated_at": "2026-12-30T07:22:28Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10026,7 +10041,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2469,
+  "revision": 2470,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13037,5 +13052,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:22:24Z"
+  "updated_at": "2026-12-30T07:22:29Z"
 }
