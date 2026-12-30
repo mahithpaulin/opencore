@@ -5,7 +5,8 @@
     "ghcr.io/devcontainers/features/node:1": {
       "version": "lts"
     },
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/sshd:1": {}
   },
   "postCreateCommand": "python -m pip install --requirement requirements.txt && ./scripts/install-opencode.sh",
   "postStartCommand": "./scripts/codespace-agent.sh start-if-enabled",

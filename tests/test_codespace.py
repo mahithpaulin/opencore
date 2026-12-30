@@ -27,6 +27,7 @@ def test_devcontainer_json_is_valid_and_wires_codespace_agent():
     assert "scripts/codespace-agent.sh start-if-enabled" in cfg["postStartCommand"]
     assert "ghcr.io/devcontainers/features/node:1" in cfg["features"]
     assert "ghcr.io/devcontainers/features/github-cli:1" in cfg["features"]
+    assert "ghcr.io/devcontainers/features/sshd:1" in cfg["features"]
 
 
 def test_codespace_agent_script_uses_lf_and_valid_bash_syntax():
