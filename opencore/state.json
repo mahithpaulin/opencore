@@ -9808,7 +9808,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2427,
+  "revision": 2428,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12474,6 +12474,10 @@
           "owner": "shift-2026-12-30-2-continuous-52700440260",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-30T07:09:56Z"
+        },
+        {
+          "event": "no_changes",
+          "timestamp": "2026-12-30T07:12:50Z"
         }
       ],
       "expected_result": "A verified decision for the checkpointed patch (reapplied and tested, or explicitly retired with a reason recorded in task state and memory).",
@@ -12481,7 +12485,7 @@
       "id": "task_f40f2643064746ce",
       "idempotency_key": "plan:9090ae255fabfc5c290df371",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-30T07:12:44Z",
+      "last_updated": "2026-12-30T07:12:50Z",
       "lock_expires_at": "2026-12-30T07:24:56Z",
       "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
@@ -12715,5 +12719,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:12:44Z"
+  "updated_at": "2026-12-30T07:12:50Z"
 }
