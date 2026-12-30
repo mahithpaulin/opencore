@@ -477,14 +477,14 @@
       "version": 90
     },
     "task_df7bc99bd9684bf0": {
-      "created_at": "2026-12-30T07:13:11Z",
+      "created_at": "2026-12-30T07:13:14Z",
       "data": {
         "attempt": 2,
-        "owner": "shift-2026-12-30-2-continuous-52700440260"
+        "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_df7bc99bd9684bf0",
-      "version": 1
+      "version": 196
     },
     "task_e93aef907ba4470d": {
       "created_at": "2026-12-22T11:03:16Z",
@@ -9882,7 +9882,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2436,
+  "revision": 2437,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12245,14 +12245,14 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T07:13:11Z",
+        "created_at": "2026-12-30T07:13:14Z",
         "data": {
           "attempt": 2,
-          "owner": "shift-2026-12-30-2-continuous-52700440260"
+          "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_df7bc99bd9684bf0",
-        "version": 1
+        "version": 196
       },
       "created_at": "2026-12-30T03:10:39Z",
       "description": "task_57a6036a99b14907 (priority 88) reached the completed stage on attempt 3 but the pull request preparation failed with 'GitHubError: possible secret detected in staged file: tests/test_core.py'. Finish this unfinished work: inspect the current working tree and staged diff, determine whether the planner re-enqueue guard change is still present and correct, add regression tests that do not embed token-looking literals (for example construct synthetic secret-shaped strings at runtime instead of hardcoding them, or relax/annotate the secret scanner false positive with a documented allowlist entry), rerun `python -m pytest -q`, then commit on a fresh feature branch and prepare the pull request metadata on the task record. Verify against repository HEAD before claiming completion so the fix is not reported as landed without evidence.",
@@ -12281,7 +12281,7 @@
       "id": "task_df7bc99bd9684bf0",
       "idempotency_key": "plan:86901d09e0efaa95c67e0a22",
       "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-30T07:13:10Z",
+      "last_updated": "2026-12-30T07:13:14Z",
       "lock_expires_at": "2026-12-30T07:28:10Z",
       "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
@@ -12805,5 +12805,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:13:11Z"
+  "updated_at": "2026-12-30T07:13:14Z"
 }
