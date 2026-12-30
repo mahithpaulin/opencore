@@ -46,6 +46,10 @@ class TaskService:
     ) -> Task:
         if not title.strip():
             raise ValueError("task title cannot be empty")
+        if idempotency_key:
+            for existing in self.store.load().tasks.values():
+                if existing.idempotency_key == idempotency_key:
+                    return existing
 
         def mutate(state):
             if idempotency_key:
@@ -158,6 +162,13 @@ class TaskService:
     ) -> Task | None:
         moment = now or _now()
         timestamp = _iso(moment)
+        # Avoid writing durable state on idle polls when nothing is claimable.
+        if not any(
+            task.status == "PENDING"
+            and (task.retry_at is None or (_parse(task.retry_at) or moment) <= moment)
+            for task in self.store.load().tasks.values()
+        ):
+            return None
 
         def mutate(state):
             candidates = []
@@ -197,6 +208,15 @@ class TaskService:
         moment = now or _now()
         timestamp = _iso(moment)
         recovered: list[str] = []
+        # Idle loop cycles call this repeatedly; only touch durable state when
+        # an expired lease actually needs recovering.
+        if not any(
+            task.status == "IN_PROGRESS"
+            and (expires := _parse(task.lock_expires_at)) is not None
+            and expires <= moment
+            for task in self.store.load().tasks.values()
+        ):
+            return []
 
         def mutate(state):
             for task in state.tasks.values():
