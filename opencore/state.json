@@ -8652,6 +8652,19 @@
       "source": "task:task_f40f2643064746ce",
       "updated_at": "2026-12-30T07:12:54Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "The BOOTSTRAP_WORKSPACE_PATCH payload still exists in durable memory record memory_a05f2336faf147d4 (source task:task_339d55fcb17c4844). Base64 decode plus zlib decompress yields 25634 bytes with SHA-256 35adf6b2b7750e5687004cc76212685b6a7aa621de60f657b2183bac1ba195c8, matching the recorded hash exactly.",
+      "content_hash": "db4ec11661660149478432f0d011e3b2c4eb87e221a41a00af91057553d42b05",
+      "created_at": "2026-12-30T07:12:57Z",
+      "expires_at": "2027-12-30T07:12:57Z",
+      "id": "memory_e49d88f180b84027",
+      "metadata": {},
+      "source": "task:task_f40f2643064746ce",
+      "updated_at": "2026-12-30T07:12:57Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9821,7 +9834,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2430,
+  "revision": 2431,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12738,5 +12751,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:12:55Z"
+  "updated_at": "2026-12-30T07:12:58Z"
 }
