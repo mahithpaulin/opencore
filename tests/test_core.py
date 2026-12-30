@@ -659,6 +659,54 @@ def test_opencode_runtime_retries_transient_error_event_then_succeeds():
     assert sleeps == [1]
 
 
+def test_opencode_runtime_requires_structured_plan_for_planning():
+    import subprocess
+
+    from agent.runtime.base import RuntimeRequest
+
+    calls = []
+    sleeps = []
+
+    def runner(command, **kwargs):
+        calls.append(command)
+        if command[1] == "--version":
+            return subprocess.CompletedProcess(command, 0, stdout="2.6.4\n", stderr="")
+        if command[1:3] == ["run", "--help"]:
+            return subprocess.CompletedProcess(command, 0, stdout="--standalone\n", stderr="")
+        payload = json.dumps({
+            "type": "text",
+            "part": {"type": "text", "text": "I could not decide on any tasks."},
+        })
+        return subprocess.CompletedProcess(command, 0, stdout=payload, stderr="")
+
+    runtime = OpenCodeRuntime(
+        model="opencode/test",
+        planner_agent="planner",
+        runner=runner,
+        retries=2,
+        backoff_seconds=1,
+        sleep=sleeps.append,
+    )
+    planning = runtime.run(
+        RuntimeRequest(prompt="plan", workspace=".", timeout_seconds=30, purpose="planning")
+    )
+    assert planning.success is False
+    assert "no structured JSON plan" in planning.error
+    assert "I could not decide" in planning.error
+    task = runtime.run(
+        RuntimeRequest(prompt="task", workspace=".", timeout_seconds=30, purpose="task")
+    )
+    assert task.success is True
+    assert task.text == "I could not decide on any tasks."
+    planner_calls = [
+        command for command in calls
+        if "--agent" in command and command[command.index("--agent") + 1] == "planner"
+        and "--format" in command
+    ]
+    assert len(planner_calls) == 1
+    assert sleeps == []
+
+
 def test_scheduler_detects_and_bounds_shifts():
     config = load_config(ROOT)
     scheduler = SchedulerService(config)
