@@ -5640,6 +5640,16 @@
         "error": "planning failed: opencode exited with status 1: provider.free-limit (HTTP 429): Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
       },
       "timestamp": "2026-12-30T19:19:25Z"
+    },
+    {
+      "action": "ended",
+      "actor": "opencore",
+      "category": "shift",
+      "id": "event_1457afef171840db",
+      "metadata": {
+        "report": "reports/shift-2026-12-30-3-continuous-52761246118.md"
+      },
+      "timestamp": "2026-12-30T19:20:11Z"
     }
   ],
   "goals": {
@@ -13231,7 +13241,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2988,
+  "revision": 2989,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-29-1-continuous-52430534026": {
@@ -15990,5 +16000,5 @@
       "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
     }
   },
-  "updated_at": "2026-12-30T19:20:08Z"
+  "updated_at": "2026-12-30T19:20:12Z"
 }
