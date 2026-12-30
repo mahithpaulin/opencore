@@ -536,12 +536,12 @@
       "version": 85
     },
     "task_f40f2643064746ce": {
-      "created_at": "2026-12-30T03:10:43Z",
+      "created_at": "2026-12-30T04:44:30Z",
       "data": {
-        "description": "task_cda7de04e4c74a56 (priority 98) failed with 'opencode model failure: Permission denied: external_directory'. Determine whether the checkpointed workspace patch still exists and whether it is needed, then either reapply it inside the approved workspace root or /tmp/opencode, or record a precise superseded/stale verdict. This must finish inside a single bounded checkpoint so it can be re-tried if interrupted.",
-        "expected_result": "A verified decision for the checkpointed patch (reapplied and tested, or explicitly retired with a reason recorded in task state and memory)."
+        "attempt": 1,
+        "owner": "shift-2026-12-30-1-continuous-52668523298"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_f40f2643064746ce",
       "version": 1
     },
@@ -9707,7 +9707,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2365,
+  "revision": 2366,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12208,27 +12208,43 @@
       "title": "Fail closed when completed task changes cannot be persisted"
     },
     "task_f40f2643064746ce": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-30T04:44:30Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-30-1-continuous-52668523298"
+        },
+        "stage": "claimed",
+        "task_id": "task_f40f2643064746ce",
+        "version": 1
+      },
       "created_at": "2026-12-30T03:10:43Z",
       "description": "task_cda7de04e4c74a56 (priority 98) failed with 'opencode model failure: Permission denied: external_directory'. Determine whether the checkpointed workspace patch still exists and whether it is needed, then either reapply it inside the approved workspace root or /tmp/opencode, or record a precise superseded/stale verdict. This must finish inside a single bounded checkpoint so it can be re-tried if interrupted.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-30-1-continuous-52668523298",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-30T04:44:29Z"
+        }
+      ],
       "expected_result": "A verified decision for the checkpointed patch (reapplied and tested, or explicitly retired with a reason recorded in task state and memory).",
       "goal_id": "goal-operational",
       "id": "task_f40f2643064746ce",
       "idempotency_key": "plan:9090ae255fabfc5c290df371",
       "last_error": null,
-      "last_updated": "2026-12-30T03:10:43Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-30T04:44:29Z",
+      "lock_expires_at": "2026-12-30T04:59:29Z",
+      "lock_owner": "shift-2026-12-30-1-continuous-52668523298",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "checkpoint",
         "workspace",
@@ -12453,5 +12469,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T04:44:27Z"
+  "updated_at": "2026-12-30T04:44:30Z"
 }
