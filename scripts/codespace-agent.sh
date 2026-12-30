@@ -198,7 +198,14 @@ start_loop() {
     fi
     local pid=$!
     printf '%s\n' "$pid" >"$PID_FILE"
-    printf 'Started OpenCore Codespace agent (pid=%s, log=%s).\n' "$pid" "$LOG_FILE"
+    sleep 1
+    if kill -0 "$pid" 2>/dev/null; then
+        printf 'Started OpenCore Codespace agent (pid=%s, log=%s).\n' "$pid" "$LOG_FILE"
+    else
+        rm -f "$PID_FILE"
+        printf 'OpenCore Codespace agent exited immediately; check %s.\n' "$LOG_FILE" >&2
+        return 1
+    fi
 }
 
 stop_loop() {
@@ -271,6 +278,7 @@ run_loop() {
         OPENCORE_SHIFT=1 \
         OPENCORE_CONTINUOUS=true \
         OPENCORE_RUN_ATTEMPT="$attempt" \
+        PYTHONUNBUFFERED=1 \
             "$PYTHON_BIN" -m agent.cli run --shift 1 --continuous || {
                 rc=$?
                 printf '[%s] shift attempt %s exited with status %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$attempt" "$rc"

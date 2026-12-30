@@ -25,6 +25,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -58,6 +59,7 @@ DEFAULT_LOCAL_COLAB = HOME / "Documents" / "qwen4-colab" / "tools" / "local-cola
 DEFAULT_WATCHDOG_SCRIPT = HOME / "Documents" / "qwen4-colab" / "tools" / "colab_recovery_watchdog.py"
 DEFAULT_PYTHON = r"C:\Users\Good\.local\python\python.exe"
 DEFAULT_COLAB_EXE = r"C:\Users\Good\.local\bin\colab.exe"
+DEFAULT_GH_EXE = r"C:\Users\Good\.local\gh\bin\gh.exe"
 POWERSHELL = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 
 
@@ -451,6 +453,65 @@ def stop_codespace(token: str, repo: str) -> bool:
     return False
 
 
+def find_gh() -> str | None:
+    found = shutil.which("gh")
+    if found:
+        return found
+    if pathlib.Path(DEFAULT_GH_EXE).exists():
+        return DEFAULT_GH_EXE
+    return None
+
+
+def ensure_agent_running_via_ssh(token: str, codespace_name: str) -> bool:
+    """Confirm the detached agent loop is running inside the Codespace.
+
+    GitHub's ``devcontainer up`` can tear down background children spawned
+    directly by ``postStartCommand``; kicking ``start-if-enabled`` inside a
+    login shell over ``gh codespace ssh`` ensures the detached ``setsid`` loop
+    survives with Codespaces secrets and ``GITHUB_TOKEN`` loaded.
+    """
+    gh = find_gh()
+    if not gh or not codespace_name:
+        return False
+    remote_cmd = (
+        "cd /workspaces/opencore && chmod +x scripts/codespace-agent.sh "
+        "&& ./scripts/codespace-agent.sh start-if-enabled"
+    )
+    b64 = base64.b64encode(remote_cmd.encode("utf-8")).decode("ascii")
+    env = dict(os.environ)
+    env["GH_TOKEN"] = token
+    try:
+        res = subprocess.run(
+            [
+                gh,
+                "codespace",
+                "ssh",
+                "-c",
+                codespace_name,
+                "--",
+                f"echo {b64} | base64 -d | bash -l",
+            ],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=90,
+            check=False,
+        )
+    except Exception as exc:  # noqa: BLE001
+        log(f"Could not verify Codespace agent over SSH: {type(exc).__name__}")
+        return False
+    out = (res.stdout or "").strip()
+    if out:
+        for line in out.splitlines()[-5:]:
+            log(f"[codespace] {line}")
+    if res.returncode != 0:
+        err = (res.stderr or "").strip()
+        if err:
+            log(f"[codespace] ssh note: {err[:200]}")
+        return False
+    return True
+
+
 def load_launcher_state(path: pathlib.Path) -> dict[str, Any]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -650,9 +711,12 @@ def cmd_on(args: argparse.Namespace) -> int:
         log(f"Note: Actions continuous.yml run(s) still active: {running_actions}")
 
     log(f"Codespace ready: {cs.get('name')} [{cs.get('state')}]")
+    if cs.get("state") == "Available" and cs.get("name"):
+        if not ensure_agent_running_via_ssh(token, str(cs["name"])):
+            log("Note: SSH verify skipped or failed; check postStartCommand in the Codespace if needed.")
     if cs.get("web_url"):
         log(f"Open in browser: {cs['web_url']}")
-    log("Agent auto-starts via postStartCommand (Colab primary, DeepSeek fallback).")
+    log("Agent runs detached in Codespaces (Colab primary, DeepSeek fallback).")
     log("Colab status file: " + str(DEFAULT_COLAB_STATUS))
     return 0
 
