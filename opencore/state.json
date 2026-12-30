@@ -8900,6 +8900,21 @@
       "source": "knowledge/notes/task_f40f2643064746ce-patch-verdict.md",
       "updated_at": "2026-12-30T07:22:36Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "unverified",
+      "content": "# OpenCode CLI JSON/error contracts research (task_f9bab7b7de4347d9)\n\nCompleted 2026-12-30 (attempt 3). Deliverable exists at\n`docs/research/opencode-cli-json-contracts.md`.\n\n## Verification performed\n- Direct HTTP fetches: `docs/cli/` 200, `docs/build/api` 200, `docs/build/api.md` 404,\n  GitHub tag v2.6.4 200 (commit `a448ad5c1c124f63b3395a2099a9f19269282247`), release page 200,\n  and all 21 raw v2.6.4 source/test URLs cited in the document 200.\n- Local CLI: `opencode v2.6.4`; native ELF binary strings match Rust `cli-rs` prompt strings/`partID`.\n  `opencode run --help` lists `--format default|json`, `--standalone`, `--server`, `--title`,\n  `--archived`, `--thinking`, `--auto`; no `--pure`.\n- Targeted tests: `python -m pytest -q tests/test_core.py -k \"opencode or json_event\" tests/test_control.py`\n  => 10 passed, 41 deselected in 0.08s.\n- Local probes: `_parse_output` extracts a `retry` event's top-level `error` as a run error; a\n  synthetic exit-0 `OpenCodeRuntime.run` with a `retry` event plus successful `text` event returns\n  `success=False` (`opencode model failure: provider.transport: Recovered transport error`).\n  A nested `tool_use` error event is ignored (`parsed.error is None`).\n\n## Key findings\n- `opencode run --format json` emits NDJSON on stdout: `{type,timestamp,sessionID,...}` with\n  `step_start`, `step_finish`, `text`, `reasoning`, `tool_use`, `retry`, `background_wait`, `error`.\n  Human UI writes to stderr; JSON errors also go to stdout on exit 1.\n- Error objects follow `SessionError.Error`: `type`, `message`, optional `status` (100-599),\n  `response.body`, `retryAfterMs`. OpenCode classifies internally (quota/auth/rate-limit/etc.) and\n  emits public types such as `provider.free-limit`, `provider.quota`, `provider.auth`,\n  `provider.rate-limit`, `provider.transport`, `provider.internal`, `provider.go-*`, `provider.budget-limit`.\n- Recovered step retries exit 0 and emit a `retry` event (not top-level `error`); failures set exit 1\n  and emit a top-level `error` event. Tool failures are nested in `tool_use.part.state`.\n- `FINAL_JSON` is an OpenCore model/parser convention, not an OpenCode CLI feature.\n- OpenCore `d300686` maps error objects to `type (HTTP status): message`, parses JSON errors on\n  nonzero exits, and uses prose regexes to fail fast vs retry. It drops `response.body`/`retryAfterMs`\n  and ignores structured `type`/`status` for retry decisions.\n\n## Immediate gaps / hypotheses\n- Verified bug candidate: OpenCode `retry` events have top-level `error`, and OpenCore\n  `_extract_error` treats any top-level `error` as a run failure, so a successful exit-0 run with a\n  recovered `retry` event fails or triggers redundant retries.\n- `_join_chunks` newline insertion may corrupt structured JSON split across text parts/events;\n  needs captured NDJSON fixture (H1).\n- Prose regex classification can misclassify new/localized messages; use structured type/status (H2).\n- `retryAfterMs` ignored by OpenCore local backoff; end-to-end rate-limit impact unmeasured (H4).\n- OpenCore does not pass `--auto`; OpenCode auto-rejects permission requests without it (H5).\n\n## Next actions\n- Fix `_extract_error` to treat only explicit `type:\"error\"` as run failure (ignore `retry` errors),\n  add upstream `retry` event fixture test.\n- Preserve structured error fields and classify by type/status; optionally honor bounded retryAfterMs.\n- Capture live/captured NDJSON fixtures for split text and crash/signal behavior.",
+      "content_hash": "163c14d63fcd16a33370d399f3cd1989cb830f1d5e7c1bb2a854b6de9545e9da",
+      "created_at": "2026-12-30T07:31:14Z",
+      "expires_at": "2027-12-30T07:31:14Z",
+      "id": "memory_5897f3dbc3174542",
+      "metadata": {
+        "file": "task_f9bab7b7de4347d9-opencode-cli-json-contracts.md"
+      },
+      "source": "knowledge/notes/task_f9bab7b7de4347d9-opencode-cli-json-contracts.md",
+      "updated_at": "2026-12-30T07:31:14Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10096,7 +10111,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2478,
+  "revision": 2479,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13118,5 +13133,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:31:09Z"
+  "updated_at": "2026-12-30T07:31:14Z"
 }
