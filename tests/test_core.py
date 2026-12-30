@@ -75,6 +75,24 @@ def engine_config():
     return config
 
 
+def shift_moment(shift: int) -> datetime:
+    """Return a moment whose shift deadline is safely in the real future.
+
+    Single-shift tests resolve a schedule window from the supplied moment but
+    measure remaining time against the real wall clock. Pick a moment with at
+    least 30 minutes of shift left so tests never hit the last-two-minutes
+    skip during the end of a six-hour shift window.
+    """
+    now = datetime.now(timezone.utc)
+    day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    shift_start = day_start + timedelta(hours=(shift - 1) * 6)
+    deadline = shift_start + timedelta(hours=6, minutes=-15)
+    candidate = shift_start + timedelta(hours=2)
+    if deadline - now <= timedelta(minutes=30):
+        candidate += timedelta(days=1)
+    return candidate
+
+
 def test_identity_loads(tmp_path):
     service = MemoryService(local_store(tmp_path))
     record = service.remember_once("identity", "identity", "I am OpenCore", "verified")
@@ -163,7 +181,14 @@ def test_continuous_shift_recovers_abandoned_runner_records(tmp_path):
         continuous_observe_seconds=1,
         continuous_replan_minutes=1,
     )
-    engine = ShiftEngine(config, store, FakeRuntime(), github=FakeGitHub(), sleep=lambda _: None)
+    engine = ShiftEngine(
+        config,
+        store,
+        FakeRuntime(),
+        github=FakeGitHub(),
+        now=shift_moment(1),
+        sleep=lambda _: None,
+    )
     engine.run(1)
     state = store.load()
     assert state.shift_runs[old_run_id].status == "RECOVERED"
@@ -188,7 +213,13 @@ def test_model_failure_is_handled(tmp_path):
             return RuntimeResult(success=False, error="provider unavailable")
 
     config = engine_config()
-    engine = ShiftEngine(config, local_store(tmp_path), FailingRuntime(), github=FakeGitHub())
+    engine = ShiftEngine(
+        config,
+        local_store(tmp_path),
+        FailingRuntime(),
+        github=FakeGitHub(),
+        now=shift_moment(1),
+    )
     report = engine.run(1)
     assert report["errors"]
     assert "provider unavailable" in " ".join(report["errors"])
@@ -196,7 +227,13 @@ def test_model_failure_is_handled(tmp_path):
 
 def test_shift_terminates_and_reports(tmp_path):
     config = engine_config()
-    engine = ShiftEngine(config, local_store(tmp_path), FakeRuntime(), github=FakeGitHub())
+    engine = ShiftEngine(
+        config,
+        local_store(tmp_path),
+        FakeRuntime(),
+        github=FakeGitHub(),
+        now=shift_moment(1),
+    )
     report = engine.run(1)
     assert report["ended_at"]
     assert (ROOT / "reports" / f"{report['shift_run_id']}.json").exists()
@@ -214,7 +251,9 @@ def test_next_shift_resumes_unfinished_task(tmp_path):
         {"tasks": [], "next_shift_plan": ["resume"]},
         {"status": "COMPLETED", "summary": "resumed and completed"},
     ])
-    engine = ShiftEngine(config, store, runtime, github=FakeGitHub())
+    engine = ShiftEngine(
+        config, store, runtime, github=FakeGitHub(), now=shift_moment(2)
+    )
     report = engine.run(2)
     assert tasks.get(task.id).status == "COMPLETED"
     assert task.id in report["tasks_completed"]
@@ -236,7 +275,11 @@ def _repo_task_engine(tmp_path, github):
         {"tasks": [], "next_shift_plan": []},
         {"status": "COMPLETED", "summary": "implemented the change"},
     ])
-    return ShiftEngine(config, store, runtime, github=github), store, task
+    return (
+        ShiftEngine(config, store, runtime, github=github, now=shift_moment(1)),
+        store,
+        task,
+    )
 
 
 def test_completed_task_changes_are_persisted_before_completion(tmp_path):
@@ -293,7 +336,11 @@ def test_repository_task_fails_closed_when_repo_is_not_configured(tmp_path):
         {"status": "COMPLETED", "summary": "implemented"},
     ])
     engine = ShiftEngine(
-        config, store, runtime, github=PersistingGitHub(result=None)
+        config,
+        store,
+        runtime,
+        github=PersistingGitHub(result=None),
+        now=shift_moment(1),
     )
     report = engine.run(1)
     saved = TaskService(store).get(task.id)
@@ -321,7 +368,9 @@ def test_repository_task_fails_closed_when_auto_pull_requests_disabled(tmp_path)
         {"status": "COMPLETED", "summary": "implemented"},
     ])
     github = PersistingGitHub(result=None)
-    engine = ShiftEngine(config, store, runtime, github=github)
+    engine = ShiftEngine(
+        config, store, runtime, github=github, now=shift_moment(1)
+    )
     report = engine.run(1)
     saved = TaskService(store).get(task.id)
     assert saved.status == "PENDING"
@@ -362,7 +411,11 @@ def test_planner_payload_is_validated_and_repository_allowlisted(tmp_path):
         {"status": "COMPLETED", "summary": "done"},
     ])
     engine = ShiftEngine(
-        config, store, runtime, github=PersistingGitHub(result=None)
+        config,
+        store,
+        runtime,
+        github=PersistingGitHub(result=None),
+        now=shift_moment(1),
     )
     report = engine.run(1)
     tasks = {
@@ -405,7 +458,11 @@ def test_planner_skips_tasks_that_duplicate_active_titles(tmp_path):
         {"status": "COMPLETED", "summary": "done"},
     ])
     engine = ShiftEngine(
-        config, store, runtime, github=PersistingGitHub(result=None)
+        config,
+        store,
+        runtime,
+        github=PersistingGitHub(result=None),
+        now=shift_moment(1),
     )
     report = engine.run(1)
     titles = [task.title for task in store.load().tasks.values()]
