@@ -209,9 +209,9 @@ start_omniroute() {
         export OMNIROUTE_BASE_URL="${OMNIROUTE_BASE_URL:-http://127.0.0.1:${OMNI_PORT}/v1}"
         export OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
         if command -v setsid >/dev/null 2>&1; then
-            PORT="$OMNI_PORT" nohup setsid omniroute --port "$OMNI_PORT" </dev/null >>"$OMNI_LOG_FILE" 2>&1 &
+            OMNIROUTE_SERVER_HOST="${OMNIROUTE_SERVER_HOST:-127.0.0.1}" PORT="$OMNI_PORT" nohup setsid omniroute --port "$OMNI_PORT" </dev/null >>"$OMNI_LOG_FILE" 2>&1 &
         else
-            PORT="$OMNI_PORT" nohup omniroute --port "$OMNI_PORT" </dev/null >>"$OMNI_LOG_FILE" 2>&1 &
+            OMNIROUTE_SERVER_HOST="${OMNIROUTE_SERVER_HOST:-127.0.0.1}" PORT="$OMNI_PORT" nohup omniroute --port "$OMNI_PORT" </dev/null >>"$OMNI_LOG_FILE" 2>&1 &
         fi
         local opid=$!
         printf '%s\n' "$opid" >"$OMNI_PID_FILE"
