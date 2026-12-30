@@ -9772,7 +9772,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2410,
+  "revision": 2411,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12377,23 +12377,28 @@
           "owner": "shift-2026-12-30-2-continuous-52692198845",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-30T07:01:54Z"
+        },
+        {
+          "error": "opencode model failure: Permission denied: external_directory",
+          "status": "FAILED",
+          "timestamp": "2026-12-30T07:06:40Z"
         }
       ],
       "expected_result": "A verified decision for the checkpointed patch (reapplied and tested, or explicitly retired with a reason recorded in task state and memory).",
       "goal_id": "goal-operational",
       "id": "task_f40f2643064746ce",
       "idempotency_key": "plan:9090ae255fabfc5c290df371",
-      "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-30T07:01:58Z",
-      "lock_expires_at": "2026-12-30T07:16:54Z",
-      "lock_owner": "shift-2026-12-30-2-continuous-52692198845",
+      "last_error": "opencode model failure: Permission denied: external_directory",
+      "last_updated": "2026-12-30T07:06:40Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": "2026-12-30T05:31:43Z",
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-30T07:08:40Z",
+      "status": "PENDING",
       "tags": [
         "checkpoint",
         "workspace",
@@ -12618,5 +12623,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:01:58Z"
+  "updated_at": "2026-12-30T07:06:40Z"
 }
