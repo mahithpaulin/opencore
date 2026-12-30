@@ -617,9 +617,9 @@
   },
   "control": {
     "colab_recovery_by": "model-supervisor:auto",
-    "colab_recovery_count": 7,
+    "colab_recovery_count": 8,
     "colab_recovery_reason": "health check returned HTTP 404",
-    "colab_recovery_requested_at": "2026-12-30T08:11:19Z",
+    "colab_recovery_requested_at": "2026-12-30T08:23:16Z",
     "handled_commands": [
       "issue-2:ae4267a01f12",
       "issue-3:ae4267a01f12",
@@ -10422,7 +10422,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2522,
+  "revision": 2523,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13459,5 +13459,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T08:21:25Z"
+  "updated_at": "2026-12-30T08:23:17Z"
 }
