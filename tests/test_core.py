@@ -153,11 +153,17 @@ def test_continuous_shift_recovers_abandoned_runner_records(tmp_path):
     task = tasks.create("handoff", "work")
     tasks.claim_next(old_run_id)
     config = engine_config()
+    config.root = tmp_path
     config.raw.setdefault("runtime", {}).update(
         continuous=True,
         run_attempt="runner-b",
+        continuous_max_cycles=2,
+        continuous_idle_rounds=1,
+        continuous_poll_seconds=1,
+        continuous_observe_seconds=1,
+        continuous_replan_minutes=1,
     )
-    engine = ShiftEngine(config, store, FakeRuntime(), github=FakeGitHub())
+    engine = ShiftEngine(config, store, FakeRuntime(), github=FakeGitHub(), sleep=lambda _: None)
     engine.run(1)
     state = store.load()
     assert state.shift_runs[old_run_id].status == "RECOVERED"

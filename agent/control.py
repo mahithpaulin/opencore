@@ -5,6 +5,7 @@ import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any
 
 from agent.config import AppConfig
@@ -258,6 +259,54 @@ class ControlService:
             downgraded=downgraded,
             reason=reason,
         )
+
+    def profile_choice(self, profile: str) -> ModelChoice:
+        """Build a concrete choice for a configured profile without health downgrade."""
+        name = (profile or "").strip().lower()
+        if name == "auto":
+            name = self.default_profile()
+            if name == "auto":
+                name = self.fallback_profile()
+        if name not in self.profiles():
+            raise ControlError(f"model profile {profile!r} is not configured")
+        return self._choice(name)
+
+    def request_colab_recovery(
+        self,
+        reason: str = "",
+        *,
+        cooldown_seconds: float = 600.0,
+        by: str = "model-supervisor",
+    ) -> bool:
+        """Ask the laptop-side Colab controller to bring Qwen4 back up.
+
+        The marker lives in durable control state so a local watcher can poll it
+        without needing access to the Actions runner. Calls are coalesced by a
+        cooldown so a down endpoint does not spam state revisions.
+        """
+        now = datetime.now(timezone.utc)
+        current = self.store.load().control or {}
+        previous = str(current.get("colab_recovery_requested_at", "") or "")
+        if previous:
+            try:
+                parsed = datetime.fromisoformat(previous.replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                if (now - parsed).total_seconds() < max(0.0, cooldown_seconds):
+                    return False
+            except ValueError:
+                pass
+        timestamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+        def mutate(state):
+            control = state.control
+            control["colab_recovery_requested_at"] = timestamp
+            control["colab_recovery_reason"] = _header_safe(reason)[:300]
+            control["colab_recovery_by"] = _header_safe(by)
+            control["colab_recovery_count"] = int(control.get("colab_recovery_count", 0) or 0) + 1
+            return True
+
+        return bool(self.store.mutate(mutate))
 
     def resolve(self, profile: str | None = None) -> ModelPlan:
         active = (profile or self.current_profile()).strip().lower()
