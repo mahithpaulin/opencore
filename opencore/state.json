@@ -8860,6 +8860,21 @@
       "source": "knowledge/notes/task_90b50ee69cee41c4-durable-reply-delivery.md",
       "updated_at": "2026-12-30T07:22:30Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "unverified",
+      "content": "# PR delivery verification (task_df7bc99bd9684bf0)\n\nVerified 2026-12-30 against repository HEAD `73dd5e3`.\n\n## Verdict: ALREADY LANDED \u2014 no new commit needed\n\nThe failed task `task_57a6036a99b14907` (planner terminal-title re-enqueue fix\nblocked by a secret-scanner false positive in `tests/test_core.py`) has already\nbeen delivered to `main` by later PRs:\n\n- `d0fa8ea` (#15): continuous-loop planner re-enqueue guard. Adds\n  `existing_keys` idempotency-key dedupe in `ShiftEngine._create_planned_tasks`\n  so a planner repeating a completed/terminal title within a continuous run\n  creates no task and mutates no state; breaks execution loop when no pending\n  tasks remain. Regression tests in\n  `tests/test_loop_knowledge_supervisor.py` cover repeat-terminal-title and\n  continuous-loop non-spin behavior.\n- `3da2477` (#16): secret scanner now scans only added lines of the staged diff\n  (`agent/github/service.py`) and tightens the assignment pattern\n  (`agent/security.py`), removing the false positive on benign token-related\n  code. New tests in `tests/test_core.py` construct synthetic secret-shaped\n  strings at runtime rather than embedding literals.\n- `73dd5e3` (#17): later hardening; does not regress the guard or scanner.\n\n## Evidence\n\n- `git status --porcelain` clean; HEAD == `origin/main` == `73dd5e3`.\n- `python -m pytest -q` -> `67 passed in 1.07s`.\n- `contains_secret` finds no hits in `tests/test_loop_knowledge_supervisor.py`;\n  `tests/test_core.py` only has legacy intentional test literals on already\n  committed lines, which staged-diff scanning ignores (new scanner test uses\n  runtime concatenation).\n- No staging/working changes exist to branch or commit, so creating a fresh\n  feature branch would be a duplicate empty delivery.",
+      "content_hash": "5eb6bb8171d51a472edb02ccbb81f94c9236e2f54951f36b7f1b8eba293412c0",
+      "created_at": "2026-12-30T07:22:33Z",
+      "expires_at": "2027-12-30T07:22:33Z",
+      "id": "memory_66f473f0255e40ce",
+      "metadata": {
+        "file": "task_df7bc99bd9684bf0-pr-delivery-verified.md"
+      },
+      "source": "knowledge/notes/task_df7bc99bd9684bf0-pr-delivery-verified.md",
+      "updated_at": "2026-12-30T07:22:33Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10056,7 +10071,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2471,
+  "revision": 2472,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13067,5 +13082,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:22:31Z"
+  "updated_at": "2026-12-30T07:22:34Z"
 }
