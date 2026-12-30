@@ -292,12 +292,12 @@
       "version": 1
     },
     "task_90b50ee69cee41c4": {
-      "created_at": "2026-12-30T03:10:45Z",
+      "created_at": "2026-12-30T07:14:39Z",
       "data": {
-        "description": "task_8fca098ee0614049 / task_08f3dfa3a697476b were cancelled without a checkpoint. Implement durable persistence of pending issue-command replies: queue the intended comment text in durable state before attempting delivery, mark it delivered only on a confirmed 2xx, and retry undelivered entries on a later shift with bounded attempts and backoff so a transient GitHub failure no longer loses the reply. Add regression tests for send failure, retry, and no-duplicate-delivery.",
-        "expected_result": "Reply delivery is durable and idempotent across runner restarts; transient GitHub comment failures are retried instead of dropped, with tests passing under `python -m pytest -q`."
+        "attempt": 1,
+        "owner": "shift-2026-12-30-2-continuous-52700440260"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_90b50ee69cee41c4",
       "version": 1
     },
@@ -9960,7 +9960,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2446,
+  "revision": 2447,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -11570,27 +11570,43 @@
       "title": "Persist pending issue-command replies and retry failed GitHub comment delivery"
     },
     "task_90b50ee69cee41c4": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-30T07:14:39Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-30-2-continuous-52700440260"
+        },
+        "stage": "claimed",
+        "task_id": "task_90b50ee69cee41c4",
+        "version": 1
+      },
       "created_at": "2026-12-30T03:10:45Z",
       "description": "task_8fca098ee0614049 / task_08f3dfa3a697476b were cancelled without a checkpoint. Implement durable persistence of pending issue-command replies: queue the intended comment text in durable state before attempting delivery, mark it delivered only on a confirmed 2xx, and retry undelivered entries on a later shift with bounded attempts and backoff so a transient GitHub failure no longer loses the reply. Add regression tests for send failure, retry, and no-duplicate-delivery.",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-30-2-continuous-52700440260",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-30T07:14:37Z"
+        }
+      ],
       "expected_result": "Reply delivery is durable and idempotent across runner restarts; transient GitHub comment failures are retried instead of dropped, with tests passing under `python -m pytest -q`.",
       "goal_id": "goal-operational",
       "id": "task_90b50ee69cee41c4",
       "idempotency_key": "plan:93baeb03682d2d3983d32e10",
       "last_error": null,
-      "last_updated": "2026-12-30T03:10:45Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-30T07:14:37Z",
+      "lock_expires_at": "2026-12-30T07:29:37Z",
+      "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "issues",
         "delivery",
@@ -12897,5 +12913,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:14:35Z"
+  "updated_at": "2026-12-30T07:14:39Z"
 }
