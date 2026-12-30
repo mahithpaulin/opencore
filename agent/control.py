@@ -312,7 +312,12 @@ class ControlService:
                 )
             return ModelPlan(primary=self._choice("colab"))
 
-        return ModelPlan(primary=self._choice(active))
+        primary = self._choice(active)
+        if active != "colab" and "colab" in self.profiles():
+            ok, _ = colab_ok()
+            if ok:
+                return ModelPlan(primary=primary, fallback=self._choice("colab"))
+        return ModelPlan(primary=primary)
 
     # -- phone commands ------------------------------------------------------
     def status_text(self) -> str:

@@ -568,6 +568,97 @@ def test_json_event_parser_accepts_trailing_json_without_sentinel():
     assert parsed.structured == {"tasks": [], "next_shift_plan": []}
 
 
+def test_opencode_runtime_surfaces_json_error_event_on_nonzero_exit():
+    import subprocess
+
+    from agent.runtime.base import RuntimeRequest
+
+    calls = []
+    sleeps = []
+
+    def runner(command, **kwargs):
+        calls.append(command)
+        if command[1] == "--version":
+            return subprocess.CompletedProcess(command, 0, stdout="2.6.4\n", stderr="")
+        if command[1:3] == ["run", "--help"]:
+            return subprocess.CompletedProcess(command, 0, stdout="--standalone\n", stderr="")
+        payload = "\n".join([
+            json.dumps({"type": "step_start", "sessionID": "ses_test"}),
+            json.dumps({
+                "type": "error",
+                "sessionID": "ses_test",
+                "error": {
+                    "type": "provider.free-limit",
+                    "message": "Free usage limit reached. Subscribe or switch models.",
+                    "status": 429,
+                    "retryAfterMs": 60000,
+                },
+            }),
+        ])
+        return subprocess.CompletedProcess(command, 1, stdout=payload, stderr="")
+
+    runtime = OpenCodeRuntime(
+        model="opencode/test",
+        runner=runner,
+        retries=3,
+        backoff_seconds=1,
+        sleep=sleeps.append,
+    )
+    result = runtime.run(RuntimeRequest(prompt="task", workspace=".", timeout_seconds=30))
+    assert result.success is False
+    assert "opencode exited with status 1" in result.error
+    assert "provider.free-limit (HTTP 429)" in result.error
+    assert "Free usage limit reached" in result.error
+    assert "step_start" not in result.error
+    run_calls = [command for command in calls if command[1] == "run" and "--format" in command]
+    assert len(run_calls) == 1
+    assert sleeps == []
+
+
+def test_opencode_runtime_retries_transient_error_event_then_succeeds():
+    import subprocess
+
+    from agent.runtime.base import RuntimeRequest
+
+    attempts = []
+    sleeps = []
+
+    def runner(command, **kwargs):
+        if command[1] == "--version":
+            return subprocess.CompletedProcess(command, 0, stdout="2.6.4\n", stderr="")
+        if command[1:3] == ["run", "--help"]:
+            return subprocess.CompletedProcess(command, 0, stdout="--standalone\n", stderr="")
+        attempts.append(command)
+        if len(attempts) == 1:
+            payload = json.dumps({
+                "type": "error",
+                "error": {
+                    "type": "provider.error",
+                    "message": "connection reset by peer",
+                    "status": 502,
+                },
+            })
+            return subprocess.CompletedProcess(command, 1, stdout=payload, stderr="")
+        payload = json.dumps({
+            "type": "text",
+            "part": {"type": "text", "text": "FINAL_JSON\n{}"},
+        })
+        return subprocess.CompletedProcess(command, 0, stdout=payload, stderr="")
+
+    runtime = OpenCodeRuntime(
+        model="opencode/test",
+        runner=runner,
+        retries=2,
+        backoff_seconds=1,
+        sleep=sleeps.append,
+    )
+    result = runtime.run(RuntimeRequest(prompt="task", workspace=".", timeout_seconds=30))
+    assert result.success is True
+    assert result.structured == {}
+    assert len(attempts) == 2
+    assert sleeps == [1]
+
+
 def test_scheduler_detects_and_bounds_shifts():
     config = load_config(ROOT)
     scheduler = SchedulerService(config)
