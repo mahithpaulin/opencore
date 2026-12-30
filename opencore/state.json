@@ -67,18 +67,6 @@
       "task_id": "task_2cc8a90985044f91",
       "version": 89
     },
-    "task_325c4c7f29ef4ab3": {
-      "created_at": "2026-12-22T03:57:23Z",
-      "data": {
-        "stage": "completed",
-        "summary": "Secret redaction implemented and verified with 36 passing tests.",
-        "task_id": "task_325c4c7f29ef4ab3",
-        "version": 84
-      },
-      "stage": "model-result",
-      "task_id": "task_325c4c7f29ef4ab3",
-      "version": 83
-    },
     "task_3597cd2b9a9b4eda": {
       "created_at": "2026-12-24T01:14:51Z",
       "data": {
@@ -146,17 +134,6 @@
       "stage": "model-result",
       "task_id": "task_510556337a434042",
       "version": 60
-    },
-    "task_54391c5a95f24e76": {
-      "created_at": "2026-12-22T03:53:45Z",
-      "data": {
-        "stage": "completed",
-        "task_id": "task_54391c5a95f24e76",
-        "verified": true
-      },
-      "stage": "model-result",
-      "task_id": "task_54391c5a95f24e76",
-      "version": 83
     },
     "task_562469771d2d45f7": {
       "created_at": "2026-12-30T13:38:12Z",
@@ -436,18 +413,6 @@
       "task_id": "task_c8c157a82aeb4f02",
       "version": 85
     },
-    "task_c8cf9c3ff8c84e86": {
-      "created_at": "2026-12-22T04:01:39Z",
-      "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-22-1-continuous-50965598286",
-        "stage": "completed",
-        "task_id": "task_c8cf9c3ff8c84e86"
-      },
-      "stage": "model-result",
-      "task_id": "task_c8cf9c3ff8c84e86",
-      "version": 83
-    },
     "task_cda7de04e4c74a56": {
       "created_at": "2026-12-19T23:43:08Z",
       "data": {
@@ -608,22 +573,6 @@
       "stage": "model-result",
       "task_id": "task_f9bab7b7de4347d9",
       "version": 197
-    },
-    "task_ff918962900a4c86": {
-      "created_at": "2026-12-22T04:02:39Z",
-      "data": {
-        "created_at": "2026-12-22T04:02:03Z",
-        "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
-        },
-        "stage": "completed",
-        "task_id": "task_ff918962900a4c86",
-        "version": 83
-      },
-      "stage": "model-result",
-      "task_id": "task_ff918962900a4c86",
-      "version": 83
     }
   },
   "control": {
@@ -650,1155 +599,6 @@
     "model_profile_updated_by": "github_issue:12"
   },
   "events": [
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_36fd729281334fa0",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-13T11:19:51Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_e14b8a0af8a44111",
-      "metadata": {
-        "report": "reports/shift-2026-12-13-1.md"
-      },
-      "timestamp": "2026-12-13T11:20:03Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_1779ed79bb3d422a",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-13T11:22:02Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_7e969292b5d64662",
-      "metadata": {
-        "report": "reports/shift-2026-12-13-2.md"
-      },
-      "timestamp": "2026-12-13T11:22:17Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_b8f9e0c411ab4420",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-13T11:24:10Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_9860fe55a639481c",
-      "metadata": {
-        "error": "planning failed: opencode exited with status 1: ERROR Unrecognized flag: --pure in command opencode run"
-      },
-      "timestamp": "2026-12-13T11:24:24Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_99d3c82f43074955",
-      "metadata": {
-        "report": "reports/shift-2026-12-13-3.md"
-      },
-      "timestamp": "2026-12-13T11:24:32Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_88c5cf3f817f4eb1",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-13T11:26:57Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_2582abbd396649a9",
-      "metadata": {
-        "report": "reports/shift-2026-12-13-4.md"
-      },
-      "timestamp": "2026-12-13T11:28:36Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_921b19eaffe44ffe",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-14T12:50:50Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_52ecccfd20c94d50",
-      "metadata": {
-        "error": "planning failed: opencode model failure: Permission denied: shell"
-      },
-      "timestamp": "2026-12-14T12:53:56Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_eed2ec7381ca4967",
-      "metadata": {
-        "report": "reports/shift-2026-12-14-3-continuous-49290165213.md"
-      },
-      "timestamp": "2026-12-14T12:58:43Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_3bfb2d731ecb4c48",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-14T13:01:31Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_ba7c42f47c644e44",
-      "metadata": {
-        "error": "planning failed: opencode model failure: StatusCode: non 2xx status code (403 GET https://api.github.com/repos/mahithpaulin/opencore/actions/jobs/151655244335/logs)"
-      },
-      "timestamp": "2026-12-14T13:03:32Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_5ed527c7a2ab4f18",
-      "metadata": {
-        "report": "reports/shift-2026-12-14-3-continuous-49292109170.md"
-      },
-      "timestamp": "2026-12-14T13:07:43Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_9c6d08298f4a4e94",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-15T10:26:19Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_0416d99363474387",
-      "metadata": {
-        "report": "reports/shift-2026-12-15-2-continuous-49518374902.md"
-      },
-      "timestamp": "2026-12-15T10:44:14Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_df65338b28da4177",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-16T04:51:13Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_83b3cbaa6fcf4b65",
-      "metadata": {
-        "error": "planning failed: opencode model failure: Permission denied: external_directory"
-      },
-      "timestamp": "2026-12-16T04:53:54Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_a596b56a07a347b7",
-      "metadata": {
-        "report": "reports/shift-2026-12-16-1-continuous-49721468539.md"
-      },
-      "timestamp": "2026-12-16T05:06:19Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_30411ef1efd14c0a",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-16T15:44:12Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_8aadb80925684081",
-      "metadata": {
-        "report": "reports/shift-2026-12-16-3-continuous-49836397590.md"
-      },
-      "timestamp": "2026-12-16T15:54:31Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_1cfd44b050d0495e",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-16T22:48:46Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_9cf9481117b24266",
-      "metadata": {
-        "report": "reports/shift-2026-12-16-4-continuous-49924671128.md"
-      },
-      "timestamp": "2026-12-16T23:03:47Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_6efc3ca6843f4cc0",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-17T02:57:22Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_c42d4caca96740fd",
-      "metadata": {
-        "report": "reports/shift-2026-12-17-1-continuous-49963471428.md"
-      },
-      "timestamp": "2026-12-17T03:17:38Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_57a9553b36dc4ee4",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-17T09:02:08Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_e7a716bcffe94eaa",
-      "metadata": {
-        "report": "reports/shift-2026-12-17-2-continuous-50015944256.md"
-      },
-      "timestamp": "2026-12-17T09:18:19Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_83f8f2b22b9c4d5d",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-17T15:40:20Z"
-    },
-    {
-      "action": "failed",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_19463b887f764470",
-      "metadata": {
-        "error": "cannot write GitHub state: unexpected end of JSON input"
-      },
-      "timestamp": "2026-12-17T15:58:40Z"
-    },
-    {
-      "action": "tasks_recovered",
-      "actor": "opencore",
-      "category": "recovery",
-      "id": "event_3ebf98204c104d6e",
-      "metadata": {
-        "task_ids": [
-          "task_6cedcc5c76ba47fd"
-        ]
-      },
-      "timestamp": "2026-12-17T19:59:45Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_d3134903486c47ab",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-17T19:59:50Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_ce4e49d2bfa748ac",
-      "metadata": {
-        "report": "reports/shift-2026-12-17-4-continuous-50144554084.md"
-      },
-      "timestamp": "2026-12-17T20:30:23Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_1d75ec5cee524b69",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-17T23:19:58Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_84b2571b13a8418b",
-      "metadata": {
-        "report": "reports/shift-2026-12-17-4-continuous-50181825756.md"
-      },
-      "timestamp": "2026-12-17T23:52:34Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_2312d1cca3064df2",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-18T02:35:02Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_f529617e15664ab9",
-      "metadata": {
-        "report": "reports/shift-2026-12-18-1-continuous-50210401995.md"
-      },
-      "timestamp": "2026-12-18T02:54:40Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_3beaeba41ad74c14",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-18T08:48:04Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_3490c6c5c2344e75",
-      "metadata": {
-        "report": "reports/shift-2026-12-18-2-continuous-50259984249.md"
-      },
-      "timestamp": "2026-12-18T08:50:16Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_4b134f172a94483b",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-18T13:20:41Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_ff27cf28ec564e8f",
-      "metadata": {
-        "report": "reports/shift-2026-12-18-3-continuous-50303705337.md"
-      },
-      "timestamp": "2026-12-18T13:36:12Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_6c8aca44603e4331",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-18T15:30:47Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_c6985daa979048aa",
-      "metadata": {
-        "report": "reports/shift-2026-12-18-3-continuous-50327128946.md"
-      },
-      "timestamp": "2026-12-18T15:51:56Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_0cb0072a436c4f1d",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-18T19:58:30Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_99054a32ff6a4f8a",
-      "metadata": {
-        "error": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1797623930047,\"sessionID\":\"ses_d7543a74fffe76QxzizCYJvlkD\",\"part\":{\"id\":\"prt_28abc5cbf0015z0CnGcLPaXTvT\",\"sessionID\":\"ses_d7543a74fffe76QxzizCYJvlkD\",\"messageID\":\"msg_28abc5bb20010C2LVPQGm04X62\",\"type\":\"step-start\",\"snapshot\":\"060bdd6f632e3a20ee3e158fbf644102c8ffe..."
-      },
-      "timestamp": "2026-12-18T19:58:50Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_0d918000f620463a",
-      "metadata": {
-        "report": "reports/shift-2026-12-18-4-continuous-50376742944.md"
-      },
-      "timestamp": "2026-12-18T19:58:59Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_71ee81b2aea94202",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-18T23:15:28Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_78f832f4bf974e06",
-      "metadata": {
-        "report": "reports/shift-2026-12-18-4-continuous-50408605970.md"
-      },
-      "timestamp": "2026-12-18T23:26:43Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_e859444d77eb498d",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-19T02:09:04Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_8df785a9d11e4971",
-      "metadata": {
-        "report": "reports/shift-2026-12-19-1-continuous-50429694765.md"
-      },
-      "timestamp": "2026-12-19T02:33:37Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_666d9f6d4c7b4294",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-19T07:51:32Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_7d53903e84e74c49",
-      "metadata": {
-        "report": "reports/shift-2026-12-19-2-continuous-50461930005.md"
-      },
-      "timestamp": "2026-12-19T08:16:58Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_150b2314d1b2491f",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-19T13:43:03Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_b6d27f25bdb24485",
-      "metadata": {
-        "report": "reports/shift-2026-12-19-3-continuous-50494456143.md"
-      },
-      "timestamp": "2026-12-19T14:06:01Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_8acc993d92834606",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-19T17:56:40Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_8fbe657552dd474c",
-      "metadata": {
-        "report": "reports/shift-2026-12-19-3-continuous-50520247048.md"
-      },
-      "timestamp": "2026-12-19T18:11:37Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_f15980ed6a9d4c96",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-19T20:42:03Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_d5dbc1269ee3429d",
-      "metadata": {
-        "report": "reports/shift-2026-12-19-4-continuous-50537212184.md"
-      },
-      "timestamp": "2026-12-19T21:01:23Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_2f875bcc1c2947b7",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-19T23:32:05Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_3b35cc34de424077",
-      "metadata": {
-        "report": "reports/shift-2026-12-19-4-continuous-50554118123.md"
-      },
-      "timestamp": "2026-12-20T00:04:38Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_fefc51ed5ed54be1",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-20T02:11:36Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_154fae5275b84ab5",
-      "metadata": {
-        "report": "reports/shift-2026-12-20-1-continuous-50568911163.md"
-      },
-      "timestamp": "2026-12-20T02:31:42Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_08d2b6c71bca4f7d",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-20T08:02:05Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_94d1b1ec75094cd4",
-      "metadata": {
-        "report": "reports/shift-2026-12-20-2-continuous-50599382351.md"
-      },
-      "timestamp": "2026-12-20T08:21:09Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_4d2eed340afa4ee8",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-20T14:12:11Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_064d8dbb2c5e4ab7",
-      "metadata": {
-        "error": "planning failed: opencode model failure: Permission denied: external_directory"
-      },
-      "timestamp": "2026-12-20T14:14:48Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_f94e7aadcc9d4f6b",
-      "metadata": {
-        "report": "reports/shift-2026-12-20-3-continuous-50635078410.md"
-      },
-      "timestamp": "2026-12-20T14:14:56Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_d06d528197034395",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-20T18:21:43Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_7f408e1d40ec4240",
-      "metadata": {
-        "error": "planning failed: opencode model failure: Permission denied: shell"
-      },
-      "timestamp": "2026-12-20T18:24:03Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_bc1a30284c5c4f9c",
-      "metadata": {
-        "report": "reports/shift-2026-12-20-4-continuous-50662459925.md"
-      },
-      "timestamp": "2026-12-20T18:24:12Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_3ecc2cbdb798478a",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-20T21:51:40Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_20f8ab4a1a5f445a",
-      "metadata": {
-        "error": "planning failed: opencode model failure: Permission denied: external_directory"
-      },
-      "timestamp": "2026-12-20T21:53:51Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_40ea2d7f19194914",
-      "metadata": {
-        "report": "reports/shift-2026-12-20-4-continuous-50684643814.md"
-      },
-      "timestamp": "2026-12-20T21:54:01Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_652d94b1a5fd433b",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-21T00:51:41Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_8a56d190330248b9",
-      "metadata": {
-        "report": "reports/shift-2026-12-21-1-continuous-50703550305.md"
-      },
-      "timestamp": "2026-12-21T01:00:57Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_df643ff2b3f74281",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-21T06:36:42Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_b5ad1fb176c4434c",
-      "metadata": {
-        "report": "reports/shift-2026-12-21-2-continuous-50744190411.md"
-      },
-      "timestamp": "2026-12-21T06:55:32Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_88bb955d66d04ff1",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-21T16:14:03Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_55ff97b9f3724c10",
-      "metadata": {
-        "report": "reports/shift-2026-12-21-3-continuous-50843220349.md"
-      },
-      "timestamp": "2026-12-21T16:27:31Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_0c841d488ae6476d",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-21T23:02:10Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_39d3b6bf15a24be6",
-      "metadata": {
-        "report": "reports/shift-2026-12-21-4-continuous-50920525743.md"
-      },
-      "timestamp": "2026-12-21T23:13:56Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_e1e30e0f216d4345",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-22T03:44:09Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_01b021459202457f",
-      "metadata": {
-        "report": "reports/shift-2026-12-22-1-continuous-50965598286.md"
-      },
-      "timestamp": "2026-12-22T04:03:06Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_8aa4b259a79944b3",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-22T10:48:54Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_d4bc536ba22d42c9",
-      "metadata": {
-        "report": "reports/shift-2026-12-22-2-continuous-51038064826.md"
-      },
-      "timestamp": "2026-12-22T11:10:21Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_ddc74e7c0fe0494d",
-      "metadata": {
-        "delayed": true,
-        "shift": 3
-      },
-      "timestamp": "2026-12-22T17:48:13Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_57f0ec975c5f4332",
-      "metadata": {
-        "report": "reports/shift-2026-12-22-3-continuous-51127377572.md"
-      },
-      "timestamp": "2026-12-22T17:59:27Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_0d18baa2c6fc4603",
-      "metadata": {
-        "delayed": true,
-        "shift": 4
-      },
-      "timestamp": "2026-12-22T22:37:14Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_41a10bcb949d447f",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T01:07:23Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_cc6e14e07b874c92",
-      "metadata": {
-        "report": "reports/shift-2026-12-24-1-continuous-51479277648.md"
-      },
-      "timestamp": "2026-12-24T01:24:01Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_9c0780a738ba4516",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T01:27:09Z"
-    },
-    {
-      "action": "tasks_recovered",
-      "actor": "opencore",
-      "category": "recovery",
-      "id": "event_b14340731a714df2",
-      "metadata": {
-        "task_ids": [
-          "task_e9a3c25fc7264e5e"
-        ]
-      },
-      "timestamp": "2026-12-24T01:38:01Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_c058643675784ec0",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T01:38:07Z"
-    },
-    {
-      "action": "tasks_recovered",
-      "actor": "opencore",
-      "category": "recovery",
-      "id": "event_dbe6354f737d4ccf",
-      "metadata": {
-        "task_ids": [
-          "task_e9a3c25fc7264e5e"
-        ]
-      },
-      "timestamp": "2026-12-24T01:49:07Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_347cdb4fad794877",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T01:49:11Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_0156740e21284840",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T01:50:28Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_71df2444ffec45cf",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T01:56:32Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_b382f3dab5e0479a",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T02:13:49Z"
-    },
-    {
-      "action": "tasks_recovered",
-      "actor": "opencore",
-      "category": "recovery",
-      "id": "event_354d6bc2828e434e",
-      "metadata": {
-        "task_ids": [
-          "task_57a6036a99b14907"
-        ]
-      },
-      "timestamp": "2026-12-24T02:35:17Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_8fb4400d64f949ac",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T02:35:24Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_3ff54a7e101a4c36",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T02:47:59Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_1268d984a8bc4252",
-      "metadata": {
-        "error": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798080499054,\"sessionID\":\"ses_d5a0cf6baffei1sIYpB9e8dgJi\",\"part\":{\"id\":\"prt_2a5f30d6d001qymnTXTV1okzjg\",\"sessionID\":\"ses_d5a0cf6baffei1sIYpB9e8dgJi\",\"messageID\":\"msg_2a5f30d48001V8zbE1wqiHoBnw\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      },
-      "timestamp": "2026-12-24T02:48:19Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_9f4b932d651e4e0b",
-      "metadata": {
-        "report": "reports/shift-2026-12-24-1-continuous-51494425133.md"
-      },
-      "timestamp": "2026-12-24T02:53:15Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_5ca4d7b2f45a4666",
-      "metadata": {
-        "delayed": true,
-        "shift": 1
-      },
-      "timestamp": "2026-12-24T02:56:26Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_4ac893ce6b624e90",
-      "metadata": {
-        "error": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798081011967,\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"part\":{\"id\":\"prt_2a5fae0ff001JImorSy64FSeV7\",\"sessionID\":\"ses_d5a0523b3ffeJNQcg8OpmFYGIJ\",\"messageID\":\"msg_2a5fae022001fWfFM7sihekUKc\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      },
-      "timestamp": "2026-12-24T02:56:52Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_ed901f00ab8841b8",
-      "metadata": {
-        "report": "reports/shift-2026-12-24-1-continuous-51495764473.md"
-      },
-      "timestamp": "2026-12-24T03:00:49Z"
-    },
-    {
-      "action": "started",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_07f433e149374b0b",
-      "metadata": {
-        "delayed": true,
-        "shift": 2
-      },
-      "timestamp": "2026-12-24T08:01:01Z"
-    },
-    {
-      "action": "planning_failed",
-      "actor": "opencore",
-      "category": "model",
-      "id": "event_50980e2e08f24ae1",
-      "metadata": {
-        "error": "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798099286263,\"sessionID\":\"ses_d58ee4ad6ffeRXQXUEvKsJ6LXR\",\"part\":{\"id\":\"prt_2a711b8f7001sFEyidmwJsV6VB\",\"sessionID\":\"ses_d58ee4ad6ffeRXQXUEvKsJ6LXR\",\"messageID\":\"msg_2a711b832001fGRpSkkZ7PhnKc\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      },
-      "timestamp": "2026-12-24T08:01:26Z"
-    },
-    {
-      "action": "ended",
-      "actor": "opencore",
-      "category": "shift",
-      "id": "event_76d9950e97634ee0",
-      "metadata": {
-        "report": "reports/shift-2026-12-24-2-continuous-51541060802.md"
-      },
-      "timestamp": "2026-12-24T08:01:39Z"
-    },
     {
       "action": "started",
       "actor": "opencore",
@@ -13079,42 +11879,6 @@
   ],
   "notifications": [
     {
-      "body": "Separated controller verification from model-reported verification claims in ShiftEngine._save_result. Findings and research notes now receive confidence 'verified' only when configured verification commands were actually run by the controller and all passed; model verification claims are stored as metadata/execution-event data and do not confer verified confidence when no controller commands ran.",
-      "created_at": "2026-12-20T08:20:58Z",
-      "delivered_to": [],
-      "id": "notification_f589f6955a614fa8",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Distinguish controller verification from model-reported verification claims"
-    },
-    {
-      "body": "planning failed: opencode model failure: Permission denied: external_directory",
-      "created_at": "2026-12-20T14:14:59Z",
-      "delivered_to": [],
-      "id": "notification_77261dd1abbd455f",
-      "kind": "execution_error",
-      "severity": "critical",
-      "title": "OpenCore shift 3 had errors"
-    },
-    {
-      "body": "planning failed: opencode model failure: Permission denied: shell",
-      "created_at": "2026-12-20T18:24:14Z",
-      "delivered_to": [],
-      "id": "notification_9367dab2007149a7",
-      "kind": "execution_error",
-      "severity": "critical",
-      "title": "OpenCore shift 4 had errors"
-    },
-    {
-      "body": "planning failed: opencode model failure: Permission denied: external_directory",
-      "created_at": "2026-12-20T21:54:04Z",
-      "delivered_to": [],
-      "id": "notification_35543af3e3a5428c",
-      "kind": "execution_error",
-      "severity": "critical",
-      "title": "OpenCore shift 4 had errors"
-    },
-    {
       "body": "Updated LocalStateStore._write so a corrupt primary state file is never rotated into the .bak slot, preserving the last known-good backup during recovery while still repairing the primary and rotating backups normally for healthy writes. Added regression tests for both recovery and healthy backup rotation; full test suite passes.",
       "created_at": "2026-12-21T00:54:33Z",
       "delivered_to": [],
@@ -13837,49 +12601,6 @@
   ],
   "reports": [
     {
-      "actual_shift": 1,
-      "agent_id": "opencore",
-      "delayed": true,
-      "ended_at": "2026-12-28T01:04:58Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798419894637,\"sessionID\":\"ses_d45d2326dfferKu5TVmuitCopW\",\"part\":{\"id\":\"prt_2ba2dd16d001rdSEfTR1XK4PrN\",\"sessionID\":\"ses_d45d2326dfferKu5TVmuitCopW\",\"messageID\":\"msg_2ba2dd0db001jNzaDWy3dsbogL\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 1,
-      "github_changes": [],
-      "memory_updates": 0,
-      "model_plan": {
-        "fallback": null,
-        "primary": {
-          "credential_env": "OPENCODE_API_KEY",
-          "downgraded": false,
-          "label": "OpenCode free DeepSeek V4.1",
-          "model": "opencode/deepseek-v4.1-flash-free",
-          "profile": "deepseek",
-          "reason": ""
-        },
-        "profile": "deepseek"
-      },
-      "model_usage": {
-        "planning": {}
-      },
-      "next_shift_plan": [],
-      "path": "reports/shift-2026-12-28-1-continuous-52199450012.md",
-      "remaining_tasks": [
-        {
-          "id": "task_57a6036a99b14907",
-          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
-          "priority": 88,
-          "status": "FAILED",
-          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
-        }
-      ],
-      "research_performed": 0,
-      "shift_run_id": "shift-2026-12-28-1-continuous-52199450012",
-      "started_at": "2026-12-28T01:04:22Z",
-      "tasks_attempted": [],
-      "tasks_completed": []
-    },
-    {
       "actual_shift": 2,
       "agent_id": "opencore",
       "delayed": true,
@@ -14278,131 +12999,241 @@
       "started_at": "2026-12-30T03:04:25Z",
       "tasks_attempted": [],
       "tasks_completed": []
-    }
-  ],
-  "revision": 2987,
-  "schema_version": 1,
-  "shift_runs": {
-    "shift-2026-12-26-4-continuous-52027650578": {
-      "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": "2026-12-26T23:53:55Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798329227225,\"sessionID\":\"ses_d4b39ac99ffema4Jvnqq09BW7h\",\"part\":{\"id\":\"prt_2b4c657d9001oKV6olMYmYd2Rt\",\"sessionID\":\"ses_d4b39ac99ffema4Jvnqq09BW7h\",\"messageID\":\"msg_2b4c6568c001cYyfXVkjOz40WX\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 4,
-      "id": "shift-2026-12-26-4-continuous-52027650578",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-26T23:52:58Z",
-      "status": "COMPLETED"
     },
-    "shift-2026-12-27-1-continuous-52048262854": {
-      "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": "2026-12-27T03:06:11Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798340767152,\"sessionID\":\"ses_d4a899508ffeInC5oWDuKS02EP\",\"part\":{\"id\":\"prt_2b5766db0001Sar77arxnGrLnl\",\"sessionID\":\"ses_d4a899508ffeInC5oWDuKS02EP\",\"messageID\":\"msg_2b5766d8b0013lDbIiX59QXPOA\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 1,
-      "id": "shift-2026-12-27-1-continuous-52048262854",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-27T03:05:33Z",
-      "status": "COMPLETED"
-    },
-    "shift-2026-12-27-2-continuous-52092815567": {
-      "actual_shift": 2,
-      "completed_tasks": [],
-      "ended_at": "2026-12-27T10:11:02Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798366255640,\"sessionID\":\"ses_d4904aa3effeF3I4d5uAuVtTYy\",\"part\":{\"id\":\"prt_2b6fb5a18001E56ZeG8gz97IVL\",\"sessionID\":\"ses_d4904aa3effeF3I4d5uAuVtTYy\",\"messageID\":\"msg_2b6fb59aa001P3b7HzC6Vsb9sF\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 2,
-      "id": "shift-2026-12-27-2-continuous-52092815567",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-27T10:10:10Z",
-      "status": "COMPLETED"
-    },
-    "shift-2026-12-27-3-continuous-52141366931": {
+    {
       "actual_shift": 3,
-      "completed_tasks": [],
-      "ended_at": "2026-12-27T16:59:21Z",
+      "agent_id": "opencore",
+      "cycles": 576,
+      "delayed": true,
+      "ended_at": "2026-12-30T19:20:06Z",
       "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798390756998,\"sessionID\":\"ses_d478ecc45ffegxAUL3fd1Z3oE8\",\"part\":{\"id\":\"prt_2b8713686001I5jB4qhKjEAJ5R\",\"sessionID\":\"ses_d478ecc45ffegxAUL3fd1Z3oE8\",\"messageID\":\"msg_2b871365f0016GaT2t0Y2a4VAp\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+        "planning failed: opencode exited with status 1: provider.free-limit (HTTP 429): Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
       ],
       "expected_shift": 3,
-      "id": "shift-2026-12-27-3-continuous-52141366931",
+      "github_changes": [],
+      "knowledge_dir": "knowledge",
+      "knowledge_updates": 0,
+      "memory_updates": 0,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": true,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": "colab unavailable: health check returned HTTP 404"
+        },
+        "profile": "auto"
+      },
+      "model_usage": {
+        "planning": {},
+        "planning_cycles": 212
+      },
       "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-27T16:58:44Z",
-      "status": "COMPLETED"
-    },
-    "shift-2026-12-27-4-continuous-52172494948": {
-      "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": "2026-12-27T21:15:41Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798406136974,\"sessionID\":\"ses_d46a41fe6ffehBg8GCt2dnVO0S\",\"part\":{\"id\":\"prt_2b95be48e0019eqaPAJSG7jp0u\",\"sessionID\":\"ses_d46a41fe6ffehBg8GCt2dnVO0S\",\"messageID\":\"msg_2b95be4530014QiLtVwSXxzXU6\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
+      "path": "reports/shift-2026-12-30-3-continuous-52761246118.md",
+      "remaining_tasks": [
+        {
+          "id": "task_68c4b456663740e0",
+          "last_error": "colab failed: opencode exited with status 1: provider.invalid-request (HTTP 404): Provider request failed with HTTP 404: No matching tunnelmole domain for br9p9y-ip-34-177-116-40-free.tunnelmole.net; deepseek failed: opencode model failure: File not found: memory.md",
+          "priority": 95,
+          "status": "FAILED",
+          "title": "Audit COMPLETED task claims against repository HEAD and reopen unlanded fixes"
+        },
+        {
+          "id": "task_57a6036a99b14907",
+          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "priority": 88,
+          "status": "FAILED",
+          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
+        },
+        {
+          "id": "task_f9bab7b7de4347d9",
+          "last_error": "pull request preparation failed: GitHubRateLimitError: GitHub API rate limit exceeded",
+          "priority": 60,
+          "status": "FAILED",
+          "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
+        }
       ],
-      "expected_shift": 4,
-      "id": "shift-2026-12-27-4-continuous-52172494948",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-27T21:15:00Z",
-      "status": "COMPLETED"
-    },
-    "shift-2026-12-28-1-continuous-52199450012": {
-      "actual_shift": 1,
-      "completed_tasks": [],
-      "ended_at": "2026-12-28T01:04:58Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798419894637,\"sessionID\":\"ses_d45d2326dfferKu5TVmuitCopW\",\"part\":{\"id\":\"prt_2ba2dd16d001rdSEfTR1XK4PrN\",\"sessionID\":\"ses_d45d2326dfferKu5TVmuitCopW\",\"messageID\":\"msg_2ba2dd0db001jNzaDWy3dsbogL\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 1,
-      "id": "shift-2026-12-28-1-continuous-52199450012",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-28T01:04:22Z",
-      "status": "COMPLETED"
-    },
-    "shift-2026-12-28-2-continuous-52252895081": {
-      "actual_shift": 2,
-      "completed_tasks": [],
-      "ended_at": "2026-12-28T08:03:29Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798445005187,\"sessionID\":\"ses_d44530bbfffe5SQlxMhZx5I40a\",\"part\":{\"id\":\"prt_2bbacf983001159fiCAZ18d4cQ\",\"sessionID\":\"ses_d44530bbfffe5SQlxMhZx5I40a\",\"messageID\":\"msg_2bbacf8b4001gPnh5rweAMTO4P\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 2,
-      "id": "shift-2026-12-28-2-continuous-52252895081",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-28T08:02:48Z",
-      "status": "COMPLETED"
-    },
-    "shift-2026-12-28-4-continuous-52360676061": {
-      "actual_shift": 4,
-      "completed_tasks": [],
-      "ended_at": "2026-12-28T18:43:57Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798483432856,\"sessionID\":\"ses_d4208aecaffeiZpghvHPwGtBpH\",\"part\":{\"id\":\"prt_2bdf75598001xnDZ2iKI86gJj8\",\"sessionID\":\"ses_d4208aecaffeiZpghvHPwGtBpH\",\"messageID\":\"msg_2bdf754c3001YNe9J9k3b6KUVK\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 4,
-      "id": "shift-2026-12-28-4-continuous-52360676061",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-28T18:43:13Z",
-      "status": "COMPLETED"
-    },
+      "research_performed": 0,
+      "runtime_status": {
+        "active": "deepseek",
+        "events": [
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T18:47:49Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T18:49:35Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T18:51:20Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T18:53:07Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T18:54:52Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T18:56:38Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T18:58:27Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T18:59:07Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:00:53Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:02:39Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:04:25Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:06:11Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:07:57Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:09:49Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:10:31Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:12:17Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:14:04Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:15:50Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:17:37Z",
+            "to_profile": "deepseek"
+          },
+          {
+            "action": "fallback",
+            "error": "health check returned HTTP 404",
+            "from_profile": "colab",
+            "purpose": "planning",
+            "timestamp": "2026-12-30T19:19:23Z",
+            "to_profile": "deepseek"
+          }
+        ],
+        "fallback": "deepseek",
+        "last_error": "health check returned HTTP 404",
+        "primary": "colab",
+        "primary_healthy": false
+      },
+      "shift_run_id": "shift-2026-12-30-3-continuous-52761246118",
+      "started_at": "2026-12-30T13:37:06Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
+    }
+  ],
+  "revision": 2988,
+  "schema_version": 1,
+  "shift_runs": {
     "shift-2026-12-29-1-continuous-52430534026": {
       "actual_shift": 1,
       "completed_tasks": [],
@@ -14614,15 +13445,17 @@
     "shift-2026-12-30-3-continuous-52761246118": {
       "actual_shift": 3,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-30T19:20:06Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: provider.free-limit (HTTP 429): Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+      ],
       "expected_shift": 3,
       "id": "shift-2026-12-30-3-continuous-52761246118",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-30T13:37:06Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -14883,60 +13716,6 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Redispatch pending machine-request tasks after a receiver restart"
-    },
-    "task_325c4c7f29ef4ab3": {
-      "attempts": 1,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-22T03:57:23Z",
-        "data": {
-          "stage": "completed",
-          "summary": "Secret redaction implemented and verified with 36 passing tests.",
-          "task_id": "task_325c4c7f29ef4ab3",
-          "version": 84
-        },
-        "stage": "model-result",
-        "task_id": "task_325c4c7f29ef4ab3",
-        "version": 83
-      },
-      "created_at": "2026-12-22T03:47:20Z",
-      "description": "Engine errors, execution-event metadata, shift JSON/Markdown reports, durable reports, and notification bodies can persist raw exception, subprocess, or adapter text. Runtime errors are partially redacted, but other failure paths are not checked against configured environment secrets or secret patterns. Apply bounded redaction at persistence and output boundaries using agent/security.py and known configured secret values, including errors passed to _notify and data saved to local and durable reports. Add tests that inject a configured secret through a fake runtime/verification/notification failure and assert it never appears in reports, state events, notification files, or durable report output.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-22-1-continuous-50965598286",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-22T03:54:03Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Applied bounded secret redaction to engine error, event, report, durable-report, task-failure, and notification persistence/output paths using agent/security.py and configured/environment secret values. Added regression tests covering runtime, verification, notification, and environment-derived secret failures.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-22T03:57:27Z"
-        }
-      ],
-      "expected_result": "Persisted and emitted error surfaces remain useful but never contain configured secret values or recognized secret patterns, with regression tests covering reports, events, and notifications.",
-      "goal_id": "goal-improvement",
-      "id": "task_325c4c7f29ef4ab3",
-      "idempotency_key": "plan:a6c6924f25d9692c70a63b55",
-      "last_error": null,
-      "last_updated": "2026-12-22T03:57:27Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 86,
-      "pull_request_url": null,
-      "result_summary": "Applied bounded secret redaction to engine error, event, report, durable-report, task-failure, and notification persistence/output paths using agent/security.py and configured/environment secret values. Added regression tests covering runtime, verification, notification, and environment-derived secret failures.",
-      "retry_at": null,
-      "status": "COMPLETED",
-      "tags": [
-        "security",
-        "redaction",
-        "testing",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Redact secrets from persisted shift errors, events, reports, and notifications"
     },
     "task_3597cd2b9a9b4eda": {
       "attempts": 1,
@@ -15263,59 +14042,6 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Ignore non-terminal retry errors when a later OpenCode event succeeds"
-    },
-    "task_54391c5a95f24e76": {
-      "attempts": 1,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-22T03:53:45Z",
-        "data": {
-          "stage": "completed",
-          "task_id": "task_54391c5a95f24e76",
-          "verified": true
-        },
-        "stage": "model-result",
-        "task_id": "task_54391c5a95f24e76",
-        "version": 83
-      },
-      "created_at": "2026-12-22T03:47:16Z",
-      "description": "ShiftEngine.run writes the shift report from a finally block, but _write_report performs local file writes and durable state mutations without protective handling. An unwritable reports directory, failing store.write_report call, or state-store error can escape finally, mask the original shift outcome, skip event/notification handling, and leave the shift_run marked RUNNING. Make finalization best-effort and non-throwing: capture finalization failures in the returned report, preserve earlier task errors, attempt durable status updates safely, and always emit a minimal serializable result. Cover local write, durable report write, and state mutation failures in tests.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-22-1-continuous-50965598286",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-22T03:50:46Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Made ShiftEngine finalization best-effort and non-throwing. Report generation now tolerates state-load, local-write, durable-report-write, state-update, event, notification, and serialization failures, recording them in the returned report while preserving earlier errors and attempting a minimal fallback state update. Added tests for local write failures, durable store failures, state mutation failures, preservation of prior errors, and minimal-report fallback.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-22T03:53:50Z"
-        }
-      ],
-      "expected_result": "Shift runs always return a report/status explaining any finalization failure instead of raising from finally, while preserving prior errors and completing durable state when the backend remains available.",
-      "goal_id": "goal-operational",
-      "id": "task_54391c5a95f24e76",
-      "idempotency_key": "plan:bd0d4cce1e03ad3ee00ca986",
-      "last_error": null,
-      "last_updated": "2026-12-22T03:53:50Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 88,
-      "pull_request_url": null,
-      "result_summary": "Made ShiftEngine finalization best-effort and non-throwing. Report generation now tolerates state-load, local-write, durable-report-write, state-update, event, notification, and serialization failures, recording them in the returned report while preserving earlier errors and attempting a minimal fallback state update. Added tests for local write failures, durable store failures, state mutation failures, preservation of prior errors, and minimal-report fallback.",
-      "retry_at": null,
-      "status": "COMPLETED",
-      "tags": [
-        "reliability",
-        "reports",
-        "testing",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Return a usable shift report when report or state persistence fails"
     },
     "task_562469771d2d45f7": {
       "attempts": 1,
@@ -16464,71 +15190,6 @@
       ],
       "title": "Record notification delivery outcomes in durable state"
     },
-    "task_c8cf9c3ff8c84e86": {
-      "attempts": 2,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-22T04:01:39Z",
-        "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-22-1-continuous-50965598286",
-          "stage": "completed",
-          "task_id": "task_c8cf9c3ff8c84e86"
-        },
-        "stage": "model-result",
-        "task_id": "task_c8cf9c3ff8c84e86",
-        "version": 83
-      },
-      "created_at": "2026-12-22T03:47:23Z",
-      "description": "GitHubService._scan_staged_files reads only current worktree regular files up to 2 MB as UTF-8 and silently skips oversized, binary, undecodable, symlinked, or missing paths. A staged secret can therefore be committed without being scanned. Scan the staged index content (for example via git show of each staged path/blob) with explicit handling for binary and large files, and fail closed with GitHubError when a staged change cannot be inspected rather than skipping it. Add tests for staged secrets in binary or large files and for unreadable/uninspectable entries, verifying prepare_pull_request does not commit them.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-22-1-continuous-50965598286",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-22T03:57:40Z"
-        },
-        {
-          "error": "opencode model failure: Permission denied: external_directory",
-          "status": "FAILED",
-          "timestamp": "2026-12-22T03:59:22Z"
-        },
-        {
-          "attempt": 2,
-          "owner": "shift-2026-12-22-1-continuous-50965598286",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-22T04:00:26Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Staged-file scanning now inspects Git index blobs rather than worktree files, rejects symlinks/submodules/large files, scans binary content losslessly for secrets, and fails closed with GitHubError when the index or a blob cannot be inspected. Added tests covering index-vs-worktree content, binary and large-file secrets, symlinks, and uninspectable blobs/size lookups, all verifying prepare_pull_request leaves HEAD unchanged.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-22T04:01:43Z"
-        }
-      ],
-      "expected_result": "Every staged file is inspected from the Git index, and preparation fails before commit if content cannot be scanned; secret-containing binaries, large files, and symlinks are rejected.",
-      "goal_id": "goal-improvement",
-      "id": "task_c8cf9c3ff8c84e86",
-      "idempotency_key": "plan:0a869a85d7bb8e0543375e69",
-      "last_error": null,
-      "last_updated": "2026-12-22T04:01:43Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 84,
-      "pull_request_url": null,
-      "result_summary": "Staged-file scanning now inspects Git index blobs rather than worktree files, rejects symlinks/submodules/large files, scans binary content losslessly for secrets, and fails closed with GitHubError when the index or a blob cannot be inspected. Added tests covering index-vs-worktree content, binary and large-file secrets, symlinks, and uninspectable blobs/size lookups, all verifying prepare_pull_request leaves HEAD unchanged.",
-      "retry_at": "2026-12-22T04:00:22Z",
-      "status": "COMPLETED",
-      "tags": [
-        "security",
-        "github",
-        "testing",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Scan staged Git index blobs and fail closed when inspection is impossible"
-    },
     "task_cda7de04e4c74a56": {
       "attempts": 3,
       "branch": null,
@@ -17327,76 +15988,7 @@
         "repo:mahithpaulin/opencore"
       ],
       "title": "Research OpenCode CLI non-interactive JSON output and error contracts"
-    },
-    "task_ff918962900a4c86": {
-      "attempts": 2,
-      "branch": null,
-      "checkpoint": {
-        "created_at": "2026-12-22T04:02:39Z",
-        "data": {
-          "created_at": "2026-12-22T04:02:03Z",
-          "data": {
-            "attempt": 2,
-            "shift_run_id": "shift-2026-12-22-1-continuous-50965598286"
-          },
-          "stage": "completed",
-          "task_id": "task_ff918962900a4c86",
-          "version": 83
-        },
-        "stage": "model-result",
-        "task_id": "task_ff918962900a4c86",
-        "version": 83
-      },
-      "created_at": "2026-12-22T03:47:26Z",
-      "description": "NotificationService records _last_delivery by dedupe key whenever any adapter succeeds. If a file/console adapter succeeds while a webhook adapter fails, the key is marked delivered and the failed adapter is suppressed for the 24-hour window. Track successful delivery per dedupe key and adapter, skip only adapters that actually delivered within the window, and allow failed, skipped, or disabled adapters to be attempted again later. Bound the in-memory deduplication map for long-running shifts and add tests with mixed-success fake adapters that recover on a later notification.",
-      "execution_history": [
-        {
-          "attempt": 1,
-          "owner": "shift-2026-12-22-1-continuous-50965598286",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-22T03:59:24Z"
-        },
-        {
-          "error": "opencode model failure: Permission denied: read",
-          "status": "FAILED",
-          "timestamp": "2026-12-22T04:00:24Z"
-        },
-        {
-          "attempt": 2,
-          "owner": "shift-2026-12-22-1-continuous-50965598286",
-          "status": "IN_PROGRESS",
-          "timestamp": "2026-12-22T04:02:00Z"
-        },
-        {
-          "error": null,
-          "result_summary": "Verified and completed per-adapter notification deduplication: delivery timestamps are tracked by (dedupe_key, adapter), only adapters that actually delivered within the 24-hour window are skipped, failed/skipped/disabled adapters remain eligible for retry, and the deduplication map is pruned by age and bounded by max_dedupe_entries. Added regression coverage for a disabled external adapter recovering when enabled.",
-          "status": "COMPLETED",
-          "timestamp": "2026-12-22T04:02:43Z"
-        }
-      ],
-      "expected_result": "Partial notification delivery retries only the failed adapters on subsequent calls while already-successful adapters remain deduplicated, with bounded dedupe memory and regression coverage.",
-      "goal_id": "goal-operational",
-      "id": "task_ff918962900a4c86",
-      "idempotency_key": "plan:77c990c9973f23ca18b42f7d",
-      "last_error": null,
-      "last_updated": "2026-12-22T04:02:43Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
-      "max_attempts": 3,
-      "parent_task_id": null,
-      "priority": 80,
-      "pull_request_url": null,
-      "result_summary": "Verified and completed per-adapter notification deduplication: delivery timestamps are tracked by (dedupe_key, adapter), only adapters that actually delivered within the 24-hour window are skipped, failed/skipped/disabled adapters remain eligible for retry, and the deduplication map is pruned by age and bounded by max_dedupe_entries. Added regression coverage for a disabled external adapter recovering when enabled.",
-      "retry_at": "2026-12-22T04:01:24Z",
-      "status": "COMPLETED",
-      "tags": [
-        "notifications",
-        "reliability",
-        "testing",
-        "repo:mahithpaulin/opencore"
-      ],
-      "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T19:19:26Z"
+  "updated_at": "2026-12-30T19:20:08Z"
 }
