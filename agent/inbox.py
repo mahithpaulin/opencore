@@ -231,21 +231,44 @@ def handle_control_commands(
         responded = False
         queued_reply = False
         if reply and repo and request.issue_number:
+            reply_key = dedupe_key or request.key
+            number = int(request.issue_number)
             try:
-                responded = comment_on_issue(repo, int(request.issue_number), reply)
-            except (OSError, subprocess.SubprocessError, ValueError):
-                responded = False
-            if not responded:
+                pending_keys = {
+                    str(item.get("key", "")) for item in control.pending_replies()
+                }
+            except Exception:
+                pending_keys = set()
+            if reply_key in pending_keys:
+                # A previous attempt already queued this reply; let the retry
+                # path deliver it instead of sending a second comment now.
+                queued_reply = True
+            else:
+                # Persist the intended comment before touching GitHub so a
+                # transient failure or runner restart cannot lose the reply.
                 try:
-                    control.queue_reply(
-                        dedupe_key or request.key,
-                        int(request.issue_number),
-                        reply,
-                        repo=repo,
-                    )
+                    control.queue_reply(reply_key, number, reply, repo=repo)
                     queued_reply = True
                 except Exception:
                     queued_reply = False
+                try:
+                    responded = bool(comment_on_issue(repo, number, reply))
+                except Exception:
+                    responded = False
+                if responded:
+                    try:
+                        control.mark_reply_delivered(reply_key)
+                        queued_reply = False
+                    except Exception:
+                        queued_reply = True
+                else:
+                    try:
+                        outcome = control.mark_reply_failed(
+                            reply_key, error="github comment delivery failed"
+                        )
+                        queued_reply = bool(outcome.get("retained"))
+                    except Exception:
+                        queued_reply = True
         results.append(
             {
                 "command": True,
@@ -360,24 +383,38 @@ def flush_pending_replies(
     repo: str,
     *,
     commenter: Any = None,
+    now: Any = None,
 ) -> list[dict[str, Any]]:
     if control is None or not repo:
         return []
     post = commenter or comment_on_issue
     results: list[dict[str, Any]] = []
-    for entry in control.pending_replies(repo):
+    for entry in control.due_pending_replies(repo, now=now):
         key = str(entry.get("key", ""))
         number = entry.get("issue_number")
         body = str(entry.get("body", ""))
         delivered = False
+        error = ""
         if number and body:
             try:
                 delivered = bool(post(repo, int(number), body))
-            except (OSError, subprocess.SubprocessError, ValueError, TypeError):
+            except Exception as exc:
                 delivered = False
+                error = f"{type(exc).__name__}: {exc}"
+        else:
+            error = "pending reply is missing issue number or body"
         if delivered:
             try:
-                control.clear_reply(key)
+                control.mark_reply_delivered(key)
+            except Exception:
+                pass
+        else:
+            try:
+                control.mark_reply_failed(
+                    key,
+                    error=error or "github comment delivery failed",
+                    now=now,
+                )
             except Exception:
                 pass
         results.append({"key": key, "issue_number": number, "replied": delivered})
