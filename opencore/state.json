@@ -9504,6 +9504,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Recover the checkpointed workspace patch that failed with an external directory permission error"
+    },
+    {
+      "body": "Verified the failed PR delivery task is already fully landed on main at HEAD 73dd5e3. The planner terminal-title re-enqueue guard exists in agent/engine.py (commit d0fa8ea), the secret-scanner false positive is fixed by staged-added-line scanning and tighter patterns in commit 3da2477, and regression tests avoid embedded token-looking literals. Full test suite passes (67 passed). No duplicate branch or commit was created because the working tree is clean and main already contains the required changes.",
+      "created_at": "2026-12-30T07:14:34Z",
+      "delivered_to": [],
+      "id": "notification_b2032a7514a44101",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Complete PR delivery for the failed planner re-enqueue fix"
     }
   ],
   "reports": [
@@ -9951,7 +9960,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2445,
+  "revision": 2446,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12888,5 +12897,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:14:32Z"
+  "updated_at": "2026-12-30T07:14:35Z"
 }
