@@ -528,12 +528,12 @@
       "version": 85
     },
     "task_f40f2643064746ce": {
-      "created_at": "2026-12-30T05:31:44Z",
+      "created_at": "2026-12-30T07:01:55Z",
       "data": {
-        "attempts": 1,
-        "reason": "previous runner ended before task completion"
+        "attempt": 2,
+        "owner": "shift-2026-12-30-2-continuous-52692198845"
       },
-      "stage": "recovered",
+      "stage": "claimed",
       "task_id": "task_f40f2643064746ce",
       "version": 1
     },
@@ -9772,7 +9772,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2408,
+  "revision": 2409,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12345,15 +12345,15 @@
       "title": "Fail closed when completed task changes cannot be persisted"
     },
     "task_f40f2643064746ce": {
-      "attempts": 1,
+      "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T05:31:44Z",
+        "created_at": "2026-12-30T07:01:55Z",
         "data": {
-          "attempts": 1,
-          "reason": "previous runner ended before task completion"
+          "attempt": 2,
+          "owner": "shift-2026-12-30-2-continuous-52692198845"
         },
-        "stage": "recovered",
+        "stage": "claimed",
         "task_id": "task_f40f2643064746ce",
         "version": 1
       },
@@ -12371,6 +12371,12 @@
           "reason": "previous runner ended before task completion",
           "status": "PENDING",
           "timestamp": "2026-12-30T05:31:43Z"
+        },
+        {
+          "attempt": 2,
+          "owner": "shift-2026-12-30-2-continuous-52692198845",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-30T07:01:54Z"
         }
       ],
       "expected_result": "A verified decision for the checkpointed patch (reapplied and tested, or explicitly retired with a reason recorded in task state and memory).",
@@ -12378,16 +12384,16 @@
       "id": "task_f40f2643064746ce",
       "idempotency_key": "plan:9090ae255fabfc5c290df371",
       "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-30T05:31:43Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-30T07:01:54Z",
+      "lock_expires_at": "2026-12-30T07:16:54Z",
+      "lock_owner": "shift-2026-12-30-2-continuous-52692198845",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-30T05:31:43Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "checkpoint",
         "workspace",
@@ -12612,5 +12618,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:01:52Z"
+  "updated_at": "2026-12-30T07:01:55Z"
 }
