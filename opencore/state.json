@@ -8817,6 +8817,19 @@
       "source": "task:task_90b50ee69cee41c4",
       "updated_at": "2026-12-30T07:20:20Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Tests in tests/test_control.py cover send failure persistence, retry after backoff, bounded attempt exhaustion, queue-before-send ordering, and no duplicate delivery after success.",
+      "content_hash": "e58527496cd54cc919549dcaae681a401e13b2d61ca8de98f0c214404ac16ce0",
+      "created_at": "2026-12-30T07:20:23Z",
+      "expires_at": "2027-12-30T07:20:23Z",
+      "id": "memory_d47f9c01cf5d4b15",
+      "metadata": {},
+      "source": "task:task_90b50ee69cee41c4",
+      "updated_at": "2026-12-30T07:20:23Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10004,7 +10017,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2462,
+  "revision": 2463,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13004,5 +13017,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:20:21Z"
+  "updated_at": "2026-12-30T07:20:23Z"
 }
