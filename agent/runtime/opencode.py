@@ -42,6 +42,12 @@ _TRANSIENT_ERROR = re.compile(
     r"(?:timed?\s*out|timeout|temporar|transient|rate.?limit|too many requests|\b429\b|\b500\b|\b502\b|\b503\b|\b504\b|connection (?:reset|refused|error)|network|overload|unavailable|try again)",
     re.IGNORECASE,
 )
+_NON_RETRYABLE_ERROR = re.compile(
+    r"(?:free[-_ ]?limit|free usage limit|usage limit|quota|billing|payment|"
+    r"insufficient|unauthorized|forbidden|invalid api key|authentication|"
+    r"unknown model|model .*not found|subscription)",
+    re.IGNORECASE,
+)
 
 
 @dataclass(slots=True)
@@ -233,6 +239,33 @@ def _message_from_value(value: Any) -> str | None:
     return None
 
 
+def _describe_error_value(value: Any) -> str | None:
+    message = _message_from_value(value)
+    if not isinstance(value, dict):
+        return message
+    kind = value.get("type")
+    kind_text = kind.strip() if isinstance(kind, str) and kind.strip() else ""
+    status = value.get("status")
+    status_text = ""
+    if isinstance(status, (int, str)) and not isinstance(status, bool):
+        candidate = str(status).strip()
+        if candidate.isdigit():
+            status_text = f"HTTP {candidate}"
+    if kind_text and status_text:
+        prefix = f"{kind_text} ({status_text})"
+    else:
+        prefix = kind_text or status_text
+    if prefix and message:
+        return f"{prefix}: {message}"
+    return prefix or message
+
+
+def _is_retryable_error(detail: str) -> bool:
+    if _NON_RETRYABLE_ERROR.search(detail):
+        return False
+    return _TRANSIENT_ERROR.search(detail) is not None
+
+
 def _extract_error(event: Any) -> str | None:
     result: str | None = None
     stack: list[Any] = [event]
@@ -241,12 +274,12 @@ def _extract_error(event: Any) -> str | None:
         if isinstance(item, dict):
             event_type = str(item.get("type", "")).lower()
             if "error" in event_type:
-                message = _message_from_value(item.get("error")) or _message_from_value(item.get("message"))
+                message = _describe_error_value(item.get("error")) or _describe_error_value(item.get("message"))
                 if message:
                     result = message
             for key, value in item.items():
                 if key.lower() == "error":
-                    message = _message_from_value(value)
+                    message = _describe_error_value(value)
                     if message:
                         result = message
                 stack.append(value)
@@ -424,7 +457,15 @@ class OpenCodeRuntime:
 
     def _process_error(self, result: subprocess.CompletedProcess[str]) -> str:
         code = int(result.returncode)
-        detail = _as_text(result.stderr).strip() or _as_text(result.stdout).strip()
+        stdout = _as_text(result.stdout)
+        parsed = _parse_output(stdout, self.final_json_sentinel)
+        detail = parsed.error or _as_text(result.stderr).strip()
+        if not detail:
+            if parsed.text:
+                detail = parsed.text
+            else:
+                lines = [line.strip() for line in stdout.splitlines() if line.strip()]
+                detail = lines[-1] if lines else ""
         if detail:
             return f"opencode exited with status {code}: {self._redact_error(detail)}"
         return f"opencode exited with status {code}"
@@ -485,7 +526,7 @@ class OpenCodeRuntime:
                 code = int(result.returncode)
                 if code != 0:
                     last_error = self._process_error(result)
-                    retryable = True
+                    retryable = _is_retryable_error(last_error)
                 else:
                     parsed = _parse_output(
                         _as_text(result.stdout),
@@ -493,7 +534,7 @@ class OpenCodeRuntime:
                     )
                     if parsed.error:
                         last_error = f"opencode model failure: {self._redact_error(parsed.error)}"
-                        retryable = _TRANSIENT_ERROR.search(parsed.error) is not None
+                        retryable = _is_retryable_error(parsed.error)
                     elif not parsed.text and parsed.structured is None:
                         last_error = "opencode returned no assistant response"
                     else:

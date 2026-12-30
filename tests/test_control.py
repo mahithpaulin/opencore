@@ -62,6 +62,19 @@ def test_auto_prefers_healthy_colab_and_keeps_fallback(tmp_path, monkeypatch):
     assert plan.fallback is not None and plan.fallback.profile == "deepseek"
 
 
+def test_explicit_profile_uses_healthy_colab_as_fallback(tmp_path, monkeypatch):
+    _, control = _control(tmp_path, monkeypatch)
+    control.set_profile("deepseek")
+    monkeypatch.setattr(control, "probe", lambda profile, timeout=5.0: (False, "tunnel down"))
+    plan = control.resolve()
+    assert plan.primary.profile == "deepseek"
+    assert plan.fallback is None
+    monkeypatch.setattr(control, "probe", lambda profile, timeout=5.0: (True, "healthy"))
+    plan = control.resolve()
+    assert plan.primary.profile == "deepseek"
+    assert plan.fallback is not None and plan.fallback.profile == "colab"
+
+
 def test_probe_requires_url_and_key(tmp_path, monkeypatch):
     _, control = _control(tmp_path, monkeypatch)
     ok, reason = control.probe("colab")
