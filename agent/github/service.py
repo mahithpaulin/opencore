@@ -78,7 +78,13 @@ class GitHubService:
             raise GitHubError(f"GitHub command failed to start: {type(exc).__name__}") from exc
         error = result.stderr.strip()
         combined = f"{result.stdout}\n{error}".lower()
-        if "rate limit" in combined or "api rate limit exceeded" in combined:
+        # Only inspect failed commands: successful git diffs or API responses
+        # can legitimately contain the words "rate limit" (for example docs
+        # describing error contracts) and must not be misclassified as a
+        # GitHub API failure.
+        if result.returncode != 0 and (
+            "rate limit" in combined or "api rate limit exceeded" in combined
+        ):
             raise GitHubRateLimitError("GitHub API rate limit exceeded")
         if check and result.returncode != 0:
             raise GitHubError(error or f"GitHub command exited with {result.returncode}")
@@ -223,11 +229,66 @@ class GitHubService:
             if added and contains_secret("\n".join(added), self.known_secrets):
                 raise GitHubError(f"possible secret detected in staged file: {relative}")
 
-    def reset_workspace(self, workspace: Path | str) -> None:
-        """Discard uncommitted task edits while keeping the current branch HEAD."""
+    def reset_workspace(
+        self, workspace: Path | str, base_branch: str = "main"
+    ) -> None:
+        """Discard task edits and return the workspace to the base branch.
+
+        Task commits pushed to an ``opencore/...`` branch remain reachable via
+        that branch; the working tree is reset so the next task starts from the
+        configured base branch instead of inheriting a previous task branch.
+        """
         root = Path(workspace).resolve()
         self._git(["reset", "--hard", "HEAD"], root)
         self._git(["clean", "-fd"], root)
+        current = self._git(
+            ["rev-parse", "--abbrev-ref", "HEAD"], root, check=False
+        ).stdout.strip()
+        if current == base_branch:
+            return
+        switched = self._git(["checkout", "-f", base_branch], root, check=False)
+        if switched.returncode != 0:
+            fetched = self._git(["fetch", "origin", base_branch], root, check=False)
+            if fetched.returncode == 0:
+                self._git(
+                    ["checkout", "-f", "-B", base_branch, "FETCH_HEAD"], root
+                )
+            else:
+                self._git(["checkout", "-f", base_branch], root)
+        self._git(["reset", "--hard", "HEAD"], root)
+        self._git(["clean", "-fd"], root)
+
+    def checkout_branch(
+        self,
+        workspace: Path | str,
+        branch: str,
+        base_branch: str = "main",
+    ) -> None:
+        """Restore a previously recorded task branch for a retry."""
+        root = Path(workspace).resolve()
+        current = self._git(
+            ["rev-parse", "--abbrev-ref", "HEAD"], root, check=False
+        ).stdout.strip()
+        if current == branch:
+            return
+        local = self._git(
+            ["show-ref", "--verify", "--quiet", f"refs/heads/{branch}"],
+            root,
+            check=False,
+        )
+        if local.returncode == 0:
+            self._git(["checkout", "-f", branch], root)
+            return
+        self._git(["fetch", "origin", branch], root, check=False)
+        remote = self._git(
+            ["show-ref", "--verify", "--quiet", f"refs/remotes/origin/{branch}"],
+            root,
+            check=False,
+        )
+        if remote.returncode == 0:
+            self._git(["checkout", "-f", "-B", branch, f"origin/{branch}"], root)
+            return
+        self._git(["checkout", "-f", "-b", branch, base_branch], root)
 
     def _existing_pull_request_url(self, repo_slug: str, branch: str, root: Path) -> str | None:
         listed = self._run(
@@ -265,47 +326,83 @@ class GitHubService:
         body: str,
         base_branch: str = "main",
         allow_push: bool = True,
+        branch: str | None = None,
     ) -> PullRequestResult | None:
         root = Path(workspace).resolve()
         self._git(["add", "-A"], root)
         staged = self._git(["diff", "--cached", "--quiet"], root, check=False)
-        if staged.returncode == 0:
-            # Nothing changed (for example a research or no-change decision task).
-            return None
-        self._scan_staged_files(root)
         current = self._git(["rev-parse", "--abbrev-ref", "HEAD"], root).stdout.strip()
         safe_task = re.sub(r"[^a-zA-Z0-9._-]+", "-", task_id).strip("-")[:60] or "task"
-        branch = current if current.startswith("opencore/") else f"opencore/task-{safe_task}-{int(time.time())}"
-        if current != branch:
-            self._git(["checkout", "-b", branch], root)
-        self._git(["commit", "-m", f"opencore: {title[:100]}"], root)
-        commit = self._git(["rev-parse", "HEAD"], root).stdout.strip()
-        if allow_push:
-            self._git(["push", "--set-upstream", "origin", branch], root, timeout=120)
+        preferred = branch if branch and branch.startswith("opencore/") else None
+        selected = (
+            current
+            if current.startswith("opencore/")
+            else (preferred or f"opencore/task-{safe_task}-{int(time.time())}")
+        )
+        if staged.returncode != 0:
+            self._scan_staged_files(root)
+            if current != selected:
+                exists = self._git(
+                    ["show-ref", "--verify", "--quiet", f"refs/heads/{selected}"],
+                    root,
+                    check=False,
+                )
+                if exists.returncode == 0:
+                    self._git(["checkout", selected], root)
+                else:
+                    self._git(["checkout", "-b", selected], root)
+            self._git(["commit", "-m", f"opencore: {title[:100]}"], root)
+            commit = self._git(["rev-parse", "HEAD"], root).stdout.strip()
         else:
-            return PullRequestResult(branch=branch, url=None, commit=commit)
-        url = self._existing_pull_request_url(repo_slug, branch, root)
-        if not url:
-            created = self._run(
-                [
-                    self.executable,
-                    "pr",
-                    "create",
-                    "--repo",
-                    repo_slug,
-                    "--base",
-                    base_branch,
-                    "--head",
-                    branch,
-                    "--title",
-                    title[:200],
-                    "--body",
-                    body[:6000],
-                ],
-                cwd=root,
-                timeout=60,
+            # A retry after commit/push but a failed PR creation has no staged
+            # changes. Reuse that task branch and create/reuse its pull request
+            # instead of treating it as a no-op completion.
+            if not current.startswith("opencore/"):
+                return None
+            ahead = self._git(
+                ["rev-list", "--count", f"{base_branch}..HEAD"], root, check=False
             )
-            match = re.search(r"https://\S+/pull/\d+", created.stdout)
-            if match:
-                url = match.group(0)
-        return PullRequestResult(branch=branch, url=url, commit=commit)
+            if ahead.returncode != 0 or ahead.stdout.strip() in {"", "0"}:
+                return None
+            selected = current
+            commit = self._git(["rev-parse", "HEAD"], root).stdout.strip()
+        try:
+            if allow_push:
+                self._git(
+                    ["push", "--set-upstream", "origin", selected],
+                    root,
+                    timeout=120,
+                )
+            else:
+                return PullRequestResult(branch=selected, url=None, commit=commit)
+            url = self._existing_pull_request_url(repo_slug, selected, root)
+            if not url:
+                created = self._run(
+                    [
+                        self.executable,
+                        "pr",
+                        "create",
+                        "--repo",
+                        repo_slug,
+                        "--base",
+                        base_branch,
+                        "--head",
+                        selected,
+                        "--title",
+                        title[:200],
+                        "--body",
+                        body[:6000],
+                    ],
+                    cwd=root,
+                    timeout=60,
+                )
+                match = re.search(r"https://\S+/pull/\d+", created.stdout)
+                if match:
+                    url = match.group(0)
+            return PullRequestResult(branch=selected, url=url, commit=commit)
+        except GitHubError as exc:
+            # Preserve the branch that already holds the committed and pushed
+            # work so the engine can record it and resume the retry.
+            setattr(exc, "branch", selected)
+            setattr(exc, "commit", commit)
+            raise
