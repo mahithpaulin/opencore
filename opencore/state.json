@@ -5940,6 +5940,16 @@
         "error": "planning failed: opencode exited with status 1: provider.free-limit (HTTP 429): Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
       },
       "timestamp": "2026-12-30T16:53:58Z"
+    },
+    {
+      "action": "planning_failed",
+      "actor": "opencore",
+      "category": "model",
+      "id": "event_7084d5d6187b4901",
+      "metadata": {
+        "error": "planning failed: opencode exited with status 1: provider.free-limit (HTTP 429): Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+      },
+      "timestamp": "2026-12-30T16:54:39Z"
     }
   ],
   "goals": {
@@ -13380,7 +13390,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2885,
+  "revision": 2886,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -16498,5 +16508,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T16:53:59Z"
+  "updated_at": "2026-12-30T16:54:39Z"
 }
