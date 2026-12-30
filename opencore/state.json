@@ -456,6 +456,16 @@
       "task_id": "task_dcbdc3fe53b541c3",
       "version": 90
     },
+    "task_df7bc99bd9684bf0": {
+      "created_at": "2026-12-30T03:10:39Z",
+      "data": {
+        "description": "task_57a6036a99b14907 (priority 88) reached the completed stage on attempt 3 but the pull request preparation failed with 'GitHubError: possible secret detected in staged file: tests/test_core.py'. Finish this unfinished work: inspect the current working tree and staged diff, determine whether the planner re-enqueue guard change is still present and correct, add regression tests that do not embed token-looking literals (for example construct synthetic secret-shaped strings at runtime instead of hardcoding them, or relax/annotate the secret scanner false positive with a documented allowlist entry), rerun `python -m pytest -q`, then commit on a fresh feature branch and prepare the pull request metadata on the task record. Verify against repository HEAD before claiming completion so the fix is not reported as landed without evidence.",
+        "expected_result": "The secret-scanner false positive is resolved, tests pass, and the planner terminal-title re-enqueue guard is landed on main or has a prepared PR whose metadata is persisted on the task record."
+      },
+      "stage": "created",
+      "task_id": "task_df7bc99bd9684bf0",
+      "version": 1
+    },
     "task_e93aef907ba4470d": {
       "created_at": "2026-12-22T11:03:16Z",
       "data": {
@@ -9649,7 +9659,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2356,
+  "revision": 2357,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -11830,6 +11840,37 @@
       ],
       "title": "Deduplicate planner-created tasks across shift runs"
     },
+    "task_df7bc99bd9684bf0": {
+      "attempts": 0,
+      "branch": null,
+      "checkpoint": null,
+      "created_at": "2026-12-30T03:10:39Z",
+      "description": "task_57a6036a99b14907 (priority 88) reached the completed stage on attempt 3 but the pull request preparation failed with 'GitHubError: possible secret detected in staged file: tests/test_core.py'. Finish this unfinished work: inspect the current working tree and staged diff, determine whether the planner re-enqueue guard change is still present and correct, add regression tests that do not embed token-looking literals (for example construct synthetic secret-shaped strings at runtime instead of hardcoding them, or relax/annotate the secret scanner false positive with a documented allowlist entry), rerun `python -m pytest -q`, then commit on a fresh feature branch and prepare the pull request metadata on the task record. Verify against repository HEAD before claiming completion so the fix is not reported as landed without evidence.",
+      "execution_history": [],
+      "expected_result": "The secret-scanner false positive is resolved, tests pass, and the planner terminal-title re-enqueue guard is landed on main or has a prepared PR whose metadata is persisted on the task record.",
+      "goal_id": "goal-operational",
+      "id": "task_df7bc99bd9684bf0",
+      "idempotency_key": "plan:86901d09e0efaa95c67e0a22",
+      "last_error": null,
+      "last_updated": "2026-12-30T03:10:39Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
+      "max_attempts": 3,
+      "parent_task_id": null,
+      "priority": 88,
+      "pull_request_url": null,
+      "result_summary": null,
+      "retry_at": null,
+      "status": "PENDING",
+      "tags": [
+        "unfinished-work",
+        "pull-request",
+        "tests",
+        "planner",
+        "repo:mahithpaulin/opencore"
+      ],
+      "title": "Complete PR delivery for the failed planner re-enqueue fix"
+    },
     "task_e93aef907ba4470d": {
       "attempts": 1,
       "branch": null,
@@ -12211,5 +12252,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T03:09:29Z"
+  "updated_at": "2026-12-30T03:10:39Z"
 }
