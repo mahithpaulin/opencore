@@ -200,14 +200,14 @@
       "version": 85
     },
     "task_68c4b456663740e0": {
-      "created_at": "2026-12-30T05:32:17Z",
+      "created_at": "2026-12-30T05:42:10Z",
       "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-30-1-continuous-52687290938"
+        "attempts": 2,
+        "reason": "previous runner ended before task completion"
       },
-      "stage": "executing",
+      "stage": "recovered",
       "task_id": "task_68c4b456663740e0",
-      "version": 190
+      "version": 1
     },
     "task_746102ef9d084b26": {
       "created_at": "2026-12-17T23:48:40Z",
@@ -9722,7 +9722,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2386,
+  "revision": 2387,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -10864,14 +10864,14 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T05:32:17Z",
+        "created_at": "2026-12-30T05:42:10Z",
         "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-30-1-continuous-52687290938"
+          "attempts": 2,
+          "reason": "previous runner ended before task completion"
         },
-        "stage": "executing",
+        "stage": "recovered",
         "task_id": "task_68c4b456663740e0",
-        "version": 190
+        "version": 1
       },
       "created_at": "2026-12-30T03:10:41Z",
       "description": "Several tasks are recorded COMPLETED but repository HEAD does not clearly contain their changes (task_d062a9d1e2334906 and task_e9a3c25fc7264e5e were cancelled/recovered on the same theme; task_57a6036a99b14907 failed after reaching completed). Build a small, reusable audit: for each task in a recent COMPLETED window, check whether its claimed files/behaviour exist at HEAD, and emit a reconciliation report listing landed, unlanded, and superseded claims. Reopen the unlanded ones as new tasks rather than mutating completed records, so durable state stays truthful.",
@@ -10892,23 +10892,29 @@
           "owner": "shift-2026-12-30-1-continuous-52687290938",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-30T05:32:13Z"
+        },
+        {
+          "previous_owner": "shift-2026-12-30-1-continuous-52687290938",
+          "reason": "previous runner ended before task completion",
+          "status": "PENDING",
+          "timestamp": "2026-12-30T05:42:09Z"
         }
       ],
       "expected_result": "A written reconciliation report plus corrected task states, so COMPLETED status matches what is actually at repository HEAD and unlanded fixes are requeued.",
       "goal_id": "goal-operational",
       "id": "task_68c4b456663740e0",
       "idempotency_key": "plan:c5d8a1002ee7f7503796a54c",
-      "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: agent/cli.py",
-      "last_updated": "2026-12-30T05:32:17Z",
-      "lock_expires_at": "2026-12-30T05:47:13Z",
-      "lock_owner": "shift-2026-12-30-1-continuous-52687290938",
+      "last_error": "previous runner ended before task completion",
+      "last_updated": "2026-12-30T05:42:09Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 95,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": "2026-12-30T04:45:27Z",
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-30T05:42:09Z",
+      "status": "PENDING",
       "tags": [
         "audit",
         "reconciliation",
@@ -12503,5 +12509,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T05:42:07Z"
+  "updated_at": "2026-12-30T05:42:10Z"
 }
