@@ -9169,6 +9169,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 1 had errors"
+    },
+    {
+      "body": "planning failed: opencode exited with status 1: provider.free-limit (HTTP 429): Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+      "created_at": "2026-12-30T02:53:39Z",
+      "delivered_to": [],
+      "id": "notification_b6a2adb584d24a45",
+      "kind": "execution_error",
+      "severity": "critical",
+      "title": "OpenCore shift 1 had errors"
     }
   ],
   "reports": [
@@ -9603,7 +9612,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2334,
+  "revision": 2335,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52004202613": {
@@ -12154,5 +12163,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T02:53:36Z"
+  "updated_at": "2026-12-30T02:53:40Z"
 }
