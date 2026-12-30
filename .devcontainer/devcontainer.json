@@ -1,0 +1,19 @@
+{
+  "name": "OpenCore Agent",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "python -m pip install --requirement requirements.txt && ./scripts/install-opencode.sh",
+  "postStartCommand": "./scripts/codespace-agent.sh start-if-enabled",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  }
+}

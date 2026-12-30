@@ -18,6 +18,19 @@ The controller is deterministic Python; OpenCode is the actual model runtime and
 
 `.github/workflows/continuous-supervisor.yml` starts two minutes after each runner completes and dispatches the next attempt. A 15-minute watchdog also checks for an active or queued runner, so the chain recovers from failed dispatches or transient GitHub interruptions. All continuous and manual shift workflows share the `opencore-global-shift` concurrency group, preventing overlapping agent executions. The four `shift-1.yml` through `shift-4.yml` wrappers remain available for manual six-hour runs.
 
+## Codespaces runner (primary with laptop ON/OFF)
+
+OpenCore can run primarily in a GitHub Codespace controlled from your laptop:
+
+- `.devcontainer/devcontainer.json` installs Python dependencies, `@opencode/cli@2.6.4`, Node.js LTS, and `gh`, and runs `./scripts/codespace-agent.sh start-if-enabled` on startup.
+- `scripts/codespace-agent.sh` checks durable `control.codespace_enabled` in `opencore/state.json` before starting a detached continuous loop (`~/.local/state/opencore/`, outside the git working tree), loads `OPENCORE_COLAB_BASE_URL` from `opencore/colab_endpoint.json`, and stops cleanly when `control.codespace_enabled` becomes `false`.
+- `.github/workflows/continuous-supervisor.yml` skips dispatching `continuous.yml` whenever repository variable `OPENCORE_RUNNER_MODE` is `codespace`. The lightweight `request-inbox.yml` receiver remains on Actions so phone commands continue working while the Codespace is stopped.
+- `scripts/windows/opencore_launcher.py` (`on`, `off`, `status`) flips `OPENCORE_RUNNER_MODE=codespace` and `control.codespace_enabled`, syncs `OPENCORE_COLAB_API_KEY` to Codespaces repo secrets, creates/starts or stops the Codespace (`basicLinux32gb`, 240-minute idle timeout), and launches/stops local Colab Qwen4 + the recovery watchdog in parallel.
+
+One-time Codespaces secret: add `OPENCODE_API_KEY` under repository **Settings -> Secrets and variables -> Codespaces** so DeepSeek fallback works inside the Codespace when Colab is unavailable or booting.
+
+Note: GitHub Codespaces auto-stops after `idle_timeout_minutes` (max `240` min / 4 hrs) with no interactive client attached and counts against monthly free core-hours (120 core-hours/month, i.e., ~60 hours on 2-core `basicLinux32gb`).
+
 ## Machine requests (inbox)
 
 `.github/workflows/request-inbox.yml` is the lightweight receiver for requests sent from your machine. It accepts three channels:

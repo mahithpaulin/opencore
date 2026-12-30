@@ -26,7 +26,12 @@ jobs:
       - name: Dispatch next continuous runner
         env:
           GH_TOKEN: ${{ github.token }}
+          OPENCORE_RUNNER_MODE: ${{ vars.OPENCORE_RUNNER_MODE }}
         run: |
+          if [ "${OPENCORE_RUNNER_MODE:-actions}" = "codespace" ]; then
+            printf '%s\n' "Runner mode is codespace; skipping Actions continuous dispatch."
+            exit 0
+          fi
           active="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/continuous.yml/runs?per_page=50" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested")] | length')"
           if [ "$active" -gt 0 ]; then
             printf '%s\n' "Continuous runner already active; skipping dispatch."
