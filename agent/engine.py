@@ -508,7 +508,7 @@ Finish with the sentinel on its own line followed immediately by exactly one JSO
             verified, verification_output = self._verify(task_id)
             verification.extend(verification_output)
             if not verified:
-                self._discard_task_workspace()
+                self._discard_task_workspace(self._task_repository(task_id))
                 detail = "; ".join(verification_output)[-1000:] if verification_output else ""
                 message = "configured verification failed"
                 if detail:
@@ -518,7 +518,7 @@ Finish with the sentinel on its own line followed immediately by exactly one JSO
                 return
             persisted, persistence_error = self._prepare_pull_request(task_id, summary)
             if not persisted:
-                self._discard_task_workspace()
+                self._discard_task_workspace(self._task_repository(task_id))
                 message = persistence_error or "completed task changes could not be saved"
                 self.tasks.fail(task_id, message, retryable=True)
                 self.errors.append(f"{task.title}: {message}")
@@ -545,8 +545,10 @@ Finish with the sentinel on its own line followed immediately by exactly one JSO
             )
         else:
             self.tasks.fail(task_id, summary or "Task failed", retryable=True)
-        if status != "COMPLETED":
-            self._discard_task_workspace()
+        # Always return to the base branch after a task. Otherwise the next
+        # task would run on the previous opencore/... branch and append its
+        # changes to that branch and pull request.
+        self._discard_task_workspace(self._task_repository(task_id))
         if "research" in task.tags:
             note = self.research.record_note(
                 task.title,
@@ -561,14 +563,46 @@ Finish with the sentinel on its own line followed immediately by exactly one JSO
             if note.confidence != "verified":
                 self.errors.append(f"research note remains {note.confidence}: {task.title}")
 
-    def _discard_task_workspace(self) -> None:
+    def _base_branch_for(self, repository_slug: str | None = None) -> str:
+        for repository in self.config.repositories:
+            if repository_slug and repository.slug == repository_slug:
+                return repository.base_branch
+        for repository in self.config.repositories:
+            if repository.enabled:
+                return repository.base_branch
+        return "main"
+
+    def _discard_task_workspace(self, repository_slug: str | None = None) -> None:
         reset = getattr(self.github, "reset_workspace", None)
         if reset is None:
             return
         try:
-            reset(self.config.root)
+            reset(
+                self.config.root,
+                base_branch=self._base_branch_for(repository_slug),
+            )
         except Exception as exc:
             self.errors.append(f"workspace reset failed: {type(exc).__name__}: {exc}")
+
+    def _restore_task_branch(self, task: Any) -> None:
+        branch = getattr(task, "branch", None)
+        if not branch or self.github is None:
+            return
+        checkout = getattr(self.github, "checkout_branch", None)
+        if checkout is None:
+            return
+        repository_slug = self._task_repository(task.id)
+        try:
+            checkout(
+                self.config.root,
+                branch,
+                base_branch=self._base_branch_for(repository_slug),
+            )
+        except Exception as exc:
+            self._record_error(
+                f"workspace checkout failed for {branch}: "
+                f"{type(exc).__name__}: {exc}"
+            )
 
     def _prepare_pull_request(self, task_id: str, summary: str = "") -> tuple[bool, str | None]:
         task = self.tasks.get(task_id)
@@ -587,19 +621,34 @@ Finish with the sentinel on its own line followed immediately by exactly one JSO
         if self.github is None:
             return False, "GitHub change persistence is unavailable"
         try:
-            result = self.github.prepare_pull_request(
+            arguments = [
                 repository.slug,
                 self.config.root,
                 task.id,
                 task.title,
                 task.result_summary or summary or task.description,
                 repository.base_branch,
-            )
+            ]
+            if task.branch:
+                result = self.github.prepare_pull_request(
+                    *arguments, branch=task.branch
+                )
+            else:
+                result = self.github.prepare_pull_request(*arguments)
         except Exception as exc:
+            failed_branch = getattr(exc, "branch", None)
+            if failed_branch:
+                self.tasks.record_delivery(task_id, branch=failed_branch)
             return False, f"pull request preparation failed: {type(exc).__name__}: {exc}"
         if result is None:
             self.tasks.append_execution(task_id, {"event": "no_changes"})
             return True, None
+        if result.branch or result.url:
+            self.tasks.record_delivery(
+                task_id,
+                branch=result.branch,
+                pull_request_url=result.url,
+            )
         self.github_changes.append(
             {
                 "task_id": task.id,
@@ -819,6 +868,7 @@ Finish with the sentinel on its own line followed immediately by exactly one JSO
             "executing",
             {"attempt": task.attempts, "shift_run_id": run.id},
         )
+        self._restore_task_branch(task)
         result = self.runtime.run(
             RuntimeRequest(
                 prompt=self._task_prompt(task.id),

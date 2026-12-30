@@ -154,6 +154,27 @@ class TaskService:
 
         return self.store.mutate(mutate)
 
+    def record_delivery(
+        self,
+        task_id: str,
+        *,
+        branch: str | None = None,
+        pull_request_url: str | None = None,
+    ) -> Task:
+        """Persist the task branch and pull request for retries and reporting."""
+        def mutate(state):
+            task = state.tasks.get(task_id)
+            if task is None:
+                raise KeyError(task_id)
+            if branch:
+                task.branch = branch
+            if pull_request_url:
+                task.pull_request_url = pull_request_url
+            task.last_updated = utc_now()
+            return task
+
+        return self.store.mutate(mutate)
+
     def claim_next(
         self,
         owner: str,

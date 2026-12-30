@@ -8,7 +8,12 @@ from pathlib import Path
 from agent.config import load_config
 from agent.domain import Notification
 from agent.engine import ShiftEngine
-from agent.github.service import GitHubError, GitHubService, PullRequestResult
+from agent.github.service import (
+    GitHubError,
+    GitHubRateLimitError,
+    GitHubService,
+    PullRequestResult,
+)
 from agent.memory.service import MemoryService
 from agent.notifications.service import NotificationService
 from agent.runtime.base import RuntimeResult
@@ -54,6 +59,8 @@ class PersistingGitHub(FakeGitHub):
         self.error = error
         self.calls = []
         self.resets = 0
+        self.reset_calls = []
+        self.checkouts = []
 
     def prepare_pull_request(self, *args, **kwargs):
         self.calls.append((args, kwargs))
@@ -61,8 +68,12 @@ class PersistingGitHub(FakeGitHub):
             raise self.error
         return self.result
 
-    def reset_workspace(self, workspace):
+    def reset_workspace(self, workspace, base_branch="main"):
         self.resets += 1
+        self.reset_calls.append(base_branch)
+
+    def checkout_branch(self, workspace, branch, base_branch="main"):
+        self.checkouts.append((branch, base_branch))
 
 
 def local_store(tmp_path):
@@ -293,7 +304,10 @@ def test_completed_task_changes_are_persisted_before_completion(tmp_path):
     report = engine.run(1)
     saved = TaskService(store).get(task.id)
     assert saved.status == "COMPLETED"
+    assert saved.branch == result.branch
+    assert saved.pull_request_url == result.url
     assert len(github.calls) == 1
+    assert github.reset_calls == ["main"]
     assert report["github_changes"][0]["pull_request"] == result.url
     assert report["errors"] == []
     assert not any(
@@ -310,6 +324,41 @@ def test_completed_task_is_not_marked_when_persistence_fails(tmp_path):
     assert "push denied" in saved.last_error
     assert any("push denied" in value for value in report["errors"])
     assert github.resets == 1
+    assert github.reset_calls == ["main"]
+
+
+def test_failed_persistence_records_pushed_branch_for_retry(tmp_path):
+    error = GitHubError("pull request create failed")
+    setattr(error, "branch", "opencore/task-partial")
+    setattr(error, "commit", "abc123")
+    github = PersistingGitHub(error=error)
+    engine, store, task = _repo_task_engine(tmp_path, github)
+    report = engine.run(1)
+    saved = TaskService(store).get(task.id)
+    assert saved.status == "PENDING"
+    assert saved.branch == "opencore/task-partial"
+    assert "pull request create failed" in saved.last_error
+    assert github.reset_calls == ["main"]
+    assert report["errors"]
+
+
+def test_repository_task_resumes_recorded_branch_and_persists_delivery(tmp_path):
+    result = PullRequestResult(
+        branch="opencore/task-abc",
+        url="https://github.com/mahithpaulin/opencore/pull/99",
+        commit="deadbeef",
+    )
+    github = PersistingGitHub(result=result)
+    engine, store, task = _repo_task_engine(tmp_path, github)
+    TaskService(store).record_delivery(task.id, branch="opencore/task-retry")
+    report = engine.run(1)
+    saved = TaskService(store).get(task.id)
+    assert saved.status == "COMPLETED"
+    assert github.checkouts == [("opencore/task-retry", "main")]
+    assert github.calls[0][1].get("branch") == "opencore/task-retry"
+    assert saved.branch == result.branch
+    assert saved.pull_request_url == result.url
+    assert report["errors"] == []
 
 
 def test_completed_no_change_task_does_not_require_persisted_changes(tmp_path):
@@ -509,6 +558,99 @@ def test_prepare_pull_request_returns_none_when_workspace_is_clean(tmp_path):
     assert result is None
 
 
+def test_prepare_pull_request_retry_reuses_branch_after_pr_create_failure(tmp_path):
+    import pytest
+
+    origin = tmp_path / "origin.git"
+    work = tmp_path / "work"
+    subprocess.run(["git", "init", "--bare", "-q", str(origin)], check=True)
+    subprocess.run(["git", "init", "-q", "-b", "main", str(work)], check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=work, check=True)
+    subprocess.run(["git", "config", "user.name", "Test"], cwd=work, check=True)
+    (work / "file.txt").write_text("hello\n", encoding="utf-8")
+    subprocess.run(["git", "add", "file.txt"], cwd=work, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "initial"], cwd=work, check=True)
+    subprocess.run(["git", "remote", "add", "origin", str(origin)], cwd=work, check=True)
+    subprocess.run(["git", "push", "-q", "-u", "origin", "main"], cwd=work, check=True)
+    (work / "file.txt").write_text("changed\n", encoding="utf-8")
+    state = {"fail": True}
+
+    def runner(command, **kwargs):
+        if command[0] == "gh":
+            if command[1:3] == ["pr", "list"]:
+                return subprocess.CompletedProcess(command, 0, "", "")
+            if command[1:3] == ["pr", "create"]:
+                if state["fail"]:
+                    return subprocess.CompletedProcess(
+                        command, 1, "", "API rate limit exceeded"
+                    )
+                return subprocess.CompletedProcess(
+                    command,
+                    0,
+                    "https://github.com/mahithpaulin/opencore/pull/9\n",
+                    "",
+                )
+        return subprocess.run(command, **kwargs)
+
+    service = GitHubService(runner=runner)
+    with pytest.raises(GitHubRateLimitError) as caught:
+        service.prepare_pull_request(
+            "mahithpaulin/opencore",
+            work,
+            "task-retry",
+            "retry push",
+            "summary",
+        )
+    branch = getattr(caught.value, "branch", None)
+    assert branch and branch.startswith("opencore/task-task-retry-")
+    commit = caught.value.commit
+    assert commit
+    branches = subprocess.run(
+        ["git", "branch", "-r"], cwd=work, capture_output=True, text=True, check=True
+    ).stdout
+    assert branch in branches
+
+    # The next task must not reuse the failed task's branch.
+    service.reset_workspace(work, base_branch="main")
+    current = subprocess.run(
+        ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+        cwd=work,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    assert current == "main"
+    (work / "file.txt").write_text("second task\n", encoding="utf-8")
+    state["fail"] = False
+    second = service.prepare_pull_request(
+        "mahithpaulin/opencore",
+        work,
+        "task-second",
+        "second task",
+        "summary",
+    )
+    assert second is not None
+    assert second.branch.startswith("opencore/task-task-second-")
+    assert second.branch != branch
+
+    # A retry after push but before PR creation resumes the recorded branch
+    # with no staged changes and still creates the missing pull request.
+    service.reset_workspace(work, base_branch="main")
+    service.checkout_branch(work, branch, base_branch="main")
+    retried = service.prepare_pull_request(
+        "mahithpaulin/opencore",
+        work,
+        "task-retry",
+        "retry push",
+        "summary",
+        branch=branch,
+    )
+    assert retried is not None
+    assert retried.branch == branch
+    assert retried.commit == commit
+    assert retried.url == "https://github.com/mahithpaulin/opencore/pull/9"
+
+
 def test_prepare_pull_request_commits_pushes_and_reuses_open_pr(tmp_path):
     origin = tmp_path / "origin.git"
     work = tmp_path / "work"
@@ -609,6 +751,39 @@ def test_staged_scan_only_checks_added_lines(tmp_path):
     )
     assert result is not None
     assert result.commit
+
+
+def test_staged_diff_mentioning_rate_limit_is_not_a_github_error(tmp_path):
+    import pytest
+
+    _init_git_repo(tmp_path)
+    (tmp_path / "notes.md").write_text("base\n", encoding="utf-8")
+    subprocess.run(["git", "add", "notes.md"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "initial"], cwd=tmp_path, check=True)
+    (tmp_path / "notes.md").write_text(
+        "Error handling notes: classify API rate limit exceeded responses.\n",
+        encoding="utf-8",
+    )
+    result = GitHubService().prepare_pull_request(
+        "mahithpaulin/opencore",
+        tmp_path,
+        "task-rate-limit-doc",
+        "document rate limit errors",
+        "summary",
+        allow_push=False,
+    )
+    assert result is not None
+    assert result.commit
+
+    def failing_runner(command, **kwargs):
+        return subprocess.CompletedProcess(
+            command, 1, "", "API rate limit exceeded"
+        )
+
+    with pytest.raises(GitHubRateLimitError):
+        GitHubService(runner=failing_runner).repository_snapshot(
+            "mahithpaulin/opencore"
+        )
 
 
 def test_staged_scan_rejects_new_secret_in_added_lines(tmp_path):
