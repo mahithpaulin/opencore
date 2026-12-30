@@ -9886,7 +9886,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2438,
+  "revision": 2439,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12282,6 +12282,10 @@
           "owner": "shift-2026-12-30-2-continuous-52700440260",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-30T07:13:10Z"
+        },
+        {
+          "event": "no_changes",
+          "timestamp": "2026-12-30T07:14:17Z"
         }
       ],
       "expected_result": "The secret-scanner false positive is resolved, tests pass, and the planner terminal-title re-enqueue guard is landed on main or has a prepared PR whose metadata is persisted on the task record.",
@@ -12289,7 +12293,7 @@
       "id": "task_df7bc99bd9684bf0",
       "idempotency_key": "plan:86901d09e0efaa95c67e0a22",
       "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-30T07:14:11Z",
+      "last_updated": "2026-12-30T07:14:17Z",
       "lock_expires_at": "2026-12-30T07:28:10Z",
       "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
@@ -12813,5 +12817,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:14:11Z"
+  "updated_at": "2026-12-30T07:14:17Z"
 }
