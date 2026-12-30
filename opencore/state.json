@@ -292,12 +292,24 @@
       "version": 1
     },
     "task_90b50ee69cee41c4": {
-      "created_at": "2026-12-30T07:14:41Z",
+      "created_at": "2026-12-30T07:16:44Z",
       "data": {
-        "attempt": 1,
-        "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
+        "created_at": "2026-12-30T07:14:41Z",
+        "data": {
+          "attempt": 1,
+          "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
+        },
+        "stage": "completed",
+        "task_id": "task_90b50ee69cee41c4",
+        "version": 196,
+        "workspace_changes": [
+          "README.md",
+          "agent/control.py",
+          "agent/inbox.py",
+          "tests/test_control.py"
+        ]
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_90b50ee69cee41c4",
       "version": 196
     },
@@ -9960,7 +9972,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2448,
+  "revision": 2449,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -11573,12 +11585,24 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T07:14:41Z",
+        "created_at": "2026-12-30T07:16:44Z",
         "data": {
-          "attempt": 1,
-          "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
+          "created_at": "2026-12-30T07:14:41Z",
+          "data": {
+            "attempt": 1,
+            "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
+          },
+          "stage": "completed",
+          "task_id": "task_90b50ee69cee41c4",
+          "version": 196,
+          "workspace_changes": [
+            "README.md",
+            "agent/control.py",
+            "agent/inbox.py",
+            "tests/test_control.py"
+          ]
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_90b50ee69cee41c4",
         "version": 196
       },
@@ -11597,7 +11621,7 @@
       "id": "task_90b50ee69cee41c4",
       "idempotency_key": "plan:93baeb03682d2d3983d32e10",
       "last_error": null,
-      "last_updated": "2026-12-30T07:14:41Z",
+      "last_updated": "2026-12-30T07:16:44Z",
       "lock_expires_at": "2026-12-30T07:29:37Z",
       "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
@@ -12913,5 +12937,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:14:41Z"
+  "updated_at": "2026-12-30T07:16:44Z"
 }
