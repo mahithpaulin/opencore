@@ -33,6 +33,31 @@
           }
         }
       }
+    },
+    "omniroute": {
+      "name": "OmniRoute (local gateway)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "{env:OMNIROUTE_BASE_URL}",
+        "apiKey": "{env:OMNIROUTE_API_KEY}",
+        "headerTimeout": 300000,
+        "chunkTimeout": 300000
+      },
+      "models": {
+        "auto": {
+          "name": "OmniRoute Auto-Combo",
+          "modelID": "auto",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        }
+      }
     }
   },
   "permissions": [
