@@ -8639,6 +8639,19 @@
       "source": "task:task_22656a7b1b6143ec",
       "updated_at": "2026-12-24T02:53:03Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "task_cda7de04e4c74a56 is already CANCELLED since 2026-12-24T01:56:03Z with reason maintenance_cleanup_obsolete_duplicate; its checkpoint data has no patch payload, only attempt/shift metadata.",
+      "content_hash": "442826c6fa6d1ba1ed9560b795ff474da0cfdf3ac24e18ec6de61f05e934da1c",
+      "created_at": "2026-12-30T07:12:54Z",
+      "expires_at": "2027-12-30T07:12:54Z",
+      "id": "memory_44ee6f3f89654b57",
+      "metadata": {},
+      "source": "task:task_f40f2643064746ce",
+      "updated_at": "2026-12-30T07:12:54Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9808,7 +9821,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2429,
+  "revision": 2430,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12725,5 +12738,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:12:53Z"
+  "updated_at": "2026-12-30T07:12:55Z"
 }
