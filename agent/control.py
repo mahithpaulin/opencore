@@ -5,7 +5,7 @@ import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from agent.config import AppConfig
@@ -18,6 +18,9 @@ HANDLED_COMMANDS_KEY = "handled_commands"
 HANDLED_COMMAND_LIMIT = 200
 PENDING_REPLIES_KEY = "pending_replies"
 PENDING_REPLY_LIMIT = 50
+PENDING_REPLY_MAX_ATTEMPTS = 5
+PENDING_REPLY_BACKOFF_BASE_SECONDS = 60
+PENDING_REPLY_BACKOFF_MAX_SECONDS = 3600
 HEALTH_TIMEOUT_SECONDS = 10.0
 COMMAND_NAMES = {"model": "model", "models": "model", "use": "model", "status": "status", "help": "help"}
 
@@ -87,6 +90,24 @@ def _header_safe(value: str) -> str:
     return " ".join(str(value).split())[:300]
 
 
+def _as_utc(value: Any) -> datetime:
+    if isinstance(value, datetime):
+        parsed = value
+    else:
+        text = str(value).strip() if value is not None else utc_now()
+        try:
+            parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError:
+            parsed = datetime.now(timezone.utc)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def _iso(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 class ControlService:
     """Durable model-profile control shared by the inbox and the shift runner."""
 
@@ -154,18 +175,29 @@ class ControlService:
         body: str,
         *,
         repo: str = "",
-    ) -> None:
-        """Persist an issue reply that could not be delivered yet."""
+    ) -> dict[str, Any]:
+        """Persist an intended issue reply before any delivery attempt.
+
+        Queueing is idempotent: an existing entry keeps its attempt count and
+        backoff schedule so replaying a command cannot reset or duplicate it.
+        """
         entry = {
             "key": key,
             "issue_number": int(issue_number),
             "repo": repo,
             "body": body[:4000],
             "created_at": utc_now(),
+            "attempts": 0,
+            "last_attempt_at": "",
+            "next_attempt_at": "",
+            "last_error": "",
         }
 
         def mutate(state):
             pending = dict(state.control.get(PENDING_REPLIES_KEY, {}) or {})
+            existing = pending.get(key)
+            if isinstance(existing, dict):
+                return dict(existing)
             pending[key] = entry
             if len(pending) > PENDING_REPLY_LIMIT:
                 ordered = sorted(
@@ -174,8 +206,9 @@ class ControlService:
                 )
                 pending = dict(ordered[-PENDING_REPLY_LIMIT:])
             state.control[PENDING_REPLIES_KEY] = pending
+            return dict(entry)
 
-        self.store.mutate(mutate)
+        return self.store.mutate(mutate)
 
     def pending_replies(self, repo: str = "") -> list[dict[str, Any]]:
         pending = self.store.load().control.get(PENDING_REPLIES_KEY, {}) or {}
@@ -190,6 +223,72 @@ class ControlService:
                 entries.append(dict(value))
         entries.sort(key=lambda item: str(item.get("created_at", "")))
         return entries
+
+    def due_pending_replies(
+        self,
+        repo: str = "",
+        *,
+        now: Any = None,
+    ) -> list[dict[str, Any]]:
+        """Return pending replies whose backoff has elapsed and attempts remain."""
+        current = _as_utc(now)
+        due: list[dict[str, Any]] = []
+        for entry in self.pending_replies(repo):
+            attempts = int(entry.get("attempts", 0) or 0)
+            if attempts >= PENDING_REPLY_MAX_ATTEMPTS:
+                continue
+            next_attempt_raw = str(entry.get("next_attempt_at", "") or "")
+            if next_attempt_raw:
+                try:
+                    next_attempt = _as_utc(next_attempt_raw)
+                except (ValueError, TypeError):
+                    next_attempt = current
+                if next_attempt > current:
+                    continue
+            due.append(entry)
+        return due
+
+    def mark_reply_delivered(self, key: str) -> None:
+        """Remove a pending reply only after delivery was confirmed (HTTP 2xx)."""
+        self.clear_reply(key)
+
+    def mark_reply_failed(
+        self,
+        key: str,
+        *,
+        error: str = "",
+        now: Any = None,
+    ) -> dict[str, Any]:
+        """Record a failed delivery attempt with bounded attempts and backoff."""
+        current = _as_utc(now)
+
+        def mutate(state):
+            pending = dict(state.control.get(PENDING_REPLIES_KEY, {}) or {})
+            entry = pending.get(key)
+            if not isinstance(entry, dict):
+                return {"key": key, "attempts": 0, "retained": False, "dropped": False}
+            attempts = int(entry.get("attempts", 0) or 0) + 1
+            if attempts >= PENDING_REPLY_MAX_ATTEMPTS:
+                pending.pop(key, None)
+                if pending:
+                    state.control[PENDING_REPLIES_KEY] = pending
+                else:
+                    state.control.pop(PENDING_REPLIES_KEY, None)
+                return {"key": key, "attempts": attempts, "retained": False, "dropped": True}
+            delay = min(
+                PENDING_REPLY_BACKOFF_MAX_SECONDS,
+                PENDING_REPLY_BACKOFF_BASE_SECONDS * (2 ** max(0, attempts - 1)),
+            )
+            updated = dict(entry)
+            updated["attempts"] = attempts
+            updated["last_attempt_at"] = _iso(current)
+            updated["next_attempt_at"] = _iso(current + timedelta(seconds=delay))
+            updated["last_error"] = _header_safe(error)
+            pending[key] = updated
+            state.control[PENDING_REPLIES_KEY] = pending
+            return {"key": key, "attempts": attempts, "retained": True, "dropped": False}
+
+        return self.store.mutate(mutate)
 
     def clear_reply(self, key: str) -> None:
         def mutate(state):

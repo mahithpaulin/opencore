@@ -63,7 +63,7 @@ Secrets/variables for the Colab profile:
 
 `opencode.json` declares the `qwen4-colab/qwen4-35b-a3b-uncensored` custom OpenAI-compatible provider using `{env:OPENCORE_COLAB_BASE_URL}` and `{env:OPENCORE_COLAB_API_KEY}`. Because the free Colab tunnel hostname rotates whenever the session restarts, keep `OPENCORE_COLAB_BASE_URL` updated (or point it at a stable gateway later); while it is stale or unset, `/model colab` safely downgrades to DeepSeek with the reason shown in `/status`.
 
-Inbox summaries now include `commands` alongside `tasks`; slash commands are never enqueued as tasks. Issue command replies are posted as comments on the issue, so the phone shows the result immediately without waiting for a runner. If a reply comment cannot be delivered, it is stored durably in control state and retried by the inbox and always-on receiver on the next poll.
+Inbox summaries now include `commands` alongside `tasks`; slash commands are never enqueued as tasks. Issue command replies are posted as comments on the issue, so the phone shows the result immediately without waiting for a runner. Every reply comment is queued durably in control state before delivery is attempted and is only cleared after GitHub confirms success; undelivered replies are retried by the inbox and always-on receiver on later polls with exponential backoff and a bounded attempt count.
 
 ## Persistence
 

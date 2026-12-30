@@ -2,9 +2,16 @@ from __future__ import annotations
 
 import json
 import subprocess
+from datetime import datetime, timedelta, timezone
 
 from agent.config import load_config
-from agent.control import ControlService, issue_command_key, parse_command
+from agent.control import (
+    PENDING_REPLY_BACKOFF_BASE_SECONDS,
+    PENDING_REPLY_MAX_ATTEMPTS,
+    ControlService,
+    issue_command_key,
+    parse_command,
+)
 from agent.inbox import (
     REQUEST_LABEL,
     flush_pending_replies,
@@ -167,11 +174,116 @@ def test_failed_issue_command_reply_is_persisted_and_retried(tmp_path, monkeypat
     # Replaying the same command must not overwrite the pending reply.
     _, replay = handle_control_commands(control, [request], repo="owner/repo")
     assert replay[0]["handled"] is False
+    again = control.pending_replies("owner/repo")
+    assert again[0]["key"] == pending[0]["key"]
+    assert again[0]["attempts"] == 1
+    assert again[0]["next_attempt_at"]
 
+    # Backoff defers an immediate retry; a later attempt succeeds and clears it.
+    assert flush_pending_replies(control, "owner/repo") == []
     monkeypatch.setattr(inbox, "comment_on_issue", lambda repo, number, body: True)
-    delivered = flush_pending_replies(control, "owner/repo")
+    later = datetime.now(timezone.utc) + timedelta(hours=1)
+    delivered = flush_pending_replies(control, "owner/repo", now=later)
     assert delivered == [{"key": pending[0]["key"], "issue_number": 21, "replied": True}]
     assert control.pending_replies("owner/repo") == []
+
+
+def test_issue_command_reply_is_queued_before_delivery_and_not_duplicated(
+    tmp_path, monkeypatch
+):
+    from agent import inbox
+
+    store, control = _control(tmp_path, monkeypatch)
+    monkeypatch.setattr(control, "probe", lambda profile, timeout=10.0: (False, "tunnel down"))
+    issue = {
+        "number": 31,
+        "title": "/model colab",
+        "body": "",
+        "labels": [{"name": REQUEST_LABEL}],
+        "author_association": "OWNER",
+    }
+    request = request_from_issue(issue)
+    observed: list[tuple[int, int]] = []
+
+    def checking_comment(repo, number, body):
+        pending = control.pending_replies(repo)
+        observed.append((len(pending), number))
+        assert any(item["issue_number"] == number for item in pending)
+        return True
+
+    monkeypatch.setattr(inbox, "comment_on_issue", checking_comment)
+    _, results = handle_control_commands(control, [request], repo="owner/repo")
+    assert observed == [(1, 31)]
+    assert results[0]["replied"] is True
+    assert results[0]["queued_reply"] is False
+    assert control.pending_replies("owner/repo") == []
+
+    # Replaying the command and flushing must not deliver the comment again.
+    _, replay = handle_control_commands(control, [request], repo="owner/repo")
+    assert replay[0]["handled"] is False
+    dup_calls: list[tuple] = []
+    assert (
+        flush_pending_replies(
+            control,
+            "owner/repo",
+            commenter=lambda *args: dup_calls.append(args) or True,
+        )
+        == []
+    )
+    assert observed == [(1, 31)]
+    assert dup_calls == []
+
+
+def test_pending_reply_retries_with_backoff_and_bounded_attempts(tmp_path, monkeypatch):
+    _, control = _control(tmp_path, monkeypatch)
+    control.queue_reply("issue-40:abc", 40, "reply text", repo="owner/repo")
+    t0 = datetime(2026, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
+    attempts: list[tuple] = []
+
+    def failing(repo, number, body):
+        attempts.append((repo, number, body))
+        return False
+
+    first = flush_pending_replies(control, "owner/repo", commenter=failing, now=t0)
+    assert first == [{"key": "issue-40:abc", "issue_number": 40, "replied": False}]
+    pending = control.pending_replies("owner/repo")
+    assert pending[0]["attempts"] == 1
+    assert pending[0]["last_attempt_at"]
+    assert pending[0]["next_attempt_at"]
+
+    # Inside the backoff window the retry is skipped.
+    early = t0 + timedelta(seconds=PENDING_REPLY_BACKOFF_BASE_SECONDS - 1)
+    assert flush_pending_replies(control, "owner/repo", commenter=failing, now=early) == []
+    assert len(attempts) == 1
+
+    # Once backoff elapses, a successful retry clears the entry.
+    due = t0 + timedelta(seconds=PENDING_REPLY_BACKOFF_BASE_SECONDS + 1)
+    ok = flush_pending_replies(
+        control, "owner/repo", commenter=lambda repo, number, body: True, now=due
+    )
+    assert ok == [{"key": "issue-40:abc", "issue_number": 40, "replied": True}]
+    assert control.pending_replies("owner/repo") == []
+    # A second flush after success does not duplicate the comment.
+    duplicate = t0 + timedelta(hours=2)
+    assert flush_pending_replies(control, "owner/repo", commenter=failing, now=duplicate) == []
+
+    # Repeated failures stop after the bounded attempt count.
+    control.queue_reply("issue-41:def", 41, "another reply", repo="owner/repo")
+    repeated: list[tuple] = []
+    now = t0
+    for _ in range(PENDING_REPLY_MAX_ATTEMPTS):
+        outcome = flush_pending_replies(
+            control,
+            "owner/repo",
+            commenter=lambda repo, number, body: repeated.append((repo, number, body)) or False,
+            now=now,
+        )
+        assert outcome == [{"key": "issue-41:def", "issue_number": 41, "replied": False}]
+        now += timedelta(hours=2)
+    assert len(repeated) == PENDING_REPLY_MAX_ATTEMPTS
+    assert control.pending_replies("owner/repo") == []
+    assert flush_pending_replies(control, "owner/repo", commenter=failing, now=now) == []
+    assert len(repeated) == PENDING_REPLY_MAX_ATTEMPTS
 
 
 def test_poll_requests_flushes_pending_replies_before_polling(tmp_path, monkeypatch):
