@@ -8791,6 +8791,19 @@
       "source": "task:task_90b50ee69cee41c4",
       "updated_at": "2026-12-30T07:20:15Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "delivery success is confirmed via comment_on_issue returning returncode == 0 before mark_reply_delivered clears the entry; failures record mark_reply_failed with exponential backoff (60s base, 3600s cap) and PENDING_REPLY_MAX_ATTEMPTS=5.",
+      "content_hash": "1c3216e0674b4fcd7a9cbd2cd8452aa841862acc0d3f17839a58474592caf833",
+      "created_at": "2026-12-30T07:20:18Z",
+      "expires_at": "2027-12-30T07:20:18Z",
+      "id": "memory_4af32c05dbf743ce",
+      "metadata": {},
+      "source": "task:task_90b50ee69cee41c4",
+      "updated_at": "2026-12-30T07:20:18Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9978,7 +9991,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2460,
+  "revision": 2461,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12978,5 +12991,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:20:16Z"
+  "updated_at": "2026-12-30T07:20:18Z"
 }
