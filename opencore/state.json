@@ -9972,7 +9972,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2449,
+  "revision": 2450,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -11614,23 +11614,28 @@
           "owner": "shift-2026-12-30-2-continuous-52700440260",
           "status": "IN_PROGRESS",
           "timestamp": "2026-12-30T07:14:37Z"
+        },
+        {
+          "error": "pull request preparation failed: GitHubError: pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)",
+          "status": "FAILED",
+          "timestamp": "2026-12-30T07:16:53Z"
         }
       ],
       "expected_result": "Reply delivery is durable and idempotent across runner restarts; transient GitHub comment failures are retried instead of dropped, with tests passing under `python -m pytest -q`.",
       "goal_id": "goal-operational",
       "id": "task_90b50ee69cee41c4",
       "idempotency_key": "plan:93baeb03682d2d3983d32e10",
-      "last_error": null,
-      "last_updated": "2026-12-30T07:16:44Z",
-      "lock_expires_at": "2026-12-30T07:29:37Z",
-      "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
+      "last_error": "pull request preparation failed: GitHubError: pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)",
+      "last_updated": "2026-12-30T07:16:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 86,
       "pull_request_url": null,
       "result_summary": null,
-      "retry_at": null,
-      "status": "IN_PROGRESS",
+      "retry_at": "2026-12-30T07:17:53Z",
+      "status": "PENDING",
       "tags": [
         "issues",
         "delivery",
@@ -12937,5 +12942,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:16:44Z"
+  "updated_at": "2026-12-30T07:16:53Z"
 }
