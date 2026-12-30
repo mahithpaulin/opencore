@@ -9426,6 +9426,15 @@
       "kind": "execution_error",
       "severity": "critical",
       "title": "OpenCore shift 1 had errors"
+    },
+    {
+      "body": "Verified the checkpointed workspace patch still exists in durable memory, decoded it with the recorded SHA-256, and confirmed it is a stale dc938cd-era snapshot that no longer applies cleanly to current main 73dd5e3. Its source task_cda7de04e4c74a56 was already cancelled during maintenance after newer PR-before-complete persistence behavior landed in 6f28c5b and 6a904d3, so the patch is retired rather than reapplied. Recorded the verdict in task findings/checkpoint and a knowledge note; no tracked repository changes were made.",
+      "created_at": "2026-12-30T07:13:07Z",
+      "delivered_to": [],
+      "id": "notification_b39587c1bdb44a6c",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Recover the checkpointed workspace patch that failed with an external directory permission error"
     }
   ],
   "reports": [
@@ -9873,7 +9882,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2434,
+  "revision": 2435,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12790,5 +12799,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:13:05Z"
+  "updated_at": "2026-12-30T07:13:08Z"
 }
