@@ -73,8 +73,16 @@ except Exception as exc:
 
 raw = None
 content = meta.get("content") if isinstance(meta, dict) else None
+sha = str(meta.get("sha") or "").strip() if isinstance(meta, dict) else ""
 if isinstance(content, str) and content.strip() and meta.get("encoding") == "base64":
     raw = base64.b64decode(content).decode("utf-8", "replace")
+elif sha:
+    blob_url = f"https://api.github.com/repos/{repo}/git/blobs/{sha}"
+    blob_headers = dict(headers)
+    blob_headers["Accept"] = "application/vnd.github.raw+json"
+    req2 = urllib.request.Request(blob_url, headers=blob_headers, method="GET")
+    with urllib.request.urlopen(req2, timeout=20) as resp2:
+        raw = resp2.read().decode("utf-8", "replace")
 else:
     download_url = str(meta.get("download_url") or "").strip() if isinstance(meta, dict) else ""
     if download_url:

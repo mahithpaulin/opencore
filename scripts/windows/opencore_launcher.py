@@ -169,6 +169,23 @@ def read_branch_json(
     raw = ""
     if isinstance(content, str) and content.strip() and meta.get("encoding") == "base64":
         raw = base64.b64decode(content).decode("utf-8", "replace")
+    elif sha:
+        blob_url = f"https://api.github.com/repos/{repo}/git/blobs/{sha}"
+        req = urllib.request.Request(
+            blob_url,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github.raw+json",
+                "User-Agent": USER_AGENT,
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                raw = resp.read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            return None, sha, status
     else:
         download_url = str(meta.get("download_url") or "").strip()
         if download_url:
