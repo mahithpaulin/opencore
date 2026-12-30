@@ -528,12 +528,25 @@
       "version": 85
     },
     "task_f40f2643064746ce": {
-      "created_at": "2026-12-30T07:10:00Z",
+      "created_at": "2026-12-30T07:12:44Z",
       "data": {
-        "attempt": 3,
-        "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
+        "apply_check_on_current_head": "failed on agent/domain.py and agent/engine.py",
+        "baseline": "dc938cd",
+        "current_head": "73dd5e3",
+        "payload_location": "memory_a05f2336faf147d4",
+        "payload_raw_bytes": 25634,
+        "payload_sha256": "35adf6b2b7750e5687004cc76212685b6a7aa621de60f657b2183bac1ba195c8",
+        "reapplied": false,
+        "source_task": "task_cda7de04e4c74a56",
+        "source_task_status": "CANCELLED",
+        "superseded_by": [
+          "6f28c5b",
+          "6a904d3"
+        ],
+        "tests": "67 passed",
+        "verdict": "RETIRED_STALE_SUPERSEDED"
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_f40f2643064746ce",
       "version": 196
     },
@@ -9795,7 +9808,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2426,
+  "revision": 2427,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12408,12 +12421,25 @@
       "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T07:10:00Z",
+        "created_at": "2026-12-30T07:12:44Z",
         "data": {
-          "attempt": 3,
-          "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
+          "apply_check_on_current_head": "failed on agent/domain.py and agent/engine.py",
+          "baseline": "dc938cd",
+          "current_head": "73dd5e3",
+          "payload_location": "memory_a05f2336faf147d4",
+          "payload_raw_bytes": 25634,
+          "payload_sha256": "35adf6b2b7750e5687004cc76212685b6a7aa621de60f657b2183bac1ba195c8",
+          "reapplied": false,
+          "source_task": "task_cda7de04e4c74a56",
+          "source_task_status": "CANCELLED",
+          "superseded_by": [
+            "6f28c5b",
+            "6a904d3"
+          ],
+          "tests": "67 passed",
+          "verdict": "RETIRED_STALE_SUPERSEDED"
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_f40f2643064746ce",
         "version": 196
       },
@@ -12455,7 +12481,7 @@
       "id": "task_f40f2643064746ce",
       "idempotency_key": "plan:9090ae255fabfc5c290df371",
       "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-30T07:10:00Z",
+      "last_updated": "2026-12-30T07:12:44Z",
       "lock_expires_at": "2026-12-30T07:24:56Z",
       "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
@@ -12689,5 +12715,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:10:00Z"
+  "updated_at": "2026-12-30T07:12:44Z"
 }
