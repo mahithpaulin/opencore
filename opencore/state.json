@@ -627,8 +627,8 @@
     }
   },
   "control": {
-    "codespace_enabled": true,
-    "codespace_updated_at": "2026-12-30T08:23:46Z",
+    "codespace_enabled": false,
+    "codespace_updated_at": "2026-12-30T13:51:34Z",
     "codespace_updated_by": "laptop-launcher",
     "colab_recovery_by": "model-supervisor:auto",
     "colab_recovery_count": 36,
@@ -12250,7 +12250,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2755,
+  "revision": 2756,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -15368,5 +15368,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T13:50:47Z"
+  "updated_at": "2026-12-30T13:51:34Z"
 }
