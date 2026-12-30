@@ -8875,6 +8875,21 @@
       "source": "knowledge/notes/task_df7bc99bd9684bf0-pr-delivery-verified.md",
       "updated_at": "2026-12-30T07:22:33Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "unverified",
+      "content": "# Checkpointed workspace patch verdict (task_f40f2643064746ce)\n\nVerified 2026-12-30.\n\n## Verdict: RETIRED \u2014 stale/superseded, do not reapply\n\n## Evidence\n- `task_cda7de04e4c74a56` (the failed recovery task) is already `CANCELLED`\n  since `2026-12-24T01:56:03Z` with reason\n  `maintenance_cleanup_obsolete_duplicate`. Its three failed attempts all\n  ended with `opencode model failure: Permission denied: external_directory`\n  and its checkpoint contains only attempt/shift metadata.\n- The referenced `BOOTSTRAP_WORKSPACE_PATCH` payload still exists in durable\n  state memory record `memory_a05f2336faf147d4` (`source:\n  task:task_339d55fcb17c4844`). Base64 decode + zlib decompress yields\n  `25,634` bytes with SHA-256\n  `35adf6b2b7750e5687004cc76212685b6a7aa621de60f657b2183bac1ba195c8`,\n  exactly matching the recorded hash.\n- Patch scope: `README.md`, `agent/domain.py`, `agent/engine.py`, new\n  `agent/workspace.py`, new `tests/test_workspace.py` (580 added lines).\n  Preimage blob hashes in the patch match baseline commit `dc938cd`, and the\n  added lines contain no detected secrets.\n- Current main HEAD is `73dd5e3` (well after `dc938cd`). `git apply --check`\n  against current HEAD fails on `agent/domain.py` (hunk at line 240) and\n  `agent/engine.py` (hunk at line 179), so the patch cannot be applied\n  without manual reconstruction (which the original task forbade).\n- Current main implements the newer persistence model from landed commits\n  `6f28c5b` and `6a904d3` (2026-12-24): completed task changes must persist\n  via prepared PR branches, failed persistence/verification retries the task\n  and discards failed edits. The maintenance cancellation happened after\n  those commits landed. The old bootstrap snapshot also predates later\n  workspace-patch hardening work and is not safe to resurrect as-is.\n\n## Verification\n- SHA-256 and byte length of decoded payload verified.\n- Patch baseline preimage hashes verified against `dc938cd`.\n- `git apply --check` on current HEAD fails as expected; no tracked files changed.\n- `python -m pytest -q`: 67 passed.",
+      "content_hash": "2b78efc0076d4197455f80d923893bdaa3e9bd13b207ede0a21894489376b95c",
+      "created_at": "2026-12-30T07:22:36Z",
+      "expires_at": "2027-12-30T07:22:36Z",
+      "id": "memory_5659d12acfcd4c58",
+      "metadata": {
+        "file": "task_f40f2643064746ce-patch-verdict.md"
+      },
+      "source": "knowledge/notes/task_f40f2643064746ce-patch-verdict.md",
+      "updated_at": "2026-12-30T07:22:36Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10071,7 +10086,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2472,
+  "revision": 2473,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13082,5 +13097,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:22:34Z"
+  "updated_at": "2026-12-30T07:22:37Z"
 }
