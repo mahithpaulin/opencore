@@ -8410,15 +8410,6 @@
   ],
   "notifications": [
     {
-      "body": "Added fallback reads for GitHub state files whose Contents API response omits inline content or reports encoding 'none'. GitHubContentsAPI now fetches via the git blob API (or raw download_url fallback), decodes base64/UTF-8 content, and raises CorruptStateError for malformed responses. Added fake-runner tests covering inline state, large/missing-content blob fetches, download_url fallback, malformed payloads, and GitStateStore loading a large snapshot.",
-      "created_at": "2026-12-20T08:14:43Z",
-      "delivered_to": [],
-      "id": "notification_00417fadbe084bc7",
-      "kind": "task_completed",
-      "severity": "important",
-      "title": "Completed: Read GitHub state files when Contents API omits inline content"
-    },
-    {
       "body": "Added a shared minimal gh subprocess environment builder in agent/security.py and wired GitHubService, GitHubContentsAPI, and inbox._run_gh to use it. The builder forwards only basic runtime variables plus GH_TOKEN, preferring GH_TOKEN and promoting GITHUB_TOKEN without forwarding it. Added tests verifying secret exclusion at all three gh call sites and token precedence.",
       "created_at": "2026-12-20T08:16:01Z",
       "delivered_to": [],
@@ -9141,49 +9132,6 @@
   ],
   "reports": [
     {
-      "actual_shift": 2,
-      "agent_id": "opencore",
-      "delayed": true,
-      "ended_at": "2026-12-27T10:11:02Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798366255640,\"sessionID\":\"ses_d4904aa3effeF3I4d5uAuVtTYy\",\"part\":{\"id\":\"prt_2b6fb5a18001E56ZeG8gz97IVL\",\"sessionID\":\"ses_d4904aa3effeF3I4d5uAuVtTYy\",\"messageID\":\"msg_2b6fb59aa001P3b7HzC6Vsb9sF\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 2,
-      "github_changes": [],
-      "memory_updates": 0,
-      "model_plan": {
-        "fallback": null,
-        "primary": {
-          "credential_env": "OPENCODE_API_KEY",
-          "downgraded": false,
-          "label": "OpenCode free DeepSeek V4.1",
-          "model": "opencode/deepseek-v4.1-flash-free",
-          "profile": "deepseek",
-          "reason": ""
-        },
-        "profile": "deepseek"
-      },
-      "model_usage": {
-        "planning": {}
-      },
-      "next_shift_plan": [],
-      "path": "reports/shift-2026-12-27-2-continuous-52092815567.md",
-      "remaining_tasks": [
-        {
-          "id": "task_57a6036a99b14907",
-          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
-          "priority": 88,
-          "status": "FAILED",
-          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
-        }
-      ],
-      "research_performed": 0,
-      "shift_run_id": "shift-2026-12-27-2-continuous-52092815567",
-      "started_at": "2026-12-27T10:10:10Z",
-      "tasks_attempted": [],
-      "tasks_completed": []
-    },
-    {
       "actual_shift": 3,
       "agent_id": "opencore",
       "delayed": true,
@@ -9569,26 +9517,54 @@
       "started_at": "2026-12-29T22:48:45Z",
       "tasks_attempted": [],
       "tasks_completed": []
+    },
+    {
+      "actual_shift": 1,
+      "agent_id": "opencore",
+      "delayed": true,
+      "ended_at": "2026-12-30T02:49:42Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: provider.free-limit (HTTP 429): Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+      ],
+      "expected_shift": 1,
+      "github_changes": [],
+      "memory_updates": 0,
+      "model_plan": {
+        "fallback": null,
+        "primary": {
+          "credential_env": "OPENCODE_API_KEY",
+          "downgraded": false,
+          "label": "OpenCode free DeepSeek V4.1",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "profile": "deepseek",
+          "reason": ""
+        },
+        "profile": "deepseek"
+      },
+      "model_usage": {
+        "planning": {}
+      },
+      "next_shift_plan": [],
+      "path": "reports/shift-2026-12-30-1-continuous-52665822534.md",
+      "remaining_tasks": [
+        {
+          "id": "task_57a6036a99b14907",
+          "last_error": "pull request preparation failed: GitHubError: possible secret detected in staged file: tests/test_core.py",
+          "priority": 88,
+          "status": "FAILED",
+          "title": "Prevent planner from re-enqueueing terminal task titles unless explicitly reopened"
+        }
+      ],
+      "research_performed": 0,
+      "shift_run_id": "shift-2026-12-30-1-continuous-52665822534",
+      "started_at": "2026-12-30T02:49:05Z",
+      "tasks_attempted": [],
+      "tasks_completed": []
     }
   ],
-  "revision": 2319,
+  "revision": 2320,
   "schema_version": 1,
   "shift_runs": {
-    "shift-2026-12-26-2-continuous-51935723435": {
-      "actual_shift": 2,
-      "completed_tasks": [],
-      "ended_at": "2026-12-26T10:38:40Z",
-      "errors": [
-        "planning failed: opencode exited with status 1: {\"type\":\"step_start\",\"timestamp\":1798281516716,\"sessionID\":\"ses_d4e11aca8ffe2M37KwknmPvdRt\",\"part\":{\"id\":\"prt_2b1ee56ac0011I5uBSFTA6F299\",\"sessionID\":\"ses_d4e11aca8ffe2M37KwknmPvdRt\",\"messageID\":\"msg_2b1ee5685001NaZG3k3tz0frYj\",\"type\":\"step-start\",\"snapshot\":\"08836872aee04b222e165605133d55e26373f..."
-      ],
-      "expected_shift": 2,
-      "id": "shift-2026-12-26-2-continuous-51935723435",
-      "next_shift_plan": [],
-      "planned_tasks": [],
-      "report_path": null,
-      "started_at": "2026-12-26T10:38:02Z",
-      "status": "COMPLETED"
-    },
     "shift-2026-12-26-3-continuous-51976884237": {
       "actual_shift": 3,
       "completed_tasks": [],
@@ -9802,15 +9778,17 @@
     "shift-2026-12-30-1-continuous-52665822534": {
       "actual_shift": 1,
       "completed_tasks": [],
-      "ended_at": null,
-      "errors": [],
+      "ended_at": "2026-12-30T02:49:42Z",
+      "errors": [
+        "planning failed: opencode exited with status 1: provider.free-limit (HTTP 429): Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+      ],
       "expected_shift": 1,
       "id": "shift-2026-12-30-1-continuous-52665822534",
       "next_shift_plan": [],
       "planned_tasks": [],
       "report_path": null,
       "started_at": "2026-12-30T02:49:05Z",
-      "status": "RUNNING"
+      "status": "COMPLETED"
     }
   },
   "tasks": {
@@ -12135,5 +12113,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T02:49:41Z"
+  "updated_at": "2026-12-30T02:49:44Z"
 }
