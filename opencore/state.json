@@ -477,12 +477,16 @@
       "version": 90
     },
     "task_df7bc99bd9684bf0": {
-      "created_at": "2026-12-30T07:13:14Z",
+      "created_at": "2026-12-30T07:14:11Z",
       "data": {
-        "attempt": 2,
-        "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
+        "shift_run_id": "shift-2026-12-30-2-continuous-52700440260",
+        "status": "COMPLETED",
+        "task_id": "task_df7bc99bd9684bf0",
+        "tests": "67 passed",
+        "verified_head": "73dd5e322a6ea9ccc99340459cc5a9bc15c2632e",
+        "worktree_clean": true
       },
-      "stage": "executing",
+      "stage": "model-result",
       "task_id": "task_df7bc99bd9684bf0",
       "version": 196
     },
@@ -9882,7 +9886,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2437,
+  "revision": 2438,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12245,12 +12249,16 @@
       "attempts": 2,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T07:13:14Z",
+        "created_at": "2026-12-30T07:14:11Z",
         "data": {
-          "attempt": 2,
-          "shift_run_id": "shift-2026-12-30-2-continuous-52700440260"
+          "shift_run_id": "shift-2026-12-30-2-continuous-52700440260",
+          "status": "COMPLETED",
+          "task_id": "task_df7bc99bd9684bf0",
+          "tests": "67 passed",
+          "verified_head": "73dd5e322a6ea9ccc99340459cc5a9bc15c2632e",
+          "worktree_clean": true
         },
-        "stage": "executing",
+        "stage": "model-result",
         "task_id": "task_df7bc99bd9684bf0",
         "version": 196
       },
@@ -12281,7 +12289,7 @@
       "id": "task_df7bc99bd9684bf0",
       "idempotency_key": "plan:86901d09e0efaa95c67e0a22",
       "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-30T07:13:14Z",
+      "last_updated": "2026-12-30T07:14:11Z",
       "lock_expires_at": "2026-12-30T07:28:10Z",
       "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
       "max_attempts": 3,
@@ -12805,5 +12813,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:13:14Z"
+  "updated_at": "2026-12-30T07:14:11Z"
 }
