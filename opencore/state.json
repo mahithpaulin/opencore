@@ -8804,6 +8804,19 @@
       "source": "task:task_90b50ee69cee41c4",
       "updated_at": "2026-12-30T07:20:18Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "flush_pending_replies retries only due entries and is invoked on poll/shift paths; replaying a queued command does not resend or reset backoff.",
+      "content_hash": "78d1900ea032ad8d4f60f7793d4d39b857dabcb3c157f953a603b798e2736a7a",
+      "created_at": "2026-12-30T07:20:20Z",
+      "expires_at": "2027-12-30T07:20:20Z",
+      "id": "memory_2a7bdeb481674adb",
+      "metadata": {},
+      "source": "task:task_90b50ee69cee41c4",
+      "updated_at": "2026-12-30T07:20:20Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9991,7 +10004,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2461,
+  "revision": 2462,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12991,5 +13004,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:20:18Z"
+  "updated_at": "2026-12-30T07:20:21Z"
 }
