@@ -519,6 +519,61 @@ def test_secrets_do_not_leak():
     assert contains_secret(text)
 
 
+def test_secret_patterns_ignore_benign_code_assignments():
+    assert not contains_secret('token = environment.get("GH_TOKEN")')
+    assert not contains_secret("fallback_token=fallback_token,")
+    assert not contains_secret('token = (args.key or "").strip()')
+    assert contains_secret('password = "hunter2hunter2"')
+    assert contains_secret('"token": "abc12345"')
+
+
+def _init_git_repo(path):
+    subprocess.run(["git", "init", "-q"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.name", "Test"], cwd=path, check=True)
+
+
+def test_staged_scan_only_checks_added_lines(tmp_path):
+    _init_git_repo(tmp_path)
+    existing = 'token = environment.get("GH_TOKEN")\nfallback_token=fallback_token,\n'
+    (tmp_path / "service.py").write_text(existing, encoding="utf-8")
+    subprocess.run(["git", "add", "service.py"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "initial"], cwd=tmp_path, check=True)
+    (tmp_path / "service.py").write_text(
+        existing + 'print("safe change")\n', encoding="utf-8"
+    )
+    result = GitHubService().prepare_pull_request(
+        "mahithpaulin/opencore",
+        tmp_path,
+        "task-safe-edit",
+        "edit file with legacy token mentions",
+        "summary",
+        allow_push=False,
+    )
+    assert result is not None
+    assert result.commit
+
+
+def test_staged_scan_rejects_new_secret_in_added_lines(tmp_path):
+    import pytest
+
+    _init_git_repo(tmp_path)
+    (tmp_path / "config.txt").write_text("base\n", encoding="utf-8")
+    subprocess.run(["git", "add", "config.txt"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "initial"], cwd=tmp_path, check=True)
+    synthetic = "token=" + "sensitive" + "-test-" + "value-" + "123456"
+    (tmp_path / "config.txt").write_text("base\n" + synthetic + "\n", encoding="utf-8")
+    with pytest.raises(GitHubError):
+        GitHubService().prepare_pull_request(
+            "mahithpaulin/opencore",
+            tmp_path,
+            "task-secret",
+            "leak secret",
+            "summary",
+            allow_push=False,
+        )
+
+
 def test_opencode_cli_check_uses_supported_interface():
     calls = []
 

@@ -205,10 +205,22 @@ class GitHubService:
             if not path.is_file() or path.stat().st_size > 2_000_000:
                 continue
             try:
-                content = path.read_text(encoding="utf-8")
+                path.read_text(encoding="utf-8")
             except (OSError, UnicodeError):
                 continue
-            if contains_secret(content, self.known_secrets):
+            # Scan only lines added by the staged diff. Scanning the whole file
+            # flags pre-existing code patterns (for example `token = ...`
+            # expressions or test fixtures) whenever a task edits that file.
+            diff = self._git(
+                ["diff", "--cached", "--unified=0", "--", relative],
+                workspace,
+            )
+            added = [
+                line[1:]
+                for line in diff.stdout.splitlines()
+                if line.startswith("+") and not line.startswith("+++")
+            ]
+            if added and contains_secret("\n".join(added), self.known_secrets):
                 raise GitHubError(f"possible secret detected in staged file: {relative}")
 
     def reset_workspace(self, workspace: Path | str) -> None:

@@ -13,7 +13,15 @@ SECRET_PATTERNS = (
     re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}"),
     re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
     re.compile(r"AKIA[0-9A-Z]{16}"),
-    re.compile(r"(?i)(api[_-]?key|token|password)\s*[=:]\s*[^\s,;]{8,}"),
+    # key=value / "key": "value" assignments, but only when the value is a
+    # quoted literal or a long token-like literal containing a digit. This
+    # still catches committed credentials while avoiding false positives on
+    # ordinary code such as `token = os.environ.get("GH_TOKEN")` or
+    # `fallback_token=fallback_token`.
+    re.compile(
+        r"""(?i)["']?(?:api[_-]?key|token|password|passwd|secret)["']?\s*[=:]\s*"""
+        r"""(?:"[^"\s]{8,}"|'[^'\s]{8,}'|(?=[A-Za-z0-9+/_-]*\d)[A-Za-z0-9+/_-]{16,})"""
+    ),
 )
 
 
