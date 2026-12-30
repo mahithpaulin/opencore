@@ -9808,7 +9808,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2428,
+  "revision": 2429,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12478,23 +12478,29 @@
         {
           "event": "no_changes",
           "timestamp": "2026-12-30T07:12:50Z"
+        },
+        {
+          "error": null,
+          "result_summary": "Verified the checkpointed workspace patch still exists in durable memory, decoded it with the recorded SHA-256, and confirmed it is a stale dc938cd-era snapshot that no longer applies cleanly to current main 73dd5e3. Its source task_cda7de04e4c74a56 was already cancelled during maintenance after newer PR-before-complete persistence behavior landed in 6f28c5b and 6a904d3, so the patch is retired rather than reapplied. Recorded the verdict in task findings/checkpoint and a knowledge note; no tracked repository changes were made.",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-30T07:12:53Z"
         }
       ],
       "expected_result": "A verified decision for the checkpointed patch (reapplied and tested, or explicitly retired with a reason recorded in task state and memory).",
       "goal_id": "goal-operational",
       "id": "task_f40f2643064746ce",
       "idempotency_key": "plan:9090ae255fabfc5c290df371",
-      "last_error": "opencode model failure: Permission denied: external_directory",
-      "last_updated": "2026-12-30T07:12:50Z",
-      "lock_expires_at": "2026-12-30T07:24:56Z",
-      "lock_owner": "shift-2026-12-30-2-continuous-52700440260",
+      "last_error": null,
+      "last_updated": "2026-12-30T07:12:53Z",
+      "lock_expires_at": null,
+      "lock_owner": null,
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 90,
       "pull_request_url": null,
-      "result_summary": null,
+      "result_summary": "Verified the checkpointed workspace patch still exists in durable memory, decoded it with the recorded SHA-256, and confirmed it is a stale dc938cd-era snapshot that no longer applies cleanly to current main 73dd5e3. Its source task_cda7de04e4c74a56 was already cancelled during maintenance after newer PR-before-complete persistence behavior landed in 6f28c5b and 6a904d3, so the patch is retired rather than reapplied. Recorded the verdict in task findings/checkpoint and a knowledge note; no tracked repository changes were made.",
       "retry_at": "2026-12-30T07:08:40Z",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "tags": [
         "checkpoint",
         "workspace",
@@ -12719,5 +12725,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:12:50Z"
+  "updated_at": "2026-12-30T07:12:53Z"
 }
