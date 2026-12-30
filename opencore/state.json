@@ -159,12 +159,12 @@
       "version": 83
     },
     "task_562469771d2d45f7": {
-      "created_at": "2026-12-30T13:36:32Z",
+      "created_at": "2026-12-30T13:37:32Z",
       "data": {
-        "description": "say hi",
-        "expected_result": "Complete the requested work, run proportionate verification, and report the evidence."
+        "attempt": 1,
+        "owner": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238"
       },
-      "stage": "created",
+      "stage": "claimed",
       "task_id": "task_562469771d2d45f7",
       "version": 1
     },
@@ -12067,7 +12067,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2730,
+  "revision": 2731,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13105,27 +13105,43 @@
       "title": "Return a usable shift report when report or state persistence fails"
     },
     "task_562469771d2d45f7": {
-      "attempts": 0,
+      "attempts": 1,
       "branch": null,
-      "checkpoint": null,
+      "checkpoint": {
+        "created_at": "2026-12-30T13:37:32Z",
+        "data": {
+          "attempt": 1,
+          "owner": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238"
+        },
+        "stage": "claimed",
+        "task_id": "task_562469771d2d45f7",
+        "version": 1
+      },
       "created_at": "2026-12-30T13:36:32Z",
       "description": "say hi",
-      "execution_history": [],
+      "execution_history": [
+        {
+          "attempt": 1,
+          "owner": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-30T13:37:24Z"
+        }
+      ],
       "expected_result": "Complete the requested work, run proportionate verification, and report the evidence.",
       "goal_id": null,
       "id": "task_562469771d2d45f7",
       "idempotency_key": "machine-request:issue-27",
       "last_error": null,
-      "last_updated": "2026-12-30T13:36:32Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-30T13:37:24Z",
+      "lock_expires_at": "2026-12-30T13:52:24Z",
+      "lock_owner": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238",
       "max_attempts": 2,
       "parent_task_id": null,
       "priority": 85,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": null,
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "machine-request",
         "source:github_issue"
@@ -15162,5 +15178,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T13:37:27Z"
+  "updated_at": "2026-12-30T13:37:32Z"
 }
