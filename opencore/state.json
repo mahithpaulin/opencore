@@ -159,14 +159,14 @@
       "version": 83
     },
     "task_562469771d2d45f7": {
-      "created_at": "2026-12-30T13:37:32Z",
+      "created_at": "2026-12-30T13:37:41Z",
       "data": {
         "attempt": 1,
-        "owner": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238"
+        "shift_run_id": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238"
       },
-      "stage": "claimed",
+      "stage": "executing",
       "task_id": "task_562469771d2d45f7",
-      "version": 1
+      "version": 391
     },
     "task_57a6036a99b14907": {
       "created_at": "2026-12-24T03:00:28Z",
@@ -12067,7 +12067,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2732,
+  "revision": 2733,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13108,14 +13108,14 @@
       "attempts": 1,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T13:37:32Z",
+        "created_at": "2026-12-30T13:37:41Z",
         "data": {
           "attempt": 1,
-          "owner": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238"
+          "shift_run_id": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238"
         },
-        "stage": "claimed",
+        "stage": "executing",
         "task_id": "task_562469771d2d45f7",
-        "version": 1
+        "version": 391
       },
       "created_at": "2026-12-30T13:36:32Z",
       "description": "say hi",
@@ -13132,7 +13132,7 @@
       "id": "task_562469771d2d45f7",
       "idempotency_key": "machine-request:issue-27",
       "last_error": null,
-      "last_updated": "2026-12-30T13:37:24Z",
+      "last_updated": "2026-12-30T13:37:41Z",
       "lock_expires_at": "2026-12-30T13:52:24Z",
       "lock_owner": "shift-2026-12-30-2-continuous-codespace-codespaces-b1e0b5-20261230083238",
       "max_attempts": 2,
@@ -15178,5 +15178,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T13:37:37Z"
+  "updated_at": "2026-12-30T13:37:41Z"
 }
