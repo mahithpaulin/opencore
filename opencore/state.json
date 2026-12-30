@@ -9570,6 +9570,15 @@
       "kind": "task_completed",
       "severity": "important",
       "title": "Completed: Complete PR delivery for the failed planner re-enqueue fix"
+    },
+    {
+      "body": "Verified the durable pending issue-command reply implementation already committed on branch opencore/task-task_90b50ee69cee41c4-1798615009 (d8821fb on top of main 73dd5e3). Replies are queued in durable control state before delivery, cleared only on confirmed success, and retried by flush_pending_replies on later polls/shifts with exponential backoff and a bounded attempt cap; regression tests cover failure, retry, backoff, bounded exhaustion, queue-before-send ordering, and no duplicate delivery. Full test suite passes.",
+      "created_at": "2026-12-30T07:20:26Z",
+      "delivered_to": [],
+      "id": "notification_5514d2487c1c4b0d",
+      "kind": "task_completed",
+      "severity": "important",
+      "title": "Completed: Persist pending issue-command replies and retry failed GitHub comment delivery"
     }
   ],
   "reports": [
@@ -10017,7 +10026,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2463,
+  "revision": 2464,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13017,5 +13026,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:20:23Z"
+  "updated_at": "2026-12-30T07:20:27Z"
 }
