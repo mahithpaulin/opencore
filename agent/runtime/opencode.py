@@ -537,6 +537,11 @@ class OpenCodeRuntime:
                         retryable = _is_retryable_error(parsed.error)
                     elif not parsed.text and parsed.structured is None:
                         last_error = "opencode returned no assistant response"
+                    elif request.purpose == "planning" and parsed.structured is None:
+                        snippet = " ".join((parsed.text or "").split())[:160]
+                        last_error = "opencode planning returned no structured JSON plan"
+                        if snippet:
+                            last_error += f": {self._redact_error(snippet)}"
                     else:
                         return RuntimeResult(
                             success=True,

@@ -732,7 +732,7 @@ Finish with the sentinel on its own line followed immediately by exactly one JSO
                 )
             )
             self.usage["planning"] = planner.usage
-            if planner.success and planner.structured:
+            if planner.success and planner.structured is not None:
                 self._create_planned_tasks(planner.structured, run.id)
             elif not planner.success:
                 message = f"planning failed: {planner.error}"
