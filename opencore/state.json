@@ -8665,6 +8665,19 @@
       "source": "task:task_f40f2643064746ce",
       "updated_at": "2026-12-30T07:12:57Z",
       "version": 1
+    },
+    {
+      "category": "long_term",
+      "confidence": "verified",
+      "content": "Patch scope is README.md, agent/domain.py, agent/engine.py, new agent/workspace.py, and new tests/test_workspace.py (580 added lines); preimage blob hashes match baseline dc938cd and added lines contain no secret detected by agent.security.contains_secret.",
+      "content_hash": "1af9600b249a791c9a106bd2321bbb606d060344aa1e15e5d3b9ed9322ded2ae",
+      "created_at": "2026-12-30T07:12:59Z",
+      "expires_at": "2027-12-30T07:12:59Z",
+      "id": "memory_6e8366e4a2a642f6",
+      "metadata": {},
+      "source": "task:task_f40f2643064746ce",
+      "updated_at": "2026-12-30T07:12:59Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -9834,7 +9847,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2431,
+  "revision": 2432,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -12751,5 +12764,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:12:58Z"
+  "updated_at": "2026-12-30T07:13:00Z"
 }
