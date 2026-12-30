@@ -200,12 +200,12 @@
       "version": 85
     },
     "task_68c4b456663740e0": {
-      "created_at": "2026-12-30T05:42:10Z",
+      "created_at": "2026-12-30T05:42:26Z",
       "data": {
-        "attempts": 2,
-        "reason": "previous runner ended before task completion"
+        "attempt": 3,
+        "owner": "shift-2026-12-30-1-continuous-52688675102"
       },
-      "stage": "recovered",
+      "stage": "claimed",
       "task_id": "task_68c4b456663740e0",
       "version": 1
     },
@@ -9745,7 +9745,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2391,
+  "revision": 2392,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -10899,15 +10899,15 @@
       "title": "Fail closed when a task targets an unavailable repository workspace"
     },
     "task_68c4b456663740e0": {
-      "attempts": 2,
+      "attempts": 3,
       "branch": null,
       "checkpoint": {
-        "created_at": "2026-12-30T05:42:10Z",
+        "created_at": "2026-12-30T05:42:26Z",
         "data": {
-          "attempts": 2,
-          "reason": "previous runner ended before task completion"
+          "attempt": 3,
+          "owner": "shift-2026-12-30-1-continuous-52688675102"
         },
-        "stage": "recovered",
+        "stage": "claimed",
         "task_id": "task_68c4b456663740e0",
         "version": 1
       },
@@ -10936,6 +10936,12 @@
           "reason": "previous runner ended before task completion",
           "status": "PENDING",
           "timestamp": "2026-12-30T05:42:09Z"
+        },
+        {
+          "attempt": 3,
+          "owner": "shift-2026-12-30-1-continuous-52688675102",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-12-30T05:42:25Z"
         }
       ],
       "expected_result": "A written reconciliation report plus corrected task states, so COMPLETED status matches what is actually at repository HEAD and unlanded fixes are requeued.",
@@ -10943,16 +10949,16 @@
       "id": "task_68c4b456663740e0",
       "idempotency_key": "plan:c5d8a1002ee7f7503796a54c",
       "last_error": "previous runner ended before task completion",
-      "last_updated": "2026-12-30T05:42:09Z",
-      "lock_expires_at": null,
-      "lock_owner": null,
+      "last_updated": "2026-12-30T05:42:25Z",
+      "lock_expires_at": "2026-12-30T05:57:25Z",
+      "lock_owner": "shift-2026-12-30-1-continuous-52688675102",
       "max_attempts": 3,
       "parent_task_id": null,
       "priority": 95,
       "pull_request_url": null,
       "result_summary": null,
       "retry_at": "2026-12-30T05:42:09Z",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "tags": [
         "audit",
         "reconciliation",
@@ -12547,5 +12553,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T05:42:19Z"
+  "updated_at": "2026-12-30T05:42:26Z"
 }
