@@ -8845,6 +8845,21 @@
       "source": "knowledge/notes/task_f9bab7b7de4347d9-opencode-cli-json-contracts.md",
       "updated_at": "2026-12-30T07:22:28Z",
       "version": 1
+    },
+    {
+      "category": "knowledge",
+      "confidence": "unverified",
+      "content": "# Durable issue-command reply delivery (task_90b50ee69cee41c4)\n\nImplemented 2026-12-30 on top of HEAD `73dd5e3`.\n\n## Changes\n- `agent/control.py`: pending reply entries now carry `attempts`,\n  `last_attempt_at`, `next_attempt_at`, and `last_error`; `queue_reply` is\n  idempotent (existing entry keeps its attempt/backoff progress);\n  `due_pending_replies(now=...)` skips entries inside backoff and at the\n  attempt cap; `mark_reply_delivered(key)` removes an entry only after\n  confirmed delivery; `mark_reply_failed(key, error=..., now=...)` increments\n  attempts, sets exponential backoff (`60s * 2^(n-1)`, capped 3600s), and\n  drops the entry at `PENDING_REPLY_MAX_ATTEMPTS = 5`.\n- `agent/inbox.py`: `handle_control_commands` now persists the reply with\n  `queue_reply` BEFORE calling `comment_on_issue`, clears it only on a\n  truthy/confirmed success, records failures with backoff, and never resends\n  when a pending entry for the same key already exists. `flush_pending_replies`\n  retries only due entries, marks delivered on success, marks failed with\n  backoff otherwise, and accepts a `now` clock for deterministic tests.\n- `README.md`: documents queue-before-delivery + bounded backoff retries.\n\n## Verification\n- `python -m pytest -q` -> 69 passed in 1.17s.\n- `python -m compileall -q agent tests` and `git diff --check` clean.\n- New tests in `tests/test_control.py` cover queue-before-send ordering,\n  confirmed-success clearing, no duplicate delivery on replay/flush, backoff\n  deferral, successful later retry, and bounded attempt exhaustion.\n\n## Attempt 2 verification (2026-12-30)\n- Confirmed branch `opencore/task-task_90b50ee69cee41c4-1798615009` has commit\n  `d8821fb` on top of `main` `73dd5e3`; remote branch matches, worktree clean,\n  diff touches only `README.md`, `agent/control.py`, `agent/inbox.py`,\n  `tests/test_control.py`.\n- Re-ran `python -m pytest -q` -> 69 passed in 1.21s; `python -m compileall -q\n  agent tests` and `git diff --check` clean. Task complete pending controller\n  PR/finalization; no additional code changes needed.",
+      "content_hash": "8c1055f9ea307afb5ec00a4b58162b4033b83e5b98e74081bec36a37c7ec85ed",
+      "created_at": "2026-12-30T07:22:30Z",
+      "expires_at": "2027-12-30T07:22:30Z",
+      "id": "memory_b485e72d4dc24e3c",
+      "metadata": {
+        "file": "task_90b50ee69cee41c4-durable-reply-delivery.md"
+      },
+      "source": "knowledge/notes/task_90b50ee69cee41c4-durable-reply-delivery.md",
+      "updated_at": "2026-12-30T07:22:30Z",
+      "version": 1
     }
   ],
   "notifications": [
@@ -10041,7 +10056,7 @@
       "tasks_completed": []
     }
   ],
-  "revision": 2470,
+  "revision": 2471,
   "schema_version": 1,
   "shift_runs": {
     "shift-2026-12-26-4-continuous-52027650578": {
@@ -13052,5 +13067,5 @@
       "title": "Track notification deduplication per adapter so failed channels retry"
     }
   },
-  "updated_at": "2026-12-30T07:22:29Z"
+  "updated_at": "2026-12-30T07:22:31Z"
 }
